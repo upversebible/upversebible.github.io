@@ -33,7 +33,8 @@ Publish with: `python3 _tools/news_publish.py`, then commit and push.
   "prophecies": [["prophecy-slug", "Title"]],
   "discoveries": [["discovery-slug", "Title"]],
   "sources": [{"label": "Institution: title", "url": "https://...", "original": true}],
-  "image": null,
+  "significance": 2,
+  "image": {"ref": "Tell es-Sultan, ancient Jericho", "contextual": true, "caption": "Optional caption override"},
   "seo_title": "Under 60 characters | UpVerse Bible",
   "seo_description": "Under 155 characters."
 }
@@ -45,3 +46,8 @@ Publish with: `python3 _tools/news_publish.py`, then commit and push.
 {"date": "2027-02", "label": "February 2027", "added": "2027-02-10", "text": "What changed, in our own words.",
  "source": "Institution or publication", "url": "https://...", "evidence": "investigation", "status": "published"}
 ```
+
+## Images, significance and the homepage
+
+- `image` is `null` or `{"ref": <exact "title" of an approved, commercial-use record in image_licenses.json>, "contextual": true|false, "caption": optional, "alt": optional}`. The publisher refuses to run if the ref is not an approved commercial-use image. `contextual: true` labels the photo "Contextual photograph — not the newly reported discovery". New images must be added to `_sitebuild/arch_images.py` (license checked on the Commons file page) so a full site build keeps them in image_licenses.json.
+- `significance` (1-4, default 2). The homepage "Latest Biblical Discoveries" section (between `<!--HOME-NEWS-->` markers in index.html, rendered by `home_news_block`) shows the 3 newest published articles with significance >= 2 and is empty until one is published.

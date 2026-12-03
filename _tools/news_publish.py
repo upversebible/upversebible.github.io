@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """UpVerse archaeology news publisher (runs inside the upversebible.github.io repo, no other files needed).
 
-Usage:  python3 _tools/news_publish.py           # render news pages, Ark updates, hub 'Latest' block, sitemap
+Usage:  python3 _tools/news_publish.py           # render news pages, Ark updates, hub 'Latest' block, homepage 'Latest Biblical Discoveries', sitemap
 Inputs: _news/articles/<slug>.json (status: draft|published|scheduled), _news/ark_updates.json
 Only items with status "published" (or "scheduled" with publish_on <= today) are rendered.
 Never set an item to published without the editor's approval in the UpVerse editorial dashboard.
@@ -31,10 +31,11 @@ def patch(rel, start, end, inner):
     i, j = s.index(start), s.index(end) + len(end)
     open(p, "w").write(s[:i] + start + inner + end + s[j:])
 patch("biblical-archaeology/index.html", "<!--LATEST-->", "<!--/LATEST-->", latest_block(arts)[len("<!--LATEST-->"):-len("<!--/LATEST-->")])
+patch("index.html", "<!--HOME-NEWS-->", "<!--/HOME-NEWS-->", home_news_block(arts)[len("<!--HOME-NEWS-->"):-len("<!--/HOME-NEWS-->")])
 patch("biblical-archaeology/noahs-ark-discovery/index.html", "<!--ARK-UPDATES-->", "<!--/ARK-UPDATES-->", ark_updates_html())
 
 sm_p = os.path.join(SITE, "sitemap.xml"); sm = open(sm_p).read()
-for u in urls + ["/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:
+for u in urls + ["/", "/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:
     loc = f"<loc>{BASE}{u}</loc>"
     if loc in sm: sm = re.sub(re.escape(loc) + r"<lastmod>[^<]*</lastmod>", f"{loc}<lastmod>{TODAY}</lastmod>", sm)
     else: sm = sm.replace("</urlset>", f"  <url>{loc}<lastmod>{TODAY}</lastmod></url>\n</urlset>")

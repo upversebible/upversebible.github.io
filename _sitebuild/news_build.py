@@ -35,6 +35,45 @@ def fdate(d): return _dt.date.fromisoformat(d).strftime("%B %-d, %Y")
 ADS_ON = False
 def adslot(name): return f'<div class="adslot" data-ad-slot="{name}" aria-hidden="true"></div>' if not ADS_ON else ""
 
+# Licensed images. An article's "image" is {"ref": <title of an approved, commercial-use record in
+# _news/image_licenses.json>, "caption": optional, "alt": optional, "contextual": true if the photo shows
+# the site or a similar object rather than the newly reported find}. A plain URL string (legacy) is OG-only.
+def _load_lic():
+    p = f"{NEWS}/image_licenses.json"
+    d = json.load(open(p)) if os.path.exists(p) else {}
+    return {i["title"]: i for i in d.get("images", []) if i.get("status") == "approved" and i.get("commercial") is True}
+LIC = _load_lic()
+def art_image(a):
+    im = a.get("image")
+    if not isinstance(im, dict): return None
+    rec = LIC.get(im.get("ref"))
+    if rec is None: raise SystemExit(f"Article '{a.get('slug')}': image '{im.get('ref')}' is not an approved commercial-use image in _news/image_licenses.json. Nothing was published.")
+    return {**rec, "caption": im.get("caption") or rec["caption"], "alt": im.get("alt") or rec["alt"], "contextual": bool(im.get("contextual"))}
+def img_url(i, w): return i["thumb"].format(w=w) if i["width"] > w else i["file_url"]
+def og_url(a):
+    i = art_image(a)
+    if i: return img_url(i, 1280)
+    return a["image"] if isinstance(a.get("image"), str) else None
+NFIG_CSS = """<style>.nfig{margin:18px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.nfig img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover}
+.nfig figcaption{padding:10px 14px;font-size:16px;line-height:1.45}.nfig .cr{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}.nfig .cr a{color:var(--muted)}
+.tag-ctx,.tag-ph{display:inline-block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.tag-ph{color:var(--muted)}.tag-ctx{color:#fff;background:#4B515B;padding:3px 8px;border-radius:5px}
+.nthumb{display:block;width:calc(100% + 52px);margin:-26px -26px 16px;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;background:var(--bg2)}
+.nthumb.ph{display:flex;align-items:flex-end;padding:14px 18px;color:#fff;font:700 15px Inter,sans-serif;letter-spacing:.03em}</style>"""
+def ncredit(i):
+    lic = f'<a href="{i["license_url"]}" rel="license noopener" target="_blank">{i["license"]}</a>' if i["license"] != "Public domain" else "public domain"
+    return f'<span class="cr">Photo: {html.escape(i["creator"])}, {lic}, via <a href="{i["source_url"]}" rel="noopener" target="_blank">Wikimedia Commons</a></span>'
+def nfigure(i):
+    ws = [w for w in (500, 960, 1280) if w < i["width"]] or [i["width"]]
+    srcset = ", ".join(f"{img_url(i, w)} {w}w" for w in ws)
+    tag = '<span class="tag-ctx">Contextual photograph — not the newly reported discovery</span>' if i["contextual"] else '<span class="tag-ph">Photograph</span>'
+    return (f'<figure class="nfig"><img src="{img_url(i, ws[-1])}" srcset="{srcset}" sizes="(max-width:760px) 100vw, 760px" width="{i["width"]}" height="{i["height"]}" alt="{html.escape(i["alt"])}" fetchpriority="high" decoding="async">'
+            f'<figcaption>{tag}<br>{html.escape(i["caption"])} {ncredit(i)}</figcaption></figure>')
+def nthumb(a):
+    i = art_image(a)
+    if i: return f'<img class="nthumb" src="{img_url(i, 500)}" width="500" height="313" alt="{html.escape(i["alt"])}" loading="lazy" decoding="async">'
+    return f'<span class="nthumb ph" style="background:linear-gradient(135deg,{NEWS_EV_COL[a["evidence"]]},#0F1115)" aria-hidden="true">Biblical archaeology news</span>'
+def nshort(t, n=150): return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
 def load_articles():
     arts = []
     for f in sorted(_glob.glob(f"{NEWS}/articles/*.json")):
@@ -53,15 +92,16 @@ def article_page(a):
         {"@type": typ, "headline": a["headline"][:110], "description": a["seo_description"], "datePublished": a["published"], "dateModified": a.get("updated", a["published"]),
          "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse Bible Editorial Team", "url": f"{BASE}/about/"},
          "publisher": {"@id": f"{BASE}/#organization"}, "mainEntityOfPage": f"{BASE}{path}", "citation": [s["url"] for s in a["sources"]],
-         **({"image": [a["image"]]} if a.get("image") else {})},
+         **({"image": [og_url(a)]} if og_url(a) else {})},
         crumbs_ld([("Biblical Archaeology", "/biblical-archaeology/"), ("Archaeology News", "/archaeology-news/"), (a["headline"][:60], path)])]}).replace("<", "\\u003c")
-    s = head(a["seo_title"], a["seo_description"], path, extra=f'<script type="application/ld+json">{ld}</script>\n{NEWS_CSS}\n', image=a.get("image"), ogtype="article") + header(active="explore")
+    s = head(a["seo_title"], a["seo_description"], path, extra=f'<script type="application/ld+json">{ld}</script>\n{NEWS_CSS}\n{NFIG_CSS}\n', image=og_url(a), ogtype="article") + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/biblical-archaeology/">Biblical Archaeology</a> › <a href="/archaeology-news/">News</a></p>'
     s += f'<h1 class="h1">{html.escape(a["headline"])}</h1>'
     upd = f' · Updated {fdate(a["updated"])}' if a.get("updated") and a["updated"] != a["published"] else ""
     s += f'<p class="dates">Published {fdate(a["published"])}{upd} · By the UpVerse Bible editorial team</p>'
     s += f'<p>{nbadge(a["evidence"])}<span class="vbadge">{html.escape(VERIFY[a["verification"]])}</span></p>'
     s += f'<p class="lead" style="max-width:none">{html.escape(a["intro"])}</p>'
+    if art_image(a): s += nfigure(art_image(a))
     if a.get("verification") == "preliminary":
         s += '<div class="note"><strong>Preliminary findings.</strong> This report describes results that have not yet been published in a peer-reviewed journal or independently confirmed. Conclusions may change.</div>'
     for h, paras in a["sections"]:
@@ -81,11 +121,11 @@ def article_page(a):
 
 def news_hub(arts):
     path = "/archaeology-news/"
-    s = head("Biblical Archaeology News: Latest Discoveries | UpVerse Bible", "The latest biblical archaeology discoveries and research, reported carefully with sources and clear labels for what is confirmed and what is preliminary.", path, extra=NEWS_CSS) + header(active="explore")
+    s = head("Biblical Archaeology News: Latest Discoveries | UpVerse Bible", "The latest biblical archaeology discoveries and research, reported carefully with sources and clear labels for what is confirmed and what is preliminary.", path, extra=NEWS_CSS + NFIG_CSS) + header(active="explore")
     s += '<section class="sec"><div class="wrap"><p class="crumbs"><a href="/biblical-archaeology/">Biblical Archaeology</a> › News</p><h1 class="h1">Biblical Archaeology News</h1>'
     s += '<p class="lead">New discoveries and research connected to the Bible. Every story is checked against the original announcement or study and labeled by how strong the evidence is.</p>'
     if arts:
-        s += '<div class="grid">' + "".join(f'<a class="card ncard" href="/archaeology-news/{a["slug"]}/"><span class="lbl">{html.escape(EVIDENCE[a["evidence"]][0])}</span><strong>{html.escape(a["headline"])}</strong><p>{html.escape(a["intro"][:160].rsplit(" ",1)[0])}…</p><div class="nmeta">{fdate(a["published"])}</div></a>' for a in arts) + '</div>'
+        s += '<div class="grid">' + "".join(f'<a class="card ncard" href="/archaeology-news/{a["slug"]}/">{nthumb(a)}<span class="lbl">{html.escape(EVIDENCE[a["evidence"]][0])}</span><strong>{html.escape(a["headline"])}</strong><p>{html.escape(nshort(a["intro"], 160))}</p><div class="nmeta">{fdate(a["published"])}</div></a>' for a in arts) + '</div>'
     else:
         s += '<p>No news stories have been published yet. We publish only after a story has been checked against its original sources, so updates may be infrequent. Meanwhile, explore <a href="/biblical-archaeology/">established discoveries</a> or follow the <a href="/biblical-archaeology/noahs-ark-discovery/">Noah\'s Ark investigation</a>.</p>'
     s += '</div></section>' + appbox() + footer()
@@ -119,3 +159,22 @@ def latest_block(arts):
               '<p>The Durupınar site in Turkey: what researchers have found, what scientists dispute, and what to watch for when laboratory results are released.</p></a>')
     s += '<p style="margin-top:12px"><a href="/archaeology-news/">All archaeology news →</a></p><!--/LATEST-->'
     return s
+
+def home_news_block(arts):
+    """Homepage 'Latest Biblical Discoveries' (between HOME-NEWS markers). Empty until something is published.
+    Shows the 3 newest published articles with significance >= 2 (missing significance counts as 2)."""
+    picks = [a for a in arts if int(a.get("significance", 2)) >= 2][:3]
+    if not picks: return "<!--HOME-NEWS--><!--/HOME-NEWS-->"
+    cards = "".join(
+        f'<a class="card ncard hn" href="/archaeology-news/{a["slug"]}/">{nthumb(a)}'
+        f'<span class="ebadge" style="background:{NEWS_EV_COL[a["evidence"]]}">{html.escape(EVIDENCE[a["evidence"]][0])}</span>'
+        f'<strong>{html.escape(a["headline"])}</strong><p>{html.escape(nshort(a["intro"], 130))}</p>'
+        f'<div class="nmeta"><time datetime="{a["published"]}">{fdate(a["published"])}</time> · <span class="rm">Read more →</span></div></a>' for a in picks)
+    css = ("<style>.hn{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}.hn strong{font:700 20px/1.25 'Space Grotesk',Inter,sans-serif;margin-top:4px}"
+           ".hn p{margin:8px 0 0;font-size:16px}.hn .ebadge{align-self:flex-start;font-size:11.5px;padding:4px 8px}.hn .rm{font-weight:600;color:var(--text)}"
+           ".hn:hover,.hn:focus-visible{border-color:var(--text)}.hnh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}</style>")
+    return ("<!--HOME-NEWS-->" + NEWS_CSS + NFIG_CSS + css +
+            '<section class="sec" style="padding-top:0" aria-labelledby="hn-h"><div class="wrap"><div class="hnh"><div><h2 id="hn-h">Latest Biblical Discoveries</h2>'
+            '<p class="muted" style="margin:8px 0 0">New finds connected to Scripture, checked against the original sources and labeled by strength of evidence.</p></div></div>'
+            f'<div class="grid" style="margin-top:22px">{cards}</div>'
+            '<p style="margin-top:22px"><a class="btn2" href="/archaeology-news/">View all discoveries →</a></p></div></section><!--/HOME-NEWS-->')

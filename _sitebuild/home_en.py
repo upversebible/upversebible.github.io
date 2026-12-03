@@ -39,6 +39,7 @@ s += '</p></div></section>'
 s += '<section class="sec"><div class="wrap"><h2>Bible stories</h2><div class="grid">'
 s += "".join(f'<a class="card" href="/stories/{st[0]}/"><strong>{html.escape(st[1])}</strong><p>{st[2]}</p></a>' for st in STORIES[:6])
 s += '</div><p style="margin-top:22px"><a class="btn2" href="/stories/">All Bible stories →</a> <a class="btn2" href="/prophecies-about-jesus/">Prophecies about Jesus →</a></p></div></section>'
+s += home_news_block(NEWS_ARTS)
 s += f"""<section class="sec" style="padding-top:0"><div class="wrap"><div class="dark"><div><h2>Take God's Word with you.</h2>
 <p style="margin:10px 0 0;max-width:560px;color:#D5D8DD">Enjoy daily Bible verses, Scripture, audio, prayer and encouragement with the free UpVerse app for iPhone, including Home and Lock Screen verse widgets. The app has no ads.</p></div>
 <a class="btn" href="{APP}">{UI['en']['store']}</a></div></div></section>
