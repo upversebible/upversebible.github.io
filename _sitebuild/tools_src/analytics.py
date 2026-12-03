@@ -26,7 +26,7 @@ def block(gc="", pt=""):
     return s + END
 
 PRIV_TEXT = (PRIV_START + '<h2 style="font-size:18px;margin:18px 0 4px">Website analytics</h2><p>To understand which pages help people, upversebible.com counts '
-             'page views with GoatCounter, a privacy-friendly service. It uses no cookies, does not store your IP address and does not identify you or follow you '
+             'page views with GoatCounter, a privacy-friendly service. It uses no cookies, does not give you a unique identifier and does not follow you '
              'across sites. We see totals only: pages viewed, the website you came from, your country, browser and screen size, and how often the App Store '
              'button is tapped.</p>' + PRIV_END)
 

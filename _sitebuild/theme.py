@@ -172,7 +172,7 @@ def header(lang="en", home_path="/", active=""):
 <main id="main">
 """
 
-ANALYTICS_BLOCK = '<!--UPV-ANALYTICS--><!--/UPV-ANALYTICS-->'
+ANALYTICS_BLOCK = '<!--UPV-ANALYTICS--><script data-goatcounter="https://upversebible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){var PT=\'129874174\';document.addEventListener(\'click\',function(e){var a=e.target.closest&&e.target.closest(\'a[href*="apps.apple.com"]\');if(!a)return;var seg=(location.pathname.split(\'/\')[1]||\'home\').replace(/[^a-z0-9-]/g,\'\').slice(0,30)||\'home\';if(PT&&a.href.indexOf(\'pt=\')<0){try{var u=new URL(a.href);u.searchParams.set(\'pt\',PT);u.searchParams.set(\'ct\',\'web-\'+seg);u.searchParams.set(\'mt\',\'8\');a.href=u.toString()}catch(x){}}if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:\'appstore-click-\'+seg,title:\'App Store click\',event:true})},true)})();</script><!--/UPV-ANALYTICS-->'
 def footer(lang="en"):
     u = UI[lang]; n = NAV[lang]
     return f"""</main>
