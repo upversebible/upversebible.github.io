@@ -140,7 +140,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/": {
-"hash": "1a11fc10d815bdfbf3dea9a0845d3a7295d6c08f",
+"hash": "0e5683d3b8a9a627318bbbdb1e30f3114f4389bf",
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/abraham-and-isaac/": {
@@ -7292,7 +7292,7 @@
 "lastmod": "2026-12-03"
 },
 "/explore-the-bible/": {
-"hash": "50bb0d7604e1ee7404466776f27d2c907d5e4d34",
+"hash": "c51286a55b2f6b2e877b23068c944144d710f3cf",
 "lastmod": "2026-12-03"
 },
 "/fr/": {
@@ -7300,7 +7300,7 @@
 "lastmod": "2026-12-03"
 },
 "/image-credits/": {
-"hash": "c7b9ff5dede03813653bd6ed467a7bcbeca82f86",
+"hash": "cc98f00c1861bf9ffc9f66dbfcf0a98230622733",
 "lastmod": "2026-12-03"
 },
 "/life-of-jesus/": {
@@ -7713,6 +7713,10 @@
 },
 "/stories/the-resurrection-of-jesus/": {
 "hash": "5049c10daae455d8185ea979af7199fd3ef7a7c6",
+"lastmod": "2026-12-03"
+},
+"/story-of-eternity/": {
+"hash": "bce0fbfaaef9a695d47671139847bd0c9df4a856",
 "lastmod": "2026-12-03"
 },
 "/support/": {
