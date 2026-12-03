@@ -1,0 +1,108 @@
+{
+ "slug": "jericho-herodian-tombs",
+ "status": "published",
+ "kind": "news",
+ "published": "2026-12-03",
+ "updated": "2026-12-03",
+ "significance": 2,
+ "headline": "Three Monumental Tombs From the Time of Herod and Jesus Found Near Ancient Jericho",
+ "intro": "Archaeologists have uncovered three large rock-cut tombs just outside ancient Jericho, dating from the 1st century BC to the 1st century AD, the age of Herod the Great and of Jesus. Their size and furnishings suggest they belonged to wealthy families, possibly Jerusalem aristocrats who kept estates in the Jericho oasis.",
+ "evidence": "corroboration",
+ "verification": "official",
+ "sections": [
+  [
+   "What researchers discovered",
+   [
+    "The tombs were found at Khirbet Thaniyah, a few hundred meters northwest of Tell es-Sultan, the mound of Old Testament Jericho, on a limestone cliff at the foot of the hill traditionally called the Mount of Temptation. The discovery was announced in November 2026 by Sapienza University of Rome, whose mission, directed by Lorenzo Nigro, works with the Palestinian Ministry of Tourism and Antiquities.",
+    "Each tomb has a central chamber with burial niches radiating from it. The dead were first laid in wooden coffins and, in a later phase, in finely decorated limestone coffins. Grave goods, textile fragments and human remains were recovered. One tomb once had a monumental façade, now known only from fallen fragments.",
+    "No inscriptions naming the people buried there have been reported. Study of the finds and human remains is continuing."
+   ]
+  ],
+  [
+   "Historical context",
+   [
+    "Herod the Great ruled Judea as a king allied to Rome from 37 to 4 BC. He was a tireless builder, and at Jericho he expanded the winter palaces of the earlier Hasmonean kings into a lavish complex of halls, pools and gardens, where the warm winter climate offered relief from Jerusalem. The first-century historian Josephus records that Herod died at Jericho.",
+    "In this period Jericho was one of the most important cities of Judea. Its springs watered famous date-palm groves and balsam plantations, and leading Jerusalem families owned estates there. The excavators suggest that the new tombs, with their scale and quality, belonged to such families. This is a reasonable inference from the evidence, not a confirmed fact.",
+    "After Herod's death his kingdom was divided, and in AD 6 Judea came under direct Roman rule. Roman troops occupied Jericho in AD 68, two years before the destruction of Jerusalem."
+   ]
+  ],
+  [
+   "Connection to Scripture",
+   [
+    "Jericho runs through the whole Bible. It was the first city Israel took after crossing the Jordan (Joshua 6:20). Joshua laid a curse on anyone who rebuilt it, fulfilled in the days of King Ahab (1 Kings 16:34), and the prophet Elisha healed its spring (2 Kings 2:19-22).",
+    "In the Gospels, Jesus passed through Jericho on His last journey to Jerusalem. There He called Zacchaeus, a chief tax collector who was rich (Luke 19:1-2), and healed blind Bartimaeus as He left the city (Mark 10:46). He set the parable of the Good Samaritan on the road that went down from Jerusalem to Jericho (Luke 10:30). Matthew's Gospel also records the death of Herod (Matthew 2:19).",
+    "These tombs do not mention any biblical person. Their value is in showing the wealthy, well-connected Jericho that the Gospel accounts assume.",
+    "Interpretation: the name Mount of Temptation reflects a later Christian tradition linking the hill to Jesus' temptation in the wilderness (Matthew 4:1). Scripture does not name the mountain, and the tombs say nothing about that event."
+   ]
+  ]
+ ],
+ "verses": [
+  "Joshua 6:20",
+  "1 Kings 16:34",
+  "Luke 19:1-2",
+  "Mark 10:46",
+  "Luke 10:30",
+  "Matthew 2:19"
+ ],
+ "establishes": [
+  "Three monumental tombs from the 1st century BC to the 1st century AD exist beside ancient Jericho.",
+  "Their scale and furnishings point to very wealthy owners, consistent with what Josephus and the Gospels indicate about Jericho's prosperity in this era."
+ ],
+ "uncertain": [
+  "Who was buried there: the link to Jerusalem's elite is the excavators' interpretation; no inscriptions have been reported.",
+  "How large the wider cemetery is; excavation is ongoing.",
+  "The results have been announced by press release and are not yet published in a peer-reviewed journal."
+ ],
+ "timeline": [
+  [
+   "roman-rule-and-herod",
+   "Roman rule and Herod"
+  ],
+  [
+   "battle-of-jericho",
+   "The battle of Jericho"
+  ],
+  [
+   "temptation",
+   "The temptation of Jesus"
+  ]
+ ],
+ "people": [
+  [
+   "joshua",
+   "Joshua"
+  ],
+  [
+   "elisha",
+   "Elisha"
+  ]
+ ],
+ "prophecies": [],
+ "discoveries": [],
+ "sources": [
+  {
+   "label": "Sapienza University of Rome: \"Jericho: three monumental tombs dating Roman period discovered\" (Nov. 2026)",
+   "url": "https://www.uniroma1.it/it/notizia/gerico-scoperte-tre-tombe-monumentali-di-eta-romana",
+   "original": true
+  },
+  {
+   "label": "The Times of Israel (Nov. 29, 2026)",
+   "url": "https://www.timesofisrael.com/roman-era-tombs-discovered-near-jericho-may-have-belonged-to-jerusalem-elite/"
+  },
+  {
+   "label": "The Jerusalem Post",
+   "url": "https://www.jpost.com/archaeology/article-916099"
+  },
+  {
+   "label": "Greek Reporter (Nov. 20, 2026)",
+   "url": "https://greekreporter.com/2026/11/20/tombs-jerusalem-elite-near-jericho/"
+  }
+ ],
+ "image": {
+  "ref": "Tell es-Sultan, ancient Jericho",
+  "contextual": true,
+  "caption": "Excavations at Tell es-Sultan, the mound of Old Testament Jericho, a few hundred meters from where the new tombs were found. This photograph does not show the tombs."
+ },
+ "seo_title": "Herod-Era Tombs Found Near Jericho | UpVerse Bible",
+ "seo_description": "Three monumental tombs from the time of Herod and Jesus were found beside ancient Jericho. What they show about the Jericho of the Gospels."
+}

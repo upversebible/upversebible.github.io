@@ -1,6 +1,6 @@
 {
 "/": {
-"hash": "3fa177604afe92f8ca25ae809a11edae5f64825f",
+"hash": "146758d993f115dfad92a5bef5aeaed6656850ac",
 "lastmod": "2026-12-03"
 },
 "/about/": {
@@ -12,7 +12,19 @@
 "lastmod": "2026-12-03"
 },
 "/archaeology-news/": {
-"hash": "9568c2ada8591e47678a5b4983e838229b3a67c8",
+"hash": "b108eb8e27b5edb93e7e114a2ee74f05fcd7deb0",
+"lastmod": "2026-12-03"
+},
+"/archaeology-news/antiochus-coin-ness-ziona/": {
+"hash": "dd16069df9b8abd0accb454710eb7e0102d4ed6c",
+"lastmod": "2026-12-03"
+},
+"/archaeology-news/could-noahs-ark-have-been-found/": {
+"hash": "e93d056bd15578c93d7d3fefbf455bb741a61b4e",
+"lastmod": "2026-12-03"
+},
+"/archaeology-news/jericho-herodian-tombs/": {
+"hash": "18354dd1e3367ee4c114ffac371b2efa38056599",
 "lastmod": "2026-12-03"
 },
 "/audio-bible/": {
@@ -5740,7 +5752,7 @@
 "lastmod": "2026-12-03"
 },
 "/biblical-archaeology/": {
-"hash": "49ce724b860996376301b526c24936c664e5ffc9",
+"hash": "4716b336f35108dd1a81cd4ec9038eb8800ae457",
 "lastmod": "2026-12-03"
 },
 "/biblical-archaeology/caiaphas-ossuary/": {
@@ -5776,7 +5788,7 @@
 "lastmod": "2026-12-03"
 },
 "/biblical-archaeology/noahs-ark-discovery/": {
-"hash": "596e5053077fc9c612088f54ceeaa264c2eba4cd",
+"hash": "f20fb0b11112480639c34b567a5a5ff63484d036",
 "lastmod": "2026-12-03"
 },
 "/biblical-archaeology/pontius-pilate-stone/": {
@@ -7636,7 +7648,7 @@
 "lastmod": "2026-12-03"
 },
 "/privacy/": {
-"hash": "dc5b73078b7e8fff2f6f9a295a9d500bb24be379",
+"hash": "236546be63353330ed7f19b240ffbd3b6f02fac9",
 "lastmod": "2026-12-03"
 },
 "/prophecies-about-jesus/": {
