@@ -284,6 +284,7 @@ exec(open(f"{SB}/archaeology_build.py").read())
 exec(open(f"{SB}/explore_build.py").read())
 exec(open(f"{SB}/home_en.py").read())
 exec(open(f"{SB}/brand_build.py").read())
+exec(open(f"{SB}/page404.py").read())
 for l, p, _ in LANGS:
     if l == "en": continue
     h = HOME[l]; u = UI[l]
