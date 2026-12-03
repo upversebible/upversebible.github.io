@@ -1,0 +1,324 @@
+import json, os, re, subprocess, html
+from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI
+
+SITE = "/home/claude/upversebible.github.io"
+DATA = "/home/claude/upverse/UpVerse/Resources/Data"
+AUD = "/home/claude/upverse-audio/kjv3"
+KJ = json.load(open(f"{DATA}/kjv.json"))
+KJV, NAMES = KJ["books"], KJ["names"]
+TIM = json.load(open(f"{DATA}/books_audio.json"))
+SB = "/home/claude/sitebuild"
+LANGALT = [(l, p) for l, p, _ in LANGS]
+
+SHOTS = [
+ "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/61/e9/f2/61e9f2d1-d666-de40-6274-124e195d157e/UpVerse_01.jpg/392x0w.jpg",
+ "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/01/55/a9015586-edd3-f5ca-1183-ea95a35011b7/UpVerse_02.jpg/392x0w.jpg",
+ "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6f/b2/89/6fb289da-37fc-1d18-efab-b3b2d77a6473/UpVerse_03.jpg/392x0w.jpg",
+ "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/61/da/6d61da16-19a7-c985-6dd8-5d471e011277/UpVerse_04.jpg/392x0w.jpg",
+ "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/60/da/d860daf9-54f5-a5d3-cef2-4c9a18083c9e/UpVerse_05.jpg/392x0w.jpg",
+]
+SHOTHTML = '<div class="shots">' + "".join(f'<img src="{u}" alt="UpVerse app screenshot {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+
+def bname(b):
+    n = NAMES[b]
+    n = {"Psalms": "Psalm"}.get(n, n)
+    n = re.sub(r"^III ", "3 ", n); n = re.sub(r"^II ", "2 ", n); n = re.sub(r"^I ", "1 ", n)
+    return n
+
+def ref(b, c, vs):
+    n = bname(b)
+    if vs is None or len(vs) == len(KJV[b][c-1]): return f"{n} {c}"
+    return f"{n} {c}:{vs[0]}" + (f"-{vs[-1]}" if len(vs) > 1 else "")
+
+def bslug(b):
+    n = NAMES[b]
+    n = re.sub(r"^III ", "3 ", n); n = re.sub(r"^II ", "2 ", n); n = re.sub(r"^I ", "1 ", n)
+    return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+
+def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def clip(slug, b, c, vs):
+    out = f"{SITE}/audio/{slug}.m4a"
+    if not os.path.exists(out):
+        t = TIM[f"{b}_{c}"]; src = f"{AUD}/b{b}_c{c}.m4a"
+        dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",src]))
+        s = t[vs[0]-1]; e = t[vs[-1]] if vs[-1] < len(t) else dur
+        os.makedirs(f"{SITE}/audio", exist_ok=True)
+        subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{max(0,s-0.05)}","-to",f"{e}","-i",src,"-c:a","aac","-b:a","96k","-movflags","+faststart",out+".tmp.m4a"],check=True)
+        os.rename(out+".tmp.m4a", out)
+    return f"/audio/{slug}.m4a"
+
+# words of Jesus (red letter), mapped from the public-domain Crosswire KJV (OSIS) onto our KJV text
+REDMAP = json.load(open(f"{SB}/red.json"))
+def vhtml(b, c, v):
+    t = KJV[b][c-1][v-1]; r = REDMAP.get(f"{b}_{c}_{v}")
+    if r is None: return html.escape(t)
+    if r == 1: return f'<span class="r">{html.escape(t)}</span>'
+    return "".join(f'<span class="r">{html.escape(x)}</span>' if red else html.escape(x) for x, red in r)
+RED = {tuple(map(int, k.split("_"))) for k in REDMAP}
+
+def quote(b, c, vs):
+    return "<blockquote>" + " ".join(f"<sup>{v}</sup><span>{vhtml(b, c, v)}</span>" for v in vs) + "</blockquote>"
+
+VERSES = [
+ ("john-3-16", 42, 3, [16], "For God So Loved the World",
+  "John 3:16 is probably the best-known verse in the Bible. Jesus is speaking to Nicodemus, a Pharisee who came to Him by night, and sums up the whole gospel in one sentence: God's love for the world, the gift of His Son, and everlasting life for whoever believes."),
+ ("psalm-23", 18, 23, list(range(1,7)), "The Lord Is My Shepherd",
+  "Psalm 23 is a psalm of David and one of the most loved passages of Scripture. It pictures God as a shepherd who provides, restores, guides and protects, even through the valley of the shadow of death. It is often read at funerals and in hard seasons."),
+ ("psalm-91", 18, 91, list(range(1,17)), "He That Dwelleth in the Secret Place",
+  "Psalm 91 is a psalm of protection and trust. It begins with the one who dwells in the secret place of the Most High and abides under the shadow of the Almighty, and it ends with God's promise to deliver, honour and satisfy those who love Him. Many people pray it in times of danger or fear."),
+ ("jeremiah-29-11", 23, 29, [11], "I Know the Thoughts That I Think Toward You",
+  "Jeremiah 29:11 comes from a letter the prophet Jeremiah sent to the people of Judah living in exile in Babylon. God promises that His thoughts toward them are of peace and not of evil, and that He will give them a future and a hope."),
+ ("proverbs-3-5-6", 19, 3, [5,6], "Trust in the Lord With All Thine Heart",
+  "Proverbs 3:5-6 is a father's counsel to his son: trust the Lord completely rather than leaning on your own understanding, acknowledge Him in everything, and He will direct your paths."),
+ ("philippians-4-13", 49, 4, [13], "I Can Do All Things Through Christ",
+  "Paul wrote Philippians 4:13 from prison. In context he is talking about contentment: he has learned to be content whether he has plenty or is in need, because Christ gives him the strength for every situation."),
+ ("philippians-4-6-7", 49, 4, [6,7], "Be Careful for Nothing",
+  "In Philippians 4:6-7 Paul tells believers not to be anxious (\"careful\" in the KJV means full of care) but to bring everything to God in prayer with thanksgiving. The promise is the peace of God, which passes all understanding, guarding the heart and mind."),
+ ("romans-8-28", 44, 8, [28], "All Things Work Together for Good",
+  "In Romans 8:28 Paul assures believers that God works all things together for good for those who love Him and are called according to His purpose. It sits in a chapter about suffering, hope and God's unfailing love."),
+ ("isaiah-40-31", 22, 40, [31], "They Shall Mount Up With Wings as Eagles",
+  "Isaiah 40:31 closes a chapter of comfort for God's weary people. Those who wait on the Lord will renew their strength: they will mount up with wings as eagles, run and not be weary, walk and not faint."),
+ ("isaiah-41-10", 22, 41, [10], "Fear Thou Not; For I Am With Thee",
+  "Isaiah 41:10 is God speaking to His people Israel: do not fear, because He is with them and He is their God. He promises to strengthen, help and uphold them with the right hand of His righteousness."),
+ ("joshua-1-9", 5, 1, [9], "Be Strong and of a Good Courage",
+  "Joshua 1:9 is God's charge to Joshua as he takes over from Moses and prepares to lead Israel into the promised land: be strong and of good courage, do not be afraid or dismayed, for the Lord your God is with you wherever you go."),
+ ("ephesians-6-10-18", 48, 6, list(range(10,19)), "The Whole Armour of God",
+  "In Ephesians 6:10-18 Paul tells believers to be strong in the Lord and put on the whole armour of God: the belt of truth, the breastplate of righteousness, the gospel of peace, the shield of faith, the helmet of salvation and the sword of the Spirit, which is the word of God, all joined with prayer."),
+ ("1-corinthians-13-4-7", 45, 13, [4,5,6,7], "Charity Suffereth Long",
+  "1 Corinthians 13 is often called the love chapter and is read at many weddings. The King James Version uses the word charity for love. Verses 4-7 describe what love does: it is patient and kind, not proud or selfish, and it bears, believes, hopes and endures all things."),
+ ("matthew-11-28", 39, 11, [28], "Come Unto Me",
+  "In Matthew 11:28 Jesus invites everyone who is tired and weighed down to come to Him, and He promises to give them rest. The next verses speak of His yoke being easy and His burden light."),
+ ("galatians-6-7", 47, 6, [7], "Whatsoever a Man Soweth, That Shall He Also Reap",
+  "Galatians 6:7 is where the saying \"you reap what you sow\" comes from. Paul warns that God is not mocked: the choices a person makes, like seeds that are planted, bring a harvest that matches them."),
+ ("genesis-1-1", 0, 1, [1], "In the Beginning God Created the Heaven and the Earth",
+  "Genesis 1:1 is the first verse of the Bible. It introduces God as the Creator of everything, before the account of the six days of creation that follows in Genesis 1."),
+]
+
+TOPICS = [
+ ("bible-verses-about-anxiety", "anxiety", "anxiety and worry",
+  "When worry won't let go, these King James verses point back to God's care, peace and presence.",
+  [(49,4,[6,7]),(59,5,[7]),(39,6,[34]),(22,41,[10]),(42,14,[27]),(18,94,[19]),(18,55,[22]),(22,26,[3])]),
+ ("bible-verses-about-love", "love", "love",
+  "What the Bible says about God's love for us and how we are called to love one another.",
+  [(61,4,[8]),(45,13,[4,5,6,7]),(42,15,[13]),(44,8,[38,39]),(42,13,[34]),(59,4,[8])]),
+ ("bible-verses-about-peace", "peace", "peace",
+  "King James verses about the peace God gives, even when life is not peaceful.",
+  [(42,14,[27]),(49,4,[7]),(22,26,[3]),(42,16,[33]),(3,6,[24,25,26]),(50,3,[15])]),
+ ("bible-verses-about-hope", "hope", "hope",
+  "Verses to hold on to when you need hope for today and for the future.",
+  [(23,29,[11]),(44,15,[13]),(22,40,[31]),(18,42,[11]),(57,11,[1]),(24,3,[22,23])]),
+ ("bible-verses-about-strength", "strength", "strength",
+  "Scripture for the days when you feel weak and need God's strength.",
+  [(49,4,[13]),(22,41,[10]),(5,1,[9]),(18,46,[1]),(15,8,[10]),(46,12,[9])]),
+ ("bible-verses-about-healing", "healing", "healing",
+  "King James verses about healing, comfort and God's care for the sick and broken-hearted.",
+  [(23,17,[14]),(18,147,[3]),(22,53,[5]),(58,5,[15]),(1,15,[26]),(63,1,[2])]),
+ ("bible-verses-about-grief", "grief", "grief and loss",
+  "Comforting Bible verses for when you have lost someone you love.",
+  [(39,5,[4]),(18,34,[18]),(65,21,[4]),(42,11,[25]),(51,4,[13,14]),(18,23,[4])]),
+ ("bible-verses-about-forgiveness", "forgiveness", "forgiveness",
+  "What the Bible says about being forgiven by God and forgiving others.",
+  [(61,1,[9]),(48,4,[32]),(39,6,[14,15]),(50,3,[13]),(18,103,[12]),(22,1,[18])]),
+ ("bible-verses-about-prayer", "prayer", "prayer",
+  "King James verses that teach and encourage prayer.",
+  [(39,7,[7]),(49,4,[6]),(51,5,[16,17,18]),(58,5,[16]),(23,33,[3]),(40,11,[24])]),
+]
+
+exec(open(f"{SB}/prayers_data.py").read())
+TOPICS = TOPICS + MORE_TOPICS
+
+def appbox():
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
+<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+
+def morelinks(cur):
+    a = "".join(f'<a href="/verses/{s}/">{ref(b,c,vs)}</a>' for s,b,c,vs,_,_ in VERSES if s != cur)
+    t = "".join(f'<a href="/verses/{s}/">Verses about {k}</a>' for s,k,_,_,_ in TOPICS if s != cur)
+    return f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 style="font-size:30px;margin:0 0 16px">More Bible verses</h2><p class="links">{a}{t}</p></div></section>'
+
+def write(path, s):
+    os.makedirs(f"{SITE}{path}", exist_ok=True)
+    open(f"{SITE}{path}index.html", "w").write(s)
+
+urls = ["/"]
+# ---------- verse pages ----------
+for slug, b, c, vs, title, ctx in VERSES:
+    r = ref(b, c, vs); a = clip(slug, b, c, vs); path = f"/verses/{slug}/"
+    first = KJV[b][c-1][vs[0]-1]
+    desc = f"{r} (KJV): \"{first[:110]}{'…' if len(first)>110 else ''}\" Read it, listen to it read aloud, and learn what it means."
+    ld = json.dumps({"@context":"https://schema.org","@graph":[
+        {"@type":"Article","headline":f"{r} KJV: {title}","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"UpVerse","url":BASE+"/"}},
+        {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"What does {r} mean?","acceptedAnswer":{"@type":"Answer","text":ctx}}]}]})
+    s = head((f"{r} KJV: {title} (Meaning)" if len(f"{r} KJV: {title} (Meaning)") <= 58 else f"{r} KJV: {title}") + " | UpVerse Bible", desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
+    s += f"""<section class="sec"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span>
+<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 22px">{r}: {title}</h1>
+{quote(b, c, vs)}
+<div class="player"><strong>Listen to {r}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>
+<h2 style="font-size:28px;margin:40px 0 10px">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a></p></div></section>
+{appbox()}{morelinks(slug)}{footer()}"""
+    write(path, s); urls.append(path)
+
+# ---------- topic pages ----------
+for slug, key, label, intro, items in TOPICS:
+    path = f"/verses/{slug}/"
+    first = ", ".join(ref(b,c,vs) for b,c,vs in items[:2])
+    s = head(f"Bible Verses About {label.title()} (KJV) | UpVerse Bible",
+             f"Bible verses about {label} from the King James Version, including {first}, each read aloud.", path) + header()
+    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap play to hear each one read aloud.</p></div></section>'
+    for b, c, vs in items:
+        r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs)
+        s += f'<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">{r}</h2>{quote(b,c,vs)}<audio controls preload="none" src="{a}" style="width:100%"></audio></div></div></section>'
+    s += appbox() + morelinks(slug) + footer()
+    write(path, s); urls.append(path)
+
+# ---------- verses index ----------
+path = "/verses/"
+s = head("Popular Bible Verses (KJV): Read, Listen & Meaning | UpVerse Bible",
+         "The most-loved Bible verses in the King James Version, from John 3:16 to Psalm 91, plus Bible verses by topic, each with audio.", path) + header()
+s += '<section class="sec"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,52px);margin:0">Popular Bible verses</h1><p class="lead">Read each verse in the King James Version, hear it read aloud, and learn what it means.</p><div class="grid">'
+s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">{ref(b,c,vs)}</strong><p>{t}</p></a>' for sl,b,c,vs,t,_ in VERSES)
+s += '</div><h2 style="margin:56px 0 0">Bible verses by topic</h2><div class="grid">'
+s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Verses about {lab}</strong><p>{len(it)} verses with audio</p></a>' for sl,k,lab,_,it in TOPICS)
+s += '</div><h2 style="margin:56px 0 0">Explore the story</h2><div class="grid"><a class="card" href="/bible-timeline/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Bible timeline</strong><p>From Creation to Christ, in order</p></a><a class="card" href="/prophecies-about-jesus/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Prophecies about Jesus</strong><p>Promise and fulfillment side by side</p></a></div></div></section>' + appbox() + footer()
+write(path, s); urls.append(path)
+
+for _f in ("tl_data_a.py", "tl_data_b.py", "tl_data_c.py"): exec(open(f"{SB}/{_f}").read())
+EVENT_BY_STORY = {e["story"]: e["slug"] for er in ERAS_V2 for e in er["events"] if e.get("story")}
+exec(open(f"{SB}/story_build.py").read())
+exec(open(f"{SB}/chapter_build.py").read())
+
+# ---------- homepages ----------
+HOME = {
+ "en": dict(title="UpVerse: KJV Bible Verse Widget & Audio Bible for iPhone",
+   desc="UpVerse is a free, ad-free KJV Bible app for iPhone: a daily Bible verse, Bible verse widgets for your Home and Lock Screen, the whole King James Bible read aloud, quizzes and prayer.",
+   pill="New in 1.6 · The whole KJV read aloud", h1="The Bible app built like your feed.",
+   lead="Swipe through verses on beautiful photos, pin Scripture to your Lock Screen, and listen to every chapter of the King James Bible. Free, with no ads.",
+   see="See features", feat="Everything in one free app",
+   cards=[("cal","Daily verse & devotional","A new verse each day with a short reflection and prayer."),
+          ("phone","Lock Screen widgets","Home and Lock Screen widgets that change with the day."),
+          ("head","Audio Bible","All 66 books read by Michael, with each verse highlighted."),
+          ("star","Quizzes & streaks","Bible trivia, memory games, levels and daily streaks."),
+          ("heart","Prayer Wall","Share a request and pray for others, kept family-friendly."),
+          ("chat","Jesus' words in red","Red-letter KJV across all 66 books, easy to read on any photo.")],
+   shots="See it in action", listen="Press play on any chapter",
+   listen_p="Michael reads the King James Bible verse by verse, so you can follow along or just listen.",
+   cta="Put God's Word where you already scroll."),
+}
+TRX = {
+ "es": dict(title="UpVerse: Biblia y Versículo del Día con Widget para iPhone",
+   desc="UpVerse es una app de la Biblia gratis y sin anuncios para iPhone: versículo del día, widgets para la pantalla de inicio y de bloqueo, devocional, oración y trivia bíblica.",
+   pill="Gratis · Sin anuncios", h1="La app de la Biblia hecha como tu feed.",
+   lead="Desliza versículos sobre fotos hermosas, pon la Escritura en tu pantalla de bloqueo y lee la Biblia completa (Reina-Valera 1909). Gratis y sin anuncios.",
+   see="Ver funciones", feat="Todo en una app gratis",
+   cards=[("cal","Versículo del día","Un versículo nuevo cada día con devocional y oración."),
+          ("phone","Widgets de pantalla de bloqueo","Widgets para la pantalla de inicio y de bloqueo."),
+          ("chat","Palabras de Jesús en rojo","Los 66 libros, fáciles de leer sobre cualquier foto."),
+          ("star","Trivia y rachas","Trivia bíblica, juegos de memoria, niveles y rachas."),
+          ("heart","Muro de Oración","Comparte una petición y ora por otros, apto para la familia."),
+          ("head","Audio en inglés","La Biblia King James completa leída por Michael.")],
+   shots="Mírala en acción", cta="Pon la Palabra de Dios donde ya pasas el tiempo."),
+ "pt": dict(title="UpVerse: Bíblia e Versículo do Dia com Widget para iPhone",
+   desc="UpVerse é um app da Bíblia grátis e sem anúncios para iPhone: versículo do dia, widgets para a tela de início e de bloqueio, devocional, oração e quiz bíblico.",
+   pill="Grátis · Sem anúncios", h1="O app da Bíblia feito como o seu feed.",
+   lead="Deslize por versículos em fotos lindas, coloque a Escritura na tela de bloqueio e leia a Bíblia completa. Grátis e sem anúncios.",
+   see="Ver recursos", feat="Tudo em um app grátis",
+   cards=[("cal","Versículo do dia","Um novo versículo por dia com devocional e oração."),
+          ("phone","Widgets da tela de bloqueio","Widgets para a tela de início e de bloqueio."),
+          ("chat","Palavras de Jesus em vermelho","Os 66 livros, fáceis de ler em qualquer foto."),
+          ("star","Quiz e sequências","Quiz bíblico, jogos de memória, níveis e sequências."),
+          ("heart","Mural de Oração","Compartilhe um pedido e ore pelos outros."),
+          ("head","Áudio em inglês","A Bíblia King James completa lida por Michael.")],
+   shots="Veja em ação", cta="Coloque a Palavra de Deus onde você já passa o tempo."),
+ "fr": dict(title="UpVerse : Verset du jour et Bible en widget pour iPhone",
+   desc="UpVerse est une app de la Bible gratuite et sans publicité pour iPhone : verset du jour, widgets pour l'écran d'accueil et l'écran verrouillé, méditation, prière et quiz biblique.",
+   pill="Gratuit · Sans publicité", h1="L'app de la Bible pensée comme votre fil.",
+   lead="Faites défiler des versets sur de belles photos, placez l'Écriture sur votre écran verrouillé et lisez toute la Bible (Darby). Gratuit et sans publicité.",
+   see="Voir les fonctions", feat="Tout dans une app gratuite",
+   cards=[("cal","Verset du jour","Un nouveau verset chaque jour avec méditation et prière."),
+          ("phone","Widgets d'écran verrouillé","Widgets pour l'écran d'accueil et l'écran verrouillé."),
+          ("chat","Paroles de Jésus en rouge","Les 66 livres, lisibles sur n'importe quelle photo."),
+          ("star","Quiz et séries","Quiz biblique, jeux de mémoire, niveaux et séries."),
+          ("heart","Mur de prière","Partagez une demande et priez pour les autres."),
+          ("head","Audio en anglais","Toute la Bible King James lue par Michael.")],
+   shots="Voir l'app", cta="Mettez la Parole de Dieu là où vous passez déjà du temps."),
+ "de": dict(title="UpVerse: Bibelvers des Tages als Widget für iPhone",
+   desc="UpVerse ist eine kostenlose Bibel-App ohne Werbung für iPhone: Bibelvers des Tages, Widgets für Home- und Sperrbildschirm, Andacht, Gebet und Bibelquiz.",
+   pill="Kostenlos · Ohne Werbung", h1="Die Bibel-App, gebaut wie dein Feed.",
+   lead="Wische durch Verse auf schönen Fotos, hol dir Gottes Wort auf den Sperrbildschirm und lies die ganze Bibel (Elberfelder). Kostenlos und ohne Werbung.",
+   see="Funktionen ansehen", feat="Alles in einer kostenlosen App",
+   cards=[("cal","Vers des Tages","Jeden Tag ein neuer Vers mit Andacht und Gebet."),
+          ("phone","Sperrbildschirm-Widgets","Widgets für Home- und Sperrbildschirm."),
+          ("chat","Jesu Worte in Rot","Alle 66 Bücher, gut lesbar auf jedem Foto."),
+          ("star","Quiz und Serien","Bibelquiz, Gedächtnisspiele, Level und Serien."),
+          ("heart","Gebetswand","Teile ein Anliegen und bete für andere."),
+          ("head","Audio auf Englisch","Die ganze King-James-Bibel, gelesen von Michael.")],
+   shots="So sieht es aus", cta="Hol dir Gottes Wort dorthin, wo du ohnehin Zeit verbringst."),
+}
+HOME.update(TRX)
+
+PH1 = ("/img/feed_purpose2.jpg", "I can do all things through Christ which strengtheneth me.", "PHILIPPIANS 4:13", "#fff")
+PH2 = ("/img/feed_m_strength1.jpg", "Let not your heart be troubled: ye believe in God, believe also in me.", "JOHN 14:1", "#FF4D4D")
+
+def phone(p, mt=0, dim=0.3):
+    img, txt, rf, col = p
+    return f'<div class="phone" style="background-image:url({img});margin-top:{mt}px"><div style="background:rgba(0,0,0,{dim})"><p style="color:{col}">{html.escape(txt)}<small>{rf}</small></p></div></div>'
+
+SEC = {k: open(f"{SB}/sec_{k}.html").read() for k in ("support","privacy","terms")}
+exec(open(f"{SB}/phase1_build.py").read())
+exec(open(f"{SB}/prayer_build.py").read())
+exec(open(f"{SB}/arch_data.py").read())
+exec(open(f"{SB}/arch_gallery.py").read())
+ARCH_BY_EV, ARCH_BY_P = {}, {}
+for _d in DISCOVERIES:
+    for _e in _d[9]: ARCH_BY_EV.setdefault(_e, []).append((_d[0], _d[1]))
+    for _p in _d[10]: ARCH_BY_P.setdefault(_p, []).append((_d[0], _d[1]))
+for _e in ("noahs-ark", "the-flood"): ARCH_BY_EV.setdefault(_e, []).append(("noahs-ark-discovery", "The Noah's Ark investigation (Durupınar)"))
+ARCH_BY_P.setdefault("noah", []).append(("noahs-ark-discovery", "The Noah's Ark investigation (Durupınar)"))
+exec(open(f"{SB}/timeline2_build.py").read())
+exec(open(f"{SB}/jesus_build.py").read())
+exec(open(f"{SB}/prophecy_build.py").read())
+exec(open(f"{SB}/people_build.py").read())
+exec(open(f"{SB}/archaeology_build.py").read())
+exec(open(f"{SB}/explore_build.py").read())
+exec(open(f"{SB}/home_en.py").read())
+exec(open(f"{SB}/brand_build.py").read())
+for l, p, _ in LANGS:
+    if l == "en": continue
+    h = HOME[l]; u = UI[l]
+    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
+        "inLanguage":l,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":APP,"url":BASE+p,"description":h["desc"]}, ensure_ascii=False)
+    s = head(h["title"], h["desc"], p, lang=l, alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(l, p, active="home")
+    s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
+<div class="row"><a class="btn" href="{APP}">{u['store']}</a><a class="btn2" href="#features">{h['see']}</a></div>
+<div class="ticks"><span>✓ {u['free']}</span><span>✓ {u['noads']}</span><span>✓ {u['langs5']}</span></div></div>
+<div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Books, the whole KJV Bible" width="250" height="543"></div></section></div>
+<section class="band" id="features"><div class="wrap"><h2>{h['feat']}</h2><div class="grid">"""
+    s += "".join(f'<div class="card">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in h["cards"])
+    s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{SHOTHTML}</div></section>'
+    if l == "en":
+        s += f"""<section class="sec" style="padding-top:0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<div style="flex:1 1 420px;min-width:0"><h2>{h['listen']}</h2><p class="lead">{h['listen_p']}</p></div>
+<div class="player" style="flex:1 1 440px;min-width:0"><strong>Psalm 23 · KJV</strong><div class="muted">Read by Michael (AI voice)</div><audio controls preload="none" src="/audio/psalm-23.m4a"></audio></div></div></section>
+<section class="sec" style="padding-top:0" id="verses"><div class="wrap"><h2>Popular Bible verses, read aloud</h2><p class="links" style="margin-top:18px">"""
+        s += "".join(f'<a href="/verses/{sl}/">{ref(b,c,vs)}</a>' for sl,b,c,vs,_,_ in VERSES[:8])
+        s += "".join(f'<a href="/verses/{sl}/">Verses about {k}</a>' for sl,k,_,_,_ in TOPICS[:4])
+        s += '<a href="/bible-timeline/">Bible timeline</a><a href="/stories/">Bible stories</a><a href="/prophecies-about-jesus/">Prophecies about Jesus</a><a href="/verses/">All verses →</a></p></div></section>'
+    s += f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="dark"><h2>{h["cta"]}</h2><a class="btn" href="{APP}">{u["store"]}</a></div></div></section>'
+    if l == "en":
+        s += '<div class="wrap" style="padding-bottom:40px">' + "".join(SEC[k].replace("<section ", '<section class="info" ') for k in ("support","privacy","terms")) + "</div>"
+    s += footer(l)
+    write(p, s)
+    if p != "/": urls.append(p)
+
+import shutil as _sh, datetime as _dtm
+os.makedirs(f"{SITE}/_tools", exist_ok=True); os.makedirs(f"{SITE}/_news/articles", exist_ok=True)
+for _f in ("theme.py", "news_build.py", "arch_data.py", "red.json"): _sh.copy(f"{SB}/{_f}", f"{SITE}/_tools/{_f}")
+_sh.copy(f"{SB}/tools_src/news_publish.py", f"{SITE}/_tools/news_publish.py")
+if not os.path.exists(f"{SITE}/_news/ark_updates.json"): open(f"{SITE}/_news/ark_updates.json", "w").write("[]\n")
+json.dump({"verified": "2026-12-03", "images": IMAGES, "rejected": REJECTED_IMAGES}, open(f"{SITE}/_news/image_licenses.json", "w"), indent=1, ensure_ascii=False)
+open(f"{SITE}/_news/README.md", "w").write(open(f"{SB}/tools_src/NEWS_README.md").read())
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{_dtm.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+open(f"{SITE}/sitemap.xml", "w").write(sm)
+print(len(urls), "pages")

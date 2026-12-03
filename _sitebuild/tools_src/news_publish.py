@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""UpVerse archaeology news publisher (runs inside the upversebible.github.io repo, no other files needed).
+
+Usage:  python3 _tools/news_publish.py           # render news pages, Ark updates, hub 'Latest' block, sitemap
+Inputs: _news/articles/<slug>.json (status: draft|published|scheduled), _news/ark_updates.json
+Only items with status "published" (or "scheduled" with publish_on <= today) are rendered.
+Never set an item to published without the editor's approval in the UpVerse editorial dashboard.
+"""
+import os, re, json, html, datetime
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = os.path.join(SITE, "_tools")
+exec(open(os.path.join(T, "theme.py")).read())
+exec(open(os.path.join(T, "arch_data.py")).read())
+KJVQ = json.load(open(os.path.join(SITE, "search", "kjv.json")))
+REDQ = json.load(open(os.path.join(T, "red.json")))
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+def appbox():
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
+<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+def write(path, s):
+    os.makedirs(f"{SITE}{path}", exist_ok=True)
+    open(f"{SITE}{path}index.html", "w").write(s)
+urls = []
+exec(open(os.path.join(T, "news_build.py")).read())
+arts = build_news()
+
+def patch(rel, start, end, inner):
+    p = os.path.join(SITE, rel); s = open(p).read()
+    i, j = s.index(start), s.index(end) + len(end)
+    open(p, "w").write(s[:i] + start + inner + end + s[j:])
+patch("biblical-archaeology/index.html", "<!--LATEST-->", "<!--/LATEST-->", latest_block(arts)[len("<!--LATEST-->"):-len("<!--/LATEST-->")])
+patch("biblical-archaeology/noahs-ark-discovery/index.html", "<!--ARK-UPDATES-->", "<!--/ARK-UPDATES-->", ark_updates_html())
+
+sm_p = os.path.join(SITE, "sitemap.xml"); sm = open(sm_p).read()
+for u in urls + ["/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:
+    loc = f"<loc>{BASE}{u}</loc>"
+    if loc in sm: sm = re.sub(re.escape(loc) + r"<lastmod>[^<]*</lastmod>", f"{loc}<lastmod>{TODAY}</lastmod>", sm)
+    else: sm = sm.replace("</urlset>", f"  <url>{loc}<lastmod>{TODAY}</lastmod></url>\n</urlset>")
+open(sm_p, "w").write(sm)
+print(f"published articles: {len(arts)}; ark updates: {len(load_ark_updates())}; pages written: {len(urls)}")
