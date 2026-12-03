@@ -318,6 +318,8 @@ for _f in ("theme.py", "news_build.py", "arch_data.py", "red.json"): _sh.copy(f"
 _sh.copy(f"{SB}/tools_src/news_publish.py", f"{SITE}/_tools/news_publish.py")
 if not os.path.exists(f"{SITE}/_news/ark_updates.json"): open(f"{SITE}/_news/ark_updates.json", "w").write("[]\n")
 json.dump({"verified": "2026-12-03", "images": IMAGES, "rejected": REJECTED_IMAGES}, open(f"{SITE}/_news/image_licenses.json", "w"), indent=1, ensure_ascii=False)
+import subprocess as _sp
+_sp.run(f"rm -rf {SITE}/_sitebuild && mkdir -p {SITE}/_sitebuild && cd {SB} && tar cf - --exclude='*.png' --exclude='__pycache__' --exclude='theme_backup.py' . | tar xf - -C {SITE}/_sitebuild", shell=True, check=True)
 open(f"{SITE}/_news/README.md", "w").write(open(f"{SB}/tools_src/NEWS_README.md").read())
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{_dtm.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(f"{SITE}/sitemap.xml", "w").write(sm)

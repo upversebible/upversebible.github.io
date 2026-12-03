@@ -23,7 +23,7 @@ def _srcs(i, ext=""):
 
 def credit_html(i):
     lic = f'<a href="{i["license_url"]}" rel="license noopener" target="_blank">{i["license"]}</a>' if i["license"] != "Public domain" else "public domain"
-    return f'<span class="cr">Photo: {html.escape(i["creator"])}, {lic}, via <a href="{i["source_url"]}" rel="noopener" target="_blank">Wikimedia Commons</a></span>'
+    return f' <span class="cr">Photo: {html.escape(i["creator"])}, {lic}, via <a href="{i["source_url"]}" rel="noopener" target="_blank">Wikimedia Commons</a></span>'
 
 def figure(i, eager=False, sizes="(max-width:760px) 100vw, 760px"):
     webp, ws = _srcs(i, ".webp"); jpg, _ = _srcs(i)
