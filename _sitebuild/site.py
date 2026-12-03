@@ -328,5 +328,7 @@ open(f"{SITE}/_news/README.md", "w").write(open(f"{SB}/tools_src/NEWS_README.md"
 exec(open(f"{SB}/tools_src/sitemap_dates.py").read())
 write_sitemap(SITE, BASE, urls)  # lastmod changes only when a page's main content changes
 _sh.copy(f"{SB}/tools_src/ld_enrich.py", f"{SITE}/_tools/ld_enrich.py")
+_sh.copy(f"{SB}/tools_src/extra_pages.py", f"{SITE}/_tools/extra_pages.py")
+_sp.run(["python3", "-I", f"{SITE}/_tools/extra_pages.py"], check=True)  # editor-approved seasonal pages + their links
 _sp.run(["python3", "-I", f"{SITE}/_tools/ld_enrich.py"], check=True)  # complete Article structured data
 print(len(urls), "pages")

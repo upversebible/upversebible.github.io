@@ -32,15 +32,19 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/": {
-"hash": "46d0a4aa21e4ea61a38ec8c568b12a9594622bd3",
+"hash": "cfabd697eae6985e7035c015cbc170fe682e2e39",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/babylonian-exile/": {
 "hash": "ef634cd25b496844ee88a950b878256eab4ff313",
 "lastmod": "2026-12-03"
 },
+"/bible-prophecies/birth-of-jesus/": {
+"hash": "8ba56d4e03bec75f3f6f9a6ad9a632b5b6510d05",
+"lastmod": "2026-12-03"
+},
 "/bible-prophecies/born-in-bethlehem/": {
-"hash": "06fd370f5f597a6f511a4bb947de670f1177ed4b",
+"hash": "3b852e4f687878b96b691c81ee42b7b630e911ec",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/buried-with-the-rich/": {
@@ -60,7 +64,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/first-gospel/": {
-"hash": "235b2e859a7155707ed093b55b4915cef698aec9",
+"hash": "99211815ab0c4ab12be633d699b5a40a40546058",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/future/": {
@@ -72,7 +76,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/messenger-prepares-the-way/": {
-"hash": "599b9c8d03155328345332bc45c385e624399b22",
+"hash": "b66677b811a24b11f1834679ae8fc6eea359b8d2",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/ministry-in-galilee/": {
@@ -88,7 +92,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/out-of-egypt/": {
-"hash": "35b6c5f8bf216f95cb67497879367f074f37795b",
+"hash": "8584fa938fa0854b701e869656ebf26d2e864d29",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/resurrection-foretold/": {
@@ -108,7 +112,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/son-of-david/": {
-"hash": "2e0d6c839580310ef493d73b076362cc6f0bb30e",
+"hash": "2ce53740320d0128ba6d70ac3255884efe74f0a1",
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/spirit-poured-out/": {
@@ -132,7 +136,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-prophecies/virgin-birth/": {
-"hash": "b8f10ce87c272ca89e80c49b8867897ad40c5f71",
+"hash": "91a30b2d860d59ecc7fb65aa007e21fe38931bdb",
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/": {
@@ -148,7 +152,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/annunciation/": {
-"hash": "bc9397d692c23d4138bf6ea76b613dcb0553bf97",
+"hash": "5aef42b11740b80577eb40b8185b0c01ea1117ac",
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/apostolic-letters/": {
@@ -184,7 +188,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/birth-of-jesus/": {
-"hash": "7bc1f0ef0f830b4f03481723060ba127f6753ff6",
+"hash": "8e4e5a1a03a1a4c1a034af240633b72b2e98144d",
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/birth-of-john/": {
@@ -636,7 +640,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/shepherds/": {
-"hash": "3aedf99271ab047a0d2407b818262d48e7cbace0",
+"hash": "c099c344becb0868371c243b27f84902af98eb74",
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/sodom-and-gomorrah/": {
@@ -724,7 +728,7 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/wise-men/": {
-"hash": "b603f3ab9b676390ab2a0de4797a43e854944467",
+"hash": "18917ab5e261c414ee8e03ec59566d88f28ad83b",
 "lastmod": "2026-12-03"
 },
 "/bible/": {
@@ -7652,7 +7656,7 @@
 "lastmod": "2026-12-03"
 },
 "/prophecies-about-jesus/": {
-"hash": "6f684d35c39c6f8554d456d0f91736dff7ae8be9",
+"hash": "0bca48209ac6f9707e3fe12eec08d8365114f853",
 "lastmod": "2026-12-03"
 },
 "/pt/": {
@@ -7696,7 +7700,7 @@
 "lastmod": "2026-12-03"
 },
 "/stories/the-birth-of-jesus/": {
-"hash": "e01c96c0298d78b3f1670d9e0d99b433d8177374",
+"hash": "33813a1ab4d041e0249b5b6068976e2a435d3fd2",
 "lastmod": "2026-12-03"
 },
 "/stories/the-fiery-furnace/": {
@@ -7720,7 +7724,7 @@
 "lastmod": "2026-12-03"
 },
 "/verses/": {
-"hash": "9c5b8a5024dc2e09189ad81fe9bdb10f11f4ca95",
+"hash": "ce0932e61602a94fca4fa618133044432cdd1fa4",
 "lastmod": "2026-12-03"
 },
 "/verses/1-corinthians-13-4-7/": {
@@ -7760,7 +7764,7 @@
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-hope/": {
-"hash": "eeca2e9cea7730a15b9ab75a3bc0207f68d1a09a",
+"hash": "f6bb37189c346f77740c18e20d62c1e0cb654e53",
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-love/": {
@@ -7776,7 +7780,7 @@
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-peace/": {
-"hash": "7c37513a93b931fbbecebb86f2624d40cd990daa",
+"hash": "9ca67c147ed3409e2267d40e8e6ca551ad94f8fb",
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-prayer/": {
@@ -7801,6 +7805,10 @@
 },
 "/verses/bible-verses-about-wisdom/": {
 "hash": "ca51799d624de2f2602d26319779e323953dfdf1",
+"lastmod": "2026-12-03"
+},
+"/verses/christmas-bible-verses/": {
+"hash": "9ea5c0112dc155300b1ce06ab5537e03b33d634f",
 "lastmod": "2026-12-03"
 },
 "/verses/ephesians-6-10-18/": {
