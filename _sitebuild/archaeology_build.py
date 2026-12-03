@@ -86,6 +86,48 @@ s += '<h2>Sources</h2>' + src_list(list(dict.fromkeys((l, u) for _, _, l, u in A
 s += '</div></section>' + GAL_JS + appbox() + footer()
 write(path, s); urls.append(path)
 
+# Shroud of Turin: its own investigation page, built like the Noah's Ark page
+path = "/biblical-archaeology/shroud-of-turin/"
+_faq = [("Is the Shroud of Turin the burial cloth of Jesus?", "This has not been established. The 1988 radiocarbon tests dated the linen to AD 1260–1390. Some researchers dispute those results and point to other studies, but no test has overturned them, and no new carbon dating has been allowed since."),
+        ("What does the Catholic Church say about the Shroud?", "The Catholic Church, which has owned the shroud since 1983, takes no official position on whether it is authentic. Recent popes have called it an icon of Christ's suffering and encouraged people to reflect on it."),
+        ("What does the Bible say about Jesus' burial cloths?", "The Gospels say Joseph of Arimathea wrapped Jesus' body in clean linen with spices (Matthew 27:59, John 19:40), and that Peter and John later found the linen cloths lying in the empty tomb (John 20:5–7). The Bible does not say what happened to them afterward."),
+        ("How was the image made?", "No one has shown for certain how the image formed. Proposed explanations range from a medieval artistic technique, such as rubbing or scorching cloth over a relief, to unknown natural or miraculous causes. None is accepted by everyone.")]
+ld = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "Article", "headline": "The Shroud of Turin: What Science and History Say", "inLanguage": "en", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "UpVerse Bible"}, "publisher": {"@id": f"{BASE}/#organization"}, "citation": [u for _, _, _, u in SHROUD_TIMELINE]},
+    {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]},
+    crumbs_ld([("Biblical Archaeology", "/biblical-archaeology/"), ("Shroud of Turin", path)])]})
+s = head("Is the Shroud of Turin Real? What Science and History Say | UpVerse Bible", "The Shroud of Turin explained: its history, the 1988 carbon dating, newer studies, what the Bible says about Jesus' burial cloths, and what is still debated. Every claim labeled, with sources.", path,
+         extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{ARCH_CSS}\n{GAL_CSS}\n', image=og_image("shroud-of-turin")) + header(active="explore")
+s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/biblical-archaeology/">Biblical Archaeology</a> › Shroud of Turin</p>'
+s += f'<h1 class="h1">The Shroud of Turin: what science and history say</h1><p>{ebadge("debated")}{ebadge("investigation")}</p>'
+s += '<p class="lead" style="max-width:none">The Shroud of Turin is a linen cloth about 14 feet long that carries the faint front and back image of a man who appears to have been scourged and crucified. Many Christians venerate it as the burial cloth of Jesus. Radiocarbon tests in 1988 dated the linen to the Middle Ages, and scientists still debate how the image was made. Its authenticity has not been established.</p>' + gallery("shroud-of-turin", eager=True)
+s += '<div class="note"><strong>Our approach.</strong> We report what researchers have published and label every claim. Christian faith in the resurrection rests on the Scriptures and the witness of the apostles, not on any relic. Whatever the shroud turns out to be, it neither proves nor disproves the Gospel.</div>'
+s += '<h2>What does the Bible say?</h2>'
+for r in ("Matthew 27:59", "John 20:6-7"):
+    b, c, vs = parse_ref(r); s += quote(b, c, vs)
+s += '<p>The Gospels describe Jesus\' body being wrapped in linen, "as the manner of the Jews is to bury" (John 19:40), and the grave clothes left behind in the empty tomb on the first Easter morning. They do not say what happened to the cloths afterward.</p>'
+s += '<p class="links"><a href="/bible/matthew/27/">Read Matthew 27</a><a href="/bible/john/19/">John 19</a><a href="/bible/john/20/">John 20</a><a href="/bible-timeline/burial/">The burial of Jesus</a><a href="/bible-timeline/resurrection/">The resurrection</a><a href="/life-of-jesus/">Life of Jesus</a></p>'
+s += '<h2>The shroud at a glance</h2><dl class="facts"><dt>What it is</dt><dd>A linen cloth woven in a three-to-one herringbone twill, about 14.3 by 3.6 feet (4.4 by 1.1 m)</dd><dt>The image</dt><dd>The faint front and back of a bearded man with wounds matching crucifixion; much clearer in a photographic negative</dd><dt>First certain record</dt><dd>About 1354, Lirey, France</dd><dt>Kept today</dt><dd>Cathedral of St. John the Baptist, Turin, Italy; owned by the Holy See since 1983</dd><dt>Carbon date</dt><dd>AD 1260–1390 (published 1989)</dd></dl>'
+s += '<h2>History and research timeline</h2><ol class="atl">' + "".join(f'<li><b>{html.escape(d)}</b>{html.escape(t)}<small class="muted">Source: <a href="{html.escape(u)}" rel="noopener" target="_blank">{html.escape(l)}</a></small></li>' for d, t, l, u in SHROUD_TIMELINE) + '</ol>'
+s += '<h2>What has actually been established?</h2><ul class="claims">'
+for t, k in [("The shroud is a real linen cloth with a faint image, documented in France from about 1354 and kept in Turin since 1578.", "established"),
+             ("Three laboratories radiocarbon-dated samples from one corner to AD 1260–1390 (Nature, 1989).", "established"),
+             ("The image is not ordinary paint: studies have found it is a very thin discoloration on the surface fibers, and how it formed is still unexplained.", "investigation"),
+             ("Critics of the 1988 test argue the corner sample may have been repaired or contaminated; other researchers have found no evidence of a reweave in the tested area.", "debated"),
+             ("Newer dating methods (such as the 2022 X-ray study) suggesting a 1st-century age have not been independently repeated or accepted by radiocarbon specialists.", "debated"),
+             ("That the shroud is the burial cloth of Jesus.", "debated")]:
+    s += f'<li>{ebadge(k)}<div>{html.escape(t)}</div></li>'
+s += '</ul>'
+s += '<h2>What researchers are saying</h2><p><strong>Those who think the shroud may be authentic</strong> point to the detailed match between its wounds and the Gospel accounts of Jesus\' scourging, crowning with thorns and crucifixion, to the difficulty of explaining how a medieval artist made a negative image without paint, and to questions about whether the 1988 sample represented the whole cloth.</p>'
+s += '<p><strong>Those who think it is medieval</strong> point to the radiocarbon result, which the laboratories still stand behind, to the bishop of Troyes\' 1389 report that an artist had confessed to making it, and to the absence of any certain record of the cloth before the 1350s. A 2025 modeling study argued the image fits a cloth laid over a shallow sculpture.</p>'
+s += '<p><strong>The Catholic Church</strong>, which owns the shroud, makes no official claim about its authenticity. Popes have described it as an icon that invites people to reflect on Christ\'s suffering and love.</p>'
+s += '<h2>What would change the picture?</h2><p>A new, openly documented radiocarbon test on samples from several parts of the cloth, carried out by independent laboratories, would be the clearest way to test the 1988 result. No new carbon dating has been permitted since 1988. Until then, the shroud\'s origin remains debated.</p>'
+s += '<h2>Questions</h2>' + "".join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in _faq)
+s += '<p class="links"><a href="/biblical-archaeology/noahs-ark-discovery/">Has Noah\'s Ark been found?</a><a href="/biblical-archaeology/caiaphas-ossuary/">The Caiaphas ossuary</a><a href="/biblical-archaeology/pontius-pilate-stone/">The Pilate Stone</a><a href="/biblical-archaeology/">All discoveries</a></p>'
+s += '<h2>Sources</h2>' + src_list(list(dict.fromkeys((l, u) for _, _, l, u in SHROUD_TIMELINE))) + reviewed()
+s += '</div></section>' + (GAL_JS if IMG_BY_SUBJ.get("shroud-of-turin") else "") + appbox() + footer()
+write(path, s); urls.append(path)
+
 # Hub
 path = "/biblical-archaeology/"
 ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Biblical Archaeology", "inLanguage": "en", "dateModified": TODAY},
@@ -95,7 +137,7 @@ s = head("Biblical Archaeology: Discoveries That Connect to the Bible | UpVerse 
 s += '<section class="sec"><div class="wrap"><p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Biblical Archaeology</p><h1 class="h1">Biblical Archaeology</h1>'
 s += '<p class="lead">Ancient inscriptions, manuscripts and places that connect to the people and events of the Bible. Every claim is labeled so you can see what is established and what is still debated.</p>' + ARCH_DISCLAIMER
 s += latest_block(NEWS_ARTS)
-_cards = [(d[0], d[1], d[5][0], d[3][min(1, len(d[3]) - 1)][1]) for d in DISCOVERIES] + [("noahs-ark-discovery", "Has Noah's Ark been found?", "The Durupınar site in Turkey: what has been found, what is disputed, and what the 2026 fieldwork may show.", "investigation")]
+_cards = [(d[0], d[1], d[5][0], d[3][min(1, len(d[3]) - 1)][1]) for d in DISCOVERIES] + [("noahs-ark-discovery", "Has Noah's Ark been found?", "The Durupınar site in Turkey: what has been found, what is disputed, and what the 2026 fieldwork may show.", "investigation"), ("shroud-of-turin", "The Shroud of Turin", "The linen cloth many believe wrapped Jesus' body: its history, the 1988 carbon dating and what is still debated.", "debated")]
 def _opt(name, lab, vals): return f'<label>{lab}<select data-f="{name}"><option value="">All</option>' + "".join(f'<option>{html.escape(v)}</option>' for v in vals) + '</select></label>'
 _cats = sorted({ARCH_META[c[0]][0] for c in _cards}); _eras = list(dict.fromkeys(ARCH_META[c[0]][1] for c in sorted(_cards, key=lambda c: ["Early world (Genesis 1–11)", "Exodus & conquest", "Kings of Israel & Judah", "Exile & return", "Between the Testaments", "Life of Jesus", "Early church"].index(ARCH_META[c[0]][1]))))
 s += '<h2 id="all">All discoveries and investigations</h2><div class="flt" role="group" aria-label="Filter discoveries">' + _opt("cat", "Category", _cats) + _opt("era", "Biblical era", _eras) + _opt("ev", "Evidence", [EVIDENCE[k][0] for k in EVIDENCE if any(c[3] == k for c in _cards)]) + '</div><p class="muted" id="fcount" aria-live="polite"></p><div class="grid" id="dgrid">'
@@ -112,6 +154,7 @@ write(path, s); urls.append(path)
 
 EXPLORE_MORE += [("/biblical-archaeology/", "search", "Biblical Archaeology", f"{len(DISCOVERIES)} discoveries, evidence clearly labeled"),
                  ("/biblical-archaeology/noahs-ark-discovery/", "scroll", "Has Noah's Ark been found?", "The Durupınar investigation, explained"),
+                 ("/biblical-archaeology/shroud-of-turin/", "search", "The Shroud of Turin", "What science and history say"),
                  ("/archaeology-news/", "clock", "Archaeology News", "New discoveries, carefully checked")]
 
 # Image credits page (every published image with its full license record)

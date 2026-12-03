@@ -137,6 +137,25 @@ ARK_TIMELINE = [
  ("Autumn 2026", "Researchers report drilling more than 60 feet without reaching bedrock and collecting hundreds of soil samples. Laboratory results are reported to be expected in early 2027.", "Fox News (2026); Gadget Review (2026)", "https://www.foxnews.com/travel/noahs-ark-mystery-enters-new-phase-researchers-probe-deep-beneath-site"),
 ]
 
+# Shroud of Turin: dated history and research (date, event, source label, url)
+SHROUD_TIMELINE = [
+ ("About 1354", "The first certain record: the cloth is exhibited in the new collegiate church at Lirey, France, founded by the knight Geoffroi de Charny. How he obtained it is not recorded.", "Britannica: Shroud of Turin", "https://www.britannica.com/topic/Shroud-of-Turin"),
+ ("1389", "Bishop Pierre d'Arcis of Troyes writes to Pope Clement VII that the cloth is a painting and that an artist had confessed to making it. The Pope allows displays to continue if it is presented as a representation, not the true shroud.", "Wikipedia: History of the Shroud of Turin", "https://en.wikipedia.org/wiki/History_of_the_Shroud_of_Turin"),
+ ("1453", "Marguerite de Charny gives the shroud to the House of Savoy, who later keep it in their chapel at Chambéry.", "Britannica: Shroud of Turin", "https://www.britannica.com/topic/Shroud-of-Turin"),
+ ("1532", "A fire in the Chambéry chapel melts part of the silver reliquary. The folded cloth is scorched and water-stained; nuns sew on patches in 1534. The burn marks are still visible.", "National Geographic", "https://www.nationalgeographic.com/history/article/150417-shroud-turin-relics-jesus-catholic-church-religion-science"),
+ ("1578", "The Dukes of Savoy move the shroud to Turin, Italy, where it has stayed ever since, now in the Cathedral of St. John the Baptist.", "National Geographic", "https://www.nationalgeographic.com/history/article/150417-shroud-turin-relics-jesus-catholic-church-religion-science"),
+ ("1898", "Secondo Pia takes the first photograph. His negative plate shows a much clearer, lifelike image, which greatly increases interest in the cloth.", "Wikipedia: Shroud of Turin", "https://en.wikipedia.org/wiki/Shroud_of_Turin"),
+ ("1978", "The Shroud of Turin Research Project (STURP), a team of American scientists, examines the cloth directly for five days. Samples are also collected that are studied again decades later.", "Wikipedia: Shroud of Turin", "https://en.wikipedia.org/wiki/Shroud_of_Turin"),
+ ("1983", "After the death of former King Umberto II, ownership passes from the House of Savoy to the Holy See.", "National Geographic", "https://www.nationalgeographic.com/history/article/150417-shroud-turin-relics-jesus-catholic-church-religion-science"),
+ ("1988–1989", "Laboratories in Oxford, Zurich and Arizona radiocarbon-date samples cut from one corner. The results, published in Nature in 1989, give AD 1260–1390.", "Damon et al., Nature (1989)", "https://www.nature.com/articles/337611a0"),
+ ("1997", "A fire in Turin Cathedral threatens the shroud; it is carried out unharmed.", "Wikipedia: History of the Shroud of Turin", "https://en.wikipedia.org/wiki/History_of_the_Shroud_of_Turin"),
+ ("2002", "A restoration removes the 1534 patches and the backing cloth.", "Wikipedia: History of the Shroud of Turin", "https://en.wikipedia.org/wiki/History_of_the_Shroud_of_Turin"),
+ ("2019", "Researchers publish an analysis of the 1988 raw data arguing the samples were not uniform and that the stated 95% confidence is questionable. The dating laboratories stand by their results.", "Casabianca et al., Archaeometry (2019)", "https://philarchive.org/archive/CASTRD-3"),
+ ("2022", "Italian researchers using wide-angle X-ray scattering (WAXS) on a single thread report aging similar to a 1st-century linen sample. The method is new and has not been independently repeated on the shroud.", "De Caro et al., Heritage (2022)", "https://www.mdpi.com/2571-9408/5/2/47"),
+ ("July 2025", "A 3D modeling study in Archaeometry argues the image fits a cloth laid over a shallow low-relief sculpture better than a cloth wrapped around a human body. Shroud researchers dispute its method.", "Live Science (2025)", "https://www.livescience.com/archaeology/shroud-of-turin-wasnt-laid-on-jesus-body-but-rather-a-sculpture-modeling-study-suggests"),
+ ("2026", "A DNA study of the 1978 samples, published in Scientific Reports, finds human, plant, animal and microbial traces from many regions, consistent with centuries of handling and travel. The authors say the DNA cannot settle the cloth's age or authenticity.", "ScienceDaily (Aug 2026)", "https://www.sciencedaily.com/releases/2026/08/260803080859.htm"),
+]
+
 # slug: (category, era, first published, last updated)
 ARCH_META = {
  "tel-dan-stele": ("Inscription", "Kings of Israel & Judah"), "merneptah-stele": ("Inscription", "Exodus & conquest"),
@@ -146,5 +165,6 @@ ARCH_META = {
  "pool-of-siloam": ("Site", "Life of Jesus"), "pool-of-bethesda": ("Site", "Life of Jesus"), "caiaphas-ossuary": ("Inscription", "Life of Jesus"),
  "gallio-inscription": ("Inscription", "Early church"), "dead-sea-scrolls": ("Manuscript", "Between the Testaments"),
  "noahs-ark-discovery": ("Investigation", "Early world (Genesis 1–11)"),
+ "shroud-of-turin": ("Investigation", "Life of Jesus"),
 }
 ARCH_DATES = {k: ("2026-12-03", "2026-12-03") for k in ARCH_META}
