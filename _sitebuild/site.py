@@ -129,8 +129,8 @@ exec(open(f"{SB}/prayers_data.py").read())
 TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
 <a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
 
 def morelinks(cur):
@@ -198,10 +198,10 @@ HOME = {
    see="See features", feat="Everything in one free app",
    cards=[("cal","Daily verse & devotional","A new verse each day with a short reflection and prayer."),
           ("phone","Lock Screen widgets","Home and Lock Screen widgets that change with the day."),
-          ("head","Audio Bible","All 66 books read by Michael, with each verse highlighted."),
+          ("head","Listen to the daily verse","Today's verse and featured verses read aloud by Michael."),
           ("star","Quizzes & streaks","Bible trivia, memory games, levels and daily streaks."),
           ("heart","Prayer Wall","Share a request and pray for others, kept family-friendly."),
-          ("chat","Jesus' words in red","Red-letter KJV across all 66 books, easy to read on any photo.")],
+          ("chat","Jesus' words in red","Jesus&#x27; words in red on daily and featured verses, easy to read on any photo.")],
    shots="See it in action", listen="Press play on any chapter",
    listen_p="Michael reads the King James Bible verse by verse, so you can follow along or just listen.",
    cta="Put God's Word where you already scroll."),
@@ -214,10 +214,10 @@ TRX = {
    see="Ver funciones", feat="Todo en una app gratis",
    cards=[("cal","Versículo del día","Un versículo nuevo cada día con devocional y oración."),
           ("phone","Widgets de pantalla de bloqueo","Widgets para la pantalla de inicio y de bloqueo."),
-          ("chat","Palabras de Jesús en rojo","Los 66 libros, fáciles de leer sobre cualquier foto."),
+          ("chat","Palabras de Jesús en rojo","En el versículo del día y los versículos destacados."),
           ("star","Trivia y rachas","Trivia bíblica, juegos de memoria, niveles y rachas."),
           ("heart","Muro de Oración","Comparte una petición y ora por otros, apto para la familia."),
-          ("head","Audio en inglés","La Biblia King James completa leída por Michael.")],
+          ("head","Audio en inglés","El versículo del día y versículos destacados, leídos por Michael.")],
    shots="Mírala en acción", cta="Pon la Palabra de Dios donde ya pasas el tiempo."),
  "pt": dict(title="UpVerse: Bíblia e Versículo do Dia com Widget para iPhone",
    desc="UpVerse é um app da Bíblia grátis e sem anúncios para iPhone: versículo do dia, widgets para a tela de início e de bloqueio, devocional, oração e quiz bíblico.",
@@ -226,10 +226,10 @@ TRX = {
    see="Ver recursos", feat="Tudo em um app grátis",
    cards=[("cal","Versículo do dia","Um novo versículo por dia com devocional e oração."),
           ("phone","Widgets da tela de bloqueio","Widgets para a tela de início e de bloqueio."),
-          ("chat","Palavras de Jesus em vermelho","Os 66 livros, fáceis de ler em qualquer foto."),
+          ("chat","Palavras de Jesus em vermelho","No versículo do dia e nos versículos em destaque."),
           ("star","Quiz e sequências","Quiz bíblico, jogos de memória, níveis e sequências."),
           ("heart","Mural de Oração","Compartilhe um pedido e ore pelos outros."),
-          ("head","Áudio em inglês","A Bíblia King James completa lida por Michael.")],
+          ("head","Áudio em inglês","O versículo do dia e versículos em destaque, lidos por Michael.")],
    shots="Veja em ação", cta="Coloque a Palavra de Deus onde você já passa o tempo."),
  "fr": dict(title="UpVerse : Verset du jour et Bible en widget pour iPhone",
    desc="UpVerse est une app de la Bible gratuite et sans publicité pour iPhone : verset du jour, widgets pour l'écran d'accueil et l'écran verrouillé, méditation, prière et quiz biblique.",
@@ -238,10 +238,10 @@ TRX = {
    see="Voir les fonctions", feat="Tout dans une app gratuite",
    cards=[("cal","Verset du jour","Un nouveau verset chaque jour avec méditation et prière."),
           ("phone","Widgets d'écran verrouillé","Widgets pour l'écran d'accueil et l'écran verrouillé."),
-          ("chat","Paroles de Jésus en rouge","Les 66 livres, lisibles sur n'importe quelle photo."),
+          ("chat","Paroles de Jésus en rouge","Dans le verset du jour et les versets à la une."),
           ("star","Quiz et séries","Quiz biblique, jeux de mémoire, niveaux et séries."),
           ("heart","Mur de prière","Partagez une demande et priez pour les autres."),
-          ("head","Audio en anglais","Toute la Bible King James lue par Michael.")],
+          ("head","Audio en anglais","Le verset du jour et des versets à la une, lus par Michael.")],
    shots="Voir l'app", cta="Mettez la Parole de Dieu là où vous passez déjà du temps."),
  "de": dict(title="UpVerse: Bibelvers des Tages als Widget für iPhone",
    desc="UpVerse ist eine kostenlose Bibel-App ohne Werbung für iPhone: Bibelvers des Tages, Widgets für Home- und Sperrbildschirm, Andacht, Gebet und Bibelquiz.",
@@ -250,10 +250,10 @@ TRX = {
    see="Funktionen ansehen", feat="Alles in einer kostenlosen App",
    cards=[("cal","Vers des Tages","Jeden Tag ein neuer Vers mit Andacht und Gebet."),
           ("phone","Sperrbildschirm-Widgets","Widgets für Home- und Sperrbildschirm."),
-          ("chat","Jesu Worte in Rot","Alle 66 Bücher, gut lesbar auf jedem Foto."),
+          ("chat","Jesu Worte in Rot","Im Vers des Tages und in ausgewählten Versen."),
           ("star","Quiz und Serien","Bibelquiz, Gedächtnisspiele, Level und Serien."),
           ("heart","Gebetswand","Teile ein Anliegen und bete für andere."),
-          ("head","Audio auf Englisch","Die ganze King-James-Bibel, gelesen von Michael.")],
+          ("head","Audio auf Englisch","Der Vers des Tages und ausgewählte Verse, gelesen von Michael.")],
    shots="So sieht es aus", cta="Hol dir Gottes Wort dorthin, wo du ohnehin Zeit verbringst."),
 }
 HOME.update(TRX)
@@ -317,11 +317,16 @@ import shutil as _sh, datetime as _dtm
 os.makedirs(f"{SITE}/_tools", exist_ok=True); os.makedirs(f"{SITE}/_news/articles", exist_ok=True)
 for _f in ("theme.py", "news_build.py", "arch_data.py", "red.json"): _sh.copy(f"{SB}/{_f}", f"{SITE}/_tools/{_f}")
 _sh.copy(f"{SB}/tools_src/news_publish.py", f"{SITE}/_tools/news_publish.py")
+_sh.copy(f"{SB}/tools_src/app_claims.py", f"{SITE}/_tools/app_claims.py")
+_sh.copy(f"{SB}/tools_src/sitemap_dates.py", f"{SITE}/_tools/sitemap_dates.py")
+_sh.copy(f"{SB}/tools_src/analytics.py", f"{SITE}/_tools/analytics.py")
 if not os.path.exists(f"{SITE}/_news/ark_updates.json"): open(f"{SITE}/_news/ark_updates.json", "w").write("[]\n")
 json.dump({"verified": "2026-12-03", "images": IMAGES, "rejected": REJECTED_IMAGES}, open(f"{SITE}/_news/image_licenses.json", "w"), indent=1, ensure_ascii=False)
 import subprocess as _sp
 _sp.run(f"rm -rf {SITE}/_sitebuild && mkdir -p {SITE}/_sitebuild && cd {SB} && tar cf - --exclude='*.png' --exclude='__pycache__' --exclude='theme_backup.py' . | tar xf - -C {SITE}/_sitebuild", shell=True, check=True)
 open(f"{SITE}/_news/README.md", "w").write(open(f"{SB}/tools_src/NEWS_README.md").read())
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{_dtm.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
-open(f"{SITE}/sitemap.xml", "w").write(sm)
+exec(open(f"{SB}/tools_src/sitemap_dates.py").read())
+write_sitemap(SITE, BASE, urls)  # lastmod changes only when a page's main content changes
+_sh.copy(f"{SB}/tools_src/ld_enrich.py", f"{SITE}/_tools/ld_enrich.py")
+_sp.run(["python3", "-I", f"{SITE}/_tools/ld_enrich.py"], check=True)  # complete Article structured data
 print(len(urls), "pages")

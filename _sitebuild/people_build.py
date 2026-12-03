@@ -50,7 +50,7 @@ for slug, name, status, short, paras, evs, ppl in PLACES:
     s = head(f"{name} in the Bible: History & Bible Stories | UpVerse Bible", f"{name}: {short}. What happened there in the Bible, with the key stories and people.", path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{GAL_CSS}\n', image=og_image("place:" + slug)) + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/places-of-the-bible/">Places of the Bible</a> › {html.escape(name)}</p>'
-    s += f'<span class="pill">{STATUS[status]}</span><h1 class="h1">{html.escape(name)}</h1><p class="lead" style="max-width:none">{html.escape(short)}.</p>' + gallery("place:" + slug)
+    s += f'<span class="pill">{STATUS[status]}</span><h1 class="h1">{html.escape(name)}</h1><p class="lead" style="max-width:none">{html.escape(short)}.</p>' + gallery("place:" + slug, eager=True)
     s += "".join(f'<p>{html.escape(x)}</p>' for x in paras)
     s += f'<h2>What happened here</h2>{ev_list(evs)}'
     pp = list(dict.fromkeys(list(ppl) + sorted(PLACE_PEOPLE.get(slug, []))))

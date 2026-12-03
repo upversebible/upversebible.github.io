@@ -38,11 +38,11 @@ ld = json.dumps({"@context": "https://schema.org", "@graph": [
      "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": APPSTORE,
      "url": BASE + path, "publisher": ORG_REF, "image": BASE + "/icon-512.png"},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]})
-s = head("UpVerse Bible App for iPhone: Daily Bible Verse, Widgets & Audio Bible | UpVerse Bible",
-         "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.", path,
+s = head("Free UpVerse Bible App for iPhone: KJV, Widgets, No Ads",
+         "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the full KJV, prayer and quizzes. No ads.", path,
          extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
-s += f'''<div class="wrap"><section class="hero"><div><span class="pill">Free for iPhone · No ads</span><h1>The UpVerse Bible app</h1>
-<p class="lead">A daily Bible verse on beautiful photos, verse widgets for your Home and Lock Screen, and the whole King James Bible read aloud, verse by verse.</p>
+s += f'''<div class="wrap"><section class="hero"><div><span class="pill">Free for iPhone · No ads</span><h1>The UpVerse Bible app: free, with no ads</h1>
+<p class="lead">A daily Bible verse on beautiful photos, verse widgets for your Home and Lock Screen, and the whole King James Bible with reading plans and quizzes.</p>
 <div class="row"><a class="btn" href="{APPSTORE}">{UI['en']['store']}</a><a class="btn2" href="/bible/">Read the Bible online</a></div>
 <div class="ticks"><span>✓ Free</span><span>✓ No ads</span><span>✓ 5 languages</span></div></div>
 <div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Bible app Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Bible app reading the KJV Bible" width="250" height="543"></div></section></div>

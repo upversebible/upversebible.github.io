@@ -47,8 +47,8 @@ s += '<h2>Prophecies of the future</h2><div class="grid"><a class="card" href="/
 write(path, s); urls.append(path)
 
 path = "/prophecies-about-jesus/"
-s = head("Old Testament Prophecies About Jesus and Their Fulfillment | UpVerse Bible", f"{len(MES)} Old Testament prophecies about Jesus side by side with the New Testament: born in Bethlehem, born of a virgin, riding on a donkey, pierced, raised from the dead.", path, extra=tl_css() + P_CSS) + header(active="explore")
-s += '<section class="sec"><div class="wrap"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/bible-prophecies/">Bible prophecies</a> › About Jesus</p><span class="pill">Messianic prophecy</span><h1 class="h1">Prophecies about Jesus</h1>'
+s = head("Messianic Prophecies: Old Testament Prophecies About Jesus Fulfilled | UpVerse Bible", f"{len(MES)} Old Testament prophecies about Jesus side by side with the New Testament: born in Bethlehem, born of a virgin, riding on a donkey, pierced, raised from the dead.", path, extra=tl_css() + P_CSS) + header(active="explore")
+s += '<section class="sec"><div class="wrap"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/bible-prophecies/">Bible prophecies</a> › About Jesus</p><span class="pill">Messianic prophecy</span><h1 class="h1">Messianic prophecies about Jesus</h1>'
 s += '<p class="lead" style="max-width:720px">Old Testament passages the New Testament connects to Jesus, written centuries before His birth. Open any one to see the prophecy and its fulfillment side by side, with the original context.</p>'
 s += plist(MES) + legend + '</div></section>' + appbox() + footer()
 write(path, s); urls.append(path)

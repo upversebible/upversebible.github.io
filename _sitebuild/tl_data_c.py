@@ -14,7 +14,7 @@ ERAS_V2.append(dict(key="awaiting", n=9, title="Awaiting the Messiah", span="c. 
     "Greek became the common language of the region, and the Hebrew Scriptures were translated into Greek (the Septuagint), the version often quoted in the New Testament."],
    "God was preparing the world for the gospel: a common language and Scriptures that could be read across the empire.",
    ["OT"]),
- E("maccabees-and-hanukkah", "The Maccabean revolt (history)", ["John 10:22", "Daniel 11:31"], "John 10", "167–164 BC", "historical", "Jerusalem", ["Antiochus IV", "Judas Maccabeus"],
+ E("maccabees-and-hanukkah", "The Maccabean revolt and Hanukkah (history)", ["John 10:22", "Daniel 11:31"], "John 10", "167–164 BC", "historical", "Jerusalem", ["Antiochus IV", "Judas Maccabeus"],
    "The Seleucid king Antiochus IV desecrates the Temple. Jewish rebels led by Judas Maccabeus retake and rededicate it, an event remembered as Hanukkah, the \"feast of the dedication.\"",
    ["This history is recorded in 1 and 2 Maccabees, which most Protestant Bibles do not include as Scripture, and by Josephus.",
     "John 10:22 records Jesus in the Temple at \"the feast of the dedication\" in winter."],

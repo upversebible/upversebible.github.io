@@ -113,8 +113,8 @@ VERSES = [
 
 ANXIETY = [(49,4,[6,7]),(59,5,[7]),(39,6,[34]),(22,41,[10]),(42,14,[27]),(18,94,[19]),(18,55,[22]),(22,26,[3])]
 
-APPBOX = """<section><h2>Hear the whole Bible read aloud</h2>
-<p>UpVerse is a free KJV Bible app for iPhone with a daily verse, Lock Screen verse widgets, and every chapter of the King James Bible read aloud by Michael, with each verse highlighted as it's read. No ads, no subscriptions.</p>
+APPBOX = """<section><h2>Take God's Word with you</h2>
+<p>UpVerse is a free KJV Bible app for iPhone with a daily verse and devotion, Home and Lock Screen verse widgets, the whole King James Bible, reading plans and quizzes. No ads, no subscriptions.</p>
 <p><a class="btn" href="{APP}">Get UpVerse free on the App Store</a></p></section>""".replace("{APP}", APP)
 
 def write(path, s):

@@ -172,6 +172,7 @@ def header(lang="en", home_path="/", active=""):
 <main id="main">
 """
 
+ANALYTICS_BLOCK = '<!--UPV-ANALYTICS--><!--/UPV-ANALYTICS-->'
 def footer(lang="en"):
     u = UI[lang]; n = NAV[lang]
     return f"""</main>
@@ -181,5 +182,6 @@ def footer(lang="en"):
 <div><strong>UpVerse Bible</strong><a href="/about/">About UpVerse Bible</a><a href="/app/">UpVerse Bible app for iPhone</a><a href="/support/">{u['support']}</a><a href="/privacy/">{u['privacy']}</a><a href="/terms/">{u['terms']}</a></div></div>
 <p class="langs">Read UpVerse Bible in: <a href="/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/pt/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/de/" hreflang="de" lang="de">Deutsch</a></p><p class="social">{"".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n, u in SOCIAL)}</p><p class="copy">© 2026 UpVerse Bible · Scripture: King James Version (public domain in the U.S.) · Audio: AI narration</p></div></footer>
 <script>function upvTheme(){{var d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;try{{localStorage.setItem('theme',n)}}catch(e){{}}}}</script>
+{ANALYTICS_BLOCK}
 </body></html>
 """

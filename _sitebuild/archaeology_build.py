@@ -28,7 +28,8 @@ for slug, title, cat, claims, facts, paras, est, notest, refs, evs, ppl, srcs in
         {"@type": "Article", "headline": title, "inLanguage": "en", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "UpVerse Bible"},
          "publisher": {"@id": f"{BASE}/#organization"}, "citation": [u for _, u in srcs]},
         crumbs_ld([("Biblical Archaeology", "/biblical-archaeology/"), (short, path)])]})
-    s = head(f"{short}: Biblical Archaeology Evidence | UpVerse Bible", f"{short}: what it is, when it was found, what it confirms about the Bible and what it does not. Evidence clearly labeled, with sources.", path,
+    TITLE_OVERRIDE = {"tel-dan-stele": "Tel Dan Stele: Evidence of King David (House of David) | UpVerse Bible"}
+    s = head(TITLE_OVERRIDE.get(slug, f"{short}: Biblical Archaeology Evidence | UpVerse Bible"), f"{short}: what it is, when it was found, what it confirms about the Bible and what it does not. Evidence clearly labeled, with sources.", path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{ARCH_CSS}\n{GAL_CSS}\n', image=og_image(slug)) + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/biblical-archaeology/">Biblical Archaeology</a> › {html.escape(short)}</p>'
     s += f'<h1 class="h1">{html.escape(title)}</h1>' + gallery(slug, eager=True)
@@ -59,7 +60,7 @@ s = head("Has Noah's Ark Been Found? The 2026 Durupınar Investigation | UpVerse
          extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{ARCH_CSS}\n{GAL_CSS}\n', image=og_image("noahs-ark-discovery")) + header(active="explore")
 s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/biblical-archaeology/">Biblical Archaeology</a> › Noah\'s Ark investigation</p>'
 s += f'<h1 class="h1">Has Noah\'s Ark been found?</h1><p>{ebadge("investigation")}{ebadge("debated")}</p>'
-s += '<p class="lead" style="max-width:none">Not as of today. A boat-shaped formation in eastern Turkey, known as the Durupınar site, is being studied by a team of researchers. Some believe it may be the remains of the ark; most geologists who have studied it consider it a natural rock formation. Laboratory results from the 2026 fieldwork are reported to be expected in early 2027.</p>' + gallery("noahs-ark-discovery")
+s += '<p class="lead" style="max-width:none">Not as of today. A boat-shaped formation in eastern Turkey, known as the Durupınar site, is being studied by a team of researchers. Some believe it may be the remains of the ark; most geologists who have studied it consider it a natural rock formation. Laboratory results from the 2026 fieldwork are reported to be expected in early 2027.</p>' + gallery("noahs-ark-discovery", eager=True)
 s += '<div class="note"><strong>Our approach.</strong> We report what researchers have actually said and published, label every claim, and will update this page when results are released. No discovery of Noah\'s Ark has been established, and we will not say otherwise unless the evidence is published and independently confirmed.</div>'
 s += '<h2>What does the Bible say?</h2>'
 for r in ("Genesis 6:15", "Genesis 8:4"):

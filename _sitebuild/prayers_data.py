@@ -13,7 +13,7 @@ PRAYERS = [
   "What is one part of today you need to hand over to God right now?",
   [(18,5,[3]),(24,3,[22,23]),(18,143,[8]),(18,118,[24]),(22,40,[31])],
   ["bible-verses-about-strength", "bible-verses-about-peace"]),
- ("night-prayer", "Night Prayer (Prayer Before Bed)", "a prayer before bed",
+ ("night-prayer", "Evening Prayer (Prayer Before Bed)", "a prayer before bed",
   "A peaceful prayer before bed to end the day with God: thanks, confession and rest, with King James verses for the night.",
   ["Ending the day with God helps you lay down what you cannot carry into sleep. The psalmist wrote, \"I will both lay me down in peace, and sleep: For thou, Lord, only makest me dwell in safety.\"",
    "This prayer moves through three simple steps: thanking God for the day, being honest about where you fell short, and trusting Him with the night and with tomorrow."],

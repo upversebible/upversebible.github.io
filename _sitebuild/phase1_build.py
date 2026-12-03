@@ -107,7 +107,7 @@ for k, title, desc in (("support", "UpVerse Support & Contact", "Get help with t
                        ("terms", "UpVerse Terms of Use", "Terms of use for the UpVerse Bible app.")):
     path = f"/{k}/"
     s = head(f"{title} | UpVerse Bible", desc, path) + header()
-    s += '<section class="sec"><div class="wrap narrow">' + re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h1">\1</h1>', SEC[k].replace("<section ", '<section class="info" '), count=1) + '</div></section>' + footer()
+    s += '<section class="sec"><div class="wrap narrow">' + re.sub(r"<h2>(.*?)</h2>", r'<h1 class="h1">\1</h1>', SEC[k].replace("<section ", '<section class="info" '), count=1).replace("<h3>", '<h2 style="font-size:18px;margin:18px 0 4px">').replace("</h3>", "</h2>") + '</div></section>' + footer()
     write(path, s); urls.append(path)
 
 # ---------- saved verses (local only, never indexed) ----------

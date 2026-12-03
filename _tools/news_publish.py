@@ -16,8 +16,8 @@ REDQ = json.load(open(os.path.join(T, "red.json")))
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
 <a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
 def write(path, s):
     os.makedirs(f"{SITE}{path}", exist_ok=True)
@@ -34,10 +34,10 @@ patch("biblical-archaeology/index.html", "<!--LATEST-->", "<!--/LATEST-->", late
 patch("index.html", "<!--HOME-NEWS-->", "<!--/HOME-NEWS-->", home_news_block(arts)[len("<!--HOME-NEWS-->"):-len("<!--/HOME-NEWS-->")])
 patch("biblical-archaeology/noahs-ark-discovery/index.html", "<!--ARK-UPDATES-->", "<!--/ARK-UPDATES-->", ark_updates_html())
 
-sm_p = os.path.join(SITE, "sitemap.xml"); sm = open(sm_p).read()
+exec(open(os.path.join(T, "sitemap_dates.py")).read())
+_all = sitemap_urls(SITE, BASE)
 for u in urls + ["/", "/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:
-    loc = f"<loc>{BASE}{u}</loc>"
-    if loc in sm: sm = re.sub(re.escape(loc) + r"<lastmod>[^<]*</lastmod>", f"{loc}<lastmod>{TODAY}</lastmod>", sm)
-    else: sm = sm.replace("</urlset>", f"  <url>{loc}<lastmod>{TODAY}</lastmod></url>\n</urlset>")
-open(sm_p, "w").write(sm)
-print(f"published articles: {len(arts)}; ark updates: {len(load_ark_updates())}; pages written: {len(urls)}")
+    if u not in _all: _all.append(u)
+_changed = write_sitemap(SITE, BASE, _all, TODAY)
+exec(open(os.path.join(T, "ld_enrich.py")).read().replace('if __name__ == "__main__": run()', "run()"))
+print(f"published articles: {len(arts)}; ark updates: {len(load_ark_updates())}; pages written: {len(urls)}; sitemap pages with changed content: {_changed}")

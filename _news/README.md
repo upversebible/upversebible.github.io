@@ -51,3 +51,10 @@ Publish with: `python3 _tools/news_publish.py`, then commit and push.
 
 - `image` is `null` or `{"ref": <exact "title" of an approved, commercial-use record in image_licenses.json>, "contextual": true|false, "caption": optional, "alt": optional}`. The publisher refuses to run if the ref is not an approved commercial-use image. `contextual: true` labels the photo "Contextual photograph — not the newly reported discovery". New images must be added to `_sitebuild/arch_images.py` (license checked on the Commons file page) so a full site build keeps them in image_licenses.json.
 - `significance` (1-4, default 2). The homepage "Latest Biblical Discoveries" section (between `<!--HOME-NEWS-->` markers in index.html, rendered by `home_news_block`) shows the 3 newest published articles with significance >= 2 and is empty until one is published.
+
+## Site maintenance tools (in _tools/)
+
+- `app_claims.py current|v16`: switches the website's description of the iPhone app between the live 1.5 wording and the 1.6 wording (chapter audio). Run `v16` only after 1.6 is live on the App Store.
+- `analytics.py --goatcounter CODE --apple-pt N` (or `--off`): cookieless GoatCounter analytics and App Store campaign tokens on every page, plus the privacy-policy paragraph. Off until codes are given.
+- `sitemap_dates.py`: sitemap `<lastmod>` changes only when a page's main content changes (hashes in `_news/page_hashes.json`). Used by the publisher and the full build.
+- `ld_enrich.py`: completes Article structured data (publisher, author, image, dateModified; datePublished only for pages first seen from 2026-12-04). Used by the publisher and the full build.
