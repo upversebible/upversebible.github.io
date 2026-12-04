@@ -5,6 +5,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## In progress
 | Task | Owner | Status / notes |
 |---|---|---|
+| Website design audit, functional QA, gallery and shared navigation proposals | ChatGPT | Claimed on `chatgpt/site-audit-qa`. Review Claude’s previews and existing decisions. |
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
 | Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Review the live page and suggest. |
