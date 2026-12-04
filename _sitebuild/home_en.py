@@ -188,7 +188,7 @@ sbyslug = {st[0]: st for st in STORIES}
 big = sbyslug[order[0]]; rest = [sbyslug[k] for k in order[1:]]
 def scard(st, big_=False):
     w, h = (900, 1125) if big_ else (480, 600)
-    return (f'<a class="story{" big" if big_ else ""}" href="/stories/{st[0]}/">' + img21("story-" + st[0], [480, 900], "", 960, 1200, s="(max-width:860px) 50vw, 300px" if not big_ else "(max-width:860px) 100vw, 580px")
+    return (f'<a class="story{" big" if big_ else ""}" href="/stories/{st[0]}/">' + img21("story-" + st[0] + "-v2", [480, 900], "", 960, 1200, s="(max-width:860px) 50vw, 300px" if not big_ else "(max-width:860px) 100vw, 580px")
             + f'<span class="t"><b>{html.escape(st[1])}</b><span>{html.escape(st[2])}</span></span></a>')
 s += ('<section class="s"><div class="w"><div class="sh"><div><span class="lab">Bible stories</span><h2>The great stories, told with the verses</h2></div>'
       f'<a class="more" href="/stories/">All Bible stories {ARR}</a></div><div class="sg">' + scard(big, True) + '<div class="col">' + "".join(scard(x) for x in rest)
