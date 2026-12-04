@@ -1,5 +1,5 @@
 import json, os, re, subprocess, html
-SITE = "/home/claude/upversebible.github.io"
+SITE = "/home/claude/wt_combo"
 DATA = "/home/claude/upverse/UpVerse/Resources/Data"
 AUD = "/home/claude/upverse-audio/kjv3"
 BASE = "https://upversebible.com"
@@ -212,5 +212,5 @@ for l, t in TR.items():
 {FOOT}"""
     write(path, s); urls.append(path)
 
-json.dump({"urls": urls, "shots": SHOTHTML, "langs": LANGS}, open("/home/claude/sitebuild/out.json", "w"))
+json.dump({"urls": urls, "shots": SHOTHTML, "langs": LANGS}, open("/tmp/sb_combo/out.json", "w"))
 print("\n".join(urls))

@@ -24,7 +24,8 @@ for st in STORIES: STORY_PAGE.setdefault((st[3][0], st[3][1]), []).append((st[0]
 BOOKS_JS = json.dumps([[bfull(b), bslug(b), len(KJV[b])] for b in range(66)], separators=(",", ":"))
 CH_JS = """<script>(function(){var a=document.getElementById('chap-audio'),root=document.documentElement,box=document.querySelector('.vs');
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-var fs=+(ls('upv_fs')||21);function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
+var savedSize=+(ls('upv_reader_fs')||ls('upv_fs'));var fs=savedSize>=16&&savedSize<=34?savedSize:21;
+function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_reader_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
 document.getElementById('fsm').onclick=function(){setfs(fs-2)};document.getElementById('fsp').onclick=function(){setfs(fs+2)};
 var sp=document.getElementById('spd');sp.value=ls('upv_rate')||'1';sp.onchange=function(){a.playbackRate=+sp.value;ls('upv_rate',sp.value)};a.addEventListener('play',function(){a.playbackRate=+sp.value});
 var B=BOOKS,bs=document.getElementById('pbook'),cs=document.getElementById('pch'),cur=box.dataset;
@@ -54,7 +55,9 @@ CH_CSS = """<style>:root{--fs:21px}.vs p{margin:0 0 12px;font-size:var(--fs);lin
 .vs .r{color:var(--accentText)}.chnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0}.chnav a{min-height:56px;display:inline-flex;align-items:center}
 .chgrid{display:flex;flex-wrap:wrap;gap:10px}.chgrid a{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:18px;text-decoration:none;color:inherit;background:var(--card)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.tools select,.tools button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:600 17px Inter,sans-serif;padding:0 12px;cursor:pointer}
-.tools .grp{display:flex;align-items:center;gap:6px}.tools label{font-weight:600;font-size:16px;color:var(--muted)}#fsv{min-width:28px;text-align:center;font-weight:600}
+.tools .grp{display:flex;align-items:center;gap:6px;max-width:100%}
+.tools #pbook{min-width:0;flex:0 1 auto}
+@media(max-width:360px){.tools .grp:has(#pbook){flex-wrap:wrap}}.tools label{font-weight:600;font-size:16px;color:var(--muted)}#fsv{min-width:28px;text-align:center;font-weight:600}
 @media(min-width:900px){.player.sticky{position:sticky;top:8px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.06)}}.autol{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px}.autol input{width:22px;height:22px}
 #vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% - 20px)}
 #vbar[hidden]{display:none}@media(max-width:640px){#vbar{left:10px;right:10px;transform:none;max-width:none;justify-content:center}}#vbar button{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}#vref{font-weight:700;margin:0 6px}#vmsg{font-size:15px;color:var(--muted)}</style>"""

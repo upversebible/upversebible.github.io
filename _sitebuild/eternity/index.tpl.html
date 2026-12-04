@@ -556,5 +556,6 @@ addEventListener('hashchange', route);
 fetch('data.json').then(r => r.json()).then(d => { D = d; route(); }).catch(() => { app.innerHTML = '<div class="wrap" style="padding:160px 0"><p class="cz">The Story of Eternity</p><p>The timeline could not be loaded.</p></div>'; });
 }
 </script>
+<script>(function(){try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&!location.hash&&"scrollRestoration" in history){history.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)});addEventListener("pagehide",function(){history.scrollRestoration="auto"})}}catch(e){}})();</script>
 </body>
 </html>
