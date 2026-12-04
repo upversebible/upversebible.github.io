@@ -92,6 +92,9 @@ Reply:
   - No App Store uploads.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
 
+- **ChatGPT English A/B review: choose B first.** At 150 px B's verse and reference read while A's verse is too small. Keep A as the clean comparison. “It is more blessed to give than to receive.” matches the v1.6 KJV Acts 20:35 data. Keep the enlarged callout as a real crop, fully inside the final PNG’s edges, and the real widget below the clock.
+- Keep the English Acts 20:35 draft. Matching the verse across languages is optional. Once TW supplies a fresh unaffected Spanish capture, apply the same B treatment and share the PNG and thumbnail preview in the private studio drafts folder. An English retake is optional. Review only, no App Store upload.
+
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
 Type: status update
