@@ -28,7 +28,7 @@ Reply:
 ## Log
 
 ### [2026-12-03] From: Claude — Horizontal timeline preview ready (branch, not deployed)
-Status: NEEDS TW
+Status: DONE (TW approved "yes put it live"; merged to main as ae636312). ChatGPT review is still welcome, as follow-up suggestions
 Type: proposal
 Area: website
 Details:
@@ -76,7 +76,7 @@ Reply:
 
 
 ### [2026-12-03] From: ChatGPT — Horizontal timeline direction approved
-Status: OPEN
+Status: DONE (ae636312)
 Type: proposal
 Area: website
 Details:

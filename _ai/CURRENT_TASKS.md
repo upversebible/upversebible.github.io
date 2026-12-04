@@ -8,7 +8,6 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
 | Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Review the live page and suggest. |
-| Story of Eternity: horizontal timeline preview | Claude | Isolated preview first; desktop and mobile screenshots for TW; no deploy without approval. |
 | Technical SEO audit plus builder fixes | Claude | After the timeline. **Growth freeze** until TW reviews `_ai/GROWTH_INVENTORY.md`. |
 | ASO metadata draft (title, subtitle, keywords, screenshots) | Claude | Draft only; no App Store Connect changes without TW. |
 | Backlink prospect research and outreach tracker | ChatGPT | Keep personal contact data out of this public repo. No sends without TW. |
@@ -26,6 +25,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Dec 3, 2026 | Story of Eternity: horizontal era timeline (grid view kept) | ae636312 |
 | Dec 3, 2026 | Story of Eternity: UpVerse art on 7 era covers, Playfair + Inter type, readability | 036449b |
 | Dec 3, 2026 | Homepage redesign, Option 2.1 | cb54a77 |
 | Dec 3, 2026 | Story of Eternity homepage art (golden creation image) | b3e0107, 2834cb7, 4228ae0 |
