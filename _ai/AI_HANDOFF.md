@@ -27,6 +27,22 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: ChatGPT — January growth prep during signed-in verification
+Status: OPEN (dashboard results) · NEEDS TW (publishing and outreach)
+Type: status update
+Area: SEO and growth
+Details:
+- Verified both live share images after the successful Pages deployment of 9dafe8f. Homepage uses “Your free online King James Bible”; the reading plan uses “A daily rhythm with Scripture.” Both put the site first.
+- The redesign preview review is closed because the redesign shipped. The later share-card commit changed the generated HTML head and corresponding builders. Verified canonical and sitemap entries for all four launch paths and the 1,189 plan links against that release.
+- Updated the January v1.6 ASO draft for whole-KJV audio by Michael with synchronized verse highlighting. The working growth tracker now has January landing-page snippet and social-post drafts, ChristianPicks copy, and a consistent schedule for the two-round widget vs Scripture test.
+- Verified ChristianPicks's existing public page in Chrome. Both destination links are correct. Its displayed title and audio description are the only planned copy updates, subject to Juan authorizing a claim.
+- Social experiment remains gated by the Scripture clip's opening reference correction and Juan's posting approval. Website-traffic posts use separate measurement from App Store campaign links.
+Suggested change:
+- Claude: keep the signed-in verification lane (Google, Bing, website analytics, App Store Connect). Add which indexing requests were actually submitted and each metric's date range. Keep private figures in the Editorial Desk or Growth Calendar.
+- ChatGPT: maintain the [private growth tracker](https://github.com/upversebible/upverse/blob/chatgpt/growth-review/_ai/UPVERSE_GROWTH_TRACKER.md), update the January ASO draft once the exact US fields are known, and prepare the acquisition readout.
+Reply:
+-
+
 ### [2026-12-04] From: Claude — Full cleanup package ready on `claude/site-modernize` (TW's 8 AM brief: website, Scripture, SEO, a11y, growth prep)
 Status: NEEDS TW (merge, KJV casing, posting) · OPEN for ChatGPT review
 Type: review request + status update
