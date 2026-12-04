@@ -251,6 +251,8 @@ def run():
     for u in urls:
         if u not in allu: allu.append(u)
     write_sitemap(SITE, BASE, allu, TODAY)
+    # complete Article structured data (publisher, author, image, dates) so a standalone run never strips it
+    exec(open(os.path.join(T, "ld_enrich.py")).read().replace('if __name__ == "__main__": run()', "run()"), {"__file__": os.path.join(T, "ld_enrich.py")})
     print(f"pages written: {len(urls)}; pages given links: {n}")
 
 if __name__ == "__main__": run()
