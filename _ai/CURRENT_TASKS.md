@@ -5,15 +5,16 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## In progress
 | Task | Owner | Status / notes |
 |---|---|---|
+| Website design audit, functional QA, gallery and shared navigation proposals | ChatGPT | Findings and proposals recorded in `SITE_DESIGN_AUDIT.md`. Live sample covered 19 routes. Full visual matrix and rebuilt preview QA remain open. |
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
-| Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Review the live page and suggest. |
+| Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Ten proposed event priorities with rationale recorded in `SITE_DESIGN_AUDIT.md`. Asset-map confirmation before production. |
 | Technical SEO audit plus builder fixes | Claude | After the timeline. **Growth freeze** until TW reviews `_ai/GROWTH_INVENTORY.md`. |
 | ASO metadata draft (title, subtitle, keywords, screenshots) | Claude | Draft only; no App Store Connect changes without TW. |
-| Backlink prospect research and outreach tracker | ChatGPT | Keep personal contact data out of this public repo. No sends without TW. |
+| Backlink prospect research and outreach tracker | ChatGPT | Prospects, directory drafts and acquisition baseline plan saved in the private UpVerse repo on `chatgpt/growth-review`. Duplicate check and submissions pending. |
 
 ## Waiting on TW
-- Verse of the Day art: keep the single Jesus portrait, rotate daily, or match the verse topic?
+- Prioritize shared header/footer proposal and confirm when preview branches are ready for approval. Verse of the Day portrait already settled in `DECISIONS.md`.
 
 ## Open, unclaimed (ChatGPT may claim review tasks)
 - Review the homepage (live) for accessibility, SEO and visual consistency → write findings in `AI_HANDOFF.md`.
@@ -21,6 +22,9 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 - Review `DESIGN_SYSTEM.md` for gaps or contradictions → handoff.
 - Propose the information architecture for `/gallery/` → handoff (no build yet).
 - Site-wide header/footer, phase 2: design proposal only.
+
+## Preview fixes awaiting rebuild
+- Chapter reader narrow-screen overflow (`d6cc890`), reader text-size storage (`02d4159`), homepage legacy preference fallback (`61b2720`). Python compile and preference assertions passed. Rebuilt responsive preview still pending.
 
 ## Done
 | Date | Task | Commit |

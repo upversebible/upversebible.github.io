@@ -247,7 +247,7 @@ function cur(){{var b=document.getElementById('votd');return{{t:b.querySelector(
 document.getElementById('vsave').addEventListener('click',function(){{var v=cur(),L=[];try{{L=JSON.parse(localStorage.getItem('upv_saved')||'[]')}}catch(e){{}}L=L.filter(function(x){{return x.r!==v.r}});L.unshift(v);try{{localStorage.setItem('upv_saved',JSON.stringify(L.slice(0,500)));say('Saved. Find it in Saved verses.')}}catch(e){{say('Could not save on this device.')}}}});
 document.getElementById('vshare').addEventListener('click',function(){{var v=cur(),txt='“'+v.t+'” '+v.r+' (KJV)',url=location.origin+'/verse-of-the-day/';if(navigator.share){{navigator.share({{title:'Verse of the Day',text:txt,url:url}}).catch(function(){{}})}}else if(navigator.clipboard){{navigator.clipboard.writeText(txt+' '+url).then(function(){{say('Verse copied.')}},function(){{say('Could not copy.')}})}}}});
 var fb=document.querySelectorAll('.fs button'),h=document.documentElement;function setf(f){{h.classList.remove('fs1','fs2');if(f!=='0')h.classList.add('fs'+f);fb.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.f===f)}});try{{localStorage.setItem('upv_fs',f)}}catch(e){{}}}}
-var f0='0';try{{f0=localStorage.getItem('upv_fs')||'0'}}catch(e){{}}fb.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.f===f0);b.addEventListener('click',function(){{setf(b.dataset.f)}})}});
+var f0='0';try{{var saved=localStorage.getItem('upv_fs');if(saved==='1'||saved==='2')f0=saved}}catch(e){{}}fb.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.f===f0);b.addEventListener('click',function(){{setf(b.dataset.f)}})}});
 }})();</script>
 {VOTD_JS}"""
 s += footer("en")

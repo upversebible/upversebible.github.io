@@ -24,7 +24,8 @@ for st in STORIES: STORY_PAGE.setdefault((st[3][0], st[3][1]), []).append((st[0]
 BOOKS_JS = json.dumps([[bfull(b), bslug(b), len(KJV[b])] for b in range(66)], separators=(",", ":"))
 CH_JS = """<script>(function(){var a=document.getElementById('chap-audio'),root=document.documentElement,box=document.querySelector('.vs');
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-var fs=+(ls('upv_fs')||21);function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
+var savedSize=+(ls('upv_reader_fs')||ls('upv_fs'));var fs=savedSize>=16&&savedSize<=34?savedSize:21;
+function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_reader_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
 document.getElementById('fsm').onclick=function(){setfs(fs-2)};document.getElementById('fsp').onclick=function(){setfs(fs+2)};
 var sp=document.getElementById('spd');sp.value=ls('upv_rate')||'1';sp.onchange=function(){a.playbackRate=+sp.value;ls('upv_rate',sp.value)};a.addEventListener('play',function(){a.playbackRate=+sp.value});
 var B=BOOKS,bs=document.getElementById('pbook'),cs=document.getElementById('pch'),cur=box.dataset;
@@ -58,7 +59,7 @@ CH_CSS = """<style>:root{--fs:21px}
 .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px;margin-top:22px}.chgrid a{display:flex;align-items:center;justify-content:center;height:58px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:18px;text-decoration:none;color:inherit;background:var(--card)}.chgrid a:hover{border-color:var(--accent);color:var(--accentText)}
 .player .prow{display:flex;align-items:center;gap:14px}.player .prow strong{flex:none;color:var(--accentText)}.player audio{margin:0;flex:1;min-width:0}
 .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 0}.tools select,.tools button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:600 16px Inter,sans-serif;padding:0 14px;cursor:pointer}
-.tools .grp{display:flex;align-items:center;gap:8px}.tools label,.tools .lbl{font-weight:600;font-size:15px;color:var(--muted)}#fsv{min-width:26px;text-align:center;font-weight:600}
+.tools .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}.tools #pbook{min-width:0;flex:1 1 170px;max-width:100%}.tools label,.tools .lbl{font-weight:600;font-size:15px;color:var(--muted)}#fsv{min-width:26px;text-align:center;font-weight:600}
 .goto{margin:12px 0 0;border:0;padding:4px 0}.goto summary{color:var(--accentText);font-size:16px;min-height:40px;display:flex;align-items:center}.goto .tools{margin-top:6px}
 @media(min-width:900px){.player.sticky{position:sticky;top:8px;z-index:5;box-shadow:var(--shadow)}}.autol{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);font-weight:600}.autol input{width:22px;height:22px;accent-color:var(--accent)}
 .morech{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}.morech h2{font-size:22px!important;margin:0 0 10px!important}
