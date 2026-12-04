@@ -221,7 +221,7 @@ def page_plan_print():
            ".qbox{flex:none;width:13px;height:13px;border:1.5px solid var(--text);border-radius:2px;transform:translateY(2px)}"
            ".qdate{flex:none;width:56px;font-weight:600;white-space:nowrap}.qread{flex:1}.qfoot{color:var(--muted);font-size:13px;margin:10px 0 0}"
            "@media(max-width:640px){.qcols{columns:1}}"
-           "@page{size:letter;margin:0.45in 0.5in}"
+           "@page{margin:0.45in 0.5in}"
            "@media print{html,body{background:#fff!important;color:#000!important}body{font:10pt/1.2 Georgia,'Times New Roman',serif}"
            ".top,.foot,.skip,.ptools,.noprint,#upv-cb,.after{display:none!important}"
            ".pq{max-width:none;padding:0}.pq>header{display:none}"
