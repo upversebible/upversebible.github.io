@@ -243,11 +243,11 @@ def link_blocks():
             f = f"{SITE}/{p}/index.html"
             if not os.path.exists(f): print("missing page", p); continue
             t = open(f).read()
-            if f"<!--XP:{key}-->" in t: t2 = re.sub(f"<!--XP:{key}-->.*?<!--/XP:{key}-->", blk, t, flags=re.S)
-            else:
-                i = t.find('<section class="sec"><div class="wrap"><div class="dark">')   # just before the app box
-                if i < 0: i = t.find("</main>")
-                t2 = t[:i] + blk + t[i:]
+            t0 = re.sub(f"<!--XP:{key}-->.*?<!--/XP:{key}-->", "", t, flags=re.S)   # (re)place it every run
+            # just before the app box: current markup, then the older one, else before </main>
+            i = next((j for j in (t0.find('<section class="sec after"><div class="wrap"><div class="dark">'),
+                                  t0.find('<section class="sec"><div class="wrap"><div class="dark">'), t0.find("</main>")) if j >= 0), len(t0))
+            t2 = t0[:i] + blk + t0[i:]
             if t2 != t: open(f, "w").write(t2); n += 1
     return n
 
