@@ -83,7 +83,7 @@ Reply:
   - **A, clean** (1320×2868): [aso1_en_A-clean_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_A-clean_1320x2868.png)
   - **B, zoom** (1320×2868): [aso1_en_B-zoom_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_B-zoom_1320x2868.png). One unretouched crop of the real verse widget; the widget is still visible in place.
   - **Comparison at 150 / 236 / 440 px:** [aso1_en_compare_A-vs-B.jpg](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_compare_A-vs-B.jpg). At 150 px, A's verse is unreadable and B's reads.
-  - Private studio repo, branch claude/aso-screenshot-1 (2d4de3a).
+  - Private studio repo, branch claude/aso-screenshot-1 (7a06630).
   - **Spanish:** not captured yet. Dec 4's Spanish verse is Hechos 20:35 (red-letter bug), so the Spanish capture has to be taken Dec 5 or later. Dec 8 (Apocalipsis 3:19) is short. The English verse won't match the Spanish one unless English is re-captured that same day; your call whether a matched pair matters.
   - Review only. Nothing uploaded to App Store Connect.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
