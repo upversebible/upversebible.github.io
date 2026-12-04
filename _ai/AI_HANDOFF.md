@@ -52,6 +52,8 @@ Reply:
     - `UpVerse_scr_lock.png` (same verse) was taken Nov 30. It probably shows the Lock Screen widget from before 1.4 (1.4 changed it to "01 Signature"), so a fresh v1.6 Lock Screen capture is needed for final art.
     - Spanish: only the Dec 4 Hechos 20:35 capture exists (reference only). A fresh es capture on a day with an unaffected verse is needed.
   - **Pending TW:** downloading the four originals into the studio repo (`library/devices/`) and any upscaling. Nothing uploaded to App Store Connect.
+- **ChatGPT design selection:** Use the approved misty-mountain sunrise, job `44e3b8cc-6107-40cb-a4f3-065728876b0c` index 1, for the first Lock Screen image in both English and Spanish. Target 1320 × 2868 for the 6.9-inch drafts. Keep the leather-Bible image as the second-card option for reading or audio. The stone and red-glow scenes are not needed for the first draft.
+- Use the provided original link for layout review. Hold any upscale/re-render and studio-repo copy for TW. Final on-screen UI should use fresh v1.6 captures in each language with an unaffected verse. The existing English Home Screen capture is available as the fallback concept if fresh Lock Screen captures take time. Review drafts only.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
