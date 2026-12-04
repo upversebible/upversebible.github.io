@@ -1,0 +1,437 @@
+[
+ {
+  "name": "320px light /: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px light /bible/john/3/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /bible/john/3/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /bible/john/3/: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px light /prayers/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /prayers/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /prayers/: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px light /verse-of-the-day/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /verse-of-the-day/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /verse-of-the-day/: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px light /explore-the-bible/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /explore-the-bible/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /explore-the-bible/: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px light /es/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px light /es/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Leer la Biblia', 12, 170, 48], ['Buscar', 174, 244, 48], ['Men\u00fa', 248, 308, 48]]"
+ },
+ {
+  "name": "320px light /es/: no horizontal overflow",
+  "ok": false,
+  "detail": "324"
+ },
+ {
+  "name": "320px light: menu opens with 6 links (Home, Audio, VOTD, Prayers, Verses, Explore)",
+  "ok": true,
+  "detail": "['/', '/audio-bible/', '/verse-of-the-day/', '/prayers/', '/verses/', '/explore-the-bible/']"
+ },
+ {
+  "name": "320px light: menu links inside viewport and >=44px",
+  "ok": true,
+  "detail": "[['/', 12, 308, 48, True], ['/audio-bible/', 12, 308, 48, True], ['/verse-of-the-day/', 12, 308, 48, True], ['/prayers/', 12, 308, 48, True], ['/verses/', 12, 308, 48, True], ['/explore-the-bible/', 12, 308, 48, True]]"
+ },
+ {
+  "name": "320px light: menu links actually visible and tappable (on top)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "320px light: Escape closes menu and returns focus to Menu",
+  "ok": true,
+  "detail": "[False, 'SUMMARY']"
+ },
+ {
+  "name": "320px light: menu link navigates",
+  "ok": true,
+  "detail": "http://localhost:8772/prayers/"
+ },
+ {
+  "name": "320px dark /: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "320px dark /: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 170, 48], ['Search', 174, 244, 48], ['Menu', 248, 308, 48]]"
+ },
+ {
+  "name": "320px dark /: no horizontal overflow",
+  "ok": true,
+  "detail": "320"
+ },
+ {
+  "name": "320px dark: menu opens with 6 links (Home, Audio, VOTD, Prayers, Verses, Explore)",
+  "ok": true,
+  "detail": "['/', '/audio-bible/', '/verse-of-the-day/', '/prayers/', '/verses/', '/explore-the-bible/']"
+ },
+ {
+  "name": "320px dark: menu links inside viewport and >=44px",
+  "ok": true,
+  "detail": "[['/', 12, 308, 48, True], ['/audio-bible/', 12, 308, 48, True], ['/verse-of-the-day/', 12, 308, 48, True], ['/prayers/', 12, 308, 48, True], ['/verses/', 12, 308, 48, True], ['/explore-the-bible/', 12, 308, 48, True]]"
+ },
+ {
+  "name": "320px dark: menu links actually visible and tappable (on top)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "320px dark: Escape closes menu and returns focus to Menu",
+  "ok": true,
+  "detail": "[False, 'SUMMARY']"
+ },
+ {
+  "name": "320px dark: menu link navigates",
+  "ok": true,
+  "detail": "http://localhost:8772/prayers/"
+ },
+ {
+  "name": "390px light /: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light /bible/john/3/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /bible/john/3/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /bible/john/3/: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light /prayers/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /prayers/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /prayers/: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light /verse-of-the-day/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /verse-of-the-day/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /verse-of-the-day/: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light /explore-the-bible/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /explore-the-bible/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /explore-the-bible/: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light /es/: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px light /es/: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Leer la Biblia', 12, 188, 48], ['Buscar', 192, 289, 48], ['Men\u00fa', 293, 378, 48]]"
+ },
+ {
+  "name": "390px light /es/: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px light: menu opens with 6 links (Home, Audio, VOTD, Prayers, Verses, Explore)",
+  "ok": true,
+  "detail": "['/', '/audio-bible/', '/verse-of-the-day/', '/prayers/', '/verses/', '/explore-the-bible/']"
+ },
+ {
+  "name": "390px light: menu links inside viewport and >=44px",
+  "ok": true,
+  "detail": "[['/', 12, 378, 48, True], ['/audio-bible/', 12, 378, 48, True], ['/verse-of-the-day/', 12, 378, 48, True], ['/prayers/', 12, 378, 48, True], ['/verses/', 12, 378, 48, True], ['/explore-the-bible/', 12, 378, 48, True]]"
+ },
+ {
+  "name": "390px light: menu links actually visible and tappable (on top)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "390px light: Escape closes menu and returns focus to Menu",
+  "ok": true,
+  "detail": "[False, 'SUMMARY']"
+ },
+ {
+  "name": "390px light: menu link navigates",
+  "ok": true,
+  "detail": "http://localhost:8772/prayers/"
+ },
+ {
+  "name": "390px dark /: mobile bar shown, desktop nav hidden",
+  "ok": true,
+  "detail": "grid/none"
+ },
+ {
+  "name": "390px dark /: Read/Search/Menu inside viewport, >=44px",
+  "ok": true,
+  "detail": "[['Read the Bible', 12, 188, 48], ['Search', 192, 289, 48], ['Menu', 293, 378, 48]]"
+ },
+ {
+  "name": "390px dark /: no horizontal overflow",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "name": "390px dark: menu opens with 6 links (Home, Audio, VOTD, Prayers, Verses, Explore)",
+  "ok": true,
+  "detail": "['/', '/audio-bible/', '/verse-of-the-day/', '/prayers/', '/verses/', '/explore-the-bible/']"
+ },
+ {
+  "name": "390px dark: menu links inside viewport and >=44px",
+  "ok": true,
+  "detail": "[['/', 12, 378, 48, True], ['/audio-bible/', 12, 378, 48, True], ['/verse-of-the-day/', 12, 378, 48, True], ['/prayers/', 12, 378, 48, True], ['/verses/', 12, 378, 48, True], ['/explore-the-bible/', 12, 378, 48, True]]"
+ },
+ {
+  "name": "390px dark: menu links actually visible and tappable (on top)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "390px dark: Escape closes menu and returns focus to Menu",
+  "ok": true,
+  "detail": "[False, 'SUMMARY']"
+ },
+ {
+  "name": "390px dark: menu link navigates",
+  "ok": true,
+  "detail": "http://localhost:8772/prayers/"
+ },
+ {
+  "name": "1280px: desktop nav with 8 links, mobile bar hidden",
+  "ok": true,
+  "detail": "['flex', 'none', 8]"
+ },
+ {
+  "name": "1280px refresh returns to top /bible/john/3/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "1280px refresh returns to top /prayers/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "1280px refresh returns to top /verses/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "1280px refresh returns to top /explore-the-bible/story-of-eternity/",
+  "ok": true,
+  "detail": "before 0, after 0"
+ },
+ {
+  "name": "1280px John 3:16 link lands on the verse",
+  "ok": true,
+  "detail": "verse top -0.0px"
+ },
+ {
+  "name": "1280px John 3:16 stays on the verse after refresh",
+  "ok": true,
+  "detail": "scrollY 2105, verse top -0.0px"
+ },
+ {
+  "name": "1280px new page starts at top (/bible/john/4/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "1280px Back restores scroll on /bible/john/3/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ },
+ {
+  "name": "1280px new page starts at top (/prayers/the-lords-prayer/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "1280px Back restores scroll on /prayers/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ },
+ {
+  "name": "1280px new page starts at top (/verses/john-3-16/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "1280px Back restores scroll on /verses/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ },
+ {
+  "name": "390px refresh returns to top /bible/john/3/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "390px refresh returns to top /prayers/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "390px refresh returns to top /verses/",
+  "ok": true,
+  "detail": "before 1500, after 0"
+ },
+ {
+  "name": "390px refresh returns to top /explore-the-bible/story-of-eternity/",
+  "ok": true,
+  "detail": "before 0, after 0"
+ },
+ {
+  "name": "390px John 3:16 link lands on the verse",
+  "ok": true,
+  "detail": "verse top 0px"
+ },
+ {
+  "name": "390px John 3:16 stays on the verse after refresh",
+  "ok": true,
+  "detail": "scrollY 3434, verse top 0px"
+ },
+ {
+  "name": "390px new page starts at top (/bible/john/4/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "390px Back restores scroll on /bible/john/3/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ },
+ {
+  "name": "390px new page starts at top (/prayers/the-lords-prayer/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "390px Back restores scroll on /prayers/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ },
+ {
+  "name": "390px new page starts at top (/verses/john-3-16/)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "name": "390px Back restores scroll on /verses/",
+  "ok": true,
+  "detail": "before 1200, after Back 1200"
+ }
+]

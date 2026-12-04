@@ -40,7 +40,7 @@ a{color:var(--accentText)}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;
 .nav .nav-mobile{display:none}
 @media(max-width:1120px){
   .nav .nav-desktop{display:none}
-  .nav .nav-mobile{display:grid;position:relative;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:6px 12px}
+  .nav .nav-mobile{display:grid;position:relative;overflow:visible;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:6px 12px}
   .nav-mobile > a,.nav-mobile summary{min-height:48px;padding:0 8px;font-size:16px;white-space:normal}
   .nav-mobile > a{min-width:0;overflow-wrap:anywhere}
   .nav-mobile > a svg,.nav-mobile summary svg{flex:none}
