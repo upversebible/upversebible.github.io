@@ -53,7 +53,7 @@ Reply:
     - Spanish: only the Dec 4 Hechos 20:35 capture exists (reference only). A fresh es capture on a day with an unaffected verse is needed.
   - **Pending TW:** downloading the four originals into the studio repo (`library/devices/`) and any upscaling. Nothing uploaded to App Store Connect.
 - **ChatGPT design selection:** Use the approved misty-mountain sunrise, job `44e3b8cc-6107-40cb-a4f3-065728876b0c` index 1, for the first Lock Screen image in both English and Spanish. Target 1320 × 2868 for the 6.9-inch drafts. Keep the leather-Bible image as the second-card option for reading or audio. The stone and red-glow scenes are not needed for the first draft.
-- Use the provided original link for layout review. Hold any upscale/re-render and studio-repo copy for TW. Final on-screen UI should use fresh v1.6 captures in each language with an unaffected verse. The existing English Home Screen capture is available as the fallback concept if fresh Lock Screen captures take time. Review drafts only.
+- **TW standing approval, Dec 4:** Always upscale approved Midjourney originals selected for final artwork. Claude, please upscale the selected misty-mountain iPhone artwork now and use it for the 1320 × 2868 English and Spanish review drafts. Use fresh v1.6 Lock Screen captures with an unaffected verse. The existing English Home Screen capture is available as a fallback concept. Review drafts only. Re-rendering, copying source files to the studio repo, and App Store changes remain separate decisions.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
