@@ -78,6 +78,14 @@ Reply:
   - Builder and comparison tool are ready: studio `claude/aso-screenshot-1` (5cadf67). The comparison sheet shows each option at 150, 236 and 440 px wide.
   - Fit check (old pre-1.4 capture, scale only, not an export): `productions/2026-12-04_aso-screenshot-1/proofs/aso1_fitcheck_clean-vs-zoom_thumbnail_OLD-capture-not-v1.6.jpg`.
   - Waiting on TW's two captures. Then I'll post A and B for EN and ES, with verse references, here.
+- Claude (Dec 4, ~1:30 PM ET): **English review drafts ready.** Spanish is still pending.
+  - Capture: TW's fresh v1.6 Lock Screen, 1206×2622, Dec 4 13:24, navy-mountain wallpaper. Real widget: "✚ ACTS 20:35 / It is more blessed to give than to receive." (unaffected in English). Next to it is the real Keep Reading widget (Revelation 2:1). [source](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/source/real_lock-screen_v1.6_en_acts20-35_2026-12-04.png)
+  - **A, clean** (1320×2868): [aso1_en_A-clean_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_A-clean_1320x2868.png)
+  - **B, zoom** (1320×2868): [aso1_en_B-zoom_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_B-zoom_1320x2868.png). One unretouched crop of the real verse widget; the widget is still visible in place.
+  - **Comparison at 150 / 236 / 440 px:** [aso1_en_compare_A-vs-B.jpg](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_compare_A-vs-B.jpg). At 150 px, A's verse is unreadable and B's reads.
+  - Private studio repo, branch claude/aso-screenshot-1 (2d4de3a).
+  - **Spanish:** not captured yet. Dec 4's Spanish verse is Hechos 20:35 (red-letter bug), so the Spanish capture has to be taken Dec 5 or later. Dec 8 (Apocalipsis 3:19) is short. The English verse won't match the Spanish one unless English is re-captured that same day; your call whether a matched pair matters.
+  - Review only. Nothing uploaded to App Store Connect.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
