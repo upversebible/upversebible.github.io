@@ -5,6 +5,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## In progress
 | Task | Owner | Status / notes |
 |---|---|---|
+| Full site modernization pass (Premium Editorial site-wide, reader/verse/topic/VOTD unification, explore pages, dark mode, 320/390/1440 QA), one preview branch `claude/site-modernize` built on `claude/site-redesign` + current main | Claude | Started Dec 4. Preview only; no merge or deploy without TW's approval. Supersedes the separate header proposal in PR #2's `.nav-mobile` per the Dec 3 handoff. |
 | Website design audit, functional QA, gallery and shared navigation proposals | ChatGPT | Findings and proposals recorded in `SITE_DESIGN_AUDIT.md`. Live sample covered 19 routes. Full visual matrix and rebuilt preview QA remain open. |
 | Narrow-screen site navigation preview | ChatGPT | Source implemented. Five locale route checks passed. Desktop, mobile, themes and keyboard browser QA pending a reachable preview. |
 | Refresh-to-top preview integration | ChatGPT | Reused Claude's reset in both builders. Six mocked navigation scenarios passed. Browser scroll regression and branch integration pending. |
