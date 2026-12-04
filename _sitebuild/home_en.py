@@ -97,6 +97,21 @@ H21_CSS = """<link href="https://fonts.googleapis.com/css2?family=Playfair+Displ
 .h21 .ph div:nth-child(2){transform:translateY(-22px);width:33%}.h21 .ph img{width:100%;height:auto}
 .h21 .phc{text-align:center;font-size:14px;color:var(--mut);margin-top:10px}
 .h21 .hnw .card{background:var(--paper)}
+.h21 .tc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.h21 .tc a{display:flex;align-items:center;gap:16px;padding:22px 22px;border:1px solid var(--hl);border-radius:16px;background:var(--paper);text-decoration:none;min-height:96px;transition:border-color .15s}
+.h21 .tc a:hover{border-color:var(--burg)}.h21 .tc .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ivory);color:var(--burg)}
+.h21 .tc b{display:block;font:600 20px/1.2 "Playfair Display",Georgia,serif}.h21 .tc small{display:block;margin-top:4px;font-size:16px;color:var(--mut)}.h21 .tc .go{margin-left:auto;color:var(--burg)}
+.h21 .sh2{margin:52px 0 20px}.h21 .sh2 h3{font-size:clamp(24px,2.2vw,30px);margin:8px 0 0}
+.h21 .cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--hl)}
+.h21 .cc a{display:flex;flex-direction:column;gap:3px;padding:16px 0;border-bottom:1px solid var(--hl);text-decoration:none;min-height:64px}
+.h21 .cc b{font:600 18px Inter,sans-serif}.h21 .cc span{color:var(--mut);font-size:16px}.h21 .cc a:hover b{color:var(--burg)}
+.h21 .dl{margin:22px 0 0}
+.h21 .sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.h21 .sx3{border:1px solid var(--hl);border-radius:18px;padding:28px;background:var(--ivory);display:flex;flex-direction:column;aspect-ratio:4/5}
+.h21 .sx3 ul{list-style:none;margin:14px 0 auto;padding:0;columns:1}.h21 .sx3 li a{display:block;padding:8px 0;font:500 17px Inter,sans-serif;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--hl)}.h21 .sx3 li a:hover{color:var(--burg)}
+.h21 .sx3 .more{margin-top:16px}
+@media(max-width:980px){.h21 .tc,.h21 .cc,.h21 .sg3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.h21 .tc,.h21 .cc,.h21 .sg3{grid-template-columns:1fr}.h21 .tc a{min-height:84px;padding:18px}.h21 .sx3{aspect-ratio:auto}.h21 .sh2{margin-top:40px}}
 @media(prefers-reduced-motion:reduce){.h21 *{transition:none!important}.h21 .story:hover img{transform:none}}
 @media(max-width:860px){.h21{font-size:18px}.h21 .w{padding:0 20px}.h21 .hero .w{grid-template-columns:1fr;gap:32px;padding-top:32px;padding-bottom:40px}
 .h21 .lead{font-size:18.5px}.h21 .sx button{padding:0 18px}.h21 .votd .in{padding:22px}.h21 section.s{padding:52px 0}
@@ -110,7 +125,7 @@ html.fs1{font-size:112.5%}html.fs1 .h21{font-size:20.5px}html.fs2{font-size:125%
 
 def i21(name, d):
     return f'<svg width="{22 if d!="arrow" else 18}" height="{22 if d!="arrow" else 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-I = {
+I = {"wind": '<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/>', "dove": '<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z"/><path d="M5 19l8-8"/>', "dawn": '<path d="M3 18h18"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 8.9l2.1 2.1M19.1 8.9 17 11"/>', "mount": '<path d="M3 20l6-11 4 6 3-4 5 9z"/><path d="M8 11.5l1 1.5 1.5-1"/>', "drop": '<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/>', "heal": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 10v5M9.5 12.5h5"/>', 
  "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
  "head": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
@@ -176,11 +191,18 @@ s += f"""<div class="h21">
 <a href="/verses/"><span class="ico">{ic("tag")}</span><span><b>Bible verses by topic</b><small>Peace, hope, strength and more</small></span></a>
 <a href="/bible-timeline/"><span class="ico">{ic("time")}</span><span><b>Bible timeline</b><small>From Creation to Christ</small></span></a>
 </div></div></section>
-<section class="s alt"><div class="w sp"><div class="pn"><span class="lab">Popular chapters</span><h3>Most-read passages</h3><div class="ch">"""
-s += "".join(f'<a href="/bible/{bslug(b)}/{c}/"><b>{bname(b)} {c}</b><span>{t}</span></a>' for b, c, t in POP_CH[:8])
-s += '</div></div><div class="pn"><span class="lab">Verses by topic and feeling</span><h3>Find a verse for how you feel</h3><div class="fl">'
-s += "".join(f'<a href="/verses/{sl}/">{lab.capitalize()}</a>' for sl, k, lab, _, _ in TOPICS)
-s += '</div><p class="lov">Verses people love: ' + "".join(f'<a href="/verses/{sl}/">{ref(b,c,vs)}</a>' for sl, b, c, vs, _, _ in VERSES) + '</p></div></div></section>'
+<section class="s alt" id="discover"><div class="w"><div class="sh"><div><span class="lab">Find a verse</span><h2>What’s on your heart?</h2></div>
+<a class="more" href="/verses/">Explore all topics {ARR}</a></div><div class="tc">"""
+HEART = [("bible-verses-about-anxiety", "wind", "Anxiety and worry", "When worry won’t let go"),
+         ("bible-verses-about-peace", "dove", "Peace", "Rest for a restless heart"),
+         ("bible-verses-about-hope", "dawn", "Hope", "For today and for the future"),
+         ("bible-verses-about-strength", "mount", "Strength", "When you feel weak"),
+         ("bible-verses-about-grief", "drop", "Grief and loss", "Comfort in sorrow"),
+         ("bible-verses-about-healing", "heal", "Healing", "For body, mind and spirit")]
+s += "".join(f'<a href="/verses/{sl}/"><span class="ico">{ic(k, 26)}</span><span><b>{t}</b><small>{d}</small></span><span class="go">{ARR}</span></a>' for sl, k, t, d in HEART)
+s += (f'</div><div class="sh sh2"><div><span class="lab">Well-loved chapters</span><h3>Start with a chapter</h3></div><a class="more" href="/bible/">All 66 books {ARR}</a></div><div class="cc">'
+      + "".join(f'<a href="/bible/{bslug(b)}/{c}/"><b>{bname(b)} {c}</b><span>{t}</span></a>' for b, c, t in POP_CH[:6])
+      + f'</div><p class="dl"><a class="more" href="/verses/">Popular verses, like John 3:16 and Psalm 23 {ARR}</a></p></div></section>')
 
 ART = {"noahs-ark", "moses-and-the-red-sea", "david-and-goliath", "the-fiery-furnace", "jonah-and-the-whale", "adam-and-eve"}
 order = ["noahs-ark", "moses-and-the-red-sea", "david-and-goliath", "the-fiery-furnace", "jonah-and-the-whale"]
@@ -188,12 +210,13 @@ sbyslug = {st[0]: st for st in STORIES}
 big = sbyslug[order[0]]; rest = [sbyslug[k] for k in order[1:]]
 def scard(st, big_=False):
     w, h = (900, 1125) if big_ else (480, 600)
-    return (f'<a class="story{" big" if big_ else ""}" href="/stories/{st[0]}/">' + img21("story-" + st[0] + "-v2", [480, 900], "", 960, 1200, s="(max-width:860px) 50vw, 300px" if not big_ else "(max-width:860px) 100vw, 580px")
+    return (f'<a class="story{" big" if big_ else ""}" href="/stories/{st[0]}/">' + img21("story-" + st[0] + "-v2", [480, 900], "", 960, 1200, s="(max-width:600px) 100vw, (max-width:860px) 50vw, 380px")
             + f'<span class="t"><b>{html.escape(st[1])}</b><span>{html.escape(st[2])}</span></span></a>')
+others = [x for x in STORIES if x[0] not in order]
 s += ('<section class="s"><div class="w"><div class="sh"><div><span class="lab">Bible stories</span><h2>The great stories, told with the verses</h2></div>'
-      f'<a class="more" href="/stories/">All Bible stories {ARR}</a></div><div class="sg">' + scard(big, True) + '<div class="col">' + "".join(scard(x) for x in rest)
-      + '</div></div><p class="lov" style="margin-top:18px">More stories: ' + "".join(f'<a href="/stories/{x[0]}/">{html.escape(x[1])}</a>' for x in STORIES if x[0] not in order)
-      + '</p></div></section>')
+      f'<a class="more" href="/stories/">All Bible stories {ARR}</a></div><div class="sg3">' + "".join(scard(sbyslug[k]) for k in order)
+      + '<div class="sx3"><span class="lab">More stories</span><ul>' + "".join(f'<li><a href="/stories/{x[0]}/">{html.escape(x[1])}</a></li>' for x in others)
+      + '</ul></div></div></div></section>')
 
 s += (f'<section class="s night"><div class="w"><div class="et"><div class="in"><span class="lab">The Story of Eternity</span>'
       '<h2 style="font-size:clamp(32px,3.4vw,44px);margin:10px 0 14px">From Creation to the empty tomb</h2>'
