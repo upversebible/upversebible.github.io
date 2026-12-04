@@ -68,10 +68,10 @@ def nfigure(i):
     tag = '<span class="tag-ctx">Contextual photograph — not the newly reported discovery</span>' if i["contextual"] else '<span class="tag-ph">Photograph</span>'
     return (f'<figure class="nfig"><img src="{img_url(i, ws[-1])}" srcset="{srcset}" sizes="(max-width:760px) 100vw, 760px" width="{i["width"]}" height="{i["height"]}" alt="{html.escape(i["alt"])}" fetchpriority="high" decoding="async">'
             f'<figcaption>{tag}<br>{html.escape(i["caption"])} {ncredit(i)}</figcaption></figure>')
-def nthumb(a):
+def nthumb(a, placeholder_label="Biblical archaeology news"):
     i = art_image(a)
     if i: return f'<img class="nthumb" src="{img_url(i, 500)}" width="500" height="313" alt="{html.escape(i["alt"])}" loading="lazy" decoding="async">'
-    return f'<span class="nthumb ph" style="background:linear-gradient(135deg,{NEWS_EV_COL[a["evidence"]]},#0F1115)" aria-hidden="true">Biblical archaeology news</span>'
+    return f'<span class="nthumb ph" style="background:linear-gradient(135deg,{NEWS_EV_COL[a["evidence"]]},#0F1115)" aria-hidden="true">{html.escape(placeholder_label)}</span>'
 def nshort(t, n=150): return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 def load_articles():
@@ -165,19 +165,23 @@ def home_news_block(arts):
     Shows the 3 newest published articles with significance >= 2 (missing significance counts as 2)."""
     picks = [a for a in arts if int(a.get("significance", 2)) >= 2][:3]
     if not picks: return "<!--HOME-NEWS--><!--/HOME-NEWS-->"
+    homepage_headlines = {
+        "tyche-seal-temple-mount-sifting": "Ancient Seal Found in Temple Mount Soil May Depict Tyche",
+        "could-noahs-ark-have-been-found": "Noah’s Ark Claim in Turkey: What the Evidence Shows",
+    }
     cards = "".join(
-        f'<a class="card ncard hn" href="/archaeology-news/{a["slug"]}/">{nthumb(a)}'
+        f'<a class="card ncard hn" href="/archaeology-news/{a["slug"]}/">{nthumb(a, placeholder_label="")}'
         f'<span class="ebadge" style="background:{NEWS_EV_COL[a["evidence"]]}">{html.escape(EVIDENCE[a["evidence"]][0])}</span>'
-        f'<strong>{html.escape(a["headline"])}</strong><p>{html.escape(nshort(a["intro"], 130))}</p>'
+        f'<strong>{html.escape(homepage_headlines.get(a["slug"], a["headline"]))}</strong><p>{html.escape(nshort(a["intro"], 130))}</p>'
         f'<div class="nmeta"><time datetime="{a["published"]}">{fdate(a["published"])}</time> · <span class="rm">Read more →</span></div></a>' for a in picks)
     css = ("<style>.hn{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}a.card.hn strong{font:700 calc(20px*var(--fz,1))/1.25 'Space Grotesk',Inter,sans-serif;margin-top:4px}"
            "a.card.hn p{margin:8px 0 0;font-size:calc(16px*var(--fz,1))}.hn .ebadge{align-self:flex-start;font-size:calc(11.5px*var(--fz,1));padding:4px 8px}.hn .rm{font-weight:600;color:var(--text)}"
            ".hn:hover,.hn:focus-visible{border-color:var(--text)}.hnh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}"
            # homepage Text size buttons (A / A+ / A++): html.fs1/fs2 set --fz/--fzh; elsewhere they default to 1
            "#hn-h{font-size:calc(clamp(30px,4vw,40px)*var(--fzh,1))}.hnh .muted{font-size:calc(16px*var(--fz,1))}.hn .nmeta{font-size:calc(14px*var(--fz,1))}"
-           ".hn .nthumb.ph{font-size:calc(15px*var(--fz,1))}section[aria-labelledby=hn-h] .btn2{font-size:calc(18px*var(--fz,1))}</style>")
+           ".hn .nthumb{height:clamp(76px,9vw,112px);aspect-ratio:auto;flex:none;object-fit:cover;object-position:center 60%}.hn .nmeta{margin-top:auto;padding-top:12px}section[aria-labelledby=hn-h] .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}section[aria-labelledby=hn-h] .btn2{font-size:calc(18px*var(--fz,1))}</style>")
     return ("<!--HOME-NEWS-->" + NEWS_CSS + NFIG_CSS + css +
             '<section class="sec" style="padding-top:0" aria-labelledby="hn-h"><div class="wrap"><div class="hnh"><div><h2 id="hn-h">Latest Biblical Discoveries</h2>'
-            '<p class="muted" style="margin:8px 0 0">New finds connected to Scripture, checked against the original sources and labeled by strength of evidence.</p></div></div>'
+            '<p class="muted" style="margin:8px 0 0">Archaeology news connected to Scripture, with sources and evidence ratings.</p></div></div>'
             f'<div class="grid" style="margin-top:22px">{cards}</div>'
             '<p style="margin-top:22px"><a class="btn2" href="/archaeology-news/">View all discoveries →</a></p></div></section><!--/HOME-NEWS-->')
