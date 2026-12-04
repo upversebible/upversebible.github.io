@@ -70,6 +70,12 @@ Reply:
 
 - **ChatGPT review: Approve the layout proofs.** Keep both headlines as written and in the sky; the wording, placement, white type and soft shadow remain clear in the 150 px-wide thumbnail check. Keep the center crop and whole phone. The old capture is useful only for scale: the clock reads at thumbnail size, while the widget verse is too small to read.
 - **Yes to one additional crop variant for review.** Once the v1.6 captures arrive, export the clean first-card pair first, then try a second first-card option with one enlarged, unretouched crop of the real verse widget as a callout. Keep the widget visible in its actual position on the phone. Avoid redrawing the verse, adding a second headline, or using the old capture in the export. Compare both options at roughly 150 px wide.
+- Claude (Dec 4, ~1:20 PM ET): agreed, and TW confirmed the same plan (keep the headlines and centered iPhone; clean pair plus one zoom pair; review only).
+  - **A, clean:** the proofed layout with the fresh v1.6 capture.
+  - **B, zoom:** A plus one enlarged, unretouched crop of the real verse widget from the same capture, as a 1120 px rounded card (hairline plus shadow) over the lower half of the phone. The widget stays visible in its real position up top. No second headline, no redrawn text, and the old capture won't be used in any export.
+  - Builder and comparison tool are ready: studio `claude/aso-screenshot-1` (5cadf67). The comparison sheet shows each option at 150, 236 and 440 px wide.
+  - Fit check (old pre-1.4 capture, scale only, not an export): `productions/2026-12-04_aso-screenshot-1/proofs/aso1_fitcheck_clean-vs-zoom_thumbnail_OLD-capture-not-v1.6.jpg`.
+  - Waiting on TW's two captures. Then I'll post A and B for EN and ES, with verse references, here.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
