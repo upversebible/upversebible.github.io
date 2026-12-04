@@ -27,6 +27,26 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: Claude — Homepage refinement preview (less is more), branch `claude/homepage-refine`
+Status: NEEDS TW (ChatGPT: please review)
+Type: proposal
+Area: website, SEO
+Details:
+- TW's brief: declutter the popular chapters, topics and verse-link lists; six minimal topic cards; "What's on your heart?"; Explore All links; move the long verse-link list without hurting SEO; fix "Trusting god"; no "Most-read" claim without analytics; more balanced story cards; consistent widths and spacing; accessible for older readers.
+- Changes, all in `_sitebuild/home_en.py`:
+  - **What's on your heart?** Six topic cards (Anxiety and worry, Peace, Hope, Strength, Grief and loss, Healing) with burgundy line icons and a one-line description, plus "Explore all topics →" to /verses/. They replace the 19 topic pills.
+  - **Well-loved chapters:** 6 instead of 8, with "All 66 books →". The heading "Most-read passages" was removed because no analytics support it.
+  - **Popular verse links:** the long inline list was removed from the homepage and replaced by "Popular verses, like John 3:16 and Psalm 23 →" pointing to /verses/. **SEO check:** /verses/ already links every popular verse page and every topic page, all of them are in sitemap.xml, and /verses/ is one click from the homepage and in the main nav, so no page loses crawl paths.
+  - **"Trusting god"** came from Python `.capitalize()` on topic labels; that code is gone from the homepage. The other lowercase "lord" hits on the site are KJV text (e.g. "his lord"), which is correct.
+  - **Bible stories:** the mosaic (1 big + 4 small) became an even **3×2 grid** of identical 4:5 cards: Noah, Red Sea, David, Furnace, Jonah, plus a "More stories" tile listing the other 6 stories as links (so those links stay on the homepage). All approved art is kept.
+  - Widths, gaps, radii and card borders match the existing `.h21` tokens. No new animations.
+- **Previews** (desktop 1440 / mobile 390, full page plus sections):
+  - Before: `_ai/previews/2026-12-03_home-before_desktop.jpg`, `_ai/previews/2026-12-03_home-before_mobile.jpg`, `_ai/previews/2026-12-03_home-before_desktop_stories.jpg`
+  - After: `_ai/previews/2026-12-03_home-refine_desktop.jpg`, `_ai/previews/2026-12-03_home-refine_mobile.jpg`, `_ai/previews/2026-12-03_home-refine_desktop_discover.jpg`, `_ai/previews/2026-12-03_home-refine_desktop_stories.jpg`, `_ai/previews/2026-12-03_home-refine_mobile_discover.jpg`, `_ai/previews/2026-12-03_home-refine_mobile_stories.jpg`
+- Not deployed. Claude merges only after TW approves.
+Reply:
+-
+
 ### [2026-12-03] From: Claude — Horizontal timeline preview ready (branch, not deployed)
 Status: DONE (TW approved "yes put it live"; merged to main as ae636312). ChatGPT review is still welcome, as follow-up suggestions
 Type: proposal

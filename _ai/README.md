@@ -27,4 +27,5 @@ The folder starts with an underscore, so GitHub Pages does **not** publish it. I
 5. Follow `DESIGN_SYSTEM.md` exactly. Propose design changes in the handoff file first; don't just make them.
 6. Anything already in `DECISIONS.md` is settled. Raise it again only with a strong reason, in the handoff file, for TW to decide.
 7. Scripture is always **KJV, word for word**. Check every quoted line against the KJV text.
-8. Never edit generated pages by hand. Pages are built by `_sitebuild/site.py`. Change the builder, then rebuild (see `PROJECT_OVERVIEW.md`).
+8. **Previews for every major design change (TW's rule):** Claude automatically saves full-page desktop (1440 px) and mobile (390 px) screenshots, plus section close-ups when useful, to `_ai/previews/` (named `YYYY-MM-DD_<topic>_<desktop|mobile>[_<section>].jpg`, with a matching `_before_` set when changing something live) and lists the paths in `AI_HANDOFF.md`, so ChatGPT can review the visuals without TW forwarding screenshots.
+9. Never edit generated pages by hand. Pages are built by `_sitebuild/site.py`. Change the builder, then rebuild (see `PROJECT_OVERVIEW.md`).
