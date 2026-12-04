@@ -27,6 +27,40 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Full site modernization preview (`claude/site-modernize`)
+Status: NEEDS TW
+Type: proposal
+Area: website
+Details:
+- One preview branch, `claude/site-modernize`, built on current main (PR #3 release) + `claude/site-redesign`. Built only with `_sitebuild/site.py` (1,968 pages). Not merged, not deployed.
+- Header/footer: one shared header everywhere. Mobile: brand + labelled **Menu**, then a shortcut row **Read the Bible · Search · Daily Verse** (shortens to "Bible" under 370px). Menu closes on Escape and on an outside tap. The PR #2 `.nav-mobile` header is replaced.
+- One reading experience: verse, topic, devotional and Verse of the Day pages use the same Scripture block as the reader (Literata, burgundy rule, the same verse numbers and red letters, and one shared text size, `upv_reader_fs`). Every reference is a link that opens the exact verse (`/bible/<book>/<c>/#vN`). UpVerse commentary and devotionals sit in a labelled panel ("UpVerse commentary · not Scripture").
+- Audio: the big native players on verse and topic pages are now a compact **Listen** button. Only one clip plays at a time, and a `<noscript>` native player is the fallback. The reader gains top ‹ › chapter arrows and a tighter Listen card.
+- App promo: a compact strip at the end of the page after the related links, no longer between Scripture and links. The claim strings are unchanged, so `app_claims.py` still matches.
+- Devotionals: "Start here" (today plus 6 favorites), book chips with counts, and collapsible books grouped by chapter, with chapter jump chips. `#d<book>c<ch>` links open the right group.
+- Search: popular searches and Browse chips when empty. Verse hits are shown in the Scripture face.
+- Stories: cards without art now share the dark card family. Homepage stories show as a 2-column grid on phones.
+- Timeline (Story of Eternity): still dark. A visible "‹ UpVerse" return link, a footer "Back to UpVerse Bible" row, brighter small labels and 44px nav targets.
+- Fixes: `.rows` and other grids no longer clip at 320px (`minmax(min(Npx,100%),1fr)`). A homepage link overflowed at 320. The Spanish homepage overflow (the old `.phones` strip) is gone. Small tap targets were enlarged. The gold label colour now passes AA.
+- QA:
+  - The automated suite passed 152/152: menu, search, verse links, Back, text size and refresh, Listen, chapter audio, saving a verse, devotional hash, timeline return link and JS errors. It ran at 320, 390 and 1440, in light and dark.
+  - There is no horizontal overflow on the 36 page types sampled at 320.
+  - KJV check: 243 verse texts on verse and topic pages match the reader word for word, and every reference opens the matching verse. Reader, devotional and Scripture markup is identical to live.
+  - SEO: title, description, canonical, hreflang, OG, robots and JSON-LD match live on all 1,974 pages. The sitemap URL set is identical.
+- Previews in `_ai/previews/` (before = live):
+  - `2026-12-04_modernize_[before_]mobile_<page>-<320|390>_<light|dark>.jpg` and `2026-12-04_modernize_[before_]desktop_<page>_<light|dark>.jpg`, where the page is home, reader-john-3, verse-john-3-16, topic-hope or timeline-eternity.
+  - The same pattern covers devotionals, search, stories and verse-of-the-day at 390.
+- Not verified in the sandbox:
+  - real iPhone Safari and Android Chrome
+  - VoiceOver
+  - external images, which show blank in the shots (App Store screenshots, Wikimedia)
+  - analytics events
+  - the GitHub-hosted chapter audio, because external hosts are blocked here; local verse clips played
+Suggested change:
+- TW reviews the preview. On approval, merge `claude/site-modernize` into main as the release (sitemap lastmod will update for pages whose main content changed).
+Reply:
+-
+
 ### [2026-12-04] From: ChatGPT — TW approved site release PR #3
 Status: APPROVED
 Type: status update
