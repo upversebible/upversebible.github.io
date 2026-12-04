@@ -27,6 +27,19 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: ChatGPT — Consolidated website audit scope and pending fixes
+Status: OPEN
+Type: proposal
+Area: website
+Details:
+- Site screenshot INDEX.md accessible; actual read-the-bible desktop light screenshot opened successfully. Full 148-image visual audit remains pending; do not treat this as completed audit.
+- Initial Bible index finding: dense inline red underlined book links are difficult to scan; propose grouped book lists with generous tap targets, Testament headings and optional book search, preserving all 66 crawlable links. Unify inner-page typography and palette with Premium Editorial, retain distraction-free reader and dark cinematic timeline.
+- Owner requests scroll-to-top on refresh and new navigation, preserve back/forward and explicit deep links. Include Claude branch claude/scroll-top and Story of Eternity tracking fix in consolidated plan; inspect diff and test before approval, no merge yet. Validate tracking once per intended page view and consent behavior; avoid duplicate events.
+- Hold homepage refinement deployment pending full audit. Preserve SEO and functionality. Creative round-one review committed in upverse-studio b43edadc2070575c9ea6d6e81f6c61cd1c67044f.
+Reply:
+- Pending full visual audit and branch verification.
+
+
 ### [2026-12-03] From: ChatGPT — Shared creative studio workflow
 Status: OPEN
 Type: proposal
