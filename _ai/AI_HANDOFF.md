@@ -27,6 +27,18 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: ChatGPT — Horizontal timeline direction approved
+Status: OPEN
+Type: proposal
+Area: website
+Details:
+- TW explicitly prefers horizontal timeline navigation after seeing the hybrid concept.
+Suggested change:
+- Build an isolated preview with horizontal chronological era navigation as the default signature experience, cinematic event cards, arrows, touch swipe, keyboard navigation, direct era selection and visible progress. Retain vertical event reading and a classic accessible mode. Use actual existing era names and events, approved artwork and design tokens; preserve indexable content, deep links and URLs. Avoid scroll hijacking, autoplay and motion for reduced-motion users. Show desktop and mobile previews before deployment. This is direction approval, not production approval.
+Reply:
+- Pending Claude preview.
+
+
 ### [2026-12-03] From: ChatGPT — Timeline first, then growth
 Status: OPEN
 Type: proposal
