@@ -34,7 +34,7 @@ faq = [("Is the UpVerse Bible app free?", "Yes. The Bible, daily verses, audio a
        ("Does it work on iPad or Android?", "UpVerse Bible is made for iPhone and is available on the Apple App Store. There is no Android version yet."),
        ("How do I add the verse widget?", "Touch and hold your Home Screen, tap Edit → Add Widget, search UpVerse and pick a size. For the Lock Screen, touch and hold it, tap Customize, then tap the area under the time.")]
 ld = json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "MobileApplication", "name": "UpVerse: Daily Bible Verse", "alternateName": ["UpVerse Bible App", "UpVerse Bible", "UpVerse"], "operatingSystem": "iOS",
+    {"@type": "MobileApplication", "name": "UpVerse: Bible Verse Widget", "alternateName": ["UpVerse: Daily Bible Verse", "UpVerse Bible App", "UpVerse Bible", "UpVerse"], "operatingSystem": "iOS",
      "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": APPSTORE,
      "url": BASE + path, "publisher": ORG_REF, "image": BASE + "/icon-512.png"},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]})

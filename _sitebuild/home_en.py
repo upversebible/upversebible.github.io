@@ -8,7 +8,7 @@ ld = json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": BASE + "/#website", "name": "UpVerse Bible", "alternateName": ["UpVerse", "upversebible.com"], "url": BASE + "/",
      "publisher": {"@id": BASE + "/#organization"}, "inLanguage": "en",
      "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}},
-    {"@type": "MobileApplication", "name": "UpVerse: Daily Bible Verse", "alternateName": "UpVerse Bible App", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
+    {"@type": "MobileApplication", "name": "UpVerse: Bible Verse Widget", "alternateName": ["UpVerse: Daily Bible Verse", "UpVerse Bible App"], "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": APPSTORE, "url": BASE + "/app/", "publisher": {"@id": BASE + "/#organization"}}]})
 
 H21_CSS = """<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">

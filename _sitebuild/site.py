@@ -320,7 +320,7 @@ exec(open(f"{SB}/page404.py").read())
 for l, p, _ in LANGS:
     if l == "en": continue
     h = HOME[l]; u = UI[l]
-    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
+    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Bible Verse Widget","alternateName":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
         "inLanguage":l,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":APP,"url":BASE+p,"description":h["desc"]}, ensure_ascii=False)
     s = head(h["title"], h["desc"], p, lang=l, alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(l, p, active="home")
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
