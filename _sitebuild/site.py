@@ -129,8 +129,8 @@ exec(open(f"{SB}/prayers_data.py").read())
 TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
 <a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
 
 def morelinks(cur):
@@ -198,7 +198,7 @@ HOME = {
    see="See features", feat="Everything in one free app",
    cards=[("cal","Daily verse & devotional","A new verse each day with a short reflection and prayer."),
           ("phone","Lock Screen widgets","Home and Lock Screen widgets that change with the day."),
-          ("head","Listen to the daily verse","Today's verse and featured verses read aloud by Michael."),
+          ("head","Audio Bible","All 66 books read by Michael, with each verse highlighted."),
           ("star","Quizzes & streaks","Bible trivia, memory games, levels and daily streaks."),
           ("heart","Prayer Wall","Share a request and pray for others, kept family-friendly."),
           ("chat","Jesus' words in red","Jesus&#x27; words in red on daily and featured verses, easy to read on any photo.")],
@@ -217,7 +217,7 @@ TRX = {
           ("chat","Palabras de Jesús en rojo","En el versículo del día y los versículos destacados."),
           ("star","Trivia y rachas","Trivia bíblica, juegos de memoria, niveles y rachas."),
           ("heart","Muro de Oración","Comparte una petición y ora por otros, apto para la familia."),
-          ("head","Audio en inglés","El versículo del día y versículos destacados, leídos por Michael.")],
+          ("head","Audio en inglés","La Biblia King James completa leída por Michael.")],
    shots="Mírala en acción", cta="Pon la Palabra de Dios donde ya pasas el tiempo."),
  "pt": dict(title="UpVerse: Bíblia e Versículo do Dia com Widget para iPhone",
    desc="UpVerse é um app da Bíblia grátis e sem anúncios para iPhone: versículo do dia, widgets para a tela de início e de bloqueio, devocional, oração e quiz bíblico.",
@@ -229,7 +229,7 @@ TRX = {
           ("chat","Palavras de Jesus em vermelho","No versículo do dia e nos versículos em destaque."),
           ("star","Quiz e sequências","Quiz bíblico, jogos de memória, níveis e sequências."),
           ("heart","Mural de Oração","Compartilhe um pedido e ore pelos outros."),
-          ("head","Áudio em inglês","O versículo do dia e versículos em destaque, lidos por Michael.")],
+          ("head","Áudio em inglês","A Bíblia King James completa lida por Michael.")],
    shots="Veja em ação", cta="Coloque a Palavra de Deus onde você já passa o tempo."),
  "fr": dict(title="UpVerse : Verset du jour et Bible en widget pour iPhone",
    desc="UpVerse est une app de la Bible gratuite et sans publicité pour iPhone : verset du jour, widgets pour l'écran d'accueil et l'écran verrouillé, méditation, prière et quiz biblique.",
@@ -241,7 +241,7 @@ TRX = {
           ("chat","Paroles de Jésus en rouge","Dans le verset du jour et les versets à la une."),
           ("star","Quiz et séries","Quiz biblique, jeux de mémoire, niveaux et séries."),
           ("heart","Mur de prière","Partagez une demande et priez pour les autres."),
-          ("head","Audio en anglais","Le verset du jour et des versets à la une, lus par Michael.")],
+          ("head","Audio en anglais","Toute la Bible King James lue par Michael.")],
    shots="Voir l'app", cta="Mettez la Parole de Dieu là où vous passez déjà du temps."),
  "de": dict(title="UpVerse: Bibelvers des Tages als Widget für iPhone",
    desc="UpVerse ist eine kostenlose Bibel-App ohne Werbung für iPhone: Bibelvers des Tages, Widgets für Home- und Sperrbildschirm, Andacht, Gebet und Bibelquiz.",
@@ -253,7 +253,7 @@ TRX = {
           ("chat","Jesu Worte in Rot","Im Vers des Tages und in ausgewählten Versen."),
           ("star","Quiz und Serien","Bibelquiz, Gedächtnisspiele, Level und Serien."),
           ("heart","Gebetswand","Teile ein Anliegen und bete für andere."),
-          ("head","Audio auf Englisch","Der Vers des Tages und ausgewählte Verse, gelesen von Michael.")],
+          ("head","Audio auf Englisch","Die ganze King-James-Bibel, gelesen von Michael.")],
    shots="So sieht es aus", cta="Hol dir Gottes Wort dorthin, wo du ohnehin Zeit verbringst."),
 }
 HOME.update(TRX)
@@ -289,7 +289,7 @@ exec(open(f"{SB}/page404.py").read())
 for l, p, _ in LANGS:
     if l == "en": continue
     h = HOME[l]; u = UI[l]
-    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
+    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Bible Verse Widget","alternateName":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
         "inLanguage":l,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":APP,"url":BASE+p,"description":h["desc"]}, ensure_ascii=False)
     s = head(h["title"], h["desc"], p, lang=l, alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(l, p, active="home")
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>

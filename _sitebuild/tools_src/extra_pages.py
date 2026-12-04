@@ -17,8 +17,8 @@ def write(path, s):
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
+    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
 <a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
 exec(open(os.path.join(T, "news_build.py")).read())   # nref, nquote, _bslug, BOOKNAMES
 
