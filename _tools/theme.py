@@ -224,6 +224,7 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 """
 
 ICON = {
+ "live": '<circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M6.4 6.4a8 8 0 0 0 0 11.2m11.2-11.2a8 8 0 0 1 0 11.2"/>',
  "cal": '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
  "phone": '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 7h6M9 11h6"/>',
  "head": '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
@@ -293,10 +294,13 @@ def header(lang="en", home_path="/", active=""):
              ("votd", "/verse-of-the-day/", n["votd"], "sun"), ("prayers", "/prayers/", n["prayers"], "heart"), ("verses", "/verses/", n["bverses"], "quote"),
              ("explore", "/explore-the-bible/", n["explore"], "clock"), ("search", "/search/", n["search"], "search")]
     cur = lambda k: ' aria-current="page"' if k == active else ''
+    quick_items = (items[1], items[7], items[3])
+    if lang == "en" and active == "home":
+        items.insert(3, ("live", "/the-bible-live/", "The Bible, Live", "live"))
     nav = "".join(f'<a href="{h}"{cur(k)}>{svg(ic)}<span>{lb}</span></a>' for k, h, lb, ic in items)
     QS = {"en": ('<span class="xl">Read the </span>Bible', "Search", "Daily Verse"), "es": ('<span class="xl">Leer la </span>Biblia', "Buscar", "Versículo"), "pt": ('<span class="xl">Ler a </span>Bíblia', "Buscar", "Versículo"),
           "fr": ('<span class="xl">Lire la </span>Bible', "Rechercher", "Verset"), "de": ("Bibel", "Suchen", "Tagesvers")}.get(lang, ("Bible", "Search", "Verse"))
-    quick = "".join(f'<a href="{h}"{cur(k)}>{svg(ic,18)}<span>{lb}</span></a>' for (k, h, _l, ic), lb in zip((items[1], items[7], items[3]), QS))
+    quick = "".join(f'<a href="{h}"{cur(k)}>{svg(ic,18)}<span>{lb}</span></a>' for (k, h, _l, ic), lb in zip(quick_items, QS))
     menu_lbl = n.get("menu", "Menu")
     langsel = f'''<label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="sr">{u['language']}</span>
 <select onchange="location.href=this.value" aria-label="{u['language']}">{opts}</select></label>'''
