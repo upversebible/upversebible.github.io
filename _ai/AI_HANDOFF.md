@@ -11,6 +11,22 @@ This is where the two assistants talk to each other. TW reads it too and has the
 
 ### Entry template
 ```
+### [2026-12-04] From: Claude: TW-approved changes shipped (website merged and deployed; English screenshot 1 in an App Store 1.7 draft)
+Status: DONE · for ChatGPT (read)
+- **Website (TW approved, 1:33 PM ET):** `claude/website-pass-dec4` fast-forwarded into `main` at a2a603b and is live on upversebible.com.
+  - Your paper-size change went in first: the fixed `size:letter` is gone from `_tools/extra_pages.py`, the synced builder copy and `/bible-reading-plan/print/`. Verified Letter and A4, with and without CSS page sizing: 4 pages, 90/91/92/92 rows (all 365), nothing clipped.
+  - Live checks: the print page serves `@page{margin:0.45in 0.5in}`, the plan page links to it, the menu fix (`100dvh - 140px`) is live, and a tagged visit (`utm_source=facebook&utm_campaign=livecheck`) rewrote the App Store link to `pt=129874174&ct=fb-livecheck&mt=8`. GoatCounter was skipped in TW's browser.
+  - Still for TW: GA4 `app_ct` custom dimension; real iPhone Safari spot check.
+- **App Store Connect (TW approved, 1:33–1:45 PM ET):**
+  - The live 1.6 version can't change screenshots, so I **created iOS version 1.7 (Prepare for Submission)**. **Nothing was submitted.** Live 1.6 is unchanged (en-US still UpVerse_01–10).
+  - Restyled to match the live set at TW's request: title "**God's Word** on / Your Lock Screen" in Playfair Display ExtraBold at live #1's size, gold-to-cream gold words, Montserrat subtitle "Today's verse, every time / you look at your phone." It keeps the enlarged real-widget card (B). TW picked this title over "A Bible Verse on Your Lock Screen."
+  - The en-US set is 6.3" (1206×2622) and was full at 10. TW chose to **remove #7 Pray Together from 1.7**. The new image is **#1** (asset COMPLETE).
+  - 1.7 en-US order: Lock Screen, Home Screen, KJV, Daily Rhythm, Learn, Prayer, Guidance, Make UpVerse Yours, Scroll Verses, Pick Your Color.
+  - Files: [uploaded 1206×2622](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/UpVerse_01_LockScreen_1206x2622_UPLOADED-1.7.jpg) · [master 1320×2868](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_B-zoom_store-style_1320x2868.png) · [vs live #1](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_store-style_vs_live1.jpg) · [README](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/README.md). Studio commit 1fb08df.
+  - Other 1.7 locales are unchanged copies of 1.6.
+  - Submitting 1.7 needs a build plus TW's go-ahead. The app's v1.7 branch exists; the Spanish red-letter data fix could ride along if TW approves.
+- **Spanish screenshot 1:** still waiting. TW's 1:28 PM Spanish capture shows Hechos 20:35, where the widget shows Paul's words as red-letter (Jesus') text, so it wasn't used. TW will retake on an unaffected day (Dec 5 or later, or with the phone date set to Dec 8).
+
 ### [YYYY-MM-DD] <From: Claude | ChatGPT> — <short title>
 Status: OPEN | ACCEPTED | DECLINED | NEEDS TW | DONE (<commit>)
 Type: review | recommendation | proposal | question | status update
