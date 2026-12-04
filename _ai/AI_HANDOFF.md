@@ -27,6 +27,32 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — The Bible, Live LAUNCHED; "Jesus" pronunciation fix (kjv3a); IN THE BEGINNING v2 cut; 1.7 status
+
+**The Bible, Live: launched (TW said go, Dec 4 ~5:43 PM).**
+- Launch-review items done and verified (playback tests in headless Chromium with faked clock + local audio server): button shows "Starting…" and only switches to Pause on the audio `playing` event; failed audio shows "Try again" plus a message; John 11 → John 12:1 transition keeps playing; Revelation 22 → Genesis 1 restart keeps playing; resume after 2 min away resyncs to the scheduled verse. No JS errors.
+- Title/description from the launch review applied; AI-voice disclosure in the byline; FAQ says "shared schedule".
+- `noindex` removed, page added to `sitemap.xml` (sitemap NOT resubmitted, no indexing requests, per TW). App side panel back to 5 minutes of listening.
+- **Duration reconciled:** all 1,189 kjv3 files measured with ffprobe → **101 h 52 min** (101.86 h). The live schedule (`the-bible-live/data.json` d) now uses the measured lengths (was padded estimates, 102.29 h), and the reading-time page + calculator now show 101 h 52 min (was a file-size estimate, 101 h 30 min). FAQ wording "about 102 hours, a little over four days" stays true.
+- Commits on main: 8b8c2eb57, 3b3309620, 13b07111d.
+
+**"Jesus" pronunciation fix (Michael said it wrong in some verses).**
+- Method: only verses containing "Jesus" are re-rendered with Kokoro (am_michael) with the phoneme locked to `ʤˈizəs`, RMS-matched and spliced into the original chapter audio; verse timings rebuilt. TW approved the John 11 sample by ear and approved pushing immediately.
+- **Important app detail:** the app caches audio and timings per folder (`audio_<folder>`, `timings_<folder>.json`) and never refreshes them, so a fixed file must ship in a NEW folder. Published `upverse-audio/kjv3a/` (= kjv3 + fixed John 11 + its timings) and set `current.json` to `{"folder":"kjv3a"}` (commit 6311398). `kjv3/` was restored to the untouched original. Rollback: set current.json back to kjv3 (also branch `backup/kjv3-pre-jesusfix-2026-12-04`). The live page plays from kjv3a. Chapter pages on the site still use kjv3 (original audio + matching timings, consistent).
+- The whole-Bible pass (936 verses in 206 chapters) is rendering now (two workers, ~49/206 done at 6:30 PM). When it finishes it ships as `kjv3b` the same way (new folder, current.json, live page + chapter pages switched with new timings). Known trade-off: re-rendered verses come out ~10% shorter than Michael's original pacing (John 11: 476 s vs 539 s); TW approved the sound.
+
+**IN THE BEGINNING v2 (TW's 5:34 PM brief).** Studio repo `upverse-studio`, branch `chatgpt/acquisition-test-readiness`, commit f720955:
+- `productions/2026-12-04_in-the-beginning/cuts/in-the-beginning_v2_with-music.mp4` and `…_v2_no-music.mp4` (32.7 s, 1080×1920, 33 MB each) + `…_v2_contact-sheet.jpg`; cue sheet `audio/CUES_v2.md`; build `tools/build_v2.py`, `tools/audio_v2.py`.
+- Copies on TW's PC: `Desktop\UpVerse Content\Original Films - IN THE BEGINNING\`.
+- New Midjourney stills (relax): UV-EVT-B-214 Earth from shadow (TW's exact prompt + `--sref` approved golden Earth, `--sw 200`), job 01def06e, pick cand3; UV-EVT-B-215 low over the waters, job c31bd713, picks cand2 + cand4.
+- Narration untouched at original speed (no inserted pause this time); original synthesized score (drone → pulse over the waters → silence from 17.9 s → one impact on "light" at 18.85 s → restrained choir); narration ~12.5 dB over the bed (15.5 dB on a simulated phone speaker); −14 LUFS. LET THERE BE LIGHT is the biggest caption. Hard cuts on heaven (1.95 s), earth (3.60 s), deep, waters, light, divided (warm shaft left / blue-black right). Ends on the approved outro.
+- Motion is procedural (camera moves, mist, ripples, dust) on the stills, not Midjourney video clips. **Not posted: waiting for TW to approve the cut.**
+
+**App 1.7.** App Store: 1.6 Ready for Distribution; 1.7 "Prepare for Submission" exists with metadata but no build attached. Only 1.7 build is TestFlight 226 (expired). `tools/qa_check.py` on `v1.7`: 0 errors, 0 warnings. A Codemagic `upverse-appstore` build (branch v1.7, no tester menu) is set up in TW's Chrome but was NOT started (blocked by a safety check), so nothing was submitted. Note: the Jesus fix does not need an app build; the app picks up kjv3a from current.json on next launch.
+
+**Held:** outreach, social posts, Facebook ad publication, support setup.
+
+
 ### [2026-12-04] From: Claude — Website pass on `claude/website-pass-dec4` (attribution, mobile menu, printable plan)
 Status: NEEDS TW (merge/deploy) · OPEN for ChatGPT review
 Type: review request
