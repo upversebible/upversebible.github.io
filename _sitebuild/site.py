@@ -17,7 +17,15 @@ SHOTS = [
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/61/da/6d61da16-19a7-c985-6dd8-5d471e011277/UpVerse_04.jpg/392x0w.jpg",
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/60/da/d860daf9-54f5-a5d3-cef2-4c9a18083c9e/UpVerse_05.jpg/392x0w.jpg",
 ]
-SHOTHTML = '<div class="shots" tabindex="0" role="region" aria-label="App screenshots">' + "".join(f'<img src="{u}" alt="UpVerse app screenshot {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+SHOT_ALT = {"en": ("App screenshots", "UpVerse app screenshot", "UpVerse Home Screen widgets", "UpVerse Books, the whole Bible"),
+            "es": ("Capturas de la app", "Captura de UpVerse", "Widgets de UpVerse en la pantalla de inicio", "Libros de UpVerse, la Biblia completa"),
+            "pt": ("Capturas do app", "Captura do UpVerse", "Widgets do UpVerse na tela de início", "Livros do UpVerse, a Bíblia completa"),
+            "fr": ("Captures de l'app", "Capture d'UpVerse", "Widgets UpVerse sur l'écran d'accueil", "Livres d'UpVerse, toute la Bible"),
+            "de": ("App-Screenshots", "UpVerse-Screenshot", "UpVerse-Widgets auf dem Home-Bildschirm", "UpVerse-Bücher, die ganze Bibel")}
+def shothtml(l="en"):
+    a = SHOT_ALT.get(l, SHOT_ALT["en"])
+    return f'<div class="shots" tabindex="0" role="region" aria-label="{a[0]}">' + "".join(f'<img src="{u}" alt="{a[1]} {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+SHOTHTML = shothtml("en")
 
 def bname(b):
     n = NAMES[b]
@@ -326,10 +334,10 @@ for l, p, _ in LANGS:
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
 <div class="row"><a class="btn" href="{APP}">{u['store']}</a><a class="btn2" href="#features">{h['see']}</a></div>
 <div class="ticks"><span>✓ {u['free']}</span><span>✓ {u['noads']}</span><span>✓ {u['langs5']}</span></div></div>
-<div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Books, the whole KJV Bible" width="250" height="543"></div></section></div>
+<div class="phones"><img class="shot" src="{SHOTS[0]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[2]}" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[3]}" width="250" height="543"></div></section></div>
 <section class="band" id="features"><div class="wrap"><h2>{h['feat']}</h2><div class="grid">"""
     s += "".join(f'<div class="card">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in h["cards"])
-    s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{SHOTHTML}</div></section>'
+    s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{shothtml(l)}</div></section>'
     if l == "en":
         s += f"""<section class="sec" style="padding-top:0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
 <div style="flex:1 1 420px;min-width:0"><h2>{h['listen']}</h2><p class="lead">{h['listen_p']}</p></div>
