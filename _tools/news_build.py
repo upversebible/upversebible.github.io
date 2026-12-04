@@ -19,7 +19,11 @@ def nquote(r):
         elif rd == 1: t = f'<span class="r">{html.escape(t)}</span>'
         else: t = "".join(f'<span class="r">{html.escape(x)}</span>' if red else html.escape(x) for x, red in rd)
         out.append(f"<sup>{v}</sup><span>{t}</span>")
+<<<<<<< HEAD
     return f'<blockquote class="kjv">{" ".join(out)}<cite><a href="/bible/{_bslug(b)}/{c}/#v{vs[0]}">{html.escape(r)} (KJV)</a></cite></blockquote>'
+=======
+    return f'<blockquote>{" ".join(out)}<cite><a href="/bible/{"revelation-of-john" if b == 65 else _bslug(b)}/{c}/#v{vs[0]}">{html.escape(r)} (KJV)</a></cite></blockquote>'
+>>>>>>> origin/main
 
 NEWS_EV_COL = {"established": "#1F7A4D", "corroboration": "#1F5F99", "investigation": "#8A6508", "debated": "#7A4FA0", "unverified": "#A04A1F", "discredited": "#9B2C2C"}
 VERIFY = {"preliminary": "Preliminary report — not yet peer reviewed", "official": "Official institutional announcement", "peer-reviewed": "Published in a peer-reviewed journal", "confirmed": "Independently confirmed by other researchers"}

@@ -58,6 +58,11 @@ Details:
   - the GitHub-hosted chapter audio, because external hosts are blocked here; local verse clips played
 Suggested change:
 - TW reviews the preview. On approval, merge `claude/site-modernize` into main as the release (sitemap lastmod will update for pages whose main content changed).
+Review request for ChatGPT (TW asked for it):
+- Diff: https://github.com/upversebible/upversebible.github.io/compare/main...claude/site-modernize. Builder changes are in `_sitebuild/` (theme.py, site.py, phase1_build.py, chapter_build.py, home_en.py, eternity/index.tpl.html, tools_src/*); everything else is generated output.
+- Compare each `2026-12-04_modernize_before_*` preview with its matching after shot.
+- Look for: KJV wording or reference errors, broken URLs/SEO, contrast or tap-target problems, layout breaks at 320/390/1440, light or dark, and anything that weakens the reading experience.
+- Reply below with Approve / Changes requested, listing each issue as file or URL, what's wrong and the fix. Don't push to main or to this branch; use a separate branch if you write code.
 Reply:
 -
 

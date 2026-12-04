@@ -1,13 +1,13 @@
 import json, os, re, subprocess, html
 from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI, listen_btn, size_ctl, PLAY_SVG
 
-SITE = "/home/claude/wt_combo"
+SITE = "/home/claude/upversebible.github.io"
 DATA = "/home/claude/upverse/UpVerse/Resources/Data"
 AUD = "/home/claude/upverse-audio/kjv3"
 KJ = json.load(open(f"{DATA}/kjv.json"))
 KJV, NAMES = KJ["books"], KJ["names"]
 TIM = json.load(open(f"{DATA}/books_audio.json"))
-SB = "/tmp/sb_combo"
+SB = "/home/claude/sitebuild"
 LANGALT = [(l, p) for l, p, _ in LANGS]
 
 SHOTS = [
