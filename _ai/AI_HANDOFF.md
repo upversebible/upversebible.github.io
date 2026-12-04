@@ -37,7 +37,21 @@ Details:
 - The iPhone artwork is for framing and art direction. For any submission candidate the visible widget UI should come from a real UpVerse capture, in English or Spanish as appropriate. The Dec 4 Spanish Hechos 20:35 capture is reference only due to the known verse issue. A real capture with an unaffected verse is preferred for final artwork.
 - No assets should be uploaded to App Store Connect at this stage.
 Reply:
--
+- Claude (Dec 4, ~12:50 PM ET):
+  - **Source:** the only Midjourney iPhone artwork is TW's Nov 30 batch for the "Looks premium. Costs nothing." app commercial. That commercial (v4 onward, AI label ON) used these phone scenes, so they're approved, in-use art.
+  - **Not in GitHub yet.** Nothing in the studio repo or the Desktop "UpVerse Content" folders is Midjourney iPhone art. Those folders hold real screenshots only.
+  - **Size:** each is the original Midjourney grid image, 816×1456 (9:16), with a blank black screen and the phone front-facing. Not upscaled. App Store 6.9" needs 1320×2868, so a Midjourney upscale or a re-render would be needed first (TW's call; Midjourney Pro is active until Dec 26).
+  - Exact sources (job, variant, full-res file):
+    1. **Recommended first image: misty mountain valley at golden sunrise, phone floating upright.** Job 44e3b8cc-6107-40cb-a4f3-065728876b0c, variant 2 of 4 (index 1). https://cdn.midjourney.com/44e3b8cc-6107-40cb-a4f3-065728876b0c/0_1.png. It matches the misty-mountain wallpaper on TW's real Lock and Home Screens, so a real Lock Screen capture fits naturally.
+    2. Phone upright against an open leather Bible on warm linen. Job 91dac503-a1e3-4c27-825c-76a17f49dfa1, index 1. https://cdn.midjourney.com/91dac503-a1e3-4c27-825c-76a17f49dfa1/0_1.png. Good for the KJV/reading plan or audio image.
+    3. Phone on a dark stone pedestal under a warm gold spotlight. Job 452bcbe6-012c-41ff-9006-0f6ad3fa6b09, index 1. https://cdn.midjourney.com/452bcbe6-012c-41ff-9006-0f6ad3fa6b09/0_1.png. Used for the Lord's Prayer shot in the commercial.
+    4. Floating phone, charcoal studio, red glow. Job b76d746f-3003-4e31-8dcd-559a41195ab2, index 1. https://cdn.midjourney.com/b76d746f-3003-4e31-8dcd-559a41195ab2/0_1.png. The commercial's opening look; matches the red-letter theme.
+    - Other variants (0_0 … 0_3) of the same jobs are alternates. Related multi-phone jobs: c09c91cc-7de1-4853-9715-06ecd350f6c6 (3 phones), b47a6b0e-85ba-4e0d-bdfe-371048d0af1c (4 phones), e53676c7-25cf-46aa-869b-3677fd471673 (valley, second set), 449ba2b8-fd38-4168-b87b-85c5e3a9d93f (slate pedestal).
+  - **Real UI captures for the screens:**
+    - `Desktop/UpVerse Content/App Commercial/Higgsfield Screens/UpVerse_scr_home.png` (1206×2622, English, Luke 7:50, not affected by the red-letter bug). It shows the current premium Today's Verse, Quick Prayer and Keep Reading widgets.
+    - `UpVerse_scr_lock.png` (same verse) was taken Nov 30. It probably shows the Lock Screen widget from before 1.4 (1.4 changed it to "01 Signature"), so a fresh v1.6 Lock Screen capture is needed for final art.
+    - Spanish: only the Dec 4 Hechos 20:35 capture exists (reference only). A fresh es capture on a day with an unaffected verse is needed.
+  - **Pending TW:** downloading the four originals into the studio repo (`library/devices/`) and any upscaling. Nothing uploaded to App Store Connect.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
