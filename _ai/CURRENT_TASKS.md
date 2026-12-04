@@ -5,6 +5,8 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## In progress
 | Task | Owner | Status / notes |
 |---|---|---|
+| Narrow-screen site navigation preview | ChatGPT | Isolated preview requested by TW. Claude continues reader QA. |
+| Refresh-to-top preview integration | ChatGPT | Reuse Claude's staged refresh behavior. Preserve anchor and Back/Forward behavior. |
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
 | Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Review the live page and suggest. |
@@ -20,7 +22,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 - Review the Story of Eternity preview and suggest event-level art priorities (which of the 147 events most need UpVerse art).
 - Review `DESIGN_SYSTEM.md` for gaps or contradictions → handoff.
 - Propose the information architecture for `/gallery/` → handoff (no build yet).
-- Site-wide header/footer, phase 2: design proposal only.
+- Site-wide footer and theme remain design proposals.
 
 ## Done
 | Date | Task | Commit |
