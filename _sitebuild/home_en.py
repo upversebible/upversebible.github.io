@@ -108,6 +108,28 @@ html.fs1{font-size:112.5%}html.fs1 .h21{font-size:20.5px}html.fs2{font-size:125%
 <script>try{var f=localStorage.getItem('upv_fs');if(f==='1'||f==='2')document.documentElement.classList.add('fs'+f)}catch(e){}</script>
 """
 
+def scale_fonts(css):
+    """Let the homepage Text size buttons (A / A+ / A++) enlarge every text size, not only inherited ones.
+    Each fixed size becomes calc(size * var(--fz)); big headings (over 24px, or clamp()) use the gentler --fzh.
+    html.fs1 / html.fs2 (set by the buttons, saved as upv_fs) define the multipliers."""
+    import re as _re
+    def big(tok):
+        if tok.startswith("clamp("): return True
+        return float(tok[:-2]) > 24
+    def wrap(tok): return f"calc({tok}*var({'--fzh' if big(tok) else '--fz'},1))"
+    size = r"(clamp\([^)]*\)|\d+(?:\.\d+)?px)"
+    css = _re.sub(r"font-size:" + size, lambda m: "font-size:" + wrap(m.group(1)), css)
+    css = _re.sub(r"(font:(?:\d{3} )?)" + size, lambda m: m.group(1) + wrap(m.group(2)), css)
+    css = css.replace("html.fs1{font-size:112.5%}html.fs1 .h21{font-size:calc(20.5px*var(--fz,1))}html.fs2{font-size:125%}html.fs2 .h21{font-size:calc(22.5px*var(--fz,1))}",
+                      "html.fs1{font-size:112.5%;--fz:1.15;--fzh:1.08}html.fs2{font-size:125%;--fz:1.3;--fzh:1.16}")
+    # the A / A+ / A++ control itself stays the same size, so the buttons don't move or clip their labels
+    css = css.replace(".h21 .fs{display:flex;align-items:center;gap:6px;font:600 calc(15px*var(--fz,1))", ".h21 .fs{display:flex;align-items:center;gap:6px;font:600 15px")
+    css = _re.sub(r"(\.h21 \.fs button\{[^}]*font:600 )calc\(16px\*var\(--fz,1\)\)", r"\g<1>16px", css)
+    assert "--fz:1.15" in css, "text-size rule not found"
+    return css
+H21_CSS = scale_fonts(H21_CSS)
+
+
 def i21(name, d):
     return f'<svg width="{22 if d!="arrow" else 18}" height="{22 if d!="arrow" else 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 I = {
@@ -196,7 +218,7 @@ s += ('<section class="s"><div class="w"><div class="sh"><div><span class="lab">
       + '</p></div></section>')
 
 s += (f'<section class="s night"><div class="w"><div class="et"><div class="in"><span class="lab">The Story of Eternity</span>'
-      '<h2 style="font-size:clamp(32px,3.4vw,44px);margin:10px 0 14px">From Creation to the empty tomb</h2>'
+      '<h2 style="font-size:calc(clamp(32px,3.4vw,44px)*var(--fzh,1));margin:10px 0 14px">From Creation to the empty tomb</h2>'
       '<p>147 events across 12 eras, each with its Scripture, its place in history and what archaeology has found.</p>'
       '<div class="eras"><span>Creation</span><span>Patriarchs</span><span>Exodus</span><span>Judges</span><span>Kings</span><span>Prophets</span><span>Exile</span><span>Life of Jesus</span><span>The Church</span></div>'
       f'<a class="pill l" href="/story-of-eternity/">Begin the journey {ARR}</a></div><figure>' + img21("eternity-gold", [700, 1100, 1600], "The newly created Earth in the darkness of space, with angels gathered in the clouds of heaven above it, painted in oil", 1100, 616, s="(max-width:860px) 100vw, 620px")
