@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""The Bible, Live (/the-bible-live/): the whole KJV audio Bible on one shared clock. Everyone who opens the page
+is at the same verse at the same moment. No server: each browser computes the position from a fixed start time.
+Data (built from the app's KJV + verse timings + measured chapter lengths): the-bible-live/data.json, the-bible-live/b/<book>.json
+  python3 -I _tools/bible_live_page.py
+"""
+import os, json
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = os.path.join(SITE, "_tools")
+exec(open(os.path.join(T, "theme.py")).read())
+PATH = "/the-bible-live/"
+AUDIO = "https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3/"
+EPOCH = "2026-12-01T05:00:00Z"   # Genesis 1:1 began at midnight ET, Dec 1 2026; the loop has run ever since
+
+LCSS = """<style>
+.lv{position:relative;min-height:calc(100vh - 120px);min-height:calc(100dvh - 120px);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.lv .sky{position:absolute;inset:0;z-index:-3;transition:background 4s ease}
+.lv .glow{position:absolute;z-index:-2;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 38s ease-in-out infinite alternate;transition:background 4s}
+.lv .g1{left:-20vmax;top:-25vmax}.lv .g2{right:-25vmax;bottom:-30vmax;animation-duration:52s;animation-direction:alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vmax,6vmax) scale(1.15)}}
+.lv .land{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:-1;transition:opacity 4s}
+.lv .land svg{width:100%;display:block!important;height:100%;display:block}
+.lv .stars{position:absolute;inset:0;z-index:-2;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 12%,#fff9,transparent),radial-gradient(1px 1px at 85% 45%,#fff5,transparent),radial-gradient(1px 1px at 10% 55%,#fff6,transparent),radial-gradient(1px 1px at 60% 40%,#fff4,transparent);opacity:0;transition:opacity 4s}
+.lv .in{max-width:860px;margin:0 auto;padding:48px 22px 120px;text-align:center}
+.lv .tag{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#0006;border:1px solid #fff3;padding:8px 12px;border-radius:999px;color:#fff}
+.lv .dot{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 #ff3b3b99;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #ff3b3b00}100%{box-shadow:0 0 0 0 #ff3b3b00}}
+.lv h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,6vw,58px);margin:18px 0 4px;color:#fff;text-shadow:0 2px 20px #0008}
+.lv .by{margin:0 0 28px;opacity:.85;font-size:15px}.lv .by a{color:#fff}
+.lv p.ref{color:#fff!important;text-align:center!important;width:100%;display:block!important;font:600 clamp(18px,2.6vw,22px)/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;opacity:.9;margin:0 0 12px}
+.lv .vt{font:500 clamp(24px,4.2vw,40px)/1.35 Georgia,'Times New Roman',serif;margin:0 auto;max-width:780px;text-shadow:0 2px 24px #000a;min-height:3.2em;transition:opacity .6s}
+.lv .vt.fade{opacity:0}
+.lv .ctl{margin:30px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lv .ctl button{min-height:52px;padding:0 24px;border-radius:999px;border:0;font:700 17px Inter,system-ui,sans-serif;cursor:pointer;background:#fff;color:#111}
+.lv .ctl button.ghost{background:#0006;color:#fff;border:1px solid #fff5}
+.lv .meta{margin:18px 0 0;font-size:14px;opacity:.8}
+.lv .bar{height:4px;background:#fff3;border-radius:4px;max-width:420px;margin:10px auto 0;overflow:hidden}.lv .bar i{display:block;height:100%;background:#fff;width:0}
+.lv .soon{margin:26px auto 0;max-width:560px;background:#0007;border:1px solid #fff2;border-radius:16px;padding:14px 18px;text-align:left;backdrop-filter:blur(6px)}
+.lv .soon h2{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:#fff;opacity:.85}
+.lv .soon li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #fff1;font-size:15px}.lv .soon li:last-child{border:0}.lv .soon b{font-weight:600}
+.lv .soon ul{list-style:none;margin:0;padding:0}
+</style>"""
+
+SCENES = """{law:{sky:'linear-gradient(180deg,#2a1608 0%,#7a3d12 45%,#e0a050 78%,#f3c77a 100%)',g:['#ffb86b','#a0461c'],land:'M0 70 Q 20 52 42 64 T 85 58 T 100 66 V100 H0Z',lc:'#3a1d0b',stars:0,name:'Desert'},
+hist:{sky:'linear-gradient(180deg,#14233a 0%,#3d5a6e 45%,#d9a066 85%,#f2c98e 100%)',g:['#ffcf8a','#4f7a6a'],land:'M0 62 Q 18 48 35 58 T 70 50 T 100 60 V100 H0Z',lc:'#1f3524',stars:0,name:'Hills at dawn'},
+poet:{sky:'linear-gradient(180deg,#0b1430 0%,#1d2f5e 50%,#4c5f93 80%,#8fa3c9 100%)',g:['#7fa6ff','#2a3c7a'],land:'M0 74 Q 25 70 50 74 T 100 73 V100 H0Z',lc:'#0d1733',stars:1,name:'Still waters'},
+proph:{sky:'linear-gradient(180deg,#120b22 0%,#3a2350 45%,#6b3d63 78%,#b0675e 100%)',g:['#c084fc','#7b2d5e'],land:'M0 66 L 15 54 L 28 63 L 44 46 L 58 61 L 74 50 L 100 64 V100 H0Z',lc:'#1a0f24',stars:1,name:'Storm over the mountains'},
+gosp:{sky:'linear-gradient(180deg,#0e2a3a 0%,#1f5c6e 45%,#d8a25a 82%,#f6d08c 100%)',g:['#ffd27a','#1f8a8a'],land:'M0 60 Q 20 50 40 58 Q 60 66 100 56 V70 Q 50 76 0 72Z M0 72 Q 50 78 100 70 V100 H0Z',lc:'#14343a',stars:0,name:'Sea of Galilee'},
+acts:{sky:'linear-gradient(180deg,#0b2240 0%,#1c4f7a 50%,#5d93b8 82%,#a9cfe0 100%)',g:['#8fd3ff','#1d4f8a'],land:'M0 72 Q 12 66 25 72 T 50 72 T 75 72 T 100 72 V100 H0Z',lc:'#0c2a45',stars:0,name:'Open sea'},
+lett:{sky:'linear-gradient(180deg,#140c06 0%,#3b2310 50%,#7a4a22 82%,#c08a4f 100%)',g:['#ffb35c','#5a2e10'],land:'M0 78 H100 V100 H0Z',lc:'#1b0f06',stars:0,name:'Candlelight'},
+rev:{sky:'linear-gradient(180deg,#1a1236 0%,#4b3a8a 40%,#e8b860 78%,#fff1c4 100%)',g:['#fff0b3','#8a6cff'],land:'M0 80 Q 50 70 100 80 V100 H0Z',lc:'#2a1f4d',stars:1,name:'Glory'}}"""
+
+JS = """<script>(function(){
+var EP=Date.parse('%EPOCH%'),AU='%AUDIO%',D,cum=[],L=0,books={},cur={b:-1,c:-1,v:-1},a=new Audio(),on=false,scene='';
+var SC=%SCENES%;
+function $(i){return document.getElementById(i)}
+function sceneFor(b){return b<5?'law':b<17?'hist':b<22?'poet':b<39?'proph':b<43?'gosp':b<44?'acts':b<65?'lett':'rev'}
+function setScene(b){var k=sceneFor(b);if(k===scene)return;scene=k;var s=SC[k];$('sky').style.background=s.sky;$('g1').style.background='radial-gradient(circle,'+s.g[0]+',transparent 65%)';$('g2').style.background='radial-gradient(circle,'+s.g[1]+',transparent 65%)';$('landp').setAttribute('d',s.land);$('landp').setAttribute('fill',s.lc);$('stars').style.opacity=s.stars;$('scn').textContent=s.name}
+function loc(sec){var i=0,lo=0,hi=cum.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(cum[m]<=sec)lo=m;else hi=m-1}i=lo;var b=0,k=i;while(k>=D.c[b]){k-=D.c[b];b++}return{i:i,b:b,c:k+1,off:sec-cum[i]}}
+function now(){var s=((Date.now()-EP)/1000)%L;return s<0?s+L:s}
+function book(b){return books[b]||(books[b]=fetch('b/'+b+'.json').then(function(r){return r.json()}))}
+function hm(s){s=Math.max(0,Math.round(s));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'}
+function show(b,c,v,txt){var r=D.n[b]+' '+c+':'+v;if(cur.b===b&&cur.c===c&&cur.v===v)return;cur={b:b,c:c,v:v};var e=$('vt');e.classList.add('fade');setTimeout(function(){e.textContent=txt;e.classList.remove('fade')},350);$('ref').textContent=r;document.title=r+' · The Bible, Live';
+ var slug=(b===65?'revelation-of-john':D.n[b].toLowerCase().replace(/ /g,'-'));$('read').href='/bible/'+slug+'/'+c+'/#v'+v}
+function verseAt(j,c,t){var ts=j.t[c-1],v=1;for(var k=0;k<ts.length;k++){if(ts[k]<=t)v=k+1}return v}
+function tick(){var p=on&&!a.paused&&a.dataset.i?{i:+a.dataset.i,b:+a.dataset.b,c:+a.dataset.c,off:a.currentTime}:loc(now());setScene(p.b);
+ book(p.b).then(function(j){var v=verseAt(j,p.c,p.off);show(p.b,p.c,v,j.v[p.c-1][v-1])});
+ var tot=now();$('bari').style.width=(tot/L*100).toFixed(2)+'%';$('pos').textContent=Math.round(tot/L*100)+'% through this reading · '+D.n[p.b]+' '+p.c;
+ var li='';D.f.map(function(f){var idx=0,b=0;for(;b<f[1];b++)idx+=D.c[b];idx+=f[2]-1;var at=cum[idx]+f[4],dt=at-tot;if(dt<0)dt+=L;return[dt,f]}).sort(function(x,y){return x[0]-y[0]}).slice(0,4).forEach(function(x){li+='<li><b>'+x[1][0]+'</b><span>in '+hm(x[0])+'</span></li>'});$('soon').innerHTML=li}
+function play(){var p=loc(now());a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=p.i;a.dataset.b=p.b;a.dataset.c=p.c;var go=function(){a.currentTime=Math.min(p.off,(a.duration||p.off+1)-0.5);a.play().catch(function(){})};a.addEventListener('loadedmetadata',go,{once:true});a.load();a.play().catch(function(){})}
+a.addEventListener('ended',function(){if(!on)return;var p=loc(now()),i=+a.dataset.i;if(p.i===i){p=loc(cum[(i+1)%cum.length]+0.01)}var n=p.i;a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=n;a.dataset.b=p.b;a.dataset.c=p.c;var drift=p.off;a.addEventListener('loadedmetadata',function(){if(drift>20)a.currentTime=drift;a.play()},{once:true});a.load()});
+$('join').onclick=function(){on=!on;if(on){play();this.textContent='Pause';}else{a.pause();this.textContent='Listen live'}};
+fetch('data.json').then(function(r){return r.json()}).then(function(j){D=j;for(var i=0;i<D.d.length;i++){cum.push(L);L+=D.d[i]}tick();setInterval(tick,1000)})
+})();</script>"""
+
+def run():
+    title = "The Bible, Live: The Whole King James Bible Playing Right Now | UpVerse Bible"
+    desc = ("Join the reading already in progress. The whole King James Bible plays on one shared clock, Genesis to Revelation, around the clock, "
+            "so everyone who opens this page hears the same verse at the same moment. Free, no sign-up.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "The Bible, Live", "description": desc, "url": BASE + PATH, "inLanguage": "en"},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Audio Bible", "item": BASE + "/audio-bible/"}, {"@type": "ListItem", "position": 2, "name": "The Bible, Live", "item": BASE + PATH}]}]}).replace("<", "\\u003c")
+    s = head(title, desc, PATH, image=f"{BASE}/img/home/upverse-reading-plan-share.jpg", extra=f'<script type="application/ld+json">{ld}</script>\n' + LCSS) + header(active="audio")
+    s += ('<section class="lv" aria-label="The Bible, Live"><div class="sky" id="sky"></div><div class="stars" id="stars"></div>'
+          '<div class="glow g1" id="g1"></div><div class="glow g2" id="g2"></div>'
+          '<div class="land"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="landp" d="M0 80 H100 V100 H0Z" fill="#000"/></svg></div>'
+          '<div class="in"><span class="tag"><span class="dot" aria-hidden="true"></span>Live now</span>'
+          '<h1>The Bible, Live</h1><p class="by">The whole King James Bible, playing around the clock · by <a href="/app/">UpVerse</a></p>'
+          '<p class="ref" id="ref" aria-live="polite">Finding the reading…</p><p class="vt" id="vt"></p>'
+          '<div class="ctl"><button type="button" id="join">Listen live</button><a class="btn2" id="read" href="/bible/" style="background:#0006;color:#fff;border:1px solid #fff5;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;padding:0 22px">Read this chapter</a></div>'
+          '<p class="meta"><span id="pos"></span> · <span id="scn"></span></p><div class="bar" aria-hidden="true"><i id="bari"></i></div>'
+          '<div class="soon"><h2>Coming up</h2><ul id="soon"></ul></div></div></section>')
+    s += ('<section class="sec"><div class="wrap" style="max-width:820px"><h2>How The Bible, Live works</h2>'
+          '<p>The whole King James Bible plays from Genesis 1:1 to Revelation 22:21, then starts again, on one clock shared by everyone. '
+          'When you open this page you join the reading already in progress, at the same verse as everyone else who is listening right now. '
+          'A full reading takes about four and a quarter days, so over a month the whole Bible is read about seven times.</p>'
+          '<p>The narration is Michael, an AI voice, reading every chapter of the King James Version. The verse on screen changes as it is read. '
+          'Tap <strong>Read this chapter</strong> to follow along, or start from the beginning of any chapter in the <a href="/audio-bible/">Audio Bible</a>.</p>'
+          '<p class="links"><a href="/how-long-does-it-take-to-read-the-bible/">How long does it take to read the Bible?</a><a href="/bible-reading-plan/">2027 reading plan</a>'
+          '<a href="/audio-bible/">Audio Bible</a><a href="/app/">Get the UpVerse app</a></p></div></section>')
+    s += JS.replace("%EPOCH%", EPOCH).replace("%AUDIO%", AUDIO).replace("%SCENES%", SCENES) + footer()
+    os.makedirs(f"{SITE}{PATH}", exist_ok=True); open(f"{SITE}{PATH}index.html", "w").write(s)
+    print("written", PATH)
+
+if __name__ == "__main__": run()
