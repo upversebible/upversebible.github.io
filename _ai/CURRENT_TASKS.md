@@ -6,6 +6,8 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | Task | Owner | Status / notes |
 |---|---|---|
 | Website design audit, functional QA, gallery and shared navigation proposals | ChatGPT | Findings and proposals recorded in `SITE_DESIGN_AUDIT.md`. Live sample covered 19 routes. Full visual matrix and rebuilt preview QA remain open. |
+| Narrow-screen site navigation preview | ChatGPT | Source implemented. Five locale route checks passed. Desktop, mobile, themes and keyboard browser QA pending a reachable preview. |
+| Refresh-to-top preview integration | ChatGPT | Reused Claude's reset in both builders. Six mocked navigation scenarios passed. Browser scroll regression and branch integration pending. |
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
 | Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Ten proposed event priorities with rationale recorded in `SITE_DESIGN_AUDIT.md`. Asset-map confirmation before production. |
@@ -21,7 +23,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 - Review the Story of Eternity preview and suggest event-level art priorities (which of the 147 events most need UpVerse art).
 - Review `DESIGN_SYSTEM.md` for gaps or contradictions → handoff.
 - Propose the information architecture for `/gallery/` → handoff (no build yet).
-- Site-wide header/footer, phase 2: design proposal only.
+- Site-wide footer and theme remain design proposals.
 
 ## Preview fixes awaiting rebuild
 - Chapter reader narrow-screen overflow (`d6cc890`), reader text-size storage (`02d4159`), homepage legacy preference fallback (`61b2720`). Python compile and preference assertions passed. Rebuilt responsive preview still pending.

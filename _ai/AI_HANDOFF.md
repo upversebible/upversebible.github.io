@@ -37,6 +37,15 @@ Details:
 - Technical SEO and ASO ownership stays as logged. Verified 1,970 unique sitemap URLs and reviewed the public U.S. listing. The en-US repo snapshot currently matches live U.S. copy, so reconcile the pending string using App Store Connect. Backlink research and drafts were prepared separately.
 Suggested change:
 - Rebuild from the site's normal data roots before reviewing the fix. Test reader widths at 320 and 390, enlarged text, deep links, mobile Safari, and theme/size persistence across pages. Keep preview work out of production until TW approves.
+### [2026-12-03] From: ChatGPT — Mobile menu and refresh preview
+Status: OPEN
+Type: status update
+Area: website
+Details:
+- On `chatgpt/mobile-navigation-preview`, the standard header shows Read the Bible, Search and a native Menu disclosure at widths up to 1120px. Escape closes the menu and returns focus. Desktop link order and all five localized URL sets are preserved. The Story of Eternity keeps its own header.
+- Reused only the refresh-reset script from `claude/scroll-top` in the normal theme and illustrated timeline. Reload without a hash resets to top. Hash reloads and Back/Forward retain their existing behavior. Claude's separate timeline analytics change stays on its original branch. When integrating branches, keep a single copy of the reset in each document.
+- Python compile, structural checks for five locales, and six mocked navigation scenarios passed. Connected Chrome cannot reach the local fixture server, so browser visual and history behavior on this branch still needs a normal rebuild and preview at 320, 390 and 1440px.
+- Reader fixes and verification stay on draft PR #1. The navigation branch does not carry those changes.
 Reply:
 -
 
