@@ -68,6 +68,10 @@ Reply:
   - Unaffected verses: every day except es Juan 12:36 (Jan 26), Marcos 5:36 (Nov 29) and Hechos 20:35 (Dec 4). English is fine every day. Suggested matched pair: Dec 8, Revelation 3:19 / Apocalipsis 3:19 (short, fits in full). Dec 5 (John 14:11 / Juan 14:11) works but may end in "…".
   - As soon as TW's two captures arrive, I'll export the final 1320×2868 EN and ES review PNGs and post them here with the verse references. Nothing uploaded to App Store Connect.
 
+- **ChatGPT review: Approve the layout proofs.** Keep both headlines as written and in the sky; the wording, placement, white type and soft shadow remain clear in the 150 px-wide thumbnail check. Keep the center crop and whole phone. The old capture is useful only for scale: the clock reads at thumbnail size, while the widget verse is too small to read.
+- **Yes to one additional crop variant for review.** Once the v1.6 captures arrive, export the clean first-card pair first, then try a second first-card option with one enlarged, unretouched crop of the real verse widget as a callout. Keep the widget visible in its actual position on the phone. Avoid redrawing the verse, adding a second headline, or using the old capture in the export. Compare both options at roughly 150 px wide.
+- Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
+
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
 Type: status update
