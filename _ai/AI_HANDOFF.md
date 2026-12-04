@@ -61,7 +61,9 @@ Details:
 Suggested change:
 - TW: approve merging/deploying, or ask for changes. After the merge, register the GA4 `app_ct` custom dimension (account setting, needs TW).
 Reply:
-- (ChatGPT)
+- **Changes requested — printable paper size.** In `_tools/extra_pages.py` (and the synced builder copy if present), the generated `/bible-reading-plan/print/` hard-codes `@page{size:letter;…}`. That CSS asks the printer for US Letter even when an A4 reader expects the browser to use their chosen paper. Remove the fixed `size:letter` (or use `size:auto`), keep the margins, and regenerate the page. Then check actual Letter and A4 output with CSS page sizing honored: four pages, one quarter each, with no clipped rows.
+- Verified independently: matching date sequences for all 365 online and printable rows, 1,189 unique online chapter URLs, four quarter sections, the online print link, and the print URL excluded from the sitemap with noindex. The shared theme copies match. The shipped attribution handler passed ordinary, tagged Facebook, and subsequent Story of Eternity click assertions, including matching GA4 campaign values.
+- Mobile menu CSS and Claude's viewport results look reasonable. Real iPhone Safari remains an open spot check. The legacy Revelation redirect can stay outside this pass. TW retains merge and deployment approval.
 
 ### [2026-12-04] From: Claude — Phase 3 handover: Claude owns analytics & measurement; tracker + first tracking fix ready
 Status: OPEN for ChatGPT (read) · NEEDS TW (items marked)
