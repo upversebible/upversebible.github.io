@@ -113,6 +113,25 @@ img{display:block;max-width:100%}
 .ch:hover .plate img{transform:scale(1.045);filter:grayscale(1) contrast(1.08) brightness(1)}
 .ch:hover .v{-webkit-line-clamp:5}
 .ch:focus-visible{outline-offset:4px}
+/* horizontal era timeline (signature view) + grid view (classic, accessible) */
+.hrail{position:relative}
+.hnav{position:relative;margin:0 0 18px}
+.hchips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.hchip{appearance:none;background:none;border:0;border-top:2px solid rgba(237,230,216,.16);color:var(--mut);padding:10px 2px 0;text-align:left;cursor:pointer;min-height:48px;font:600 12px/1.25 Inter,sans-serif}
+.hchip b{display:block;font:600 15px/1 "Playfair Display",Georgia,serif;color:var(--ink);margin-bottom:5px;letter-spacing:.04em}
+.hchip span{display:block;line-height:1.25}
+.hchip:hover{color:var(--ink);border-top-color:var(--ink)}.hchip[aria-current="true"]{color:var(--ink);border-top-color:var(--scar)}
+.hprog{position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none}.hprog i{display:block;height:100%;width:0;background:var(--scar);opacity:.55}
+.hctl{display:flex;align-items:center;gap:10px;margin:0 0 16px}.hsp{flex:1}
+.hpos{font:600 14px Inter,sans-serif;letter-spacing:.06em;color:var(--mut)}
+.hbtn,.hview{white-space:nowrap;appearance:none;display:inline-grid;place-items:center;min-width:48px;height:48px;border:1px solid var(--hair);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;font:600 14px Inter,sans-serif;padding:0 14px}
+.hbtn:hover:not(:disabled),.hview:hover{border-color:var(--ink)}.hbtn:disabled{opacity:.35;cursor:default}
+.chap.hz{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(340px,80vw);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(237,230,216,.25) transparent}
+.chap.hz>.ch{scroll-snap-align:start}
+.chap.hz:focus-visible{outline:2px solid var(--scarink);outline-offset:6px}
+.hrail.isgrid .chap.hz{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none}
+.hrail.isgrid .hprog,.hrail.isgrid .hbtn,.hrail.isgrid .hpos{display:none}
+@media(max-width:760px){.hpos .ht{display:none}.hchips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;scrollbar-width:none}.hchip span{display:none}.hchip b{font-size:17px}.hpos{font-size:13px}}
 .band2{background:var(--bg2);border-block:1px solid var(--hair)}
 .teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(24px,3vw,44px)}
 .tz{display:grid;gap:14px;text-decoration:none;color:var(--ink)}
@@ -313,6 +332,37 @@ const verse = (v, cls = 'vt') => `<p class="${cls}">“${v.html}”<span class="
 const spanShort = s => s.split(/\. (?=[A-Z])/)[0];
 
 /* ---------- Home ---------- */
+function eraRail(ch) {
+  const grid = store.get('eragrid', false);
+  const SHORT = ['Creation', 'Noah', 'Patriarchs', 'Exodus', 'Promised Land', 'Kings', 'Prophets', 'Exile', 'Messiah Awaited', 'Jesus Christ', 'Early Church', 'Revelation'];
+  const chips = D.eras.map((e, i) => `<button type="button" class="hchip" data-i="${i}" aria-label="Era ${ROMAN[e.n]}: ${esc(e.title)}"><b>${ROMAN[e.n]}</b><span>${SHORT[i] || esc(e.title)}</span></button>`).join('');
+  return `<div class="hrail${grid ? ' isgrid' : ''}">
+  <div class="hnav" role="group" aria-label="Choose an era"><div class="hchips">${chips}</div><div class="hprog" aria-hidden="true"><i></i></div></div>
+  <div class="hctl"><span class="hpos" aria-live="polite">Era I of XII</span><span class="hsp"></span>
+  <button type="button" class="hbtn" data-dir="-1" aria-label="Previous era">${chev('l')}</button><button type="button" class="hbtn" data-dir="1" aria-label="Next era">${chev('r')}</button>
+  <button type="button" class="hview" aria-pressed="${grid}">${grid ? 'Timeline view' : 'Grid view'}</button></div>
+  <div class="chap hz" id="erarail" tabindex="0" role="region" aria-label="The twelve eras. Use the arrow keys or swipe to move through time.">${ch}</div></div>`;
+}
+function wireRail() {
+  const r = $('.hrail'); if (!r) return; const tr = $('#erarail'); const cards = [...tr.children]; const chips = [...r.querySelectorAll('.hchip')];
+  const pos = r.querySelector('.hpos'), bar = r.querySelector('.hprog i');
+  const cur = () => { const x = tr.scrollLeft; let k = 0; cards.forEach((c, i) => { if (c.offsetLeft - tr.offsetLeft <= x + 8) k = i; }); return Math.min(k, cards.length - 1); };
+  let want = null; const strip = r.querySelector('.hchips');
+  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => tr.addEventListener(ev, () => { want = null; }, { passive: true }));
+  const go = i => { i = Math.max(0, Math.min(cards.length - 1, i)); want = i; tr.scrollTo({ left: cards[i].offsetLeft - tr.offsetLeft, behavior: RM ? 'auto' : 'smooth' }); };
+  const upd = () => { if (r.classList.contains('isgrid')) return; const k = cur(); const max = tr.scrollWidth - tr.clientWidth;
+    const atEnd = max > 0 && tr.scrollLeft >= max - 8; const shown = atEnd ? (want != null && want >= k ? want : cards.length - 1) : k;
+    chips.forEach((c, i) => c.setAttribute('aria-current', i === shown ? 'true' : 'false'));
+    pos.innerHTML = `Era ${ROMAN[D.eras[shown].n]} of XII<span class="ht"> · ${esc(D.eras[shown].title)}</span>`;
+    const ac = chips[shown]; if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: ac.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + ac.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' }); bar.style.width = (max > 0 ? (tr.scrollLeft / max) * 100 : 100) + '%';
+    r.querySelector('[data-dir="-1"]').disabled = tr.scrollLeft < 8; r.querySelector('[data-dir="1"]').disabled = atEnd; };
+  r.querySelectorAll('.hbtn').forEach(b => b.onclick = () => go(cur() + (+b.dataset.dir)));
+  chips.forEach((c, i) => c.onclick = () => { if (r.classList.contains('isgrid')) { cards[i].scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); cards[i].focus(); } else go(i); });
+  tr.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); go(cur() + 1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur() - 1); } else if (ev.key === 'Home') { ev.preventDefault(); go(0); } else if (ev.key === 'End') { ev.preventDefault(); go(cards.length - 1); } });
+  let raf = 0; tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
+  r.querySelector('.hview').onclick = ev => { const g = !r.classList.contains('isgrid'); r.classList.toggle('isgrid', g); store.set('eragrid', g); ev.currentTarget.setAttribute('aria-pressed', g); ev.currentTarget.textContent = g ? 'Timeline view' : 'Grid view'; tr.scrollLeft = 0; upd(); };
+  cards.forEach(c => c.classList.add('in', 'lit')); upd();
+}
 function home() {
   const H = D.home;
   const ch = D.eras.map(e => `<a class="ch rv" href="#era-${e.key}">${plate(e.plate, '(max-width:600px) 100vw, 320px', false)}
@@ -328,7 +378,7 @@ function home() {
   <div class="row hs"><a class="btn p" href="#era-creation" data-begin>Begin the Journey</a><a class="btn s" href="#chapters">Explore the Timeline</a></div>
   <a class="cue hs" href="#chapters">The twelve eras<i></i></a></div>
   <div class="wrap creds">${H.map(p => cred(p)).join('')}</div></section>
-  <section class="sect" id="chapters" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap"><div class="shead rv"><p class="kick">The chapters</p><h2>Twelve eras, one unfolding story</h2><p>Each era opens like a chapter of an illustrated history. Dates are labeled as traditional, approximate or historically dated, and debated chronology is marked.</p></div><div class="chap">${ch}</div></div></section>
+  <section class="sect" id="chapters" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap"><div class="shead rv"><p class="kick">The chapters</p><h2>Twelve eras, one unfolding story</h2><p>Each era opens like a chapter of an illustrated history. Dates are labeled as traditional, approximate or historically dated, and debated chronology is marked.</p></div>${eraRail(ch)}</div></section>
   <section class="sect band2"><div class="wrap"><div class="shead rv"><p class="kick">Flagship</p><h2>The Scarlet Thread</h2><p>A promise made in the first pages of Genesis runs through every era to the empty tomb. Follow it, with every link labeled as prophecy, pattern or interpretation.</p></div><div class="teaser">${pairs}</div><p style="margin:40px 0 0"><a class="btn s" href="#thread">Follow the Promise</a></p></div></section>
   <section class="sect"><div class="wrap"><div class="shead rv"><p class="kick">Four ways in</p><h2>Explore the story your way</h2></div><div class="modes">${MODES.map(m => `<div class="mo rv"><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}</div></div></section>
   <section class="sect" style="padding-top:0"><div class="wrap">${appBand('home')}</div></section>${foot()}`;
@@ -466,6 +516,7 @@ function wire() {
   const es = $('#erasel'); if (es) es.onchange = () => location.hash = 'era-' + es.value;
   const ms = $('#msel'); if (ms) ms.onchange = () => setMode(ms.value);
   if ($('#tl')) { drawThread(); document.fonts && document.fonts.ready.then(drawThread); setTimeout(drawThread, 800); }
+  wireRail();
   onScroll();
 }
 function rerender(fn) { const y = scrollY; app.innerHTML = fn(); wire(); scrollTo(0, y); }
