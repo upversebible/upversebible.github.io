@@ -28,14 +28,14 @@ def block(gc="", pt="", ga=""):
     if ga: s += GA_BLOCK.replace("GAID", ga)
     return s + END
 
-# Google Analytics 4: loads ONLY after the visitor taps "OK" (choice kept in this browser); "No thanks" = never loads.
+# Google Analytics 4 (TW, Dec 4 2026): loads by default outside Europe/UK/Switzerland (by time zone); in Europe (or unknown time zone) only after "OK". "No thanks", #no-analytics or the privacy-page link = never loads in that browser.
 GA_BLOCK = ("<style>#upv-cb{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:var(--card,#fff);color:var(--text,#111);"
             "border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 16px;font:16px/1.45 Inter,system-ui,sans-serif}"
             "#upv-cb p{margin:0 0 10px}#upv-cb .r{display:flex;gap:10px;flex-wrap:wrap}#upv-cb button{min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}"
             "#upv-cb .y{background:var(--btn,#111);color:var(--btnText,#fff);border:0}#upv-cb .n{background:transparent;color:var(--text,#111);border:1px solid var(--line,#ccc)}</style>"
             "<script>(function(){var GA='GAID',K='upv_consent';function load(){if(window.__upvga)return;window.__upvga=1;var s=document.createElement('script');s.async=1;"
             "s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};"
-            "gtag('js',new Date());gtag('config',GA)}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c==='yes'){load();return}if(c==='no')return;"
+            "gtag('js',new Date());gtag('config',GA)}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(/no-analytics/.test(location.hash)){c='no';try{localStorage.setItem(K,'no')}catch(e){}}if(c==='yes'){load();return}if(c==='no')return;var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(z&&!/^(Europe\\/|Arctic\\/|Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe))/.test(z)){load();return}"
             "function show(){var b=document.createElement('div');b.id='upv-cb';b.setAttribute('role','region');b.setAttribute('aria-label','Analytics choice');"
             "b.innerHTML='<p>May we count your visit with Google Analytics? It uses cookies and helps us see which pages help people. <a href=\\\"/privacy/\\\">Privacy</a></p>"
             "<div class=\\\"r\\\"><button class=\\\"y\\\" type=\\\"button\\\">OK</button><button class=\\\"n\\\" type=\\\"button\\\">No thanks</button></div>';"
