@@ -222,16 +222,16 @@ def wise_men_qa():
     return 0
 
 # ---------------- inbound "See also" links ----------------
-LINKS = {
- "new-year-bible-verses": ('New Year Bible verses (KJV)', "/verses/new-year-bible-verses/",
-     ["verses", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace", "verses/christmas-bible-verses"]),
-  "bible-reading-plan": (f'Bible reading plan for {PLAN_YEAR}', "/bible-reading-plan/",
-     ["explore-the-bible", "bible", "verse-of-the-day"]),
+LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
      ["stories/the-birth-of-jesus", "bible-timeline/birth-of-jesus", "bible-timeline/annunciation", "prophecies-about-jesus", "bible-prophecies",
       "bible-prophecies/born-in-bethlehem", "bible-prophecies/virgin-birth", "bible-prophecies/son-of-david", "bible-prophecies/out-of-egypt", "bible-prophecies/first-gospel", "bible-prophecies/messenger-prepares-the-way"]),
  "christmas-bible-verses": ('Christmas Bible verses (KJV)', "/verses/christmas-bible-verses/",
      ["verses", "stories/the-birth-of-jesus", "bible-timeline/birth-of-jesus", "bible-timeline/shepherds", "bible-timeline/wise-men", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace"]),
+ "new-year-bible-verses": ('New Year Bible verses (KJV)', "/verses/new-year-bible-verses/",
+     ["verses", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace", "verses/christmas-bible-verses"]),
+ "bible-reading-plan": (f'Bible reading plan for {PLAN_YEAR}', "/bible-reading-plan/",
+     ["explore-the-bible", "bible", "verse-of-the-day"]),
 }
 def link_blocks():
     n = 0
