@@ -79,6 +79,9 @@ for i, (b, c) in enumerate(flat):
     lead_ = f"Read and listen to {r} (KJV), all {n} verses read aloud. "
     room_ = 158 - len(lead_)
     desc = lead_ + (f"\"{first[:room_-3]}…\"" if len(first) + 2 > room_ else f"\"{first}\"")
+    _kv = [x for x in VERSE_PAGE.get((b, c), []) if ":" in x[1]] or [(None, f"{bname(b)} {c}:{d[2]}", None) for d in DEV_BY_CH.get((b, c), [])[:1]]
+    if _kv and not _kv[0][1].endswith(f"{c}:1"):  # name the chapter's best-known verse instead of quoting verse 1
+        desc = f"Read and listen to {r} (KJV), all {n} verses read aloud, including {_kv[0][1]}. Full chapter text with audio, verse by verse."
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Bible", "item": BASE + "/bible/"},
@@ -106,6 +109,7 @@ for i, (b, c) in enumerate(flat):
     s += '</div>'
     extra = [f'<a href="/verses/{sl}/">{html.escape(rr)}: {html.escape(tt)}</a>' for sl, rr, tt in VERSE_PAGE.get((b, c), [])]
     extra += [f'<a href="/stories/{sl}/">The story of {html.escape(tt)}</a>' for sl, tt in STORY_PAGE.get((b, c), [])]
+    extra += [f'<a href="/devotional/{sl_}/">{html.escape(rr_)} devotional</a>' for sl_, rr_, _v in DEV_BY_CH.get((b, c), [])]
     extra += [f'<a href="{u_}">{html.escape(t_)}</a>' for u_, t_ in dict(TOPIC_PAGE.get((b, c), [])).items()]
     if extra: s += '<div class="morech"><h2>More on this chapter</h2><p class="links">' + "".join(extra) + '</p></div>'
     prev_ = flat[i - 1] if i else None; next_ = flat[i + 1] if i + 1 < len(flat) else None
@@ -122,7 +126,7 @@ for b in range(66):
              f"The book of {bfull(b)} in the King James Version: all {nc} chapter{'s' if nc > 1 else ''}, each read aloud, free.", path,
              extra=CH_CSS) + header(active="read")
     s += f'<section class="sec"><div class="wrap" style="max-width:860px"><p class="crumbs"><a href="/bible/">Bible</a> › {html.escape(bfull(b))}</p>'
-    s += f'<span class="pill">{"Old" if b < 39 else "New"} Testament · King James Version</span><h1 class="h1">{html.escape(bfull(b))}</h1>'
+    s += f'<span class="pill">{"Old" if b < 39 else "New"} Testament · King James Version</span><h1 class="h1">The Book of {html.escape(bfull(b))}</h1>'
     s += f'<p class="lead">{nc} chapter{"s" if nc > 1 else ""}. Choose one to read it and hear it read aloud.</p><div class="chgrid">'
     s += "".join(f'<a href="/bible/{bslug(b)}/{c}/" aria-label="{bname(b)} {c}">{c}</a>' for c in range(1, nc + 1))
     s += '</div></div></section>' + appbox() + footer()

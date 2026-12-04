@@ -148,5 +148,8 @@ for er in eras:
     nos.append('</ul>')
 nos.append('</div></noscript>')
 tpl = open(f"{SB}/eternity/index.tpl.html").read().replace("<!--NOSCRIPT-->", "".join(nos))
+sys.path.insert(0, SB)
+from theme import ANALYTICS_BLOCK  # GoatCounter + App Store click tracking, same block as every other page
+if "UPV-ANALYTICS" not in tpl: tpl = tpl.replace("</body>", ANALYTICS_BLOCK + "\n</body>", 1)
 open(f"{OUT}/index.html", "w").write(tpl)
 print("events", len(events), "eras", len(eras), "thread", len(thread), "arch", len(arch), "bytes", os.path.getsize(f"{OUT}/data.json"))

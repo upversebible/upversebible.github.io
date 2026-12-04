@@ -149,12 +149,29 @@ def write(path, s):
     os.makedirs(f"{SITE}{path}", exist_ok=True)
     open(f"{SITE}{path}index.html", "w").write(s)
 
+# devotional lookup (devotional pages are written later by phase1_build; same data + slug rule)
+_DEVREF = json.load(open("/home/claude/upverse/Shared/Data/daily365.json"))
+_DEVTXT = json.load(open(f"{DATA}/devotions.json"))
+_BIDX = {}
+for _b in range(66):
+    _n = re.sub(r"^III ", "3 ", NAMES[_b]); _n = re.sub(r"^II ", "2 ", _n); _n = re.sub(r"^I ", "1 ", _n)
+    for _nm in {NAMES[_b], _n}: _BIDX[_nm.lower()] = _b
+_BIDX["psalm"] = 18; _BIDX["psalms"] = 18; _BIDX["song of songs"] = 21; _BIDX["song of solomon"] = 21; _BIDX["revelation"] = 65
+DEV_BY_CH, DEV_SLUGS = {}, set()
+for _dv in _DEVREF:
+    _r = _dv["ref"]; _m = re.match(r"^(.+?)\s+(\d+)(?::(\d+))?", _r.strip())
+    if not _m or _r not in _DEVTXT or _m.group(1).lower() not in _BIDX: continue
+    _sl = slugify(_r)
+    if _sl in DEV_SLUGS: continue
+    DEV_SLUGS.add(_sl); DEV_BY_CH.setdefault((_BIDX[_m.group(1).lower()], int(_m.group(2))), []).append((_sl, _r, int(_m.group(3) or 1)))
+for _k in DEV_BY_CH: DEV_BY_CH[_k].sort(key=lambda x: x[2])
+
 urls = ["/"]
 # ---------- verse pages ----------
 for slug, b, c, vs, title, ctx in VERSES:
     r = ref(b, c, vs); a = clip(slug, b, c, vs); path = f"/verses/{slug}/"
     first = KJV[b][c-1][vs[0]-1]
-    desc = f"{r} (KJV): \"{first[:110]}{'…' if len(first)>110 else ''}\" Read it, listen to it read aloud, and learn what it means."
+    desc = f"What does {r} mean? The KJV text \"{first[:62]}{'…' if len(first)>62 else ''}\" explained in plain English, with audio."
     ld = json.dumps({"@context":"https://schema.org","@graph":[
         {"@type":"Article","headline":f"{r} KJV: {title}","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"UpVerse","url":BASE+"/"}},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"What does {r} mean?","acceptedAnswer":{"@type":"Answer","text":ctx}}]}]})
@@ -164,7 +181,7 @@ for slug, b, c, vs, title, ctx in VERSES:
 {scripture(b, c, vs, big=len(vs) == 1)}
 <div class="vtools">{listen_btn(a, r)}{size_ctl()}</div>
 <section class="note" aria-labelledby="mean"><p class="eyebrow">UpVerse commentary</p><h2 id="mean">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p class="small">Written by the UpVerse team to help you understand the verse. It is not Scripture.</p></section>
-<p class="actions"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a></p></div></section>
+<p class="actions"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a>{(f'<a class="btn2" href="/devotional/{slug}/">{r} devotional and prayer →</a>' if slug in DEV_SLUGS else '')}</p></div></section>
 {morelinks(slug)}{appbox()}{footer()}"""
     write(path, s); urls.append(path)
 

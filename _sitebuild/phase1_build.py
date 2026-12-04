@@ -49,7 +49,7 @@ for i, r, slug, dv, dev, chap in DEVPAGES:
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": f"{r} Devotional and Prayer",
                      "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse"},
                      "isPartOf": {"@type": "WebSite", "name": "UpVerse", "url": BASE + "/"}})
-    s = head(f"{r} Devotional & Prayer (KJV) | UpVerse Bible", f"{r} (KJV): \"{txt[:120]}{'…' if len(txt) > 120 else ''}\" A short devotional on this verse and a prayer you can pray today.",
+    s = head(f"{r} Devotional & Prayer (KJV) | UpVerse Bible", f"A two-minute devotional and prayer on {r}: \"{txt[:62]}{'…' if len(txt) > 62 else ''}\" Reflect on the verse and pray it today.",
              path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="votd")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/verse-of-the-day/">Verse of the Day</a> › Devotionals › {html.escape(r)}</p>'
     s += f'<span class="pill">Daily devotional</span><h1 class="h1">{html.escape(r)}: devotional and prayer</h1>'
@@ -58,7 +58,7 @@ for i, r, slug, dv, dev, chap in DEVPAGES:
     s += '<section class="note"><p class="eyebrow">UpVerse devotional</p><h2>Reflection</h2>' + "".join(f"<p>{html.escape(x)}</p>" for x in dev["b"].split("\n\n"))
     s += f'<h2>Prayer</h2><p class="prayer">{html.escape(dev["p"])}</p>'
     s += '<p class="small">The reflection and prayer are written by the UpVerse team to help you think about the verse. They are not Scripture.</p></section>'
-    s += '<p class="actions"><a class="btn2" href="/devotional/">All devotionals →</a><a class="btn2" href="/verse-of-the-day/">Today’s verse →</a></p>'
+    s += '<p class="actions">' + (f'<a class="btn2" href="/verses/{slug}/">What {html.escape(r)} means →</a>' if os.path.exists(f"{SITE}/verses/{slug}/index.html") else '') + '<a class="btn2" href="/devotional/">All devotionals →</a><a class="btn2" href="/verse-of-the-day/">Today’s verse →</a></p>'
     s += '</div></section>' + appbox() + footer()
     write(path, s); urls.append(path)
 
