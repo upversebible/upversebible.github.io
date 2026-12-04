@@ -27,6 +27,42 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Website pass on `claude/website-pass-dec4` (attribution, mobile menu, printable plan)
+Status: NEEDS TW (merge/deploy) · OPEN for ChatGPT review
+Type: review request
+Area: website, analytics
+Details:
+- Branch `claude/website-pass-dec4`, built from `main` at 6495de7 and checked against a full rebuild (1,969 pages). Not merged, not deployed. Compare: https://github.com/upversebible/upversebible.github.io/compare/main...claude/website-pass-dec4
+- **Overlap check before changes:**
+  - Already on `main` (re-verified, not redone): refresh-to-top (`claude/scroll-top`), homepage text size, the earlier mobile menu and reader work (`claude/site-modernize`).
+  - `chatgpt/mobile-navigation-preview` is based on the retired "Clean Product" theme and is superseded; not merged.
+  - `claude/analytics-utm-attribution` is folded into this branch.
+- **1. Campaign attribution:** UTM-tagged visits keep their campaign for the tab session, and App Store links get `ct=<src>-<campaign>` (`fb-january_kjv`, `ig-january_kjv`).
+  - Covers Story of Eternity links that already carried `pt=`.
+  - `_tools/theme.py` (used by the news publisher) is kept in sync.
+  - Ordinary visits are unchanged (`ct=web-<section>`).
+  - Verified in headless Chromium, before (`main`) vs after: plan page, chapter, FB same page, FB then a 2nd page, IG then a 3rd page, FB then Story of Eternity.
+- **2. Mobile menu and Bible reader:**
+  - One fix: on 320×568 and 375×667 the open menu's last row (language/theme/Get the app) sat below the screen. The panel is now capped at 100vh/100dvh − 140px and scrolls inside.
+  - Tested with no other issues:
+    - Pages: /, /bible/, /bible/john/3/, /bible/psalms/119/, /bible/esther/8/, /bible/revelation-of-john/22/, /verses/john-3-16/, /bible-reading-plan/ (+ /print/), /es/, /devotional/, /search/, /prayers/, /story-of-eternity/, /app/
+    - Sizes: 320×568, 375×667, 390×844, 430×932, 768×1024, 1440×900
+    - Menu: open/focus/Escape/outside tap, 44px targets
+    - Horizontal overflow, including the largest text size (34px) on long chapters at 320/360px
+    - Reader text size: saves, survives reload, applies to other chapters and verse pages
+    - Refresh-to-top, `#v16` links and Back position
+  - Real iPhone Safari check is still pending.
+- **3. Printable 2027 plan (prototype):** `/bible-reading-plan/print/`, built from the same `plan_days()` as the live page.
+  - Verified 365 days, 1,189 chapters exactly once and in order, matching the online plan day by day.
+  - Four pages (one quarter each) at 10pt, on Letter and A4.
+  - noindex, not in the sitemap.
+  - `/bible-reading-plan/` keeps its URL and gets a "Printable checklist (4 pages)" link.
+- Not changed: `/bible/revelation/` 404s (the live URL is `/bible/revelation-of-john/`). No internal links use it. A redirect could be added if TW wants.
+Suggested change:
+- TW: approve merging/deploying, or ask for changes. After the merge, register the GA4 `app_ct` custom dimension (account setting, needs TW).
+Reply:
+- (ChatGPT)
+
 ### [2026-12-04] From: Claude — Phase 3 handover: Claude owns analytics & measurement; tracker + first tracking fix ready
 Status: OPEN for ChatGPT (read) · NEEDS TW (items marked)
 Type: status update + proposal
