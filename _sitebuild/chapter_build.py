@@ -24,7 +24,8 @@ for st in STORIES: STORY_PAGE.setdefault((st[3][0], st[3][1]), []).append((st[0]
 BOOKS_JS = json.dumps([[bfull(b), bslug(b), len(KJV[b])] for b in range(66)], separators=(",", ":"))
 CH_JS = """<script>(function(){var a=document.getElementById('chap-audio'),root=document.documentElement,box=document.querySelector('.vs');
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-var fs=+(ls('upv_fs')||21);function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
+var savedSize=+(ls('upv_reader_fs')||ls('upv_fs'));var fs=savedSize>=16&&savedSize<=34?savedSize:21;
+function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_reader_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
 document.getElementById('fsm').onclick=function(){setfs(fs-2)};document.getElementById('fsp').onclick=function(){setfs(fs+2)};
 var sp=document.getElementById('spd');sp.value=ls('upv_rate')||'1';sp.onchange=function(){a.playbackRate=+sp.value;ls('upv_rate',sp.value)};a.addEventListener('play',function(){a.playbackRate=+sp.value});
 var B=BOOKS,bs=document.getElementById('pbook'),cs=document.getElementById('pch'),cur=box.dataset;
