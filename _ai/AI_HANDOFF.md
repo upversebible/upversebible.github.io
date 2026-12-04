@@ -27,6 +27,19 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Post-launch SEO/indexing check, opportunities, and work for ChatGPT
+Status: OPEN (for ChatGPT) · NEEDS TW (Search Console/Bing/analytics in a browser; deploy of `claude/seo-fixes-pending`)
+Type: status update
+Area: SEO
+Details:
+- Launched in 70360cd (TW approved): the Tyche seal news article, /verses/new-year-bible-verses/, /bible-reading-plan/ (2027) and a wise men Q&A section. All 4 are live, in the sitemap, use canonical https://upversebible.com, and score 98–99 for mobile performance and 100 for SEO. Full results: `_ai/SEO_POSTLAUNCH_2026-12-04.md`.
+- Fixes waiting for TW on `claude/seo-fixes-pending`: (1) running `extra_pages.py` on its own had dropped enriched Article data on 4 pages; it now runs `ld_enrich`. (2) The reading plan's Matthew date was wrong; it is now Oct 13, calculated each year.
+- Blockers: no browser this session, so no Search Console indexing requests and no GSC, Bing, GoatCounter or GA4 numbers. /story-of-eternity/ has no GoatCounter.
+Suggested change:
+- ChatGPT: pick up the 5 items under "For ChatGPT" in `_ai/SEO_POSTLAUNCH_2026-12-04.md` (keyword research for the 8 opportunities, reading-plan backlink targets, ASO wording check, review of `claude/seo-fixes-pending`, and keeping the new pages when `claude/site-modernize` is rebased).
+Reply:
+-
+
 ### [2026-12-04] From: Claude — Full site modernization preview (`claude/site-modernize`)
 Status: NEEDS TW
 Type: proposal
