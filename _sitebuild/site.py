@@ -1,13 +1,13 @@
 import json, os, re, subprocess, html
-from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI
+from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI, listen_btn, size_ctl, PLAY_SVG
 
-SITE = "/home/claude/wt_combo"
-DATA = "/home/claude/upverse/UpVerse/Resources/Data"
-AUD = "/home/claude/upverse-audio/kjv3"
+SITE = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/site"
+DATA = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/app/UpVerse/Resources/Data"
+AUD = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/no_audio"
 KJ = json.load(open(f"{DATA}/kjv.json"))
 KJV, NAMES = KJ["books"], KJ["names"]
 TIM = json.load(open(f"{DATA}/books_audio.json"))
-SB = "/tmp/sb_combo"
+SB = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/sb_site"
 LANGALT = [(l, p) for l, p, _ in LANGS]
 
 SHOTS = [
@@ -58,7 +58,13 @@ def vhtml(b, c, v):
 RED = {tuple(map(int, k.split("_"))) for k in REDMAP}
 
 def quote(b, c, vs):
-    return "<blockquote>" + " ".join(f"<sup>{v}</sup><span>{vhtml(b, c, v)}</span>" for v in vs) + "</blockquote>"
+    return '<blockquote class="kjv">' + " ".join(f"<sup>{v}</sup><span>{vhtml(b, c, v)}</span>" for v in vs) + "</blockquote>"
+
+def scripture(b, c, vs, big=False):
+    """KJV passage + its reference, which opens the exact verse in the chapter reader."""
+    r = ref(b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"
+    return (f'<figure class="scripture{" big" if big else ""}" style="margin-inline:0">{quote(b, c, vs)}'
+            f'<figcaption class="ref"><a href="{u}">{r}</a><span class="kv">King James Version</span></figcaption></figure>')
 
 VERSES = [
  ("john-3-16", 42, 3, [16], "For God So Loved the World",
@@ -129,7 +135,7 @@ exec(open(f"{SB}/prayers_data.py").read())
 TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
-    return f"""<section class="sec" style="padding-top:8px"><div class="wrap"><div class="dark"><div><h2>Take God's Word with you</h2>
+    return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Take God's Word with you</h2>
 <p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p></div>
 <a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
@@ -155,10 +161,11 @@ for slug, b, c, vs, title, ctx in VERSES:
     s = head((f"{r} KJV: {title} (Meaning)" if len(f"{r} KJV: {title} (Meaning)") <= 58 else f"{r} KJV: {title}") + " | UpVerse Bible", desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
     s += f"""<section class="sec"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span>
 <h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 22px">{r}: {title}</h1>
-{quote(b, c, vs)}
-<div class="player"><strong>Listen to {r}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>
-<h2 style="font-size:28px;margin:40px 0 10px">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a></p></div></section>
-{appbox()}{morelinks(slug)}{footer()}"""
+{scripture(b, c, vs, big=len(vs) == 1)}
+<div class="vtools">{listen_btn(a, r)}{size_ctl()}</div>
+<section class="note" aria-labelledby="mean"><p class="eyebrow">UpVerse commentary</p><h2 id="mean">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p class="small">Written by the UpVerse team to help you understand the verse. It is not Scripture.</p></section>
+<p class="actions"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a></p></div></section>
+{morelinks(slug)}{appbox()}{footer()}"""
     write(path, s); urls.append(path)
 
 # ---------- topic pages ----------
@@ -167,11 +174,13 @@ for slug, key, label, intro, items in TOPICS:
     first = ", ".join(ref(b,c,vs) for b,c,vs in items[:2])
     s = head(f"Bible Verses About {label.title()} (KJV) | UpVerse Bible",
              f"Bible verses about {label} from the King James Version, including {first}, each read aloud.", path) + header()
-    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap play to hear each one read aloud.</p></div></section>'
+    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p><div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · King James Version</span></div></div></section>'
+    s += '<section style="padding:6px 0 30px"><div class="wrap vlist">'
     for b, c, vs in items:
-        r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs)
-        s += f'<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">{r}</h2>{quote(b,c,vs)}<audio controls preload="none" src="{a}" style="width:100%"></audio></div></div></section>'
-    s += appbox() + morelinks(slug) + footer()
+        r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"
+        s += (f'<article class="vcard" id="{slugify(r)}"><div class="vh"><h2><a href="{u}">{r}</a></h2><a class="ctx" href="{u}">Read in context →</a></div>'
+              f'<div class="scripture">{quote(b,c,vs)}</div><div class="vtools">{listen_btn(a, r, by=False)}</div></article>')
+    s += '</div></section>' + morelinks(slug) + appbox() + footer()
     write(path, s); urls.append(path)
 
 # ---------- verses index ----------

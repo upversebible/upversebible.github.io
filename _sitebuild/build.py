@@ -1,7 +1,7 @@
 import json, os, re, subprocess, html
-SITE = "/home/claude/wt_combo"
-DATA = "/home/claude/upverse/UpVerse/Resources/Data"
-AUD = "/home/claude/upverse-audio/kjv3"
+SITE = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/site"
+DATA = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/app/UpVerse/Resources/Data"
+AUD = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/no_audio"
 BASE = "https://upversebible.com"
 APP = "https://apps.apple.com/app/id6839408539"
 KJV = json.load(open(f"{DATA}/kjv.json"))["books"]
@@ -212,5 +212,5 @@ for l, t in TR.items():
 {FOOT}"""
     write(path, s); urls.append(path)
 
-json.dump({"urls": urls, "shots": SHOTHTML, "langs": LANGS}, open("/tmp/sb_combo/out.json", "w"))
+json.dump({"urls": urls, "shots": SHOTHTML, "langs": LANGS}, open("/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/sb_site/out.json", "w"))
 print("\n".join(urls))

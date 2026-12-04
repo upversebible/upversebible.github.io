@@ -51,6 +51,9 @@ document.getElementById('vsave').onclick=function(){if(!sel)return;var L=[];try{
 if(!L.some(function(x){return x.r===r}))L.unshift({r:r,t:txt(sel),u:location.pathname+'#'+sel.id});ls('upv_saved',JSON.stringify(L.slice(0,500)));msg('Saved. See it under Saved verses.')};
 document.getElementById('vplay').onclick=function(){if(!sel)return;a.currentTime=parseFloat(sel.dataset.t||0);a.play()};})();</script>"""
 CH_CSS = """<style>:root{--fs:21px}
+.rdtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pn{display:flex;gap:8px;margin-top:14px}.pn a{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:500 26px/1 Inter,sans-serif;padding-bottom:3px}.pn a:hover{border-color:var(--accent);color:var(--accentText)}
+.player{padding:14px 16px}.tools{gap:8px 16px;margin-top:10px}.tools select,.tools button{font-size:15px}
+.vs a.vn{font:700 12.5px Inter,sans-serif}
 .rdh{margin-bottom:2px!important}.rds{margin:0 0 18px;color:var(--muted);font:600 14px Inter,sans-serif;letter-spacing:.06em}
 .vs{margin-top:8px}.vs p{margin:0 0 6px;font:400 var(--fs)/1.8 Literata,Georgia,serif;padding:6px 12px;border-radius:10px;cursor:pointer;color:var(--text)}.vs p.on{background:var(--tint)}.vs p.sel{outline:2px solid var(--accent)}
 .vs a.vn{display:inline-block;min-width:26px;font:700 13px Inter,sans-serif;color:var(--muted);text-decoration:none;vertical-align:super;margin-right:4px}.vs a.vn:hover{color:var(--accentText)}
@@ -86,11 +89,14 @@ for i, (b, c) in enumerate(flat):
              extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS}\n') + header(active="read")
     s += f'<section class="sec rd" style="padding-bottom:20px"><div class="wrap" style="max-width:760px">'
     s += f'<p class="crumbs"><a href="/bible/">Bible</a> › <a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}</a> › {c}</p>'
-    s += f'<h1 class="h1 rdh">{r}</h1><p class="rds">King James Version</p>'
+    _pv = flat[i - 1] if i else None; _nx = flat[i + 1] if i + 1 < len(flat) else None
+    s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
+    s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
+    s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
     s += f'<div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{AUDIO_RAW}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
     s += '<div class="tools"><div class="grp"><label for="spd">Speed</label><select id="spd"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>'
     s += '<div class="grp"><span class="lbl" id="tsl">Text size</span><button id="fsm" type="button" aria-label="Smaller text">A−</button><span id="fsv" aria-live="polite">21</span><button id="fsp" type="button" aria-label="Larger text">A+</button></div>'
-    s += '<label class="autol"><input type="checkbox" id="auto"> Play the next chapter</label></div></div>'
+    s += '<label class="autol"><input type="checkbox" id="auto"> Auto-play next chapter</label></div></div>'
     s += '<details class="goto"><summary>Go to another chapter</summary><div class="tools"><div class="grp"><label for="pbook">Book</label><select id="pbook"></select><label for="pch">Chapter</label><select id="pch"></select><button id="pgo" type="button">Go</button></div></div></details>'
     s += '<p class="rhint">Tap a verse number to listen from there. Tap a verse to copy, share or save it.</p>'
     s += f'<div class="vs" data-book="{bslug(b)}" data-ch="{c}" data-ref="{r}">'

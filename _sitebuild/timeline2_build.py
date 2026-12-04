@@ -16,7 +16,7 @@ def tl_css():
 .era2{padding:34px 0 10px;scroll-margin-top:10px}.era2 .num{font:700 14px Inter,sans-serif;letter-spacing:.12em;color:var(--gold)}.era2 h2{font-size:clamp(28px,4vw,38px);margin:6px 0 4px}
 .era2 .span{color:var(--muted);font-size:16px;margin:0 0 6px}.ev{display:block;position:relative;margin:14px 0 0 12px;padding:18px 22px 18px 26px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;background:var(--card);text-decoration:none;color:var(--text)}
 .ev:hover{border-color:var(--accent)}.ev h3{font-size:21px;margin:0 0 6px}.ev p{margin:0;color:var(--muted)}.ev .refs{font-size:15px;font-weight:600;color:var(--accentText);margin-top:8px}
-.ev[hidden]{display:none}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;margin:20px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.ev[hidden]{display:none}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 20px;margin:20px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
 .meta div{font-size:16px}.meta b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .interp{border-left:4px solid var(--gold);padding:2px 0 2px 18px}.lbl{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 :root{--gold:#8A6508}[data-theme=dark]{--gold:#E0B44C}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#E0B44C}}</style>"""

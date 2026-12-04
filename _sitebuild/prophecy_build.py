@@ -2,7 +2,7 @@
 exec(open(f"{SB}/prophecy_data.py").read())
 P_CSS = """<style>.badge{display:inline-flex;align-items:center;gap:6px;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;margin:0 6px 6px 0;border:1px solid var(--line);background:var(--card)}
 .badge i{width:10px;height:10px;border-radius:50%;display:inline-block}.b-explicit i{background:#2E7D32}.b-event i{background:#1565C0}.b-traditional i{background:#8A6508}.b-typology i{background:#6A1B9A}.b-historical i{background:#00838F}.b-debated i{background:#E65100}.b-future i{background:#455A64}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px}.pair .card blockquote{font-size:20px;font-weight:500}.tag{font:700 13px Inter,sans-serif;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}</style>"""
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}.pair .card blockquote{font-size:20px;font-weight:500}.tag{font:700 13px Inter,sans-serif;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}</style>"""
 
 def badges(cls): return "".join(f'<span class="badge b-{c}" title="{html.escape(CLASSES[c][1])}"><i></i>{CLASSES[c][0]}</span>' for c in cls)
 def qrefs(refs):

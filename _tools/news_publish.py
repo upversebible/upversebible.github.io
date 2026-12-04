@@ -16,9 +16,9 @@ REDQ = json.load(open(os.path.join(T, "red.json")))
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
-<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+    return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Take God's Word with you</h2>
+<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p></div>
+<a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 def write(path, s):
     os.makedirs(f"{SITE}{path}", exist_ok=True)
     open(f"{SITE}{path}index.html", "w").write(s)

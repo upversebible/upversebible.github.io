@@ -1,8 +1,8 @@
 # Builds data.json for The Story of Eternity prototype from the site's real data (no invented events, dates or counts).
 import json, re, html, os, sys
 SB = os.path.dirname(os.path.abspath(__file__))
-DATA = "/home/claude/upverse/UpVerse/Resources/Data"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/wt_combo/story-of-eternity"
+DATA = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/app/UpVerse/Resources/Data"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/site/story-of-eternity"
 exec(open(f"{SB}/eternity/map.py").read()); ART_META = json.load(open(f"{SB}/eternity/art_meta.json"))
 def plate(c): return dict(id=c, title=ART_META[c]["title"], ratio=ART_META[c]["ratio"]) if c else None
 KJ = json.load(open(f"{DATA}/kjv.json")); KJV, NAMES = KJ["books"], KJ["names"]
