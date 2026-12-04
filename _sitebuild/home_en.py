@@ -199,7 +199,7 @@ s += (f'<section class="s night"><div class="w"><div class="et"><div class="in">
       '<h2 style="font-size:clamp(32px,3.4vw,44px);margin:10px 0 14px">From Creation to the empty tomb</h2>'
       '<p>147 events across 12 eras, each with its Scripture, its place in history and what archaeology has found.</p>'
       '<div class="eras"><span>Creation</span><span>Patriarchs</span><span>Exodus</span><span>Judges</span><span>Kings</span><span>Prophets</span><span>Exile</span><span>Life of Jesus</span><span>The Church</span></div>'
-      f'<a class="pill l" href="/story-of-eternity/">Begin the journey {ARR}</a></div><figure>' + img21("eternity-heaven", [600, 900], "", 900, 855, s="(max-width:860px) 100vw, 620px")
+      f'<a class="pill l" href="/story-of-eternity/">Begin the journey {ARR}</a></div><figure>' + img21("eternity-creation", [700, 1100], "The newly created Earth in the darkness of space, with angels gathered in the clouds of heaven above it, painted in oil", 1100, 616, s="(max-width:860px) 100vw, 620px")
       + f'<figcaption>{AIL}</figcaption></figure></div><div class="pr">'
       + "".join(f'<a href="/prophecies-about-jesus/"><span class="lab">Prophecy fulfilled</span><b>{t}</b><small>{a} → {c}</small></a>' for t, a, c in [("Born in Bethlehem", "Micah 5:2", "Matthew 2:1"), ("Wounded for our transgressions", "Isaiah 53:5", "1 Peter 2:24"), ("Not left in the grave", "Psalm 16:10", "Acts 2:31")])
       + f'</div><p style="margin:26px 0 0"><a class="more" href="/prophecies-about-jesus/">All prophecies about Jesus {ARR}</a></p></div></section>')
