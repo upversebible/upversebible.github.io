@@ -35,12 +35,13 @@ _Compiled by Claude, Dec 3, 2026, from the repo history (`git log`), the live si
 |---|---|
 | Google Search Console: domain property `upversebible.com` (DNS-verified at Porkbun; keep that TXT record), sitemap submitted | **DONE** (Dec 3). The sitemap showed "Couldn't fetch" right after submission, a common temporary label. **Recheck.** |
 | Indexing requests: /, /app/, /biblical-archaeology/, /bible-timeline/, /prophecies-about-jesus/ | **PENDING**. As of Dec 3 only the homepage was "on Google". |
+| Indexing requests for the Dec 4 launches (/archaeology-news/tyche-seal-temple-mount-sifting/, /verses/new-year-bible-verses/, /bible-reading-plan/, /bible-timeline/wise-men/) | **PENDING (needs TW in Search Console)**. All 4 are in the sitemap. See `SEO_POSTLAUNCH_2026-12-04.md`. |
 | Bing Webmaster Tools: site imported from Search Console; sitemap.xml submitted | **PENDING** ("Processing", 0 errors, Dec 3) |
 | IndexNow | **PROPOSED** (not set up) |
 | Baseline metrics (impressions, clicks, indexed pages) | **Not captured yet.** Search Console had no data on Dec 3. The first baseline should be taken about a week after indexing starts. |
 
 ### Not done yet (open for the audit)
-- Core Web Vitals / Lighthouse pass across page types.
+- Core Web Vitals / Lighthouse pass across page types. (Dec 4: the 4 new or updated pages scored 98–99 for mobile performance, 100 for accessibility and 100 for SEO in a local Lighthouse run; other page types still to do.)
 - Internal-link audit on the new pages (Story of Eternity ↔ timeline event pages ↔ chapters).
 - Image sitemap; `BreadcrumbList` schema; review of duplicate titles across the 1,189 chapter pages.
 

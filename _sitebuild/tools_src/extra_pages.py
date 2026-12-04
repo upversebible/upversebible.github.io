@@ -149,6 +149,9 @@ PLAN_YEAR = 2027
 def plan_days():
     chs = [(b, c) for b in range(66) for c in range(1, len(KJVQ[b]) + 1)]
     n = len(chs); return [chs[d * n // 365:(d + 1) * n // 365] for d in range(365)]
+def matt_day():   # date the plan reaches Matthew 1, computed so the text stays right when PLAN_YEAR changes
+    for i, chs in enumerate(plan_days()):
+        if (39, 1) in chs: d = datetime.date(PLAN_YEAR, 1, 1) + datetime.timedelta(days=i); return f"{d.strftime('%B')} {d.day}"
 def day_html(chs):
     out, cur = [], None
     for b, c in chs:
@@ -174,7 +177,7 @@ def page_plan():
           'full text, where you can also listen.</p></div></section>')
     s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'
           '<p style="margin:0 0 8px">Pick a set time each day, and if you miss a day, simply pick up with today’s reading rather than trying to catch up all at once. '
-          'The plan follows the order of the Bible, so you reach Matthew in early October; if you would like variety, add a psalm a day alongside it.</p>'
+          f'The plan follows the order of the Bible, so you reach Matthew on {matt_day()}; if you would like variety, add a psalm a day alongside it.</p>'
           f'{nquote("Psalm 119:105")}</div></div></section>')
     days = plan_days(); d0 = datetime.date(PLAN_YEAR, 1, 1); months = {}
     for i, chs in enumerate(days):
@@ -252,6 +255,8 @@ def run():
     for u in urls:
         if u not in allu: allu.append(u)
     write_sitemap(SITE, BASE, allu, TODAY)
+    # complete Article structured data (publisher, author, image, dates) so a standalone run never strips it
+    exec(open(os.path.join(T, "ld_enrich.py")).read().replace('if __name__ == "__main__": run()', "run()"), {"__file__": os.path.join(T, "ld_enrich.py")})
     print(f"pages written: {len(urls)}; pages given links: {n}")
 
 if __name__ == "__main__": run()
