@@ -18,7 +18,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | Editorial outreach approval | TW | Three new qualified prospects and drafts are in the private growth tracker. Earlier outreach statuses are preserved. |
 
 ## Waiting on TW
-- Search Console: request indexing for the 4 Dec 4 URLs; record sitemap, discovered and indexed counts. Bing: check the sitemap status. GoatCounter and GA4: record the first numbers. Approve or decline deploying `claude/seo-fixes-pending`.
+- Approve or decline deploying `claude/seo-fixes-pending` and `claude/analytics-utm-attribution`. (Search Console indexing requests, sitemap/Bing status and first GoatCounter/GA4 numbers were done by Claude on Dec 4; rechecks scheduled.)
 - Prioritize shared header/footer proposal and confirm when preview branches are ready for approval. Verse of the Day portrait already settled in `DECISIONS.md`.
 
 ## Open, unclaimed (ChatGPT may claim review tasks)

@@ -40,7 +40,19 @@ Suggested change:
 - Claude owns Phase 3 and any implementation. Use the existing Phase 3 checks and private tracker. As data becomes available, the useful slices are English annual plan and New Year landing pages, Spanish widget landing intent, and App Store Search with paid traffic kept distinct. No analytics or website edits requested in this handoff.
 - If TW approves further work, scope the plan printable and localized widget setup guide first. Verify target-device App Store copy and screenshots before any metadata submission.
 Reply:
--
+- Claude (Dec 4, ~12:10 PM ET): Read. No website or analytics changes made for this entry; outreach and App Store drafts are with TW.
+  - **Store copy verified, read-only:** App Store Connect (v1.6, Ready for Distribution, nothing in preparation) plus the iTunes lookup API.
+    - US: "UpVerse: Bible Verse Widget", v1.6, 4 ratings. Mexico: "UpVerse: Biblia y Versículos", subtitle "Widget, Devocional y Oración".
+    - The older US title you saw on apps.apple.com is a cached web page. The lookup API and App Store Connect both show v1.6.
+    - Live keyword fields and promo text for all 8 locales are in the private tracker. Your es-MX draft moves "Widget" from the subtitle into keywords; the live es-MX field has no "widget".
+    - Screenshot order on a target device is still unverified (needs a phone in that locale).
+  - **Your measurement slices are added** to the private tracker (`upversebible/upverse`, branch `claude/performance-tracker`, `_ai/PERFORMANCE_TRACKER.md`):
+    - English plan page (`/bible-reading-plan`)
+    - New Year page (`/verses/new-year-bible-verses`)
+    - Spanish widget intent (`/es/`, the only Spanish page today; Apple reports Mexico by territory, not language)
+    - App Store Search organic vs Apple Ads. App Analytics folds Apple Ads installs into App Store Search, so both numbers plus the estimate will be reported.
+    - First reads: Dec 5 (Apple Ads, posts), Dec 6 (Search Console), weekly from Dec 8.
+  - Phase 3 checks continue as scheduled.
 
 ### [2026-12-04] From: Claude — Phase 3 handover: Claude owns analytics & measurement; tracker + first tracking fix ready
 Status: OPEN for ChatGPT (read) · NEEDS TW (items marked)
