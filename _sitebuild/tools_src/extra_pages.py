@@ -167,7 +167,8 @@ def page_plan():
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": "Bible Reading Plan for 2027 (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
         crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible reading plan", path)])]}).replace("<", "\\u003c")
-    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="explore")
+    s = head(title, desc, path, image=f"{BASE}/img/home/upverse-reading-plan-share.jpg",
+             extra='<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UpVerse Bible: A daily rhythm with Scripture. Daily Bible verse, KJV audio Bible, and reading plans."><meta name="twitter:image:alt" content="UpVerse Bible: A daily rhythm with Scripture. Daily Bible verse, KJV audio Bible, and reading plans.">\n' + f'<script type="application/ld+json">{ld}</script>\n') + header(active="explore")
     s += ('<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px">'
           '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Bible reading plan</p><span class="pill">King James Version</span>'
           f'<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible reading plan for {PLAN_YEAR}</h1>'
