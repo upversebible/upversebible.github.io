@@ -177,7 +177,8 @@ def page_plan():
           '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Bible reading plan</p><span class="pill">King James Version</span>'
           f'<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible reading plan for {PLAN_YEAR}</h1>'
           f'<p class="lead" style="max-width:none">Read the whole Bible in {PLAN_YEAR}. This free plan takes you through all 1,189 chapters of the King James Version '
-          'in order, from Genesis to Revelation, in 365 days: about three or four chapters, or 15 to 20 minutes, a day. Every chapter below links to the '
+          'in order, from Genesis to Revelation, in 365 days: about three or four chapters a day: roughly 10 minutes of reading or 17 minutes of listening '
+          '(<a href="/how-long-does-it-take-to-read-the-bible/">how we worked that out</a>). Every chapter below links to the '
           'full text, where you can also listen.</p>'
           '<p style="margin:18px 0 0"><a class="btn2" href="/bible-reading-plan/print/">Printable checklist (4 pages)</a></p></div></section>')
     s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'

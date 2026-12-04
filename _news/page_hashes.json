@@ -8,7 +8,7 @@
 "lastmod": "2026-12-04"
 },
 "/app/": {
-"hash": "5267eeffbab1c1e791d044f208a3df0b825c490f",
+"hash": "1037fe1adb2c9f378dece88c0d6e0e59003c017d",
 "lastmod": "2026-12-04"
 },
 "/archaeology-news/": {
@@ -32,7 +32,7 @@
 "lastmod": "2026-12-04"
 },
 "/audio-bible/": {
-"hash": "05a7ad4f83fbea7e359aa4cb35b1d6dbd0376575",
+"hash": "5f553bbc2e23461ed63609d5dd2a9eb4779c4d38",
 "lastmod": "2026-12-04"
 },
 "/bible-prophecies/": {
@@ -144,7 +144,11 @@
 "lastmod": "2026-12-04"
 },
 "/bible-reading-plan/": {
-"hash": "72f837a65ee6843443f6ca227f48f0317a29419a",
+"hash": "36eff1420e49b660222fc6ffd8e5ffeba3c502b1",
+"lastmod": "2026-12-04"
+},
+"/bible-reading-time-calculator/": {
+"hash": "87efd11d8276022f70be0b7d176d4171380d9bc7",
 "lastmod": "2026-12-04"
 },
 "/bible-timeline/": {
@@ -740,7 +744,7 @@
 "lastmod": "2026-12-04"
 },
 "/bible/": {
-"hash": "d69215468016247be4c5c84058c6af0b712b2828",
+"hash": "12e0f316ca8fff7621fc5cbca53916fea6929327",
 "lastmod": "2026-12-04"
 },
 "/bible/1-chronicles/": {
@@ -7300,11 +7304,15 @@
 "lastmod": "2026-12-04"
 },
 "/explore-the-bible/": {
-"hash": "8186d6e3b61101a5994829bcf16d08962ef880d6",
+"hash": "4d687cc9a069b6935a17f5a7195ae59b0b6d3784",
 "lastmod": "2026-12-04"
 },
 "/fr/": {
 "hash": "b0f2a8652b6bc308290c3aeefd807e09ccfa02a9",
+"lastmod": "2026-12-04"
+},
+"/how-long-does-it-take-to-read-the-bible/": {
+"hash": "61adbdc7bc477a1ca8ab7b799dd8a934cab3eab5",
 "lastmod": "2026-12-04"
 },
 "/image-credits/": {
@@ -7664,8 +7672,8 @@
 "lastmod": "2026-12-04"
 },
 "/privacy/": {
-"hash": "dc5b73078b7e8fff2f6f9a295a9d500bb24be379",
-"lastmod": "2026-12-03"
+"hash": "d8fc47984adc2c86432b83c47351f0046bafaef7",
+"lastmod": "2026-12-04"
 },
 "/prophecies-about-jesus/": {
 "hash": "4cf1a869b293aaf3160ab74c808abdaf40581178",
