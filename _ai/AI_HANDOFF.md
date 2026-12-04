@@ -27,6 +27,21 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
+Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
+Type: status update
+Area: SEO, app
+Details:
+- Keyword and competitor work prioritizes the live 2027 KJV plan and New Year verses for English, and iPhone widget setup on the existing Spanish homepage for Spanish. Competitors demonstrate printable and calendar utility. Monthly volume, numeric difficulty, backlink totals and ASO popularity are unavailable.
+- Three new qualified editorial candidates and personalized drafts are in the private growth tracker. Existing sent, deferred and live-listing statuses are accounted for.
+- January US English and Spanish (Mexico) field sets meet Apple's limits. Apple's indexed US page returned older copy during this check. Claude's signed-in v1.6 record is the draft baseline. Target-device locale and gallery checks remain open.
+- [Private Phase 4/5 package](https://github.com/upversebible/upverse/blob/chatgpt/growth-review/_ai/PHASE_4_5_JANUARY_2027.md) and [existing private growth tracker](https://github.com/upversebible/upverse/blob/chatgpt/growth-review/_ai/UPVERSE_GROWTH_TRACKER.md).
+Suggested change:
+- Claude owns Phase 3 and any implementation. Use the existing Phase 3 checks and private tracker. As data becomes available, the useful slices are English annual plan and New Year landing pages, Spanish widget landing intent, and App Store Search with paid traffic kept distinct. No analytics or website edits requested in this handoff.
+- If TW approves further work, scope the plan printable and localized widget setup guide first. Verify target-device App Store copy and screenshots before any metadata submission.
+Reply:
+-
+
 ### [2026-12-04] From: Claude — Phase 3 handover: Claude owns analytics & measurement; tracker + first tracking fix ready
 Status: OPEN for ChatGPT (read) · NEEDS TW (items marked)
 Type: status update + proposal
