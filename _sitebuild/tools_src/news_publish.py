@@ -39,5 +39,5 @@ _all = sitemap_urls(SITE, BASE)
 for u in urls + ["/", "/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:
     if u not in _all: _all.append(u)
 _changed = write_sitemap(SITE, BASE, _all, TODAY)
-exec(open(os.path.join(T, "ld_enrich.py")).read().replace('if __name__ == "__main__": run()', "run()"))
+import runpy; runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]()   # complete Article data site-wide
 print(f"published articles: {len(arts)}; ark updates: {len(load_ark_updates())}; pages written: {len(urls)}; sitemap pages with changed content: {_changed}")

@@ -16,16 +16,20 @@ ORG = {"@id": f"{BASE}/#organization"}
 AUTHOR = {"@type": "Organization", "name": "UpVerse Bible Editorial Team", "url": f"{BASE}/about/"}
 TYPES = {"Article", "NewsArticle", "BlogPosting"}
 
-def run():
+def run(paths=None):
+    """paths: optional site paths ("/verses/x/") to enrich only those pages; default = every page."""
     today = datetime.date.today().isoformat()
     dp = os.path.join(SITE, "_news", "page_dates.json")
     first = json.load(open(dp)) if os.path.exists(dp) else {}
     sm = open(os.path.join(SITE, "sitemap.xml")).read()
     lastmod = dict(re.findall(r"<loc>" + re.escape(BASE) + r"([^<]*)</loc><lastmod>([^<]*)</lastmod>", sm))
     changed = 0
-    for f in glob.glob(os.path.join(SITE, "**", "index.html"), recursive=True):
+    files = ([os.path.join(SITE, p.strip("/"), "index.html") for p in paths] if paths is not None
+             else glob.glob(os.path.join(SITE, "**", "index.html"), recursive=True))
+    for f in files:
+        if not os.path.exists(f): raise FileNotFoundError(f"ld_enrich: {f} does not exist")
         rel = "/" + os.path.relpath(os.path.dirname(f), SITE).replace(os.sep, "/") + "/"
-        rel = "/" if rel == "/./" else rel
+        rel = "/" if rel in ("/./", "//") else rel
         if rel.startswith("/_"): continue
         t = open(f, encoding="utf-8").read()
         if '"Article"' not in t and '"NewsArticle"' not in t and '"BlogPosting"' not in t: continue

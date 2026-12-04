@@ -136,9 +136,9 @@ def page_newyear():
         s += f'<section style="padding:18px 0 0"><div class="wrap" style="max-width:820px"><h2 style="margin:0">{html.escape(h)}</h2></div></section>'
         s += "".join(verse_card(r) for r in refs)
     s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Start the year in the Word</h2>'
-          '<p>Want to read the whole Bible this year? Our <a href="/bible-reading-plan/">Bible reading plan for 2027</a> takes you from Genesis to Revelation '
+          f'<p>Want to read the whole Bible this year? Our <a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a> takes you from Genesis to Revelation '
           'in 365 days, about three or four chapters a day.</p><h2>Keep reading</h2><p class="links">'
-          '<a href="/bible-reading-plan/">Bible reading plan for 2027</a><a href="/verses/bible-verses-about-hope/">Bible verses about hope</a>'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/verses/bible-verses-about-hope/">Bible verses about hope</a>'
           '<a href="/verses/bible-verses-about-peace/">Bible verses about peace</a><a href="/verses/christmas-bible-verses/">Christmas Bible verses</a>'
           '<a href="/bible/lamentations/3/">Read and listen to Lamentations 3</a><a href="/verses/">All Bible verse topics</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
@@ -146,6 +146,9 @@ def page_newyear():
 # ---------------- Page 4: Bible reading plan for 2027 (approved Dec 4 2026) ----------------
 PLAN_YEAR = 2027
 def plan_days():
+    import calendar
+    if calendar.isleap(PLAN_YEAR):   # 366 days: decide the Feb 29 policy (e.g. a catch-up day) before rolling over
+        raise SystemExit(f"PLAN_YEAR {PLAN_YEAR} is a leap year: add a Feb 29 policy to plan_days() first")
     chs = [(b, c) for b in range(66) for c in range(1, len(KJVQ[b]) + 1)]
     n = len(chs); return [chs[d * n // 365:(d + 1) * n // 365] for d in range(365)]
 def matt_day():   # date the plan reaches Matthew 1, computed so the text stays right when PLAN_YEAR changes
@@ -162,10 +165,10 @@ def day_html(chs):
     return "".join(out)
 def page_plan():
     path = "/bible-reading-plan/"
-    title = "Bible Reading Plan for 2027 (KJV) | UpVerse Bible"
-    desc = "Read the whole King James Bible in 2027: a free 365-day plan from Genesis to Revelation, about three or four chapters a day, with every chapter linked."
+    title = f"Bible Reading Plan for {PLAN_YEAR} (KJV) | UpVerse Bible"
+    desc = f"Read the whole King James Bible in {PLAN_YEAR}: a free 365-day plan from Genesis to Revelation, about three or four chapters a day, with every chapter linked."
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": "Bible Reading Plan for 2027 (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        {"@type": "Article", "headline": f"Bible Reading Plan for {PLAN_YEAR} (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
         crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible reading plan", path)])]}).replace("<", "\\u003c")
     s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="explore")
     s += ('<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px">'
@@ -222,7 +225,7 @@ def wise_men_qa():
 LINKS = {
  "new-year-bible-verses": ('New Year Bible verses (KJV)', "/verses/new-year-bible-verses/",
      ["verses", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace", "verses/christmas-bible-verses"]),
- "bible-reading-plan": ('Bible reading plan for 2027', "/bible-reading-plan/",
+  "bible-reading-plan": (f'Bible reading plan for {PLAN_YEAR}', "/bible-reading-plan/",
      ["explore-the-bible", "bible", "verse-of-the-day"]),
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
      ["stories/the-birth-of-jesus", "bible-timeline/birth-of-jesus", "bible-timeline/annunciation", "prophecies-about-jesus", "bible-prophecies",
@@ -247,6 +250,11 @@ def link_blocks():
             if t2 != t: open(f, "w").write(t2); n += 1
     return n
 
+def load_ld_enrich():
+    """Load _tools/ld_enrich.py as a module and return its run() (no source rewriting; fails loudly if run is missing)."""
+    import runpy
+    return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
+
 def run():
     page_birth(); page_xmas(); page_newyear(); page_plan(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
@@ -254,8 +262,9 @@ def run():
     for u in urls:
         if u not in allu: allu.append(u)
     write_sitemap(SITE, BASE, allu, TODAY)
-    # complete Article structured data (publisher, author, image, dates) so a standalone run never strips it
-    exec(open(os.path.join(T, "ld_enrich.py")).read().replace('if __name__ == "__main__": run()', "run()"), {"__file__": os.path.join(T, "ld_enrich.py")})
+    # complete Article structured data (publisher, author, image, dates) on the pages this tool rewrote, so a standalone
+    # run never strips it. Only these pages: a full build's single site-wide ld_enrich pass (site.py) covers the rest.
+    load_ld_enrich()(paths=urls)
     print(f"pages written: {len(urls)}; pages given links: {n}")
 
 if __name__ == "__main__": run()
