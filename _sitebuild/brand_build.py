@@ -34,15 +34,15 @@ faq = [("Is the UpVerse Bible app free?", "Yes. The Bible, daily verses, audio a
        ("Does it work on iPad or Android?", "UpVerse Bible is made for iPhone and is available on the Apple App Store. There is no Android version yet."),
        ("How do I add the verse widget?", "Touch and hold your Home Screen, tap Edit → Add Widget, search UpVerse and pick a size. For the Lock Screen, touch and hold it, tap Customize, then tap the area under the time.")]
 ld = json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "MobileApplication", "name": "UpVerse: Daily Bible Verse", "alternateName": ["UpVerse Bible App", "UpVerse Bible", "UpVerse"], "operatingSystem": "iOS",
+    {"@type": "MobileApplication", "name": "UpVerse: Bible Verse Widget", "alternateName": ["UpVerse: Daily Bible Verse", "UpVerse Bible App", "UpVerse Bible", "UpVerse"], "operatingSystem": "iOS",
      "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": APPSTORE,
      "url": BASE + path, "publisher": ORG_REF, "image": BASE + "/icon-512.png"},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]})
 s = head("Free UpVerse Bible App for iPhone: KJV, Widgets, No Ads",
-         "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the full KJV, prayer and quizzes. No ads.", path,
+         "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.", path,
          extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
 s += f'''<div class="wrap"><section class="hero"><div><span class="pill">Free for iPhone · No ads</span><h1>The UpVerse Bible app: free, with no ads</h1>
-<p class="lead">A daily Bible verse on beautiful photos, verse widgets for your Home and Lock Screen, and the whole King James Bible with reading plans and quizzes.</p>
+<p class="lead">A daily Bible verse on beautiful photos, verse widgets for your Home and Lock Screen, and the whole King James Bible read aloud, verse by verse.</p>
 <div class="row"><a class="btn" href="{APPSTORE}">{UI['en']['store']}</a><a class="btn2" href="/bible/">Read the Bible online</a></div>
 <div class="ticks"><span>✓ Free</span><span>✓ No ads</span><span>✓ 5 languages</span></div></div>
 <div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Bible app Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Bible app reading the KJV Bible" width="250" height="543"></div></section></div>
