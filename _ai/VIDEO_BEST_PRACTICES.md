@@ -42,5 +42,7 @@ _What TW likes and what has worked, collected from his decisions through Dec 3, 
 - Post through TW's Chrome (not vidIQ) to YouTube, TikTok, Instagram and the Facebook Page, then leave and pin the UpVerse plug comment on every platform.
 - Save posting notes (title, caption, hashtags, music, settings, pinned comment) next to the video in TW's `Desktop\UpVerse Content` day folder.
 
-## Approval
-- TW reviews the production plan before production, and the finished video before posting.
+## Deliverables and approval
+- **Always deliver two versions of every cut:** one **without music** (narration + SFX + outro voice) and one **with music** (the assistants' best music choice). Both go in the studio repo `cuts/` and are shared with ChatGPT.
+- **TW goes with whatever Claude and ChatGPT agree on** for creative choices (image picks, edits, music, pacing). Disagreements go to TW.
+- TW still gives the final OK before anything is posted.

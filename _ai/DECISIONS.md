@@ -3,6 +3,7 @@
 _Settled decisions approved by TW. Newest first. Don't reopen these without a strong reason, raised in `AI_HANDOFF.md` for TW to decide._
 
 ## December 3, 2026
+- **Videos:** every cut comes in two versions (no music / with music). TW goes with whatever Claude and ChatGPT agree on for creative choices; posting still needs his OK.
 - **Story of Eternity navigation:** horizontal chronological era timeline is the default (picker, arrows, swipe, keyboard, progress); grid view stays available. Approved and live.
 - **Story of Eternity:** UpVerse art on 7 era covers (Creation, Noah, Exodus, Kings, Prophets, Exile, Life of Jesus), kept in grayscale. Typography switched to Playfair Display plus Inter, following ChatGPT's recommendation (TW: "whatever ChatGPT says is best"). The timeline stays dark.
 - **Videos always follow `VIDEO_BEST_PRACTICES.md`.** IN THE BEGINNING = Genesis 1:1–4, about 32.5 s.
