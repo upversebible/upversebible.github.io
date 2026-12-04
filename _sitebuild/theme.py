@@ -37,6 +37,23 @@ a{color:var(--accentText)}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;
 .top .bar{gap:12px}.nav{border-top:1px solid var(--line)}.nav .wrap{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:none}
 .nav a{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 11px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:16.5px;white-space:nowrap}
 .nav a:hover{background:var(--bg2)}.nav a[aria-current=page]{background:var(--tint);color:var(--accentText)}
+.nav .nav-mobile{display:none}
+@media(max-width:1120px){
+  .nav .nav-desktop{display:none}
+  .nav .nav-mobile{display:grid;position:relative;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:6px 12px}
+  .nav-mobile > a,.nav-mobile summary{min-height:48px;padding:0 8px;font-size:16px;white-space:normal}
+  .nav-mobile > a{min-width:0;overflow-wrap:anywhere}
+  .nav-mobile > a svg,.nav-mobile summary svg{flex:none}
+  .nav-mobile summary{display:flex;align-items:center;gap:5px;border-radius:12px;font-weight:600;list-style:none;cursor:pointer}
+  .nav-mobile summary::-webkit-details-marker{display:none}
+  .nav-mobile summary:hover,.nav-mobile details[open] summary{background:var(--bg2)}
+  .nav-mobile :is(a,summary):focus-visible{outline:2px solid var(--accentText);outline-offset:-2px}
+  .nav-mobile .nav-panel{position:absolute;inset:100% 0 auto;z-index:10;max-height:65vh;overflow:auto;padding:6px 12px 10px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 16px #0002}
+  .nav-mobile .nav-panel a{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .nav-mobile > a svg,.nav-mobile summary svg{display:none}
+}
 .skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--btnText);padding:12px 16px;border-radius:10px;z-index:50}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .lang{display:flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
@@ -87,7 +104,7 @@ button.btn2{background:var(--card);font:inherit;font-weight:600;cursor:pointer}
 .tiles small{display:block;font-weight:400;font-size:16px;color:var(--muted)}
 .cont[hidden]{display:none}.cont{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--tint);border-radius:18px;padding:18px 22px;margin-top:18px}.cont strong{font-size:19px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:640px){blockquote{font-size:21px;font-weight:500}.cta{display:none}.lang svg{display:none}.brand img{width:34px;height:34px}.brand{gap:8px}.lang select{font-size:15px}.lang{padding:0 6px}.top .bar{gap:8px}.brand span{font-size:18px}.nav a{padding:0 12px;font-size:16px}.hero{padding-top:36px}.dark{padding:32px}}"""
+@media(max-width:640px){blockquote{font-size:21px;font-weight:500}.cta{display:none}.lang svg{display:none}.brand img{width:34px;height:34px}.brand{gap:8px}.lang select{font-size:15px}.lang{padding:0 6px}.top .bar{gap:8px}.brand span{font-size:18px}.nav a{font-size:16px}.hero{padding-top:36px}.dark{padding:32px}}"""
 
 ICON = {
  "cal": '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
@@ -158,7 +175,15 @@ def header(lang="en", home_path="/", active=""):
     items = [("home", home_path, n["home"], "home"), ("read", "/bible/", n["read"], "book"), ("audio", "/audio-bible/", n["audio"], "head"),
              ("votd", "/verse-of-the-day/", n["votd"], "sun"), ("prayers", "/prayers/", n["prayers"], "heart"), ("verses", "/verses/", n["bverses"], "quote"),
              ("explore", "/explore-the-bible/", n["explore"], "clock"), ("search", "/search/", n["search"], "search")]
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k==active else ""}>{svg(ic)}<span>{lb}</span></a>' for k, h, lb, ic in items)
+    def nav_link(item):
+        key, href, label, glyph = item
+        current = ' aria-current="page"' if key == active else ""
+        return f'<a href="{href}"{current}>{svg(glyph)}<span>{label}</span></a>'
+
+    nav = "".join(nav_link(item) for item in items)
+    shortcuts = "".join(nav_link(item) for item in items if item[0] in ("read", "search"))
+    menu_links = "".join(nav_link(item) for item in items if item[0] not in ("read", "search"))
+    menu_icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="{home_path}"><img src="/icon-192.png" alt="" width="40" height="40"><span>UpVerse Bible</span></a>
@@ -168,9 +193,15 @@ def header(lang="en", home_path="/", active=""):
 <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
 <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <a class="cta" href="{APP}">{n['getapp']}</a>
-</div><nav class="nav" aria-label="Main"><div class="wrap">{nav}</div></nav></header>
+</div><nav class="nav" aria-label="Main"><div class="wrap nav-desktop">{nav}</div>
+<div class="wrap nav-mobile">{shortcuts}
+<details onkeydown="if(event.key==='Escape' &amp;&amp; this.open){{event.preventDefault();this.open=false;this.querySelector('summary').focus()}}">
+<summary>{menu_icon}<span>{n['menu']}</span></summary><div class="nav-panel">{menu_links}</div>
+</details></div></nav></header>
 <main id="main">
 """
+
+SCROLL_TOP = '<script>(function(){try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&!location.hash&&"scrollRestoration" in history){history.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)});addEventListener("pagehide",function(){history.scrollRestoration="auto"})}}catch(e){}})();</script>'
 
 ANALYTICS_BLOCK = '<!--UPV-ANALYTICS--><script data-goatcounter="https://upversebible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){var PT=\'129874174\';document.addEventListener(\'click\',function(e){var a=e.target.closest&&e.target.closest(\'a[href*="apps.apple.com"]\');if(!a)return;var seg=(location.pathname.split(\'/\')[1]||\'home\').replace(/[^a-z0-9-]/g,\'\').slice(0,30)||\'home\';if(PT&&a.href.indexOf(\'pt=\')<0){try{var u=new URL(a.href);u.searchParams.set(\'pt\',PT);u.searchParams.set(\'ct\',\'web-\'+seg);u.searchParams.set(\'mt\',\'8\');a.href=u.toString()}catch(x){}}if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:\'appstore-click-\'+seg,title:\'App Store click\',event:true});if(window.gtag)window.gtag(\'event\',\'appstore_click\',{section:seg})},true)})();</script><style>#upv-cb{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:var(--card,#fff);color:var(--text,#111);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 16px;font:16px/1.45 Inter,system-ui,sans-serif}#upv-cb p{margin:0 0 10px}#upv-cb .r{display:flex;gap:10px;flex-wrap:wrap}#upv-cb button{min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}#upv-cb .y{background:var(--btn,#111);color:var(--btnText,#fff);border:0}#upv-cb .n{background:transparent;color:var(--text,#111);border:1px solid var(--line,#ccc)}</style><script>(function(){var GA=\'G-5FLMSVD7FJ\',K=\'upv_consent\';function load(){if(window.__upvga)return;window.__upvga=1;var s=document.createElement(\'script\');s.async=1;s.src=\'https://www.googletagmanager.com/gtag/js?id=\'+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag(\'js\',new Date());gtag(\'config\',GA)}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(c===\'yes\'){load();return}if(c===\'no\')return;function show(){var b=document.createElement(\'div\');b.id=\'upv-cb\';b.setAttribute(\'role\',\'region\');b.setAttribute(\'aria-label\',\'Analytics choice\');b.innerHTML=\'<p>May we count your visit with Google Analytics? It uses cookies and helps us see which pages help people. <a href=\"/privacy/\">Privacy</a></p><div class=\"r\"><button class=\"y\" type=\"button\">OK</button><button class=\"n\" type=\"button\">No thanks</button></div>\';function set(v){try{localStorage.setItem(K,v)}catch(e){}b.remove();if(v===\'yes\')load()}b.querySelector(\'.y\').onclick=function(){set(\'yes\')};b.querySelector(\'.n\').onclick=function(){set(\'no\')};document.body.appendChild(b)}if(document.readyState===\'loading\')document.addEventListener(\'DOMContentLoaded\',show);else show()})();</script><!--/UPV-ANALYTICS-->'
 def footer(lang="en"):
@@ -182,6 +213,6 @@ def footer(lang="en"):
 <div><strong>UpVerse Bible</strong><a href="/about/">About UpVerse Bible</a><a href="/app/">UpVerse Bible app for iPhone</a><a href="/support/">{u['support']}</a><a href="/privacy/">{u['privacy']}</a><a href="/terms/">{u['terms']}</a></div></div>
 <p class="langs">Read UpVerse Bible in: <a href="/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/pt/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/de/" hreflang="de" lang="de">Deutsch</a></p><p class="social">{"".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n, u in SOCIAL)}</p><p class="copy">© 2026 UpVerse Bible · Scripture: King James Version (public domain in the U.S.) · Audio: AI narration</p></div></footer>
 <script>function upvTheme(){{var d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;try{{localStorage.setItem('theme',n)}}catch(e){{}}}}</script>
-{ANALYTICS_BLOCK}
+{SCROLL_TOP}{ANALYTICS_BLOCK}
 </body></html>
 """
