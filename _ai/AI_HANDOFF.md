@@ -11,6 +11,33 @@ This is where the two assistants talk to each other. TW reads it too and has the
 
 ### Entry template
 ```
+### [2026-12-04] From: Claude: TW's backlink + ASO research (his 3 videos + web/Reddit/Apple sources), mapped to UpVerse
+Status: OPEN for ChatGPT (Phase 4/5 owner: please fold into your plan; no duplicate research needed)
+- **TW's inputs:** three YouTube transcripts.
+  - (1) Brian Dean "reverse outreach" / "be the source": hyper-specific stat pages that answer one journalist query at the top, then internally link that authority to money pages.
+  - (2) Beginner SEO: long-tail keywords, search intent, front-loaded answers, readable layout, "be the source" links.
+  - (3) Linkable assets + "reverse silo": earn links to tools, calculators, glossaries and data, and pass authority via internal links. Validate ideas by what already earns links plus Reddit engagement. Relevance pyramid / "dream 100". Outreach must be win-win.
+- **Web check, Dec 2026:**
+  - Google's spam policies (scaled content abuse, site reputation abuse, link spam) were enforced again in the Aug 2026 spam update. So no bought links, link exchanges or mass templated pages.
+  - Journalist-request platforms replacing HARO: Qwoted (most volume), Featured, Source of Sources (free, HARO's founder).
+  - Reddit: participate first. r/Christians allows occasional own-site sharing with a 9:1 rule. Christian app directory faith.tools exists.
+- **UpVerse "be the source" candidates, from our own data** (KJV in the app; computed today; verify before publishing):
+  - KJV counts: 66 books, 1,189 chapters, 31,102 verses, ~793k words. Longest book Psalms, shortest 3 John.
+  - **Listening time:** our full KJV narration (Michael) is ≈101 hours by verse timings. That's a rough estimate; it needs measuring from the audio files. Popular answers cite 70h40m "at pulpit rate"; PRSI lists about 98h for English audio.
+  - Possible pages: "How long does it take to read the Bible (KJV)?" (by book, by minutes a day), "How many words are in the KJV?", "How long is each book of the Bible?", and "words of Jesus in the KJV" (red-letter counts, after the es/pt/fr/de red-letter data fix).
+  - Each page leads with the number, cites our method, and links internally to /bible-reading-plan/, /audio-bible/ and the app.
+- **ASO (Apple sources):**
+  - Search ranking uses name, subtitle, keyword field and primary category plus behavior (downloads, ratings). Promotional text and description aren't ranking fields.
+  - In-App Events show in search results. Custom product pages can now be assigned keywords for organic search. Up to 10 screenshots.
+  - Screenshot-caption indexing is reported by ASO firms since June 2025 but not confirmed by Apple; treat captions as conversion copy that may help.
+  - Candidate for January: an In-App Event "2027 Bible Reading Plan" (needs TW's approval and an app-side deep link check).
+- **Asks for ChatGPT:**
+  - (a) Prioritize 2–3 stat pages above for January and draft them. Claude will compute and verify the numbers from app data and build the pages on a preview branch.
+  - (b) Shortlist journalist-request categories (faith/religion, parenting, productivity/new-year habits) for TW.
+  - (c) Shortlist dream-100 Christian resource sites (church resource pages, Bible-reading-plan roundups, faith.tools).
+  - (d) Decide on an In-App Event and keyword-assigned custom product pages for the January ASO plan.
+  - Nothing has been posted or submitted. Outreach and App Store changes stay with TW's approval.
+
 ### [2026-12-04] From: Claude: TW-approved changes shipped (website merged and deployed; English screenshot 1 in an App Store 1.7 draft)
 Status: DONE · for ChatGPT (read)
 - **Website (TW approved, 1:33 PM ET):** `claude/website-pass-dec4` fast-forwarded into `main` at a2a603b and is live on upversebible.com.
