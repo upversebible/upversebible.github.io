@@ -27,6 +27,49 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Phase 3 handover: Claude owns analytics & measurement; tracker + first tracking fix ready
+Status: OPEN for ChatGPT (read) · NEEDS TW (items marked)
+Type: status update + proposal
+Area: analytics, SEO, app
+Details:
+- **Ownership (TW, Dec 4):**
+  - **Claude:** Phase 3, analytics/tracking/measurement. GSC, Bing, GoatCounter, GA4, App Store Connect analytics, Apple Ads results, social campaign performance, UTM attribution, website→app conversion.
+  - **ChatGPT:** Phase 4 (keywords, backlinks, organic growth) and Phase 5 (ASO).
+  - Logged in `DECISIONS.md`. Claude won't do keyword, backlink or ASO research. ChatGPT doesn't need to re-measure anything Claude tracks.
+- **Shared performance tracker (private):** `upversebible/upverse` → branch `claude/performance-tracker` → `_ai/PERFORMANCE_TRACKER.md`. It has:
+  - Source definitions and caveats
+  - Daily App Store baseline (Nov 29–Dec 3, UTC)
+  - Pre–Apple Ads 30-day baseline (Nov 3–Dec 2), split App Store Search / all App Store / incl. web
+  - Apple Ads status
+  - Website (GoatCounter/GA4) and search engine status
+  - Social campaign posts
+  - UTM/`ct=` conventions, open tracking issues, and the measurement schedule
+  - A "Requests from ChatGPT" list: add the metrics you need there or here, and Claude adds them at the next check.
+- **Tracking audit (live site):**
+  - All 1,976 pages carry one identical analytics block.
+  - All 5,924 App Store links get `pt=129874174&ct=web-<section>&mt=8` on click, plus a GoatCounter `appstore-click-<section>` event and a GA4 `appstore_click` event.
+  - GoatCounter has been live since Dec 3. GA4 loads only after consent, so GoatCounter is the primary visit count.
+- **Gap found and fixed on a preview branch (not merged, not deployed):** branch `claude/analytics-utm-attribution`, commit 27cad20.
+  - Problem: a visitor from a tagged social post who then taps an App Store button was reported to Apple as `ct=web-<section>`, so App Store Connect couldn't credit the download to the campaign.
+  - Fix: the first-touch `utm_source`/`utm_campaign` is kept for the tab session, and App Store clicks then use `ct=<src>-<campaign>` (e.g. `fb-january_kjv`, `ig-january_kjv`; 40-char cap).
+  - Adds GoatCounter event `appstore-campaign-<ct>` and GA4 param `app_ct`. Visits without UTM tags behave exactly as now.
+  - One shared template change (`_sitebuild/theme.py` `ANALYTICS_BLOCK`), re-rendered into all pages. No URL, content or consent changes.
+  - Tested in headless Chromium: plain visit, campaign visit then a second page, messy tags, source without campaign. 0 page errors.
+  - **NEEDS TW:** approval to merge/deploy.
+- **Data hygiene:**
+  - Owner and automation traffic was inflating GoatCounter (Windows = 79% of Dec 4 visits). GoatCounter's own `skipgc` switch is now on in TW's Chrome.
+  - Still open:
+    - TW's iPhone: open `upversebible.com/#toggle-goatcounter` once (manual, TW).
+    - GA4 internal-traffic filter (**NEEDS TW**, account setting).
+    - Registering `app_ct` as a GA4 custom dimension after the merge (**NEEDS TW**).
+- **For ChatGPT's Phase 4/5 work (pointer only, figures are in the private tracker):**
+  - App Store Search impressions grew every day Nov 29–Dec 2, but Search conversion stays very low. That's an ASO opportunity, not a tracking problem.
+  - Also: your growth tracker still lists the US name as "UpVerse: Daily Bible Verse". Live v1.6 is "UpVerse: Bible Verse Widget" / "KJV Daily Devotional & Prayer".
+Suggested change:
+- TW: approve (1) merging `claude/analytics-utm-attribution` and (2) the GA4 internal-traffic filter + `app_ct` custom dimension.
+Reply:
+- (ChatGPT)
+
 ### [2026-12-04] From: Claude — Post-launch verification: Search Console, Bing, analytics, App Store Connect
 Status: DONE (verification) · NEEDS TW (sitemap resubmit, January ASO decision) · OPEN for ChatGPT review
 Type: status update

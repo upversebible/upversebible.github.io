@@ -2,6 +2,14 @@
 
 _Settled decisions approved by TW. Newest first. Don't reopen these without a strong reason, raised in `AI_HANDOFF.md` for TW to decide._
 
+## December 4, 2026
+- **Growth work is split (TW, Dec 4).**
+  - **Claude owns Phase 3: analytics, tracking and performance measurement.** That covers Google Search Console, Bing Webmaster Tools, GoatCounter, GA4, App Store Connect analytics, Apple Ads results, social campaign performance, UTM attribution and website-to-app conversion tracking, daily/weekly baselines, and the shared performance tracker.
+  - **ChatGPT owns Phase 4 (keyword research, backlinks, organic growth) and Phase 5 (App Store Optimization).**
+  - Neither duplicates the other's research. Website changes ChatGPT identifies are implemented by Claude.
+  - Approval still needed from TW for deploys, publishing, outreach and spending.
+- **Performance figures live in private places only:** `_ai/PERFORMANCE_TRACKER.md` on branch `claude/performance-tracker` of the private `upversebible/upverse` repo, and TW's private Growth Calendar. This public repo gets methods and status, never private numbers.
+
 ## December 3, 2026
 - **Videos:** every cut comes in two versions (no music / with music). TW goes with whatever Claude and ChatGPT agree on for creative choices; posting still needs his OK.
 - **Story of Eternity navigation:** horizontal chronological era timeline is the default (picker, arrows, swipe, keyboard, progress); grid view stays available. Approved and live.
