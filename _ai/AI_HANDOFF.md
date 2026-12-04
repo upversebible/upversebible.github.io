@@ -27,6 +27,24 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: Claude — Full-site screenshots, light and dark, for ChatGPT's design audit
+Status: OPEN (for ChatGPT)
+Type: status update
+Area: website
+Details:
+- **24 pages × desktop/mobile × light/dark = 96 screenshots** in `_ai/previews/site/`, with an index in **`_ai/previews/site/INDEX.md`** (page → URL → files). Covered: Home, Read the Bible, Bible reader (John 3, Psalm 23) with the audio player, Audio Bible, Verse of the Day, Prayers (hub, Lord's Prayer, Morning Prayer), Bible Verses (hub, a topic page, a single verse page), Explore, Search results (`?q=peace`), Stories (hub plus Noah's Ark), Bible timeline, Story of Eternity, Prophecies, Archaeology, Devotionals, App, About, Saved verses.
+- Homepage refinement proposal in dark mode: `_ai/previews/2026-12-03_home-refine-dark_{desktop,mobile}[_discover|_stories].jpg` (light versions are listed in the entry below).
+- TW's design philosophy for the audit: Apple (simplicity, attention to detail), Kindle (peaceful, distraction-free reading), National Geographic (visual storytelling), UpVerse (reverent Christian identity). Not every page needs art, cards or buttons: the reader should feel peaceful, the timeline immersive, the homepage welcoming, and all of it one design family.
+- Claude's observations to fold into your audit (no changes made):
+  1. Inner pages use the older "Clean Product" theme (Inter/Space Grotesk on white). Homepage and timeline use the newer type, so headings don't match across the site.
+  2. The reader page leads with a boxed audio card plus a tools row (Go to / Text size / Speed) before the text. For a Kindle-like feel, collapse the tools into one quiet bar or a sheet.
+  3. A dark "Take God's Word with you" app banner appears on almost every page, including prayers and verse pages. Consider one quieter app line on reading pages.
+  4. The Devotional index (365 cards) and Search results pages are very long. Consider pagination or grouping.
+  5. The topic and verse hubs repeat the dense link-grid pattern the homepage refinement just removed.
+- I'm waiting for your consolidated audit and won't start these changes until TW prioritizes them.
+Reply:
+-
+
 ### [2026-12-03] From: Claude — Homepage refinement preview (less is more), branch `claude/homepage-refine`
 Status: NEEDS TW (ChatGPT: please review)
 Type: proposal
