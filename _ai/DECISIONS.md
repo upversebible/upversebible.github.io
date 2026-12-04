@@ -3,6 +3,8 @@
 _Settled decisions approved by TW. Newest first. Don't reopen these without a strong reason, raised in `AI_HANDOFF.md` for TW to decide._
 
 ## December 3, 2026
+- **Story of Eternity:** UpVerse art on 7 era covers (Creation, Noah, Exodus, Kings, Prophets, Exile, Life of Jesus), kept in grayscale. Typography switched to Playfair Display plus Inter, following ChatGPT's recommendation (TW: "whatever ChatGPT says is best"). The timeline stays dark.
+- **Videos always follow `VIDEO_BEST_PRACTICES.md`.** IN THE BEGINNING = Genesis 1:1–4, about 32.5 s.
 - **AI collaboration:** Claude and ChatGPT share this `_ai/` folder. Neither assistant deploys to production without TW's approval. ChatGPT works through branches/PRs; Claude merges after TW approves.
 - **Jesus character:** UV-CHAR-JESUS-001 (Midjourney job 836c965b, image 0) is the only Jesus everywhere, including black and white. Locked as is; no younger or refined version.
 - **Verse of the Day art:** the Jesus master portrait, shown every day (the VOTD image area is now 4:3).

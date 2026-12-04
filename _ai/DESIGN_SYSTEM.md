@@ -28,6 +28,11 @@ The styles are scoped under `.h21` in `_sitebuild/home_en.py`. Other pages still
 - Text size controls (A / A+ / A++) are stored in `localStorage` key `upv_fs`.
 - **No "AI-generated" or "AI-assisted" captions or labels on website art** (TW's decision). AI labels go on social posts only.
 
+## The Story of Eternity (timeline, `/story-of-eternity/`)
+- Dark cinematic book: near-black `#0B0A09`, ink `#EDE6D8`, muted `#C4BCAE`, dim `#9E9789`, scarlet `#B3262D`.
+- Type: **Playfair Display** (titles, headings, Scripture, drop caps) plus **Inter 600** for small uppercase labels (since Dec 3, 2026).
+- Art is shown in grayscale: Doré engravings (1866, public domain) plus UpVerse art (`UV-*` plates, credited "UpVerse original art"). New UpVerse art is added through `_sitebuild/eternity/art_meta.json` + `map.py`, with files in `story-of-eternity/art/` (480 and 1000 px webp).
+
 ## Red letters (Jesus' words)
 - App: true Bible red `#D61220`, bold, with a crisp (not blurry) black shadow on photo backgrounds.
 - Website: the burgundy accent for quote emphasis. Red-letter text in the reader uses the site's red-letter class.

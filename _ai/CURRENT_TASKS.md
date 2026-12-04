@@ -6,16 +6,14 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | Task | Owner | Status / notes |
 |---|---|---|
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
-| "IN THE BEGINNING" video | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
-| Story of Eternity: era art and readability | Claude | Preview built (`_ai/previews/2026-12-03_eternity-era-art.jpg`). Waiting on TW's approval before building it in `eternity_build.py`. |
+| "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
+| Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Review the live page and suggest. |
 | Technical SEO audit plus builder fixes | Claude | Next after the timeline. |
 | ASO metadata draft (title, subtitle, keywords, screenshots) | Claude | Draft only; no App Store Connect changes without TW. |
 | Backlink prospect research and outreach tracker | ChatGPT | Keep personal contact data out of this public repo. No sends without TW. |
 
 ## Waiting on TW
 - Verse of the Day art: keep the single Jesus portrait, rotate daily, or match the verse topic?
-- Story of Eternity: approve the 7 era-cover swaps and readability tweaks? Keep the Cinzel/Cormorant fonts or unify them?
-- IN THE BEGINNING: Genesis 1:1–4 (about 32.5 s), or include verse 5 (about 42 s)?
 
 ## Open, unclaimed (ChatGPT may claim review tasks)
 - Review the homepage (live) for accessibility, SEO and visual consistency → write findings in `AI_HANDOFF.md`.
@@ -27,6 +25,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Dec 3, 2026 | Story of Eternity: UpVerse art on 7 era covers, Playfair + Inter type, readability | 036449b |
 | Dec 3, 2026 | Homepage redesign, Option 2.1 | cb54a77 |
 | Dec 3, 2026 | Story of Eternity homepage art (golden creation image) | b3e0107, 2834cb7, 4228ae0 |
 | Dec 3, 2026 | Removed "AI-assisted" art captions | 51a3ff4 |
