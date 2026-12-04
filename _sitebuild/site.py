@@ -1,13 +1,13 @@
 import json, os, re, subprocess, html
-from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI
+from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI, listen_btn, size_ctl, PLAY_SVG
 
-SITE = "/home/claude/wt_combo"
+SITE = "/home/claude/upversebible.github.io"
 DATA = "/home/claude/upverse/UpVerse/Resources/Data"
 AUD = "/home/claude/upverse-audio/kjv3"
 KJ = json.load(open(f"{DATA}/kjv.json"))
 KJV, NAMES = KJ["books"], KJ["names"]
 TIM = json.load(open(f"{DATA}/books_audio.json"))
-SB = "/tmp/sb_combo"
+SB = "/home/claude/sitebuild"
 LANGALT = [(l, p) for l, p, _ in LANGS]
 
 SHOTS = [
@@ -17,7 +17,15 @@ SHOTS = [
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/61/da/6d61da16-19a7-c985-6dd8-5d471e011277/UpVerse_04.jpg/392x0w.jpg",
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/60/da/d860daf9-54f5-a5d3-cef2-4c9a18083c9e/UpVerse_05.jpg/392x0w.jpg",
 ]
-SHOTHTML = '<div class="shots">' + "".join(f'<img src="{u}" alt="UpVerse app screenshot {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+SHOT_ALT = {"en": ("App screenshots", "UpVerse app screenshot", "UpVerse Home Screen widgets", "UpVerse Books, the whole Bible"),
+            "es": ("Capturas de la app", "Captura de UpVerse", "Widgets de UpVerse en la pantalla de inicio", "Libros de UpVerse, la Biblia completa"),
+            "pt": ("Capturas do app", "Captura do UpVerse", "Widgets do UpVerse na tela de início", "Livros do UpVerse, a Bíblia completa"),
+            "fr": ("Captures de l'app", "Capture d'UpVerse", "Widgets UpVerse sur l'écran d'accueil", "Livres d'UpVerse, toute la Bible"),
+            "de": ("App-Screenshots", "UpVerse-Screenshot", "UpVerse-Widgets auf dem Home-Bildschirm", "UpVerse-Bücher, die ganze Bibel")}
+def shothtml(l="en"):
+    a = SHOT_ALT.get(l, SHOT_ALT["en"])
+    return f'<div class="shots" tabindex="0" role="region" aria-label="{a[0]}">' + "".join(f'<img src="{u}" alt="{a[1]} {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+SHOTHTML = shothtml("en")
 
 def bname(b):
     n = NAMES[b]
@@ -58,7 +66,13 @@ def vhtml(b, c, v):
 RED = {tuple(map(int, k.split("_"))) for k in REDMAP}
 
 def quote(b, c, vs):
-    return "<blockquote>" + " ".join(f"<sup>{v}</sup><span>{vhtml(b, c, v)}</span>" for v in vs) + "</blockquote>"
+    return '<blockquote class="kjv">' + " ".join(f"<sup>{v}</sup><span>{vhtml(b, c, v)}</span>" for v in vs) + "</blockquote>"
+
+def scripture(b, c, vs, big=False):
+    """KJV passage + its reference, which opens the exact verse in the chapter reader."""
+    r = ref(b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"
+    return (f'<figure class="scripture{" big" if big else ""}" style="margin-inline:0">{quote(b, c, vs)}'
+            f'<figcaption class="ref"><a href="{u}">{r}</a><span class="kv">King James Version</span></figcaption></figure>')
 
 VERSES = [
  ("john-3-16", 42, 3, [16], "For God So Loved the World",
@@ -129,35 +143,54 @@ exec(open(f"{SB}/prayers_data.py").read())
 TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
-<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+    return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p></div>
+<a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
 def morelinks(cur):
-    a = "".join(f'<a href="/verses/{s}/">{ref(b,c,vs)}</a>' for s,b,c,vs,_,_ in VERSES if s != cur)
-    t = "".join(f'<a href="/verses/{s}/">Verses about {k}</a>' for s,k,_,_,_ in TOPICS if s != cur)
-    return f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 style="font-size:30px;margin:0 0 16px">More Bible verses</h2><p class="links">{a}{t}</p></div></section>'
+    a = "".join(f'<li><a href="/verses/{s}/">{ref(b,c,vs)}</a></li>' for s,b,c,vs,_,_ in VERSES if s != cur)
+    t = "".join(f'<li><a href="/verses/{s}/">{k[0].upper() + k[1:]}</a></li>' for s,k,_,_,_ in TOPICS if s != cur)
+    return ('<section class="sec" style="padding-top:0"><div class="wrap"><div class="more2"><div><h2>Popular verses</h2><ul class="cols">' + a + '</ul></div>'
+            '<div><h2>Verses by topic</h2><ul class="cols">' + t + '</ul></div></div><p style="margin:22px 0 0"><a href="/verses/">All Bible verses &rarr;</a></p></div></section>')
 
 def write(path, s):
     os.makedirs(f"{SITE}{path}", exist_ok=True)
     open(f"{SITE}{path}index.html", "w").write(s)
+
+# devotional lookup (devotional pages are written later by phase1_build; same data + slug rule)
+_DEVREF = json.load(open("/home/claude/upverse/Shared/Data/daily365.json"))
+_DEVTXT = json.load(open(f"{DATA}/devotions.json"))
+_BIDX = {}
+for _b in range(66):
+    _n = re.sub(r"^III ", "3 ", NAMES[_b]); _n = re.sub(r"^II ", "2 ", _n); _n = re.sub(r"^I ", "1 ", _n)
+    for _nm in {NAMES[_b], _n}: _BIDX[_nm.lower()] = _b
+_BIDX["psalm"] = 18; _BIDX["psalms"] = 18; _BIDX["song of songs"] = 21; _BIDX["song of solomon"] = 21; _BIDX["revelation"] = 65
+DEV_BY_CH, DEV_SLUGS = {}, set()
+for _dv in _DEVREF:
+    _r = _dv["ref"]; _m = re.match(r"^(.+?)\s+(\d+)(?::(\d+))?", _r.strip())
+    if not _m or _r not in _DEVTXT or _m.group(1).lower() not in _BIDX: continue
+    _sl = slugify(_r)
+    if _sl in DEV_SLUGS: continue
+    DEV_SLUGS.add(_sl); DEV_BY_CH.setdefault((_BIDX[_m.group(1).lower()], int(_m.group(2))), []).append((_sl, _r, int(_m.group(3) or 1)))
+for _k in DEV_BY_CH: DEV_BY_CH[_k].sort(key=lambda x: x[2])
 
 urls = ["/"]
 # ---------- verse pages ----------
 for slug, b, c, vs, title, ctx in VERSES:
     r = ref(b, c, vs); a = clip(slug, b, c, vs); path = f"/verses/{slug}/"
     first = KJV[b][c-1][vs[0]-1]
-    desc = f"{r} (KJV): \"{first[:110]}{'…' if len(first)>110 else ''}\" Read it, listen to it read aloud, and learn what it means."
+    desc = f"What does {r} mean? The KJV text \"{first[:62]}{'…' if len(first)>62 else ''}\" explained in plain English, with audio."
     ld = json.dumps({"@context":"https://schema.org","@graph":[
         {"@type":"Article","headline":f"{r} KJV: {title}","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"UpVerse","url":BASE+"/"}},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"What does {r} mean?","acceptedAnswer":{"@type":"Answer","text":ctx}}]}]})
     s = head((f"{r} KJV: {title} (Meaning)" if len(f"{r} KJV: {title} (Meaning)") <= 58 else f"{r} KJV: {title}") + " | UpVerse Bible", desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
     s += f"""<section class="sec"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span>
 <h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 22px">{r}: {title}</h1>
-{quote(b, c, vs)}
-<div class="player"><strong>Listen to {r}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>
-<h2 style="font-size:28px;margin:40px 0 10px">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a></p></div></section>
-{appbox()}{morelinks(slug)}{footer()}"""
+{scripture(b, c, vs, big=len(vs) == 1)}
+<div class="vtools">{listen_btn(a, r)}{size_ctl()}</div>
+<section class="note" aria-labelledby="mean"><p class="eyebrow">UpVerse commentary</p><h2 id="mean">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p class="small">Written by the UpVerse team to help you understand the verse. It is not Scripture.</p></section>
+<p class="actions"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">Read all of {bname(b)} {c} →</a>{(f'<a class="btn2" href="/devotional/{slug}/">{r} devotional and prayer →</a>' if slug in DEV_SLUGS else '')}</p></div></section>
+{morelinks(slug)}{appbox()}{footer()}"""
     write(path, s); urls.append(path)
 
 # ---------- topic pages ----------
@@ -166,22 +199,28 @@ for slug, key, label, intro, items in TOPICS:
     first = ", ".join(ref(b,c,vs) for b,c,vs in items[:2])
     s = head(f"Bible Verses About {label.title()} (KJV) | UpVerse Bible",
              f"Bible verses about {label} from the King James Version, including {first}, each read aloud.", path) + header()
-    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap play to hear each one read aloud.</p></div></section>'
+    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p><div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · King James Version</span></div></div></section>'
+    s += '<section style="padding:6px 0 30px"><div class="wrap vlist">'
     for b, c, vs in items:
-        r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs)
-        s += f'<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">{r}</h2>{quote(b,c,vs)}<audio controls preload="none" src="{a}" style="width:100%"></audio></div></div></section>'
-    s += appbox() + morelinks(slug) + footer()
+        r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"
+        s += (f'<article class="vcard" id="{slugify(r)}"><div class="vh"><h2><a href="{u}">{r}</a></h2><a class="ctx" href="{u}">Read in context →</a></div>'
+              f'<div class="scripture">{quote(b,c,vs)}</div><div class="vtools">{listen_btn(a, r, by=False)}</div></article>')
+    s += '</div></section>' + morelinks(slug) + appbox() + footer()
     write(path, s); urls.append(path)
 
 # ---------- verses index ----------
 path = "/verses/"
 s = head("Popular Bible Verses (KJV): Read, Listen & Meaning | UpVerse Bible",
-         "The most-loved Bible verses in the King James Version, from John 3:16 to Psalm 91, plus Bible verses by topic, each with audio.", path) + header()
-s += '<section class="sec"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,52px);margin:0">Popular Bible verses</h1><p class="lead">Read each verse in the King James Version, hear it read aloud, and learn what it means.</p><div class="grid">'
-s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">{ref(b,c,vs)}</strong><p>{t}</p></a>' for sl,b,c,vs,t,_ in VERSES)
-s += '</div><h2 style="margin:56px 0 0">Bible verses by topic</h2><div class="grid">'
-s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Verses about {lab}</strong><p>{len(it)} verses with audio</p></a>' for sl,k,lab,_,it in TOPICS)
-s += '</div><h2 style="margin:56px 0 0">Explore the story</h2><div class="grid"><a class="card" href="/bible-timeline/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Bible timeline</strong><p>From Creation to Christ, in order</p></a><a class="card" href="/prophecies-about-jesus/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Prophecies about Jesus</strong><p>Promise and fulfillment side by side</p></a></div></div></section>' + appbox() + footer()
+         "The most-loved Bible verses in the King James Version, from John 3:16 to Psalm 91, plus Bible verses by topic, each with audio.", path) + header(active="verses")
+s += ('<section class="sec"><div class="wrap"><span class="pill">King James Version</span><h1 class="h1">Bible verses</h1><p class="lead">Find a verse for what you are going through, or read the verses people love most. Every verse can be read aloud.</p>'
+      '<div class="sbox bfind"><label class="sr" for="tf">Find a topic or verse</label><input id="tf" type="search" placeholder="Find a topic or verse, e.g. peace or John 3:16" autocomplete="off"></div>'
+      '<h2 style="margin-top:34px">What’s on your heart?</h2><ul class="rows tf">')
+s += "".join(f'<li><a href="/verses/{sl}/" data-n="{html.escape(lab.lower())}"><b>{lab[0].upper() + lab[1:]}</b><span>{len(it)} verses, read aloud</span></a></li>' for sl,k,lab,_,it in TOPICS)
+s += '</ul><h2>Popular verses</h2><ul class="rows tf">'
+s += "".join(f'<li><a href="/verses/{sl}/" data-n="{html.escape((ref(b,c,vs)+" "+t).lower())}"><b>{ref(b,c,vs)}</b><span>{t}</span></a></li>' for sl,b,c,vs,t,_ in VERSES)
+s += '</ul><p id="tnone" class="muted" hidden>Nothing matches. Try <a href="/search/">searching the whole Bible</a>.</p>'
+s += '<h2>Explore the story</h2><ul class="rows"><li><a href="/bible-timeline/"><b>Bible timeline</b><span>From Creation to Christ, in order</span></a></li><li><a href="/prophecies-about-jesus/"><b>Prophecies about Jesus</b><span>Promise and fulfillment side by side</span></a></li></ul></div></section>'
+s += """<script>(function(){var i=document.getElementById('tf'),A=[].slice.call(document.querySelectorAll('.tf a')),no=document.getElementById('tnone');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;A.forEach(function(a){var m=!q||a.dataset.n.indexOf(q)>-1;a.parentNode.hidden=!m;if(m)n++});no.hidden=n>0})})();</script><style>.rows li[hidden]{display:none}</style>""" + appbox() + footer()
 write(path, s); urls.append(path)
 
 for _f in ("tl_data_a.py", "tl_data_b.py", "tl_data_c.py"): exec(open(f"{SB}/{_f}").read())
@@ -295,10 +334,10 @@ for l, p, _ in LANGS:
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
 <div class="row"><a class="btn" href="{APP}">{u['store']}</a><a class="btn2" href="#features">{h['see']}</a></div>
 <div class="ticks"><span>✓ {u['free']}</span><span>✓ {u['noads']}</span><span>✓ {u['langs5']}</span></div></div>
-<div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Books, the whole KJV Bible" width="250" height="543"></div></section></div>
+<div class="phones"><img class="shot" src="{SHOTS[0]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[2]}" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[3]}" width="250" height="543"></div></section></div>
 <section class="band" id="features"><div class="wrap"><h2>{h['feat']}</h2><div class="grid">"""
     s += "".join(f'<div class="card">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in h["cards"])
-    s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{SHOTHTML}</div></section>'
+    s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{shothtml(l)}</div></section>'
     if l == "en":
         s += f"""<section class="sec" style="padding-top:0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
 <div style="flex:1 1 420px;min-width:0"><h2>{h['listen']}</h2><p class="lead">{h['listen_p']}</p></div>

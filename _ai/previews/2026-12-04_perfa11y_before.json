@@ -1,0 +1,1225 @@
+[
+ {
+  "page": "/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 7,
+  "external": 3,
+  "local_kb": 88,
+  "cls": 0,
+  "lcp": 552,
+  "sw": 320,
+  "dom": 564,
+  "imgs": 2,
+  "lazy": 10,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0022394444444444445,
+  "lcp": 120,
+  "sw": 320,
+  "dom": 449,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran",
+   "INPUT"
+  ]
+ },
+ {
+  "page": "/verses/john-3-16/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0022394444444444445,
+  "lcp": 64,
+  "sw": 320,
+  "dom": 243,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/verses/bible-verses-about-hope/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0017358912037037037,
+  "lcp": 56,
+  "sw": 320,
+  "dom": 291,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/verse-of-the-day/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 5,
+  "external": 2,
+  "local_kb": 29,
+  "cls": 0.01701540798611111,
+  "lcp": 64,
+  "sw": 320,
+  "dom": 236,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/es/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 88,
+  "sw": 324,
+  "dom": 263,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/devotional/john-3-16/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 28,
+  "cls": 0,
+  "lcp": 60,
+  "sw": 320,
+  "dom": 214,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/prayers/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 28,
+  "cls": 0,
+  "lcp": 64,
+  "sw": 320,
+  "dom": 235,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/stories/david-and-goliath/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 29,
+  "cls": 0,
+  "lcp": 92,
+  "sw": 320,
+  "dom": 230,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 13,
+  "external": 1,
+  "local_kb": 369,
+  "cls": 0,
+  "lcp": 300,
+  "sw": 320,
+  "dom": 332,
+  "imgs": 15,
+  "lazy": 12,
+  "noDims": 0,
+  "small": []
+ },
+ {
+  "page": "/search/?q=love",
+  "w": 320,
+  "scheme": "light",
+  "requests": 6,
+  "external": 2,
+  "local_kb": 4145,
+  "cls": 0.001788148148148148,
+  "lcp": 160,
+  "sw": 320,
+  "dom": 352,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/app/",
+  "w": 320,
+  "scheme": "light",
+  "requests": 10,
+  "external": 8,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 60,
+  "sw": 324,
+  "dom": 273,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 7,
+  "external": 3,
+  "local_kb": 88,
+  "cls": 0,
+  "lcp": 120,
+  "sw": 390,
+  "dom": 564,
+  "imgs": 2,
+  "lazy": 10,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0025767141500474835,
+  "lcp": 256,
+  "sw": 390,
+  "dom": 449,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran",
+   "INPUT"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verses/john-3-16/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0025767141500474835,
+  "lcp": 72,
+  "sw": 390,
+  "dom": 243,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verses/bible-verses-about-hope/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0024922317188983854,
+  "lcp": 244,
+  "sw": 390,
+  "dom": 291,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verse-of-the-day/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 5,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.019856157011712568,
+  "lcp": 220,
+  "sw": 390,
+  "dom": 236,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/es/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 9,
+  "external": 7,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 72,
+  "sw": 390,
+  "dom": 263,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [
+   [
+    "scrollable-region-focusable",
+    "serious",
+    1,
+    [
+     ".shots"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/devotional/john-3-16/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 76,
+  "sw": 390,
+  "dom": 214,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/prayers/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 252,
+  "sw": 390,
+  "dom": 235,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/stories/david-and-goliath/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 248,
+  "sw": 390,
+  "dom": 230,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 12,
+  "external": 1,
+  "local_kb": 361,
+  "cls": 0,
+  "lcp": 128,
+  "sw": 390,
+  "dom": 332,
+  "imgs": 15,
+  "lazy": 12,
+  "noDims": 0,
+  "small": [],
+  "axe": [
+   [
+    "button-name",
+    "critical",
+    1,
+    [
+     "#openSearch"
+    ]
+   ],
+   [
+    "link-name",
+    "serious",
+    1,
+    [
+     "a[href$=\"#home\"]"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/search/?q=love",
+  "w": 390,
+  "scheme": "light",
+  "requests": 6,
+  "external": 2,
+  "local_kb": 4166,
+  "cls": 0.1755042735042735,
+  "lcp": 368,
+  "sw": 390,
+  "dom": 352,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/app/",
+  "w": 390,
+  "scheme": "light",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 96,
+  "sw": 390,
+  "dom": 273,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [
+   [
+    "scrollable-region-focusable",
+    "serious",
+    1,
+    [
+     ".shots"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 7,
+  "external": 3,
+  "local_kb": 88,
+  "cls": 0,
+  "lcp": 364,
+  "sw": 390,
+  "dom": 564,
+  "imgs": 2,
+  "lazy": 10,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0025767141500474835,
+  "lcp": 276,
+  "sw": 390,
+  "dom": 449,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran",
+   "INPUT"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verses/john-3-16/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 30,
+  "cls": 0.0025767141500474835,
+  "lcp": 72,
+  "sw": 390,
+  "dom": 243,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verses/bible-verses-about-hope/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 31,
+  "cls": 0.0024922317188983854,
+  "lcp": 280,
+  "sw": 390,
+  "dom": 291,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/verse-of-the-day/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 5,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.019856157011712568,
+  "lcp": 124,
+  "sw": 390,
+  "dom": 236,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/es/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 76,
+  "sw": 390,
+  "dom": 263,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [
+   [
+    "scrollable-region-focusable",
+    "serious",
+    1,
+    [
+     ".shots"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/devotional/john-3-16/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 64,
+  "sw": 390,
+  "dom": 214,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/prayers/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 28,
+  "cls": 0,
+  "lcp": 92,
+  "sw": 390,
+  "dom": 235,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/stories/david-and-goliath/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 29,
+  "cls": 0,
+  "lcp": 68,
+  "sw": 390,
+  "dom": 230,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 12,
+  "external": 1,
+  "local_kb": 407,
+  "cls": 0,
+  "lcp": 96,
+  "sw": 390,
+  "dom": 332,
+  "imgs": 15,
+  "lazy": 12,
+  "noDims": 0,
+  "small": [],
+  "axe": [
+   [
+    "button-name",
+    "critical",
+    1,
+    [
+     "#openSearch"
+    ]
+   ],
+   [
+    "link-name",
+    "serious",
+    1,
+    [
+     "a[href$=\"#home\"]"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/search/?q=love",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 6,
+  "external": 2,
+  "local_kb": 4166,
+  "cls": 0.3483690883190883,
+  "lcp": 168,
+  "sw": 390,
+  "dom": 352,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": []
+ },
+ {
+  "page": "/app/",
+  "w": 390,
+  "scheme": "dark",
+  "requests": 10,
+  "external": 8,
+  "local_kb": 32,
+  "cls": 0,
+  "lcp": 92,
+  "sw": 390,
+  "dom": 273,
+  "imgs": 3,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [
+   [
+    "scrollable-region-focusable",
+    "serious",
+    1,
+    [
+     ".shots"
+    ]
+   ]
+  ]
+ },
+ {
+  "page": "/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 13,
+  "external": 3,
+  "local_kb": 156,
+  "cls": 0.0022617711950231483,
+  "lcp": 120,
+  "sw": 1440,
+  "dom": 564,
+  "imgs": 2,
+  "lazy": 10,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 44,
+  "cls": 0.0012048096707818932,
+  "lcp": 264,
+  "sw": 1440,
+  "dom": 449,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran",
+   "INPUT"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/verses/john-3-16/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 30,
+  "cls": 0.0012048096707818932,
+  "lcp": 76,
+  "sw": 1440,
+  "dom": 243,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/verses/bible-verses-about-hope/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 31,
+  "cls": 0.0011905092592592594,
+  "lcp": 260,
+  "sw": 1440,
+  "dom": 291,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/verse-of-the-day/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 5,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.00797192081404321,
+  "lcp": 248,
+  "sw": 1440,
+  "dom": 236,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/es/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 60,
+  "sw": 1440,
+  "dom": 263,
+  "imgs": 8,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/devotional/john-3-16/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 68,
+  "sw": 1440,
+  "dom": 214,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/prayers/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 44,
+  "cls": 0,
+  "lcp": 180,
+  "sw": 1440,
+  "dom": 235,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/stories/david-and-goliath/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 29,
+  "cls": 0,
+  "lcp": 132,
+  "sw": 1440,
+  "dom": 230,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 14,
+  "external": 1,
+  "local_kb": 422,
+  "cls": 0,
+  "lcp": 388,
+  "sw": 1440,
+  "dom": 332,
+  "imgs": 15,
+  "lazy": 12,
+  "noDims": 0,
+  "small": [],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/search/?q=love",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 6,
+  "external": 2,
+  "local_kb": 4178,
+  "cls": 0.3121253858024691,
+  "lcp": 192,
+  "sw": 1440,
+  "dom": 352,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/app/",
+  "w": 1440,
+  "scheme": "light",
+  "requests": 10,
+  "external": 8,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 96,
+  "sw": 1440,
+  "dom": 273,
+  "imgs": 8,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ],
+  "axe": [],
+  "focus_missing": [],
+  "skip_link_first": false
+ },
+ {
+  "page": "/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 13,
+  "external": 3,
+  "local_kb": 81,
+  "cls": 0.0022617711950231483,
+  "lcp": 300,
+  "sw": 1440,
+  "dom": 564,
+  "imgs": 2,
+  "lazy": 10,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0012048096707818932,
+  "lcp": 92,
+  "sw": 1440,
+  "dom": 449,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran",
+   "INPUT"
+  ]
+ },
+ {
+  "page": "/verses/john-3-16/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0012048096707818932,
+  "lcp": 76,
+  "sw": 1440,
+  "dom": 243,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/verses/bible-verses-about-hope/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.0011905092592592594,
+  "lcp": 104,
+  "sw": 1440,
+  "dom": 291,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/verse-of-the-day/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 5,
+  "external": 2,
+  "local_kb": 17,
+  "cls": 0.00797192081404321,
+  "lcp": 76,
+  "sw": 1440,
+  "dom": 236,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/es/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 92,
+  "sw": 1440,
+  "dom": 263,
+  "imgs": 8,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/devotional/john-3-16/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 28,
+  "cls": 0,
+  "lcp": 76,
+  "sw": 1440,
+  "dom": 214,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/prayers/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 28,
+  "cls": 0,
+  "lcp": 108,
+  "sw": 1440,
+  "dom": 235,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/stories/david-and-goliath/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 4,
+  "external": 2,
+  "local_kb": 29,
+  "cls": 0,
+  "lcp": 72,
+  "sw": 1440,
+  "dom": 230,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 14,
+  "external": 1,
+  "local_kb": 570,
+  "cls": 0,
+  "lcp": 196,
+  "sw": 1440,
+  "dom": 332,
+  "imgs": 15,
+  "lazy": 12,
+  "noDims": 0,
+  "small": []
+ },
+ {
+  "page": "/search/?q=love",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 6,
+  "external": 2,
+  "local_kb": 4166,
+  "cls": 0.2064753086419753,
+  "lcp": 208,
+  "sw": 1440,
+  "dom": 352,
+  "imgs": 1,
+  "lazy": 0,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/app/",
+  "w": 1440,
+  "scheme": "dark",
+  "requests": 11,
+  "external": 9,
+  "local_kb": 17,
+  "cls": 0,
+  "lcp": 80,
+  "sw": 1440,
+  "dom": 273,
+  "imgs": 8,
+  "lazy": 5,
+  "noDims": 0,
+  "small": [
+   "English\nEspa\u00f1ol\nPortugu\u00eas\nFran"
+  ]
+ },
+ {
+  "page": "/",
+  "w": "zoom200+reduce",
+  "running_anims": 0,
+  "sw": 640
+ },
+ {
+  "page": "/story-of-eternity/",
+  "w": "zoom200+reduce",
+  "running_anims": 0,
+  "sw": 640
+ },
+ {
+  "page": "/bible/john/3/",
+  "w": "zoom200+reduce",
+  "running_anims": 0,
+  "sw": 640
+ }
+]

@@ -17,9 +17,9 @@ def write(path, s):
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p>
-<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+    return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Hear the whole Bible read aloud</h2>
+<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p></div>
+<a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 exec(open(os.path.join(T, "news_build.py")).read())   # nref, nquote, _bslug, BOOKNAMES
 
 def rslug(r):
@@ -35,10 +35,11 @@ def chap_link(r):
     b, c, vs = nref(r); return f"/bible/{bdir(b)}/{c}/#v{vs[0]}"
 def verse_card(r, h2=True):
     a = audio_for(r); b, c, _ = nref(r)
-    listen = (f'<audio controls preload="none" src="{a}" style="width:100%"></audio>' if a else
-              f'<p style="margin:8px 0 0"><a href="{chap_link(r)}">Read and listen to {html.escape(BOOKNAMES[b])} {c} →</a></p>')
-    head = f'<h2 style="font-size:24px;margin:0 0 12px">{html.escape(r)}</h2>' if h2 else ""
-    return f'<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card">{head}{nquote(r)}{listen}</div></div></section>'
+    u = chap_link(r)
+    listen = (f'<div class="vtools">{listen_btn(a, r, by=False)}</div>' if a else
+              f'<div class="vtools"><a class="lbtn" href="{u}"><span class="pi">{PLAY_SVG}</span><span>Read &amp; listen to {html.escape(BOOKNAMES[b])} {c}</span></a></div>')
+    head = f'<div class="vh"><h2><a href="{u}">{html.escape(r)}</a></h2><a class="ctx" href="{u}">Read in context →</a></div>' if h2 else ""
+    return f'<section style="padding:0"><div class="wrap" style="max-width:820px"><article class="vcard">{head}<div class="scripture">{nquote(r)}</div>{listen}</article></div></section>'
 
 TODAY = datetime.date.today().isoformat()
 
@@ -180,7 +181,7 @@ def page_plan():
     s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'
           '<p style="margin:0 0 8px">Pick a set time each day, and if you miss a day, simply pick up with today’s reading rather than trying to catch up all at once. '
           f'The plan follows the order of the Bible, so you reach Matthew on {matt_day()}; if you would like variety, add a psalm a day alongside it.</p>'
-          f'{nquote("Psalm 119:105")}<p class="muted" style="margin:0">Psalm 119:105</p></div></div></section>')
+          f'{nquote("Psalm 119:105")}</div></div></section>')
     days = plan_days(); d0 = datetime.date(PLAN_YEAR, 1, 1); months = {}
     for i, chs in enumerate(days):
         dt = d0 + datetime.timedelta(days=i); months.setdefault(dt.month, []).append((i + 1, dt, chs))
@@ -199,7 +200,7 @@ def page_plan():
 def wise_men_qa():
     f = f"{SITE}/bible-timeline/wise-men/index.html"
     if not os.path.exists(f): print("missing page bible-timeline/wise-men"); return 0
-    def q(r): return f'<blockquote>{nquote(r)}</blockquote><p class="muted" style="margin:-6px 0 18px">{html.escape(r)}</p>'
+    def q(r): return nquote(r)
     blk = ('<!--XP:wise-men-qa--><h2>Questions about the wise men</h2>'
            '<h3>How many wise men were there?</h3><p>Matthew does not give a number. The tradition of three comes from the three gifts: gold, frankincense and myrrh (Matthew 2:11).</p>'
            '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not the stable, and Herod afterward ordered the killing '

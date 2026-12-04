@@ -2,7 +2,7 @@
 import json, re, html, os, sys
 SB = os.path.dirname(os.path.abspath(__file__))
 DATA = "/home/claude/upverse/UpVerse/Resources/Data"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/wt_combo/story-of-eternity"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/upversebible.github.io/story-of-eternity"
 exec(open(f"{SB}/eternity/map.py").read()); ART_META = json.load(open(f"{SB}/eternity/art_meta.json"))
 def plate(c): return dict(id=c, title=ART_META[c]["title"], ratio=ART_META[c]["ratio"]) if c else None
 KJ = json.load(open(f"{DATA}/kjv.json")); KJV, NAMES = KJ["books"], KJ["names"]
@@ -148,5 +148,8 @@ for er in eras:
     nos.append('</ul>')
 nos.append('</div></noscript>')
 tpl = open(f"{SB}/eternity/index.tpl.html").read().replace("<!--NOSCRIPT-->", "".join(nos))
+sys.path.insert(0, SB)
+from theme import ANALYTICS_BLOCK  # GoatCounter + App Store click tracking, same block as every other page
+if "UPV-ANALYTICS" not in tpl: tpl = tpl.replace("</body>", ANALYTICS_BLOCK + "\n</body>", 1)
 open(f"{OUT}/index.html", "w").write(tpl)
 print("events", len(events), "eras", len(eras), "thread", len(thread), "arch", len(arch), "bytes", os.path.getsize(f"{OUT}/data.json"))

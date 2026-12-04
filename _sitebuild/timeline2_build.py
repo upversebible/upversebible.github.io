@@ -16,7 +16,7 @@ def tl_css():
 .era2{padding:34px 0 10px;scroll-margin-top:10px}.era2 .num{font:700 14px Inter,sans-serif;letter-spacing:.12em;color:var(--gold)}.era2 h2{font-size:clamp(28px,4vw,38px);margin:6px 0 4px}
 .era2 .span{color:var(--muted);font-size:16px;margin:0 0 6px}.ev{display:block;position:relative;margin:14px 0 0 12px;padding:18px 22px 18px 26px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;background:var(--card);text-decoration:none;color:var(--text)}
 .ev:hover{border-color:var(--accent)}.ev h3{font-size:21px;margin:0 0 6px}.ev p{margin:0;color:var(--muted)}.ev .refs{font-size:15px;font-weight:600;color:var(--accentText);margin-top:8px}
-.ev[hidden]{display:none}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;margin:20px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.ev[hidden]{display:none}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 20px;margin:20px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
 .meta div{font-size:16px}.meta b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .interp{border-left:4px solid var(--gold);padding:2px 0 2px 18px}.lbl{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 :root{--gold:#8A6508}[data-theme=dark]{--gold:#E0B44C}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--gold:#E0B44C}}</style>"""
@@ -46,12 +46,12 @@ for i, (er, e) in enumerate(ALL_EV):
     if e["place"]: s += f'<div><b>Where</b>{html.escape(e["place"])}</div>'
     if e["people"]: s += f'<div><b>People</b>{html.escape(", ".join(e["people"]))}</div>'
     s += f'<div><b>Scripture</b>{html.escape(", ".join(e["refs"]))}</div></div>'
-    s += f'<h2>Key verse</h2>{quote(kb, kc, kv)}<div class="player"><strong>Listen to {key_ref}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
+    s += f'<h2>Key verse</h2>{scripture(kb, kc, kv)}<div class="player"><strong>Listen to {key_ref}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
     s += f'<p class="actions"><a class="btn" href="/bible/{bslug(rb)}/{rc}/">{svg("book")} Read the full Scripture: {bname(rb)} {rc}</a>'
     if e.get("story"): s += f'<a class="btn2" href="/stories/{e["story"]}/">Read the full story →</a>'
     s += '</p><h2>What happened</h2>' + "".join(f'<p>{html.escape(p)}</p>' for p in e["detail"])
     if len(e["refs"]) > 1:
-        s += '<h2>More Scripture</h2>' + "".join(quote(*pr_one(r)) + f'<p class="muted" style="margin:-6px 0 18px">{html.escape(r)}</p>' for r in e["refs"][1:])
+        s += '<h2>More Scripture</h2>' + "".join(scripture(*pr_one(r)) for r in e["refs"][1:])
     s += f'<h2>Why this story matters</h2><div class="interp"><p style="font-size:19px">{html.escape(e["why"])}</p><p class="lbl">Reflection by the UpVerse team, not Scripture</p></div>'
     def _score(j_x):
         j, (er2, x) = j_x
