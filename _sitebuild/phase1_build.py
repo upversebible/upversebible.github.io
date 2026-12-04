@@ -74,7 +74,7 @@ var b=box.querySelector('.vbody');if(b){b.textContent=(v.body.split('\\n\\n')[0]
 def votd_card(full=False):
     dv = DAILY[ti]; r = dv["ref"]; dev = DEVO.get(r, {"b": "", "p": ""}); p = parse_ref(r)
     chap = f"/bible/{bslug(p[0])}/{p[1]}/#v{p[2][0]}"; durl = f"/devotional/{slugify(r)}/"
-    s = f'<div class="votd" id="votd" data-i="{ti}"><span class="pill">{svg("sun",16)} Verse of the Day</span>'
+    s = f'<div class="votd" id="votd" data-i="{ti}">' + ('<figure class="vfig"><img src="/img/home/votd-jesus-960.webp" srcset="/img/home/votd-jesus-640.webp 640w, /img/home/votd-jesus-960.webp 960w" sizes="(max-width:820px) 100vw, 780px" alt="Portrait of Jesus Christ looking at the viewer in golden evening light" width="960" height="720"></figure>' if full else '') + f'<span class="pill">{svg("sun",16)} Verse of the Day</span>'
     s += f'<blockquote><span class="vt">{seg_html(dv["segs"])}</span><cite class="vr">{html.escape(r)} (KJV)</cite></blockquote>'
     if full:
         s += '<h2>Today\'s devotional</h2>' + f'<p class="vbody">{html.escape(dev["b"].split(chr(10)+chr(10))[0])}</p>'
@@ -89,16 +89,21 @@ path = "/verse-of-the-day/"
 s = head("Bible Verse of the Day (KJV) with Devotional & Prayer | UpVerse Bible",
          "Today's Bible verse from the King James Version, with a short devotional and a prayer. A new verse every day, free.", path) + header(active="votd")
 s += f'<section class="sec"><div class="wrap narrow"><h1 class="h1">Bible verse of the day</h1><p class="lead">A new King James verse every day, with a short reflection and a prayer. It changes at midnight where you are.</p>{votd_card(True)}'
-s += '<h2>Recent devotionals</h2><p class="links">' + "".join(f'<a href="/devotional/{slugify(DAILY[(ti - k) % 365]["ref"])}/">{html.escape(DAILY[(ti - k) % 365]["ref"])}</a>' for k in range(1, 15)) + '</p>'
-s += '<p><a class="btn2" href="/devotional/">See all devotionals →</a></p></div></section>' + appbox() + VOTD_JS + footer()
+s += '<h2>Recent devotionals</h2><ul class="rows">' + "".join(f'<li><a href="/devotional/{slugify(DAILY[(ti - k) % 365]["ref"])}/"><b>{html.escape(DAILY[(ti - k) % 365]["ref"])}</b><span>{html.escape(plain(DAILY[(ti - k) % 365]["segs"])[:80])}…</span></a></li>' for k in range(1, 15)) + "</ul>"
+s += '<p style="margin-top:20px"><a class="btn2" href="/devotional/">All devotionals →</a></p></div></section>' + appbox() + VOTD_JS + footer()
 write(path, s); urls.append(path)
 
 path = "/devotional/"
 s = head("Daily Devotionals from the Bible (KJV) with Prayers | UpVerse Bible",
          f"{len(DEVPAGES)} short devotionals on well-loved Bible verses, each with a prayer. Read one a day.", path) + header(active="votd")
-s += f'<section class="sec"><div class="wrap"><h1 class="h1">Daily devotionals</h1><p class="lead">{len(DEVPAGES)} short devotionals on well-loved verses, each with a prayer. Start anywhere.</p><div class="grid">'
-s += "".join(f'<a class="card" href="/devotional/{sl}/"><strong>{html.escape(r)}</strong><p>{html.escape(plain(dv["segs"])[:90])}…</p></a>' for _, r, sl, dv, _, _ in DEVPAGES)
-s += '</div></div></section>' + appbox() + footer()
+s += f'<section class="sec"><div class="wrap"><span class="pill">Verse of the Day</span><h1 class="h1">Daily devotionals</h1><p class="lead">{len(DEVPAGES)} short devotionals on well-loved verses, each with a prayer. They are listed in Bible order, so you can find a verse quickly.</p>'
+_byb = {}
+for _, r, sl, dv, _, _ in DEVPAGES:
+    _pr = parse_ref(r); _byb.setdefault(_pr[0] if _pr else 99, []).append((_pr[1] if _pr else 0, _pr[2][0] if _pr else 0, r, sl, dv))
+s += '<nav class="jump" aria-label="Jump to a book">' + "".join(f'<a href="#d{b}">{html.escape(bfull(b))}</a>' for b in sorted(_byb) if b < 99) + '</nav>'
+for b in sorted(_byb):
+    s += f'<div class="dgrp" id="d{b}"><h2>{html.escape(bfull(b)) if b < 99 else "More"}</h2><ul class="rows">' + "".join(f'<li><a href="/devotional/{sl}/"><b>{html.escape(r)}</b><span>{html.escape(plain(dv["segs"])[:84])}…</span></a></li>' for _c, _v, r, sl, dv in sorted(_byb[b])) + '</ul></div>'
+s += '</div></section>' + appbox() + footer()
 write(path, s); urls.append(path)
 
 # ---------- policy pages (the homepage used to hold these; old #anchors redirect here) ----------
@@ -131,12 +136,12 @@ path = "/audio-bible/"
 s = head("Free Audio Bible KJV Online: Listen to Every Chapter | UpVerse Bible",
          "Listen to the whole King James Bible free online. All 1,189 chapters read aloud, with the text on screen so you can follow along.", path) + header(active="audio")
 s += '<section class="sec"><div class="wrap"><h1 class="h1">Listen to the Bible</h1><p class="lead">The whole King James Bible read aloud, free. Every chapter plays right on the page, with the words in front of you. Tap any verse number to jump there.</p>'
-s += '<h2>Start with a favorite</h2><div class="grid">'
-s += "".join(f'<a class="card" href="/bible/{bslug(b)}/{c}/"><span class="pl">{svg("head")}</span><strong>{bname(b)} {c}</strong><p>{t}</p></a>' for b, c, t in POP_CH)
-s += '</div><h2>Every book</h2>'
+s += '<h2>Start with a favorite</h2><ul class="rows play">'
+s += "".join(f'<li><a href="/bible/{bslug(b)}/{c}/"><i aria-hidden="true">{svg("head",18)}</i><b>{bname(b)} {c}</b><span>{t}</span></a></li>' for b, c, t in POP_CH)
+s += '</ul><h2>Every book</h2>'
 for label, rng in (("Old Testament", range(0, 39)), ("New Testament", range(39, 66))):
-    s += f'<h3>{label}</h3><p class="links">' + "".join(f'<a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}</a>' for b in rng) + '</p>'
-s += '<p class="muted">The narration is an AI voice ("Michael", from the open Kokoro model), reading the King James text exactly as written.</p></div></section>' + appbox() + footer()
+    s += f'<p class="bsec">{label}</p><div class="bgrid">' + "".join(f'<a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}<small>{len(KJV[b])}</small></a>' for b in rng) + '</div>'
+s += '<p class="muted" style="margin-top:26px">The narration is an AI voice ("Michael", from the open Kokoro model), reading the King James text exactly as written.</p></div></section>' + appbox() + footer()
 write(path, s); urls.append(path)
 
 # ---------- search ----------
@@ -165,11 +170,11 @@ var out=[],m=v.match(/^(.+?)\\s*(\\d+)(?:\\s*[:.]\\s*(\\d+))?\\s*$/);
 if(m){var b=findBook(m[1]);if(b){var c=+m[2];if(c>=1&&c<=b[1][2]){var u='/bible/'+b[1][1]+'/'+c+'/'+(m[3]?'#v'+m[3]:'');out.push('<a class="card hit" href="'+u+'"><strong>'+e(b[1][0]+' '+c+(m[3]?':'+m[3]:''))+'</strong><p>Open in the Bible reader</p></a>')}}}
 var b2=findBook(v);if(b2&&!m)out.push('<a class="card hit" href="/bible/'+b2[1][1]+'/"><strong>'+e(b2[1][0])+'</strong><p>'+b2[1][2]+' chapters</p></a>');
 var n=norm(v);IDX.pages.forEach(function(p){if(norm(p[0]).indexOf(n)>=0)out.push('<a class="card hit" href="'+p[1]+'"><strong>'+e(p[0])+'</strong><p>'+e(p[2])+'</p></a>')});
-res.innerHTML=out.slice(0,30).join('')+'<div id="kw"></div>';
+res.innerHTML=(out.length?'<h2 class="rh">Pages <span>'+Math.min(out.length,30)+(out.length>30?' of '+out.length:'')+'</span></h2>':'')+out.slice(0,30).join('')+'<div id="kw"></div>';
 if(!m&&n.length>=3){var kw=document.getElementById('kw');kw.innerHTML='<p class="muted">Searching the whole Bible…</p>';
 (KJV?Promise.resolve(KJV):fetch('/search/kjv.json').then(function(r){return r.json()})).then(function(K){KJV=K;var hits=[],re=new RegExp('\\\\b'+n.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'),'i');
 for(var bi=0;bi<K.length&&hits.length<50;bi++)for(var ci=0;ci<K[bi].length&&hits.length<50;ci++)for(var vi=0;vi<K[bi][ci].length&&hits.length<50;vi++){if(re.test(K[bi][ci][vi]))hits.push([bi,ci,vi])}
-kw.innerHTML=hits.length?'<h2>Verses containing “'+e(v)+'”</h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]])+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'})}}
+kw.innerHTML=hits.length?'<h2 class="rh">Verses containing “'+e(v)+'” <span>'+(hits.length>=50?'first 50':hits.length)+'</span></h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]]).replace(new RegExp('('+n.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+')','ig'),'<mark>$1</mark>')+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'})}}
 fetch('/search/index.json').then(function(r){return r.json()}).then(function(d){IDX=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;go()}});
 var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){if(IDX)go()},350)});q.form.addEventListener('submit',function(){if(IDX)go()});q.focus();})();</script>''' + footer()
 write(path, s)
