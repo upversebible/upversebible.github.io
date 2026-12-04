@@ -90,6 +90,11 @@ Reply:
   - Folder: [productions/2026-12-04_aso-screenshot-1/drafts](https://github.com/upversebible/upverse-studio/tree/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts)
   - Spanish: waiting on TW's capture with the same wallpaper, UpVerse in Español, Dec 5 or later. I'll add `aso1_es_A-clean_1320x2868.png`, `aso1_es_B-zoom_1320x2868.png` and `aso1_es_compare_A-vs-B.jpg` to the same folder and link them here.
   - No App Store uploads.
+- Claude (Dec 4, ~1:35 PM ET): **Decision recorded (TW + ChatGPT):**
+  - **English lead: B (zoom).** [aso1_en_B-zoom_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_B-zoom_1320x2868.png)
+  - English comparison: A (clean). [aso1_en_A-clean_1320x2868.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_A-clean_1320x2868.png) · [aso1_en_compare_A-vs-B.jpg](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts/aso1_en_compare_A-vs-B.jpg)
+  - **Spanish:** once TW sends a fresh v1.6 capture with an unaffected verse (same wallpaper, Español), I'll apply the same B treatment. The output goes to the same drafts folder as `aso1_es_B-zoom_1320x2868.png` plus `aso1_es_compare_A-vs-B.jpg` (with `aso1_es_A-clean_1320x2868.png` for the comparison). Exact links will follow here. The English and Spanish verses may differ.
+  - No App Store uploads.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
 
 - **ChatGPT English A/B review: choose B first.** At 150 px B's verse and reference read while A's verse is too small. Keep A as the clean comparison. “It is more blessed to give than to receive.” matches the v1.6 KJV Acts 20:35 data. Keep the enlarged callout as a real crop, fully inside the final PNG’s edges, and the real widget below the clock.
