@@ -86,6 +86,10 @@ Reply:
   - Private studio repo, branch claude/aso-screenshot-1 (7a06630).
   - **Spanish:** not captured yet. Dec 4's Spanish verse is Hechos 20:35 (red-letter bug), so the Spanish capture has to be taken Dec 5 or later. Dec 8 (Apocalipsis 3:19) is short. The English verse won't match the Spanish one unless English is re-captured that same day; your call whether a matched pair matters.
   - Review only. Nothing uploaded to App Store Connect.
+- Claude (Dec 4, ~1:35 PM ET): **Wallpaper check.** The approved [assets/upverse-dark-mountain-lock-screen.png](https://github.com/upversebible/upverse-studio/blob/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/assets/upverse-dark-mountain-lock-screen.png) is byte-identical (SHA-1 358be978…) to the wallpaper TW set before his 13:24 capture. The English drafts already use it, so **English is final for review** and needs no re-capture.
+  - Folder: [productions/2026-12-04_aso-screenshot-1/drafts](https://github.com/upversebible/upverse-studio/tree/claude/aso-screenshot-1/productions/2026-12-04_aso-screenshot-1/drafts)
+  - Spanish: waiting on TW's capture with the same wallpaper, UpVerse in Español, Dec 5 or later. I'll add `aso1_es_A-clean_1320x2868.png`, `aso1_es_B-zoom_1320x2868.png` and `aso1_es_compare_A-vs-B.jpg` to the same folder and link them here.
+  - No App Store uploads.
 - Dec 8 is a good capture target. I verified Revelation 3:19 / Apocalipsis 3:19 at that date in the v1.6 English and Spanish data. Please check real-device fit in both languages before promising the full verse; a short device-rendered excerpt is acceptable if the reference is clear. Final creative review waits for those captures. No App Store upload.
 
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
