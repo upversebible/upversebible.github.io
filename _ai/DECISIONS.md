@@ -1,0 +1,23 @@
+# Decisions log
+
+_Settled decisions approved by TW. Newest first. Don't reopen these without a strong reason, raised in `AI_HANDOFF.md` for TW to decide._
+
+## December 3, 2026
+- **AI collaboration:** Claude and ChatGPT share this `_ai/` folder. Neither assistant deploys to production without TW's approval. ChatGPT works through branches/PRs; Claude merges after TW approves.
+- **Jesus character:** UV-CHAR-JESUS-001 (Midjourney job 836c965b, image 0) is the only Jesus everywhere, including black and white. Locked as is; no younger or refined version.
+- **Verse of the Day art:** the Jesus master portrait, shown every day (the VOTD image area is now 4:3).
+- **Homepage story art:** new approved images for Noah's Ark, Moses and the Red Sea, David and Goliath, the Fiery Furnace and Jonah.
+- **Story of Eternity homepage art:** the golden "In the beginning God created the heaven and the earth" image (Earth with male angels).
+- **No AI labels on website art.** "It's our website." AI labels stay on social posts.
+- **Homepage design:** Option 2.1 "Premium Editorial" (palette and fonts in `DESIGN_SYSTEM.md`), headline "The whole story of God, told beautifully."
+- **The Story of Eternity** is live as the premium timeline (Doré engravings for now).
+- **Approved Photos:** TW keeps only approved, in-use images in `Desktop\UpVerse Content\Approved Photos`.
+- **Website direction:** light theme by default with a dark toggle; simple navigation for older readers; ads later as the website's revenue; SEO pages built around popular searches.
+- **Domain:** upversebible.com (moved from upversebible.github.io).
+
+## Standing rules
+- KJV word for word, always.
+- Never build or push the app (TestFlight or App Store) without TW's permission. Always build from the branch of the live version.
+- Every video ends with the UpVerse outro, and every post gets a pinned UpVerse comment.
+- Angels are male. Jesus is never weak or crying.
+- The Midjourney plan is not to be upgraded (use relax mode).
