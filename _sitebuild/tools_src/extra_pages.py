@@ -178,7 +178,8 @@ def page_plan():
           f'<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible reading plan for {PLAN_YEAR}</h1>'
           f'<p class="lead" style="max-width:none">Read the whole Bible in {PLAN_YEAR}. This free plan takes you through all 1,189 chapters of the King James Version '
           'in order, from Genesis to Revelation, in 365 days: about three or four chapters, or 15 to 20 minutes, a day. Every chapter below links to the '
-          'full text, where you can also listen.</p></div></section>')
+          'full text, where you can also listen.</p>'
+          '<p style="margin:18px 0 0"><a class="btn2" href="/bible-reading-plan/print/">Printable checklist (4 pages)</a></p></div></section>')
     s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'
           '<p style="margin:0 0 8px">Pick a set time each day, and if you miss a day, simply pick up with today’s reading rather than trying to catch up all at once. '
           f'The plan follows the order of the Bible, so you reach Matthew on {matt_day()}; if you would like variety, add a psalm a day alongside it.</p>'
@@ -196,6 +197,56 @@ def page_plan():
           '<a href="/bible/">Read the Bible</a><a href="/verses/new-year-bible-verses/">New Year Bible verses</a><a href="/bible-timeline/">Bible timeline</a>'
           '<a href="/verse-of-the-day/">Verse of the day</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
+
+def day_text(chs):   # plain text for print: "Genesis 1–3", "Exodus 40; Leviticus 1–2"
+    groups = []
+    for b, c in chs:
+        if groups and groups[-1][0] == b and groups[-1][2] == c - 1: groups[-1][2] = c
+        else: groups.append([b, c, c])
+    return "; ".join(f"{BOOKNAMES[b]} {a}" + (f"–{z}" if z != a else "") for b, a, z in groups)
+def page_plan_print():
+    """Printable quarterly checklist of the same plan (approved prototype, Dec 2026). One quarter per printed page."""
+    path = "/bible-reading-plan/print/"
+    title = f"Printable Bible Reading Plan {PLAN_YEAR} (KJV): Quarterly Checklist | UpVerse Bible"
+    desc = f"Print the free {PLAN_YEAR} King James Bible reading plan as a four-page checklist: one page per quarter, Genesis to Revelation in 365 days."
+    days = plan_days(); d0 = datetime.date(PLAN_YEAR, 1, 1)
+    qs = [[], [], [], []]
+    for i, chs in enumerate(days):
+        dt = d0 + datetime.timedelta(days=i); qs[(dt.month - 1) // 3].append((i + 1, dt, chs))
+    css = ("<style>.pq{max-width:900px;margin:0 auto;padding:0 20px}.pq h1{font-size:clamp(28px,4vw,40px);margin:12px 0 8px}"
+           ".ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 28px}"
+           ".qpage{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 24px;margin:0 0 24px}"
+           ".qpage h2{font-size:22px;margin:0 0 2px}.qpage .qsub{color:var(--muted);font-size:14px;margin:0 0 12px}"
+           ".qcols{columns:2;column-gap:28px}.qrow{display:flex;gap:8px;align-items:baseline;break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}"
+           ".qbox{flex:none;width:13px;height:13px;border:1.5px solid var(--text);border-radius:2px;transform:translateY(2px)}"
+           ".qdate{flex:none;width:56px;font-weight:600;white-space:nowrap}.qread{flex:1}.qfoot{color:var(--muted);font-size:13px;margin:10px 0 0}"
+           "@media(max-width:640px){.qcols{columns:1}}"
+           "@page{size:letter;margin:0.45in 0.5in}"
+           "@media print{html,body{background:#fff!important;color:#000!important}body{font:10pt/1.2 Georgia,'Times New Roman',serif}"
+           ".top,.foot,.skip,.ptools,.noprint,#upv-cb,.after{display:none!important}"
+           ".pq{max-width:none;padding:0}.pq>header{display:none}"
+           ".qpage{border:0;border-radius:0;padding:0;margin:0;break-after:page;page-break-after:always}.qpage:last-child{break-after:auto;page-break-after:auto}"
+           ".qpage h2{font:700 14pt Georgia,serif;color:#000;margin:0}.qpage .qsub{font-size:8.5pt;color:#333;margin:2px 0 6px}"
+           ".qcols{columns:2;column-gap:0.25in}.qrow{font-size:10pt;line-height:1.12;padding:1pt 0;border-bottom:0.5pt solid #bbb;gap:5pt}"
+           ".qbox{width:8pt;height:8pt;border:0.9pt solid #000;transform:translateY(1pt)}.qdate{width:0.5in}"
+           ".qfoot{font-size:8pt;color:#333;margin:5pt 0 0}a{color:#000;text-decoration:none}}</style>")
+    s = head(title, desc, path, image=f"{BASE}/img/home/upverse-reading-plan-share.jpg",
+             extra='<meta name="robots" content="noindex,follow">\n' + css) + header(active="explore")
+    s += ('<div class="pq"><header class="noprint"><p class="crumbs"><a href="/bible-reading-plan/">Bible reading plan</a> › Printable checklist</p>'
+          f'<h1>Printable {PLAN_YEAR} reading plan</h1>'
+          '<p class="lead" style="max-width:none">The same 365-day King James Bible plan, as a checklist you can print: one page per quarter, '
+          'with a box to tick for every day. Print it on letter or A4 paper.</p>'
+          '<div class="ptools"><button class="btn" type="button" onclick="window.print()">Print the checklist (4 pages)</button>'
+          f'<a class="btn2" href="/bible-reading-plan/">Back to the online plan</a></div></header>')
+    names = ["January – March", "April – June", "July – September", "October – December"]
+    for qi, rows in enumerate(qs):
+        li = "".join(f'<div class="qrow"><span class="qbox" aria-hidden="true"></span><span class="qdate">{dt.strftime("%b")} {dt.day}</span>'
+                     f'<span class="qread">{html.escape(day_text(chs))}</span></div>' for n, dt, chs in rows)
+        s += (f'<section class="qpage" aria-label="{names[qi]} {PLAN_YEAR}"><h2>{names[qi]} {PLAN_YEAR}</h2>'
+              f'<p class="qsub">Bible reading plan · King James Version · Days {rows[0][0]}–{rows[-1][0]} of 365</p>'
+              f'<div class="qcols">{li}</div>'
+              '<p class="qfoot">Missed a day? Just pick up with today’s reading. Read and listen free at upversebible.com/bible-reading-plan</p></section>')
+    s += '</div>' + footer(); write(path, s)   # utility page: noindex, not added to the sitemap
 
 # ---------------- Wise men Q&A block on the timeline page (approved Dec 4 2026) ----------------
 def wise_men_qa():
@@ -258,7 +309,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
