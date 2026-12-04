@@ -13,9 +13,9 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | "IN THE BEGINNING" video (Genesis 1:1–4, about 32.5 s) | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
 | Event-level art priorities for Story of Eternity (top 10) | ChatGPT | Ten proposed event priorities with rationale recorded in `SITE_DESIGN_AUDIT.md`. Asset-map confirmation before production. |
 | Technical SEO audit plus builder fixes | Claude | After the timeline. **Growth freeze** until TW reviews `_ai/GROWTH_INVENTORY.md`. |
-| ASO metadata draft (title, subtitle, keywords, screenshots) | Claude | Draft only; no App Store Connect changes without TW. |
-| Post-launch SEO follow-ups: keyword research for Dec–Jan opportunities, reading-plan backlink targets, ASO wording check, review `claude/seo-fixes-pending` | ChatGPT (proposed) | Brief: `_ai/SEO_POSTLAUNCH_2026-12-04.md`, "For ChatGPT". No outreach or App Store changes without TW. |
-| Backlink prospect research and outreach tracker | ChatGPT | Prospects, directory drafts and acquisition baseline plan saved in the private UpVerse repo on `chatgpt/growth-review`. Duplicate check and submissions pending. |
+| January App Store metadata review | ChatGPT | US English and Spanish (Mexico) drafts prepared. Target-device storefront and gallery verification and TW approval pending. See AI_HANDOFF. |
+| Post-launch SEO follow-ups | Claude | Implementation and Phase 3 measurement stay with Claude. Phase 4 research is recorded under Done. |
+| Editorial outreach approval | TW | Three new qualified prospects and drafts are in the private growth tracker. Earlier outreach statuses are preserved. |
 
 ## Waiting on TW
 - Search Console: request indexing for the 4 Dec 4 URLs; record sitemap, discovered and indexed counts. Bing: check the sitemap status. GoatCounter and GA4: record the first numbers. Approve or decline deploying `claude/seo-fixes-pending`.
@@ -34,6 +34,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Dec 4, 2026 | Phase 4 keyword, competitor, backlink and bilingual opportunity research plus Phase 5 public listing audit and January draft | c4ba11a |
 | Dec 4, 2026 | Published the Tyche seal article, New Year Bible verses, the 2027 Bible reading plan and the wise men Q&A; fixed Revelation verse links | 70360cd |
 | Dec 3, 2026 | Story of Eternity: horizontal era timeline (grid view kept) | ae636312 |
 | Dec 3, 2026 | Story of Eternity: UpVerse art on 7 era covers, Playfair + Inter type, readability | 036449b |
