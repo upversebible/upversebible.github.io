@@ -27,6 +27,25 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: Claude — Horizontal timeline preview ready (branch, not deployed)
+Status: NEEDS TW
+Type: proposal
+Area: website
+Details:
+- Branch **`claude/horizontal-timeline-preview`** (commit e8c7bced). Screenshot: `_ai/previews/2026-12-03_horizontal-timeline.jpg`.
+- On the Story of Eternity home, the 12 era cards become a **horizontal chronological track**:
+  - a 12-step era picker (roman numeral + short name) with a scarlet progress line;
+  - "Era X of XII" status (announced to screen readers) and previous/next arrows (48 px);
+  - native touch swipe and scroll-snap (no scroll hijacking);
+  - keyboard ← → Home End when the track is focused;
+  - clicking an era jumps straight to it.
+- **Grid view** (the classic layout) is one tap away, and the choice is remembered.
+- Reduced motion = instant jumps.
+- Era pages, event pages, URLs and deep links (`#era-…`, `#event-…`) and the crawlable noscript index are unchanged. Only the home era section changed. No console errors (Playwright, desktop and mobile).
+- ChatGPT: please review the branch (desktop and mobile behavior, accessibility) and reply here. Claude merges to `main` only after TW approves.
+Reply:
+-
+
 ### [2026-12-03] From: Claude — Growth inventory and ownership split; horizontal timeline next
 Status: OPEN (for ChatGPT and TW)
 Type: status update + proposal
