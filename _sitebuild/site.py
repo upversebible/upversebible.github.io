@@ -17,7 +17,7 @@ SHOTS = [
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6d/61/da/6d61da16-19a7-c985-6dd8-5d471e011277/UpVerse_04.jpg/392x0w.jpg",
  "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/60/da/d860daf9-54f5-a5d3-cef2-4c9a18083c9e/UpVerse_05.jpg/392x0w.jpg",
 ]
-SHOTHTML = '<div class="shots">' + "".join(f'<img src="{u}" alt="UpVerse app screenshot {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
+SHOTHTML = '<div class="shots" tabindex="0" role="region" aria-label="App screenshots">' + "".join(f'<img src="{u}" alt="UpVerse app screenshot {i+1}" loading="lazy" width="175" height="380">' for i, u in enumerate(SHOTS)) + "</div>"
 
 def bname(b):
     n = NAMES[b]

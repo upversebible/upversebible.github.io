@@ -40,7 +40,7 @@ img{max-width:100%}
 .ibtn:hover,.theme:hover{border-color:var(--text)}
 .theme .moon{display:block}.theme .sun{display:none}[data-theme=dark] .theme .moon{display:none}[data-theme=dark] .theme .sun{display:block}
 .lang{display:flex;align-items:center;gap:6px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text)}
-.lang select{border:0;background:transparent;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer;max-width:9.5em}
+.lang select{border:0;background:transparent;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer;max-width:9.5em;min-height:44px}
 .cta{display:inline-flex;align-items:center;min-height:46px;border:1px solid var(--accent);color:var(--accentText);text-decoration:none;padding:0 18px;border-radius:999px;font-weight:600;background:transparent;white-space:nowrap}
 .cta:hover{background:var(--tint)}
 .msearch{display:none}.mbtn{display:none;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}
@@ -242,6 +242,7 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <p class="muted">Search by Bible reference, book, topic, story, or any word in the King James Bible.</p><div id="res" aria-live="polite"></div>
 <div id="sugg"><p class="qlab">Popular searches</p><nav class="qchips" aria-label="Popular searches"><a href="?q=John+3%3A16">John 3:16</a><a href="?q=Psalm+23">Psalm 23</a><a href="?q=Psalm+91">Psalm 91</a><a href="?q=anxiety">Anxiety</a><a href="?q=peace">Peace</a><a href="?q=strength">Strength</a><a href="?q=love">Love</a></nav>
 <p class="qlab">Browse instead</p><nav class="qchips" aria-label="Browse"><a href="/bible/">All 66 books</a><a href="/verses/">Verses by topic</a><a href="/prayers/">Prayers</a><a href="/stories/">Bible stories</a><a href="/devotional/">Devotionals</a></nav></div></div></section>
+<script>try{if(new URLSearchParams(location.search).get("q")){document.getElementById("sugg").hidden=true;document.getElementById("res").style.minHeight="150vh"}}catch(e){}</script>
 <style>#res .rh{margin-top:30px!important}#res a.card.hit{padding:14px 18px;border-radius:12px;margin-top:8px}#res a.card.hit strong{font:700 16.5px Inter,sans-serif;color:var(--accentText)}#res a.card.hit p{margin-top:2px}#res a.kvh p{font:400 17px/1.6 Literata,Georgia,serif;color:var(--text)}</style>
 <script>(function(){var q=document.getElementById('q'),res=document.getElementById('res'),IDX=null,KJV=null;
 function e(t){var x=document.createElement('div');x.textContent=t;return x.innerHTML}
@@ -254,11 +255,12 @@ if(m){var b=findBook(m[1]);if(b){var c=+m[2];if(c>=1&&c<=b[1][2]){var u='/bible/
 var b2=findBook(v);if(b2&&!m)out.push('<a class="card hit" href="/bible/'+b2[1][1]+'/"><strong>'+e(b2[1][0])+'</strong><p>'+b2[1][2]+' chapters</p></a>');
 var n=norm(v);IDX.pages.forEach(function(p){if(norm(p[0]).indexOf(n)>=0)out.push('<a class="card hit" href="'+p[1]+'"><strong>'+e(p[0])+'</strong><p>'+e(p[2])+'</p></a>')});
 res.innerHTML=(out.length?'<h2 class="rh">Pages <span>'+Math.min(out.length,30)+(out.length>30?' of '+out.length:'')+'</span></h2>':'')+out.slice(0,30).join('')+'<div id="kw"></div>';
-if(!m&&n.length>=3){var kw=document.getElementById('kw');kw.innerHTML='<p class="muted">Searching the whole Bible…</p>';
+if(m||n.length<3)res.style.minHeight='';if(!m&&n.length>=3){var kw=document.getElementById('kw');kw.innerHTML='<p class="muted">Searching the whole Bible…</p>';
 (KJV?Promise.resolve(KJV):fetch('/search/kjv.json').then(function(r){return r.json()})).then(function(K){KJV=K;var hits=[],re=new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
 for(var bi=0;bi<K.length&&hits.length<50;bi++)for(var ci=0;ci<K[bi].length&&hits.length<50;ci++)for(var vi=0;vi<K[bi][ci].length&&hits.length<50;vi++){if(re.test(K[bi][ci][vi]))hits.push([bi,ci,vi])}
-kw.innerHTML=hits.length?'<h2 class="rh">Verses containing “'+e(v)+'” <span>'+(hits.length>=50?'first 50':hits.length)+'</span></h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit kvh" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]]).replace(new RegExp('('+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'})}}
-fetch('/search/index.json').then(function(r){return r.json()}).then(function(d){IDX=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;go()}});
+res.style.minHeight='';kw.innerHTML=hits.length?'<h2 class="rh">Verses containing “'+e(v)+'” <span>'+(hits.length>=50?'first 50':hits.length)+'</span></h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit kvh" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]]).replace(new RegExp('('+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'})}}
+var P0=new URLSearchParams(location.search).get('q');if(P0&&P0.trim().length>=3)fetch('/search/kjv.json').then(function(r){return r.json()}).then(function(K){KJV=KJV||K}).catch(function(){});
+fetch('/search/index.json').then(function(r){return r.json()}).then(function(d){IDX=d;var p=P0;if(p){q.value=p;go()}else{res.style.minHeight=''}});
 var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){if(IDX)go()},350)});q.form.addEventListener('submit',function(){if(IDX)go()});q.focus();})();</script></main>
 <footer class="foot"><div class="wrap">
 <div class="fcols"><div><strong>Read</strong><a href="/bible/">Read the Bible</a><a href="/audio-bible/">Audio Bible</a><a href="/verse-of-the-day/">Verse of the Day</a><a href="/prayers/">Prayers</a><a href="/saved/">Saved verses</a></div>
