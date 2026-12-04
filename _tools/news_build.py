@@ -171,7 +171,7 @@ def home_news_block(arts):
         f'<strong>{html.escape(a["headline"])}</strong><p>{html.escape(nshort(a["intro"], 130))}</p>'
         f'<div class="nmeta"><time datetime="{a["published"]}">{fdate(a["published"])}</time> · <span class="rm">Read more →</span></div></a>' for a in picks)
     css = ("<style>.hn{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}a.card.hn strong{font:700 calc(20px*var(--fz,1))/1.25 'Space Grotesk',Inter,sans-serif;margin-top:4px}"
-           ".hn p{margin:8px 0 0;font-size:calc(16px*var(--fz,1))}.hn .ebadge{align-self:flex-start;font-size:calc(11.5px*var(--fz,1));padding:4px 8px}.hn .rm{font-weight:600;color:var(--text)}"
+           "a.card.hn p{margin:8px 0 0;font-size:calc(16px*var(--fz,1))}.hn .ebadge{align-self:flex-start;font-size:calc(11.5px*var(--fz,1));padding:4px 8px}.hn .rm{font-weight:600;color:var(--text)}"
            ".hn:hover,.hn:focus-visible{border-color:var(--text)}.hnh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}"
            # homepage Text size buttons (A / A+ / A++): html.fs1/fs2 set --fz/--fzh; elsewhere they default to 1
            "#hn-h{font-size:calc(clamp(30px,4vw,40px)*var(--fzh,1))}.hnh .muted{font-size:calc(16px*var(--fz,1))}.hn .nmeta{font-size:calc(14px*var(--fz,1))}"
