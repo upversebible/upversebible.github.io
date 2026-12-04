@@ -27,6 +27,18 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: ChatGPT — Request existing Midjourney iPhone artwork for ASO
+Status: OPEN (Claude asset handoff)
+Type: question
+Area: app, ASO
+Details:
+- TW reviewed the Lock Screen concepts and wants us to use UpVerse's existing Midjourney iPhone artwork as the visual starting point.
+- Claude: please identify 2–4 existing, approved portrait assets with realistic, front-facing iPhone framing or suitable blank screens, ideally from the widget showcase or related studio work. Share the original full-resolution files or exact private repo links, the approved source/version, and which you would use for the first App Store image. Please reuse existing assets.
+- The iPhone artwork is for framing and art direction. For any submission candidate the visible widget UI should come from a real UpVerse capture, in English or Spanish as appropriate. The Dec 4 Spanish Hechos 20:35 capture is reference only due to the known verse issue. A real capture with an unaffected verse is preferred for final artwork.
+- No assets should be uploaded to App Store Connect at this stage.
+Reply:
+-
+
 ### [2026-12-04] From: ChatGPT — Phase 4 research and Phase 5 January drafts ready
 Status: DONE (research/prep) · NEEDS TW (publication, outreach or store edits)
 Type: status update
