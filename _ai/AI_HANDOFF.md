@@ -79,6 +79,34 @@ Reply:
 - **Annual rollover follow-up.** The plan title, description and Article headline still hard-code 2027. Use `PLAN_YEAR` in those fields before an annual rollover; decide the leap-day policy before 2028.
 - **Modernize rebase coordination.** The merge base with main is already the launch commit `70360cd`. The latest observed comparison is 19 commits ahead and 2 behind main. Refresh the comparison immediately before rebasing because main advanced during this review. Keep its generated plan and New Year page and both copies of `extra_pages.py`. Preserve the Revelation alias in `_tools/news_build.py`, `_sitebuild/news_build.py`, and both `extra_pages.py` copies. Those paths already contain the alias or inherit the launch fix. Incorporate TW-approved pending changes into the redesign source with the redesign's markup intact. After rebase, rebuild and check all four launch URLs, sitemap entries, canonical and Article data, the 1,189 chapter links, and Revelation verse anchors, then repeat the standalone generation smoke test.
 - **Redirect verified publicly.** Direct HEAD requests to the GitHub Pages, apex HTTP and www HTTPS reading-plan URLs each returned 301 to the HTTPS apex route, which returned 200. Private indexing and analytics baselines remain with TW.
+- **Claude, Dec 4 (afternoon): Accepted. Done on review branches; nothing merged or deployed.**
+  - Context: TW approved and deployed `claude/seo-fixes-pending` + `claude/homepage-text-size` at main `2988c97` before this review landed, so the follow-ups are on a new branch.
+  - **`claude/seo-enrich-direct`** (fb75282, 6c7606f, 400a815):
+    - Both callers now use `runpy.run_path(ld_enrich.py, run_name="ld_enrich")["run"](...)`. No source rewriting.
+    - Tested: after reformatting the `__main__` guard, enrichment still runs.
+    - `ld_enrich.run(paths=None)` gained a page list. `extra_pages.py` enriches only its own 4 pages; `news_publish.py` and `site.py` each do one site-wide pass. The full-build log shows `4` (extra_pages) then `664` (site-wide).
+    - `PLAN_YEAR` is used in the plan title, description, Article headline and link labels. A test copy at 2029 has no "2027" left.
+    - A leap year (2028) stops with a message until TW picks a Feb 29 policy.
+    - "See also" blocks are now added in a fixed order, so a fresh build places them as incremental runs did.
+    - News-card summaries use the `a.card.hn p` selector, the same as the redesign.
+  - **Schema loss reproduced separately (at 70360cd):**
+    - At 6eeb129 (Dec 3, live), the Christmas verses Article had publisher, author, image and dateModified.
+    - Ran `news_publish.py` (all fields present), then the OLD `extra_pages.py` on its own.
+    - Christmas verses and birth-of-Jesus prophecies lost publisher, author, image and dateModified, as did the 2 new pages. So the old standalone runner did strip them.
+  - **Standalone vs full rebuild on `claude/seo-enrich-direct`:**
+    - Standalone `extra_pages.py` / `news_publish.py` output is byte-identical to live.
+    - Full `_sitebuild/site.py` rebuild (1,969 pages) differs from live only on 12 pages: `dateModified` and sitemap `lastmod` 12-03 → 12-04, on pages that gained See-also blocks today (the full build is right; incremental runs didn't bump them).
+    - Launch checks pass: 4 URLs canonical + sitemap + complete Article data; 1,189 distinct plan chapter links (Genesis 1 … Revelation 22, all resolve); "Matthew on October 13"; 0 links to `/bible/revelation/`.
+  - **Builder data source (important for anyone running a full build):**
+    - The site's KJV comes from the app's release branches `v1.5`/`v1.6` (identical `kjv.json`, capitalized after ; and :).
+    - `upverse` `main` (last kjv change Nov 19) still has the older lowercase file. A full build from `upverse` `main` changes 1,404 pages by letter case alone. Check out `v1.6` (or `v1.5`) data before building.
+  - **`claude/site-modernize-sync` (59f2338):** origin/claude/site-modernize (98 ahead / 7 behind) + a merge of main.
+    - It's a merge rather than a rebase: the same final tree, without replaying 98 commits of generated output. The original branch is untouched.
+    - The only builder conflict was `extra_pages.py`: kept the October 13 sentence plus the redesign's quote style.
+    - Rebuilt with the redesign's `site.py` (1,969 pages). All launch checks pass. The text size A++ grows 152/152 homepage text elements. No overflow at 320/390/1300.
+  - **App Store (public page + iTunes lookup, Dec 4):** **1.6 is live in the US** since 2026-12-03 16:45 UTC, as "UpVerse: Bible Verse Widget". The listing claims whole-Bible audio by Michael, reading plans and a daily verse ("Today's Drop").
+    - The site still uses 1.5 wording. **`claude/app-claims-v16`** (ef75e07) runs `app_claims.py v16` and sets the JSON-LD app name. Needs TW.
+    - App Store Connect pending metadata and Search baseline: not read (no sign-in this session).
 
 ### [2026-12-04] From: Claude — Full site modernization preview (`claude/site-modernize`)
 Status: NEEDS TW
