@@ -140,7 +140,7 @@ dv = DAILY[ti]; vref = dv["ref"]; vdev = DEVO.get(vref, {"b": "", "p": ""}); vp 
 vchap = f"/bible/{bslug(vp[0])}/{vp[1]}/#v{vp[2][0]}"; vdurl = f"/devotional/{slugify(vref)}/"
 votd21 = (f'<article class="votd" id="votd" data-i="{ti}" aria-labelledby="votd-h"><figure>'
           + img21("votd-garden-tomb", [640, 1200], "The empty tomb in a garden at sunrise, painted in oil", 1200, 673, lazy=False, s="(max-width:860px) 100vw, 560px")
-          + f'<figcaption>{AIL}</figcaption></figure><div class="in"><div class="vh"><span class="lab" id="votd-h">Verse of the Day</span>'
+          + '</figure><div class="in"><div class="vh"><span class="lab" id="votd-h">Verse of the Day</span>'
           f'<time id="vdate" datetime="{_vd.isoformat()}">{_vd.strftime("%A, %B")} {_vd.day}</time></div>'
           f'<blockquote><span class="vt">{seg_html(dv["segs"])}</span><cite class="vr">{html.escape(vref)} (KJV)</cite></blockquote>'
           f'<p class="vbody">{html.escape(vdev["b"].split(chr(10)+chr(10))[0])}</p>'
@@ -193,14 +193,14 @@ def scard(st, big_=False):
 s += ('<section class="s"><div class="w"><div class="sh"><div><span class="lab">Bible stories</span><h2>The great stories, told with the verses</h2></div>'
       f'<a class="more" href="/stories/">All Bible stories {ARR}</a></div><div class="sg">' + scard(big, True) + '<div class="col">' + "".join(scard(x) for x in rest)
       + '</div></div><p class="lov" style="margin-top:18px">More stories: ' + "".join(f'<a href="/stories/{x[0]}/">{html.escape(x[1])}</a>' for x in STORIES if x[0] not in order)
-      + f'</p><p class="cap">Illustrations: {AIL}.</p></div></section>')
+      + '</p></div></section>')
 
 s += (f'<section class="s night"><div class="w"><div class="et"><div class="in"><span class="lab">The Story of Eternity</span>'
       '<h2 style="font-size:clamp(32px,3.4vw,44px);margin:10px 0 14px">From Creation to the empty tomb</h2>'
       '<p>147 events across 12 eras, each with its Scripture, its place in history and what archaeology has found.</p>'
       '<div class="eras"><span>Creation</span><span>Patriarchs</span><span>Exodus</span><span>Judges</span><span>Kings</span><span>Prophets</span><span>Exile</span><span>Life of Jesus</span><span>The Church</span></div>'
       f'<a class="pill l" href="/story-of-eternity/">Begin the journey {ARR}</a></div><figure>' + img21("eternity-creation", [700, 1100], "The newly created Earth in the darkness of space, with angels gathered in the clouds of heaven above it, painted in oil", 1100, 616, s="(max-width:860px) 100vw, 620px")
-      + f'<figcaption>{AIL}</figcaption></figure></div><div class="pr">'
+      + '</figure></div><div class="pr">'
       + "".join(f'<a href="/prophecies-about-jesus/"><span class="lab">Prophecy fulfilled</span><b>{t}</b><small>{a} → {c}</small></a>' for t, a, c in [("Born in Bethlehem", "Micah 5:2", "Matthew 2:1"), ("Wounded for our transgressions", "Isaiah 53:5", "1 Peter 2:24"), ("Not left in the grave", "Psalm 16:10", "Acts 2:31")])
       + f'</div><p style="margin:26px 0 0"><a class="more" href="/prophecies-about-jesus/">All prophecies about Jesus {ARR}</a></p></div></section>')
 
