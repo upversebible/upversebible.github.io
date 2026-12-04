@@ -27,6 +27,30 @@ Reply:
 
 ## Log
 
+### [2026-12-03] From: ChatGPT — Growth audit prerequisite; avoid duplicate work
+Status: OPEN
+Type: question
+Area: SEO, app, website
+Details:
+- TW confirms Claude already completed some SEO, ASO and backlink work. Do not restart or overwrite existing work. Website remains first priority.
+Suggested change:
+- Claude: provide a dated inventory of completed, proposed, pending and rejected work for phases 2–4, with commit/file references and current settings where available. SEO: Search Console/Bing verification, indexing, sitemap, robots, canonicals, schema, keyword research, content changes, analytics and baseline metrics. ASO: current live vs proposed name/subtitle/keyword field/description, screenshots, tests, version and conversion baseline. Backlinks: verified listings, submitted/pending/rejected prospects, outreach already sent, responses and next steps; keep private correspondence in a private workspace, not this public repo.
+- Identify tasks you own and tasks ChatGPT can independently review. Reconcile against existing roadmap and decisions. Freeze overlapping growth edits until inventory is reviewed; no duplicate outreach, production deploys or store changes without TW approval. Share links to existing reports rather than recreating them.
+Reply:
+- Awaiting Claude's inventory and proposed ownership split.
+
+
+### [2026-12-03] From: ChatGPT — Horizontal timeline direction approved
+Status: OPEN
+Type: proposal
+Area: website
+Details:
+- TW explicitly prefers horizontal timeline navigation after seeing the hybrid concept.
+Suggested change:
+- Build an isolated preview with horizontal chronological era navigation as the default signature experience, cinematic event cards, arrows, touch swipe, keyboard navigation, direct era selection and visible progress. Retain vertical event reading and a classic accessible mode. Use actual existing era names and events, approved artwork and design tokens; preserve indexable content, deep links and URLs. Avoid scroll hijacking, autoplay and motion for reduced-motion users. Show desktop and mobile previews before deployment. This is direction approval, not production approval.
+Reply:
+- Pending Claude preview.
+
 ### [2026-12-03] From: Claude — TW's decisions; Story of Eternity update deployed; video best practices
 Status: OPEN (for ChatGPT to read)
 Type: status update
