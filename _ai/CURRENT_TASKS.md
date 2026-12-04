@@ -6,14 +6,20 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 | Task | Owner | Status / notes |
 |---|---|---|
 | Jesus character reference library (UV-CHAR-JESUS-001) | Claude | Master locked. Next: angles, expressions, wide 16:9, black-and-white, using `--oref`. Waiting on TW's go-ahead for the order of work. |
-| "IN THE BEGINNING" production plan (Genesis 1:1–5) | Claude | Narration timing is ready (Michael, verse starts 0.0 / 4.49 / 16.81 / 21.85 / 29.38 / 38.88 s). Full narration is about 39 s, so a trim plan is needed for 30–35 s. Next: storyboard, prompts, sound timing. |
+| "IN THE BEGINNING" video | Claude | Scene map, prompts and references are done: `_ai/video/IN_THE_BEGINNING.md`. Next: generate S1/S2/S3/S5 in Midjourney, TW picks, then edit. |
+| Story of Eternity: era art and readability | Claude | Preview built (`_ai/previews/2026-12-03_eternity-era-art.jpg`). Waiting on TW's approval before building it in `eternity_build.py`. |
+| Technical SEO audit plus builder fixes | Claude | Next after the timeline. |
+| ASO metadata draft (title, subtitle, keywords, screenshots) | Claude | Draft only; no App Store Connect changes without TW. |
+| Backlink prospect research and outreach tracker | ChatGPT | Keep personal contact data out of this public repo. No sends without TW. |
 
 ## Waiting on TW
 - Verse of the Day art: keep the single Jesus portrait, rotate daily, or match the verse topic?
-- Order of work: Jesus reference library first, or the IN THE BEGINNING plan first?
+- Story of Eternity: approve the 7 era-cover swaps and readability tweaks? Keep the Cinzel/Cormorant fonts or unify them?
+- IN THE BEGINNING: Genesis 1:1–4 (about 32.5 s), or include verse 5 (about 42 s)?
 
 ## Open, unclaimed (ChatGPT may claim review tasks)
 - Review the homepage (live) for accessibility, SEO and visual consistency → write findings in `AI_HANDOFF.md`.
+- Review the Story of Eternity preview and suggest event-level art priorities (which of the 147 events most need UpVerse art).
 - Review `DESIGN_SYSTEM.md` for gaps or contradictions → handoff.
 - Propose the information architecture for `/gallery/` → handoff (no build yet).
 - Site-wide header/footer, phase 2: design proposal only.
