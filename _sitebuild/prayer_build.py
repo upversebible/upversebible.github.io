@@ -58,7 +58,14 @@ path = "/prayers/"
 s = head("Prayers for Every Day, with Bible Verses (KJV) | UpVerse Bible",
          "Simple Christian prayers for every part of life: morning and night prayers, prayers for healing, protection, strength, family, anxiety and peace, each with King James verses.", path) + header(active="prayers")
 s += '<section class="sec"><div class="wrap"><h1 class="h1">Prayers</h1><p class="lead">Simple prayers for everyday life, each with Bible verses to pray along with. Use the words as they are, or let them help you find your own.</p>'
-s += '<div class="grid"><a class="card" href="/prayers/the-lords-prayer/"><strong>The Lord\'s Prayer</strong><p>The prayer Jesus taught, explained line by line</p></a>'
-s += "".join(f'<a class="card" href="/prayers/{p[0]}/"><strong>{html.escape(p[1])}</strong><p>{html.escape(p[3].split(",")[0].split(":")[0])}</p></a>' for p in PRAYERS)
-s += f'</div><h2>Today\'s prayer</h2><p>Every day has a new verse, reflection and prayer on the <a href="/verse-of-the-day/">Verse of the Day</a> page.</p></div></section>' + appbox() + footer()
+s += ('<a class="lordp" href="/prayers/the-lords-prayer/"><span class="pill">Matthew 6:9–13</span><strong>The Lord\'s Prayer</strong>'
+      '<span>The prayer Jesus taught His disciples, explained line by line.</span><span class="more">Pray the Lord\'s Prayer &rarr;</span></a>')
+_PB = {p[0]: p for p in PRAYERS}
+for _g, _ks in (("Through the day", ["morning-prayer", "prayer-before-meals", "prayer-of-thanksgiving", "night-prayer"]),
+                ("When life is hard", ["prayer-for-anxiety", "prayer-for-peace", "prayer-for-strength", "prayer-for-healing", "prayer-for-protection"]),
+                ("For guidance, family and forgiveness", ["prayer-for-guidance", "prayer-for-family", "prayer-for-forgiveness"])):
+    s += f'<h2>{_g}</h2><ul class="rows">' + "".join(f'<li><a href="/prayers/{k}/"><b>{html.escape(_PB[k][1])}</b><span>{html.escape(_PB[k][3].split(",")[0].split(":")[0])}</span></a></li>' for k in _ks if k in _PB) + '</ul>'
+_rest = [p for p in PRAYERS if p[0] not in sum([["morning-prayer", "prayer-before-meals", "prayer-of-thanksgiving", "night-prayer", "prayer-for-anxiety", "prayer-for-peace", "prayer-for-strength", "prayer-for-healing", "prayer-for-protection", "prayer-for-guidance", "prayer-for-family", "prayer-for-forgiveness"]], [])]
+if _rest: s += '<h2>More prayers</h2><ul class="rows">' + "".join(f'<li><a href="/prayers/{p[0]}/"><b>{html.escape(p[1])}</b><span>{html.escape(p[3].split(",")[0].split(":")[0])}</span></a></li>' for p in _rest) + '</ul>'
+s += f'<p class="appmini" style="margin-top:34px"><span><b>Today\'s prayer:</b> every day has a new verse, reflection and prayer.</span><a href="/verse-of-the-day/">Open the Verse of the Day &rarr;</a></p></div></section>' + appbox() + footer()
 write(path, s); urls.append(path)

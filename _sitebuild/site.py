@@ -129,14 +129,15 @@ exec(open(f"{SB}/prayers_data.py").read())
 TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
-    return f"""<section class="sec"><div class="wrap"><div class="dark"><h2>Take God's Word with you</h2>
-<p style="margin:0;max-width:560px;color:#D5D8DD">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p>
-<a class="btn" href="{APP}">Download free on the App Store</a></div></div></section>"""
+    return f"""<section class="sec" style="padding-top:8px"><div class="wrap"><div class="dark"><div><h2>Take God's Word with you</h2>
+<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse and devotion, Home and Lock Screen widgets, reading plans and quizzes. No ads.</p></div>
+<a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
 def morelinks(cur):
-    a = "".join(f'<a href="/verses/{s}/">{ref(b,c,vs)}</a>' for s,b,c,vs,_,_ in VERSES if s != cur)
-    t = "".join(f'<a href="/verses/{s}/">Verses about {k}</a>' for s,k,_,_,_ in TOPICS if s != cur)
-    return f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 style="font-size:30px;margin:0 0 16px">More Bible verses</h2><p class="links">{a}{t}</p></div></section>'
+    a = "".join(f'<li><a href="/verses/{s}/">{ref(b,c,vs)}</a></li>' for s,b,c,vs,_,_ in VERSES if s != cur)
+    t = "".join(f'<li><a href="/verses/{s}/">{k[0].upper() + k[1:]}</a></li>' for s,k,_,_,_ in TOPICS if s != cur)
+    return ('<section class="sec" style="padding-top:0"><div class="wrap"><div class="more2"><div><h2>Popular verses</h2><ul class="cols">' + a + '</ul></div>'
+            '<div><h2>Verses by topic</h2><ul class="cols">' + t + '</ul></div></div><p style="margin:22px 0 0"><a href="/verses/">All Bible verses &rarr;</a></p></div></section>')
 
 def write(path, s):
     os.makedirs(f"{SITE}{path}", exist_ok=True)
@@ -176,12 +177,16 @@ for slug, key, label, intro, items in TOPICS:
 # ---------- verses index ----------
 path = "/verses/"
 s = head("Popular Bible Verses (KJV): Read, Listen & Meaning | UpVerse Bible",
-         "The most-loved Bible verses in the King James Version, from John 3:16 to Psalm 91, plus Bible verses by topic, each with audio.", path) + header()
-s += '<section class="sec"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,52px);margin:0">Popular Bible verses</h1><p class="lead">Read each verse in the King James Version, hear it read aloud, and learn what it means.</p><div class="grid">'
-s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">{ref(b,c,vs)}</strong><p>{t}</p></a>' for sl,b,c,vs,t,_ in VERSES)
-s += '</div><h2 style="margin:56px 0 0">Bible verses by topic</h2><div class="grid">'
-s += "".join(f'<a class="card" href="/verses/{sl}/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Verses about {lab}</strong><p>{len(it)} verses with audio</p></a>' for sl,k,lab,_,it in TOPICS)
-s += '</div><h2 style="margin:56px 0 0">Explore the story</h2><div class="grid"><a class="card" href="/bible-timeline/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Bible timeline</strong><p>From Creation to Christ, in order</p></a><a class="card" href="/prophecies-about-jesus/" style="text-decoration:none;color:inherit"><strong style="font-size:20px">Prophecies about Jesus</strong><p>Promise and fulfillment side by side</p></a></div></div></section>' + appbox() + footer()
+         "The most-loved Bible verses in the King James Version, from John 3:16 to Psalm 91, plus Bible verses by topic, each with audio.", path) + header(active="verses")
+s += ('<section class="sec"><div class="wrap"><span class="pill">King James Version</span><h1 class="h1">Bible verses</h1><p class="lead">Find a verse for what you are going through, or read the verses people love most. Every verse can be read aloud.</p>'
+      '<div class="sbox bfind"><label class="sr" for="tf">Find a topic or verse</label><input id="tf" type="search" placeholder="Find a topic or verse, e.g. peace or John 3:16" autocomplete="off"></div>'
+      '<h2 style="margin-top:34px">What’s on your heart?</h2><ul class="rows tf">')
+s += "".join(f'<li><a href="/verses/{sl}/" data-n="{html.escape(lab.lower())}"><b>{lab[0].upper() + lab[1:]}</b><span>{len(it)} verses, read aloud</span></a></li>' for sl,k,lab,_,it in TOPICS)
+s += '</ul><h2>Popular verses</h2><ul class="rows tf">'
+s += "".join(f'<li><a href="/verses/{sl}/" data-n="{html.escape((ref(b,c,vs)+" "+t).lower())}"><b>{ref(b,c,vs)}</b><span>{t}</span></a></li>' for sl,b,c,vs,t,_ in VERSES)
+s += '</ul><p id="tnone" class="muted" hidden>Nothing matches. Try <a href="/search/">searching the whole Bible</a>.</p>'
+s += '<h2>Explore the story</h2><ul class="rows"><li><a href="/bible-timeline/"><b>Bible timeline</b><span>From Creation to Christ, in order</span></a></li><li><a href="/prophecies-about-jesus/"><b>Prophecies about Jesus</b><span>Promise and fulfillment side by side</span></a></li></ul></div></section>'
+s += """<script>(function(){var i=document.getElementById('tf'),A=[].slice.call(document.querySelectorAll('.tf a')),no=document.getElementById('tnone');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;A.forEach(function(a){var m=!q||a.dataset.n.indexOf(q)>-1;a.parentNode.hidden=!m;if(m)n++});no.hidden=n>0})})();</script><style>.rows li[hidden]{display:none}</style>""" + appbox() + footer()
 write(path, s); urls.append(path)
 
 for _f in ("tl_data_a.py", "tl_data_b.py", "tl_data_c.py"): exec(open(f"{SB}/{_f}").read())
