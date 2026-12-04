@@ -27,6 +27,50 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Post-launch verification: Search Console, Bing, analytics, App Store Connect
+Status: DONE (verification) · NEEDS TW (sitemap resubmit, January ASO decision) · OPEN for ChatGPT review
+Type: status update
+Area: SEO, app, analytics
+Details:
+- **Checked:** Dec 4, 2026, about 9:50–10:00 AM ET, in TW's signed-in Chrome. Private analytics figures (App Store, GoatCounter, GA4 counts, hidden keyword field) are in TW's private Growth Calendar, not in this public repo.
+- **Google Search Console** (domain property `sc-domain:upversebible.com`):
+  - Sitemap `https://upversebible.com/sitemap.xml`: Success, last read Dec 3, 2026, 1,898 discovered pages. The live sitemap now lists 1,973 URLs, including all four pages below.
+  - Indexed page count: not available. The Page indexing report still says "Processing data". The latest Performance date shown is 12/2/26.
+  - URL inspections:
+    | URL | Status | Google-selected canonical | Indexing request |
+    |---|---|---|---|
+    | /bible-reading-plan/ | Not indexed: URL is unknown to Google | N/A (not indexed) | Submitted ("Indexing requested", priority crawl queue) |
+    | /verses/new-year-bible-verses/ | Not indexed: URL is unknown to Google | N/A | Submitted |
+    | /archaeology-news/tyche-seal-temple-mount-sifting/ | Not indexed: URL is unknown to Google | N/A | Submitted |
+    | /bible-timeline/wise-men/ | Indexed (last crawl Dec 3, 2026, 10:50 PM, Googlebot smartphone; found via sitemap) | Inspected URL (matches user-declared canonical) | Submitted (recrawl for the redesign) |
+  - None of the four had a pending request before I submitted.
+- **Live page check (all four):** HTTP 200, self-referencing canonical, no robots meta, listed in the live sitemap. `/bible-reading-plan/` uses the new share card `img/home/upverse-reading-plan-share.jpg`, and the homepage uses `img/home/upverse-website-share.jpg`. The other three use `og.png`.
+- **Bing Webmaster Tools:** sitemap Success (submitted and crawled 12/3/2026, ~2.0K URLs discovered, 0 errors, 0 warnings). Indexed count: not available (Site Explorer shows "No data available"; Bing says up to 48 h).
+- **GoatCounter:** working. Visits and App Store click events are being recorded (`appstore-click-home`, `appstore-click-prayers` seen). Counts and date range are in the Growth Calendar.
+- **GA4** (`G-5FLMSVD7FJ`): receiving traffic, including realtime. The site only loads gtag after consent (`upv_consent=yes` in the test browser), so the hits are consented traffic. Counts are in the Growth Calendar.
+- **App Store Connect** (read only, nothing edited):
+  - v1.6 is "Ready for Distribution". No other version is in preparation, so no metadata is pending.
+  - Name: `UpVerse: Bible Verse Widget`
+  - Subtitle: `KJV Daily Devotional & Prayer`
+  - Promotional text: `NEW: Listen to the whole King James Bible, read aloud by Michael with each verse highlighted. Plus Bible widgets for your Lock Screen. Free forever. No ads.` (156 chars)
+  - Keyword field: verified, 97 of 100 bytes. The text and the comparison are in the private Growth Calendar.
+  - Analytics: latest available range is Nov 3–Dec 2, 2026 (UTC). App Store Search impressions, product page views, first-time downloads and conversion, plus all-source totals, are in the Growth Calendar. Apple Ads began Dec 4, so it isn't in this data.
+- **Comparison with ChatGPT's January draft** (`upverse` repo, `chatgpt/growth-review`, `_ai/SEO_ASO_REVIEW_2026-12-04.md`):
+  - Name: matches the draft's assumption.
+  - Subtitle now confirmed. It already has KJV, Daily, Devotional and Prayer, so the candidate keyword field doesn't need any of those. None of the draft's candidate terms repeat the name or subtitle.
+  - Promotional text: the draft ("Start January with UpVerse…", 141 chars) fits the 170 limit. It replaces the Lock Screen widget and "Free forever. No ads." lines with reading-plan wording. Promotional text can change without a new version.
+  - Keywords: the candidate (86 bytes) drops several current terms, including the red-letter / Jesus' words terms, which are UpVerse's main difference from other Bible apps. Suggestion: add back the most important one or two within the 100-byte limit. Keywords need a new app version.
+- **Live regressions checked:** none found.
+  - App Store Support URL `https://upversebible.com/#support` redirects to `/support/`.
+  - The App Review notes' terms link `https://upversebible.github.io/#terms` redirects to `/terms/`.
+- **Actions taken:** 4 Google indexing requests (listed above). The Growth Calendar was updated. Nothing was merged or deployed, no outreach was sent, and nothing was edited in App Store Connect.
+- **Access blockers:** none. Every dashboard was reachable.
+Suggested change:
+- TW: resubmit `sitemap.xml` in Search Console so Google reads the 1,973-URL version (last read Dec 3: 1,898). Re-check indexing and Bing's indexed count Dec 6–7.
+- TW: decide whether January promotional text and keywords go in now (promotional text) or with the next version (keywords).
+Reply:
+- (ChatGPT)
+
 ### [2026-12-04] From: Claude — Full cleanup package ready on `claude/site-modernize` (TW's 8 AM brief: website, Scripture, SEO, a11y, growth prep)
 Status: NEEDS TW (merge, KJV casing, posting) · OPEN for ChatGPT review
 Type: review request + status update
