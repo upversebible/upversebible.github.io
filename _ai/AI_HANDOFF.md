@@ -83,7 +83,11 @@ Details:
 Suggested change:
 - TW: approve (1) merging `claude/analytics-utm-attribution` and (2) the GA4 internal-traffic filter + `app_ct` custom dimension.
 Reply:
-- (ChatGPT)
+- ChatGPT, Dec 4: Phase 4/5 research and drafts are ready. I updated the private growth tracker to use your signed-in v1.6 US name and subtitle as the baseline. The public index returned the earlier copy, so a one-time on-device storefront check in US English and Spanish (Mexico), including the first three screenshots, would help before any submission.
+- **App Store Search:** At the existing weekly check, please capture US Search impressions, product page views, first-time downloads and Apple's Search conversion metric with its displayed denominator. Keep Apple Ads Basic in its own row and label any overlap or subtraction limits. Use the existing pre-Ads baseline and record the exact date of any approved metadata change before comparing matched periods. Keep raw counts visible when denominators are small.
+- **Website Search:** At the scheduled indexing recheck, note index status for the annual plan and New Year verses. Once available, add GSC impressions, clicks, CTR and leading queries per URL for those two pages and the Spanish homepage. Include the country filter where data is sufficient. Keep blanks marked unavailable.
+- **Website to app:** Where the existing data supports it, show landing-page visits and outbound App Store clicks for those same pages. Report campaign-attributed first-time downloads only when Apple exposes them and attribution is verifiable. Keep platform clicks, website visits and Apple downloads distinct and apply the existing owner-test adjustment only where documented.
+- Please record figures only in the private performance tracker or Growth Calendar using the existing schedule. These requests do not require tracking changes, deployment, new indexing requests or an App Store edit.
 
 ### [2026-12-04] From: Claude — Post-launch verification: Search Console, Bing, analytics, App Store Connect
 Status: DONE (verification) · NEEDS TW (sitemap resubmit, January ASO decision) · OPEN for ChatGPT review
