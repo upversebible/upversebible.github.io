@@ -75,7 +75,7 @@ var st=0;function hl(){requestAnimationFrame(hl);var e=$('vt');if(!(on&&!a.pause
 requestAnimationFrame(hl);
 function play(){st=Date.now();var p=loc(now());a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=p.i;a.dataset.b=p.b;a.dataset.c=p.c;var go=function(){a.currentTime=Math.min(p.off,(a.duration||p.off+1)-0.5);a.play().catch(function(){})};a.addEventListener('loadedmetadata',go,{once:true});a.load();a.play().catch(function(){})}
 a.addEventListener('ended',function(){if(!on)return;var p=loc(now()),i=+a.dataset.i;if(p.i===i){p=loc(cum[(i+1)%cum.length]+0.01)}var n=p.i;a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=n;a.dataset.b=p.b;a.dataset.c=p.c;var drift=p.off;a.addEventListener('loadedmetadata',function(){if(drift>20)a.currentTime=drift;a.play()},{once:true});a.load()});
-$('join').onclick=function(){on=!on;if(on){play();this.textContent='Pause';}else{a.pause();this.textContent='Listen live'}};
+$('join').onclick=function(){if(!on||a.paused){on=true;play();this.textContent='Pause'}else{on=false;a.pause();this.textContent='Listen live'}};function reset(){on=false;try{a.pause()}catch(x){}$('join').textContent='Listen live'}window.addEventListener('pageshow',function(ev){if(ev.persisted)reset()});a.addEventListener('error',function(){if(on)setTimeout(function(){if(on)play()},1500)});
 fetch('data.json').then(function(r){return r.json()}).then(function(j){D=j;for(var i=0;i<D.d.length;i++){cum.push(L);L+=D.d[i]}tick();setInterval(tick,400)})
 })();</script>"""
 
@@ -92,7 +92,7 @@ def run():
           '<div class="in"><span class="tag"><span class="dot" aria-hidden="true"></span>Live now</span>'
           '<h1>The Bible, Live</h1><p class="by">The whole King James Bible, playing around the clock · by <a href="/app/">UpVerse</a></p>'
           '<div class="pv" id="pv" aria-hidden="true"></div><p class="ref" id="ref" aria-live="polite">Finding the reading…</p><p class="vt" id="vt"></p>'
-          '<div class="ctl"><button type="button" id="join">Listen live</button><a class="btn2" id="read" href="/bible/" style="background:#0006;color:#fff;border:1px solid #fff5;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;padding:0 22px">Read this chapter</a></div>'
+          '<div class="ctl"><button type="button" id="join">Listen live</button><a class="btn2" id="read" target="_blank" rel="noopener" href="/bible/" style="background:#0006;color:#fff;border:1px solid #fff5;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;padding:0 22px">Read this chapter</a></div>'
           '<div class="cd"><div><small>Reading now</small><b id="cdn"></b><span id="cds"></span></div><div><small>Next chapter</small><b id="cdc"></b><span id="cdx"></span></div><div><small>Bible ends in</small><b id="cdf"></b><span>then restarts</span></div></div>'
           '<p class="meta"><span id="pos"></span> · <span id="scn"></span></p><div class="bar" aria-hidden="true"><i id="bari"></i></div>'
           '<div class="soon"><h2>Coming up</h2><ul id="soon"></ul></div></div></section>')
