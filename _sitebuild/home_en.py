@@ -39,7 +39,7 @@ H21_CSS = """<link href="https://fonts.googleapis.com/css2?family=Playfair+Displ
 .h21 .ct{display:flex;align-items:center;gap:14px;margin-top:28px;max-width:560px;background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:14px 16px;text-decoration:none}
 .h21 .ct[hidden]{display:none}.h21 .ct small{display:block;font:600 14px Inter,sans-serif;color:var(--mut)}.h21 .ct svg{color:var(--burg);flex:none}.h21 .ct .go{margin-left:auto}
 .h21 .votd{background:var(--paper);border:1px solid var(--hl);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(36,34,31,.35);padding:0;margin:0}
-.h21 .votd figure{margin:0;position:relative;aspect-ratio:16/9;background:var(--night)}.h21 .votd figure img{width:100%;height:100%;object-fit:cover}
+.h21 .votd figure{margin:0;position:relative;aspect-ratio:4/3;background:var(--night)}.h21 .votd figure img{width:100%;height:100%;object-fit:cover}
 .h21 .votd figcaption{position:absolute;right:12px;bottom:10px;font:500 13px Inter,sans-serif;color:#fff;background:rgba(28,26,23,.6);padding:3px 8px;border-radius:6px}
 .h21 .votd .in{padding:26px 32px 30px}
 .h21 .vh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--hl)}
@@ -139,7 +139,7 @@ _vd = _dt.date(2026, 12, 3) + _dt.timedelta(days=(ti - day_index(_dt.date(2026, 
 dv = DAILY[ti]; vref = dv["ref"]; vdev = DEVO.get(vref, {"b": "", "p": ""}); vp = parse_ref(vref)
 vchap = f"/bible/{bslug(vp[0])}/{vp[1]}/#v{vp[2][0]}"; vdurl = f"/devotional/{slugify(vref)}/"
 votd21 = (f'<article class="votd" id="votd" data-i="{ti}" aria-labelledby="votd-h"><figure>'
-          + img21("votd-garden-tomb", [640, 1200], "The empty tomb in a garden at sunrise, painted in oil", 1200, 673, lazy=False, s="(max-width:860px) 100vw, 560px")
+          + img21("votd-jesus", [640, 960], "Portrait of Jesus Christ with long dark wavy hair and a full beard, looking directly at the viewer in golden evening light", 960, 720, lazy=False, s="(max-width:860px) 100vw, 560px")
           + '</figure><div class="in"><div class="vh"><span class="lab" id="votd-h">Verse of the Day</span>'
           f'<time id="vdate" datetime="{_vd.isoformat()}">{_vd.strftime("%A, %B")} {_vd.day}</time></div>'
           f'<blockquote><span class="vt">{seg_html(dv["segs"])}</span><cite class="vr">{html.escape(vref)} (KJV)</cite></blockquote>'
@@ -151,7 +151,7 @@ votd21 = (f'<article class="votd" id="votd" data-i="{ti}" aria-labelledby="votd-
 s = head("UpVerse Bible: Read & Listen to the KJV, Verse of the Day & Prayers",
          "UpVerse Bible: read and listen to the whole King James Bible free, with a daily Bible verse, devotionals, prayers, Bible stories, and the free UpVerse Bible app for iPhone.",
          p, lang="en", alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n'
-         '<link rel="preload" as="image" href="/img/home/votd-garden-tomb-640.webp" imagesrcset="/img/home/votd-garden-tomb-640.webp 640w, /img/home/votd-garden-tomb-1200.webp 1200w" imagesizes="(max-width:860px) 100vw, 560px">\n'
+         '<link rel="preload" as="image" href="/img/home/votd-jesus-640.webp" imagesrcset="/img/home/votd-jesus-640.webp 640w, /img/home/votd-jesus-960.webp 960w" imagesizes="(max-width:860px) 100vw, 560px">\n'
          + H21_CSS +
          '<script>(function(){var h=location.hash;if(h==="#support"||h==="#privacy"||h==="#terms")location.replace("/"+h.slice(1)+"/")})();</script>\n') + header("en", "/", active="home")
 
