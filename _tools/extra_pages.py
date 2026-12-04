@@ -29,8 +29,10 @@ def audio_for(r):
     for pre in ("t-", "tl-", "lj-", ""):
         if os.path.exists(f"{SITE}/audio/{pre}{s}.m4a"): return f"/audio/{pre}{s}.m4a"
     return None
+def bdir(b):   # folder name under /bible/ (Revelation lives at /bible/revelation-of-john/)
+    return "revelation-of-john" if b == 65 else _bslug(b)
 def chap_link(r):
-    b, c, vs = nref(r); return f"/bible/{_bslug(b)}/{c}/#v{vs[0]}"
+    b, c, vs = nref(r); return f"/bible/{bdir(b)}/{c}/#v{vs[0]}"
 def verse_card(r, h2=True):
     a = audio_for(r); b, c, _ = nref(r)
     listen = (f'<audio controls preload="none" src="{a}" style="width:100%"></audio>' if a else
@@ -112,8 +114,113 @@ def page_xmas():
           '<a href="/verses/bible-verses-about-peace/">Bible verses about peace</a><a href="/verses/">All Bible verse topics</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 3: New Year Bible Verses (approved Dec 4 2026) ----------------
+NEWYEAR = [("God's faithfulness every morning", ["Lamentations 3:22-23", "Psalm 65:11", "Deuteronomy 11:12"]),
+           ("A new beginning", ["Isaiah 43:18-19", "2 Corinthians 5:17", "Revelation 21:5"]),
+           ("Pressing forward", ["Philippians 3:13-14", "Isaiah 40:31", "Joshua 1:9"]),
+           ("Wisdom for the days ahead", ["Psalm 90:12", "Proverbs 3:5-6", "James 4:14", "Ecclesiastes 3:1"])]
+def page_newyear():
+    path = "/verses/new-year-bible-verses/"
+    title = "New Year Bible Verses (KJV) | UpVerse Bible"
+    desc = "Bible verses for the New Year in the King James Version: Lamentations 3:22-23, Isaiah 43:18-19, Philippians 3:13-14 and more, with read-aloud."
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "New Year Bible Verses (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Bible verses", "/verses/"), ("New Year Bible verses", path)])]}).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="verses")
+    s += ('<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">New Year Bible verses</h1>'
+          '<p class="lead">A new year is a good time to start again with Scripture. These verses speak of God’s mercies that are new every morning, '
+          'of the new life He gives, and of wisdom for the days ahead, all in the King James Version. Tap play to hear a verse, or open the chapter to read and '
+          'listen to the whole passage.</p></div></section>')
+    for h, refs in NEWYEAR:
+        s += f'<section style="padding:18px 0 0"><div class="wrap" style="max-width:820px"><h2 style="margin:0">{html.escape(h)}</h2></div></section>'
+        s += "".join(verse_card(r) for r in refs)
+    s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Start the year in the Word</h2>'
+          '<p>Want to read the whole Bible this year? Our <a href="/bible-reading-plan/">Bible reading plan for 2027</a> takes you from Genesis to Revelation '
+          'in 365 days, about three or four chapters a day.</p><h2>Keep reading</h2><p class="links">'
+          '<a href="/bible-reading-plan/">Bible reading plan for 2027</a><a href="/verses/bible-verses-about-hope/">Bible verses about hope</a>'
+          '<a href="/verses/bible-verses-about-peace/">Bible verses about peace</a><a href="/verses/christmas-bible-verses/">Christmas Bible verses</a>'
+          '<a href="/bible/lamentations/3/">Read and listen to Lamentations 3</a><a href="/verses/">All Bible verse topics</a></p></div></section>')
+    s += appbox() + footer(); write(path, s); urls.append(path)
+
+# ---------------- Page 4: Bible reading plan for 2027 (approved Dec 4 2026) ----------------
+PLAN_YEAR = 2027
+def plan_days():
+    chs = [(b, c) for b in range(66) for c in range(1, len(KJVQ[b]) + 1)]
+    n = len(chs); return [chs[d * n // 365:(d + 1) * n // 365] for d in range(365)]
+def day_html(chs):
+    out, cur = [], None
+    for b, c in chs:
+        u = f"/bible/{bdir(b)}/{c}/"
+        if b != cur:
+            if out: out.append("; ")
+            out.append(f'<a href="{u}">{html.escape(BOOKNAMES[b])} {c}</a>'); cur = b
+        else: out.append(f', <a href="{u}">{c}</a>')
+    return "".join(out)
+def page_plan():
+    path = "/bible-reading-plan/"
+    title = "Bible Reading Plan for 2027 (KJV) | UpVerse Bible"
+    desc = "Read the whole King James Bible in 2027: a free 365-day plan from Genesis to Revelation, about three or four chapters a day, with every chapter linked."
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Bible Reading Plan for 2027 (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible reading plan", path)])]}).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="explore")
+    s += ('<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Bible reading plan</p><span class="pill">King James Version</span>'
+          f'<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible reading plan for {PLAN_YEAR}</h1>'
+          f'<p class="lead" style="max-width:none">Read the whole Bible in {PLAN_YEAR}. This free plan takes you through all 1,189 chapters of the King James Version '
+          'in order, from Genesis to Revelation, in 365 days: about three or four chapters, or 15 to 20 minutes, a day. Every chapter below links to the '
+          'full text, where you can also listen.</p></div></section>')
+    s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'
+          '<p style="margin:0 0 8px">Pick a set time each day, and if you miss a day, simply pick up with today’s reading rather than trying to catch up all at once. '
+          'The plan follows the order of the Bible, so you reach Matthew in early October; if you would like variety, add a psalm a day alongside it.</p>'
+          f'{nquote("Psalm 119:105")}<p class="muted" style="margin:0">Psalm 119:105</p></div></div></section>')
+    days = plan_days(); d0 = datetime.date(PLAN_YEAR, 1, 1); months = {}
+    for i, chs in enumerate(days):
+        dt = d0 + datetime.timedelta(days=i); months.setdefault(dt.month, []).append((i + 1, dt, chs))
+    for m, rows in months.items():
+        name = rows[0][1].strftime("%B")
+        li = "".join(f'<li style="margin:0 0 6px"><strong>{name[:3]} {dt.day}</strong> <span class="muted">(Day {n})</span>: {day_html(chs)}</li>' for n, dt, chs in rows)
+        s += (f'<section style="padding:6px 0"><div class="wrap" style="max-width:820px"><details class="card"{" open" if m == 1 else ""}>'
+              f'<summary style="cursor:pointer;font-weight:700;font-size:20px">{name} {PLAN_YEAR}</summary>'
+              f'<ul style="list-style:none;padding:0;margin:12px 0 0">{li}</ul></details></div></section>')
+    s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Keep reading</h2><p class="links">'
+          '<a href="/bible/">Read the Bible</a><a href="/verses/new-year-bible-verses/">New Year Bible verses</a><a href="/bible-timeline/">Bible timeline</a>'
+          '<a href="/verse-of-the-day/">Verse of the day</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+    s += appbox() + footer(); write(path, s); urls.append(path)
+
+# ---------------- Wise men Q&A block on the timeline page (approved Dec 4 2026) ----------------
+def wise_men_qa():
+    f = f"{SITE}/bible-timeline/wise-men/index.html"
+    if not os.path.exists(f): print("missing page bible-timeline/wise-men"); return 0
+    def q(r): return f'<blockquote>{nquote(r)}</blockquote><p class="muted" style="margin:-6px 0 18px">{html.escape(r)}</p>'
+    blk = ('<!--XP:wise-men-qa--><h2>Questions about the wise men</h2>'
+           '<h3>How many wise men were there?</h3><p>Matthew does not give a number. The tradition of three comes from the three gifts: gold, frankincense and myrrh (Matthew 2:11).</p>'
+           '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not the stable, and Herod afterward ordered the killing '
+           'of boys “from two years old and under, according to the time which he had diligently enquired of the wise men.” From this many readers infer the visit came some months, '
+           'perhaps up to two years, after the birth. That is an inference; Matthew gives no date.</p>' + q("Matthew 2:16") +
+           '<h3>What was the star?</h3><p>Matthew says the wise men saw “his star in the east” and that it “went before them” to Bethlehem (Matthew 2:2, 2:9). '
+           'Explanations differ: a miraculous light, a conjunction of planets, a comet or a nova. None has been established, and Matthew presents it as a sign from God.</p>' + q("Matthew 2:9") +
+           '<h3>Which prophecies are connected with their visit?</h3><p>The chief priests answered Herod from Micah 5:2: the ruler of Israel would come from Bethlehem (Matthew 2:5-6). '
+           'Christians have also connected the star with Numbers 24:17 (“there shall come a Star out of Jacob”) and the visitors with Isaiah 60:3 (“the Gentiles shall come to thy light”); '
+           'Matthew does not quote these two, so the connection is an interpretation. See <a href="/bible-prophecies/born-in-bethlehem/">Born in Bethlehem</a> and '
+           '<a href="/bible-prophecies/birth-of-jesus/">Prophecies about the birth of Jesus</a>.</p>'
+           '<h3>When is Epiphany?</h3><p>Many churches remember the visit of the wise men at Epiphany on January 6, twelve days after Christmas.</p><!--/XP:wise-men-qa-->')
+    t = open(f).read()
+    if "<!--XP:wise-men-qa-->" in t: t2 = re.sub(r"<!--XP:wise-men-qa-->.*?<!--/XP:wise-men-qa-->", lambda m: blk, t, flags=re.S)
+    else:
+        i = t.find("<h2>Related events</h2>")
+        if i < 0: print("wise-men: anchor not found"); return 0
+        t2 = t[:i] + blk + t[i:]
+    if t2 != t: open(f, "w").write(t2); return 1
+    return 0
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {
+ "new-year-bible-verses": ('New Year Bible verses (KJV)', "/verses/new-year-bible-verses/",
+     ["verses", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace", "verses/christmas-bible-verses"]),
+ "bible-reading-plan": ('Bible reading plan for 2027', "/bible-reading-plan/",
+     ["explore-the-bible", "bible", "verse-of-the-day"]),
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
      ["stories/the-birth-of-jesus", "bible-timeline/birth-of-jesus", "bible-timeline/annunciation", "prophecies-about-jesus", "bible-prophecies",
       "bible-prophecies/born-in-bethlehem", "bible-prophecies/virgin-birth", "bible-prophecies/son-of-david", "bible-prophecies/out-of-egypt", "bible-prophecies/first-gospel", "bible-prophecies/messenger-prepares-the-way"]),
@@ -138,7 +245,7 @@ def link_blocks():
     return n
 
 def run():
-    page_birth(); page_xmas(); n = link_blocks()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:

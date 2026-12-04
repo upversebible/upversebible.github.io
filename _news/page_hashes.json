@@ -1,7 +1,7 @@
 {
 "/": {
-"hash": "146758d993f115dfad92a5bef5aeaed6656850ac",
-"lastmod": "2026-12-03"
+"hash": "1e486b063aba8d04380e818c1339d8872e7305d6",
+"lastmod": "2026-12-04"
 },
 "/about/": {
 "hash": "4f5eb2f52431a62493b6b53ec02ef3939a2cc634",
@@ -12,8 +12,8 @@
 "lastmod": "2026-12-03"
 },
 "/archaeology-news/": {
-"hash": "b108eb8e27b5edb93e7e114a2ee74f05fcd7deb0",
-"lastmod": "2026-12-03"
+"hash": "7a45bb5c6bc8d67a64bfc351f0314bdcc1e7f3c3",
+"lastmod": "2026-12-04"
 },
 "/archaeology-news/antiochus-coin-ness-ziona/": {
 "hash": "dd16069df9b8abd0accb454710eb7e0102d4ed6c",
@@ -26,6 +26,10 @@
 "/archaeology-news/jericho-herodian-tombs/": {
 "hash": "18354dd1e3367ee4c114ffac371b2efa38056599",
 "lastmod": "2026-12-03"
+},
+"/archaeology-news/tyche-seal-temple-mount-sifting/": {
+"hash": "12fdac862c4eaca71d9bdf4d414a9c7ffcb574ea",
+"lastmod": "2026-12-04"
 },
 "/audio-bible/": {
 "hash": "9861a18663d7229ee5a51b7a9e697652606d2bb3",
@@ -138,6 +142,10 @@
 "/bible-prophecies/virgin-birth/": {
 "hash": "91a30b2d860d59ecc7fb65aa007e21fe38931bdb",
 "lastmod": "2026-12-03"
+},
+"/bible-reading-plan/": {
+"hash": "dce74b5c3f7694a09c3ba3e6a728f808eb87cca5",
+"lastmod": "2026-12-04"
 },
 "/bible-timeline/": {
 "hash": "0e5683d3b8a9a627318bbbdb1e30f3114f4389bf",
@@ -728,12 +736,12 @@
 "lastmod": "2026-12-03"
 },
 "/bible-timeline/wise-men/": {
-"hash": "18917ab5e261c414ee8e03ec59566d88f28ad83b",
-"lastmod": "2026-12-03"
+"hash": "6265b6523945dce417476ab2134a14969aa5760b",
+"lastmod": "2026-12-04"
 },
 "/bible/": {
-"hash": "60d872f9c5ad386be7427a775a3e3afc182ac337",
-"lastmod": "2026-12-03"
+"hash": "da7cf0826c2121d77ffd860c9b482a535f7148c0",
+"lastmod": "2026-12-04"
 },
 "/bible/1-chronicles/": {
 "hash": "33bd807717eb65bb9259f45cca800567800e14ae",
@@ -5756,8 +5764,8 @@
 "lastmod": "2026-12-03"
 },
 "/biblical-archaeology/": {
-"hash": "1f5822c726081274230a440f953929d211a223a3",
-"lastmod": "2026-12-03"
+"hash": "4fdeecc50ce622b3454f4ce020430287ff44d18e",
+"lastmod": "2026-12-04"
 },
 "/biblical-archaeology/caiaphas-ossuary/": {
 "hash": "32b2318affa38ae39878d8554298988cc928772e",
@@ -7292,8 +7300,8 @@
 "lastmod": "2026-12-03"
 },
 "/explore-the-bible/": {
-"hash": "c51286a55b2f6b2e877b23068c944144d710f3cf",
-"lastmod": "2026-12-03"
+"hash": "db5b58f53570b90d100b6fa50252f9699a76406f",
+"lastmod": "2026-12-04"
 },
 "/fr/": {
 "hash": "f49eb67fcbaeb00b1d5ac14c4883e932fba09b16",
@@ -7728,12 +7736,12 @@
 "lastmod": "2026-12-03"
 },
 "/verse-of-the-day/": {
-"hash": "c1b1fd5722420ca7ef2e9899340063432dae287b",
-"lastmod": "2026-12-03"
+"hash": "5f1a43b0d30a3992cdbb120a84cc3d0111cdd7be",
+"lastmod": "2026-12-04"
 },
 "/verses/": {
-"hash": "ce0932e61602a94fca4fa618133044432cdd1fa4",
-"lastmod": "2026-12-03"
+"hash": "358d216dcf44d4c36047a5ffd6951dee5054b75b",
+"lastmod": "2026-12-04"
 },
 "/verses/1-corinthians-13-4-7/": {
 "hash": "660b974d620afac48dcb0dc2a62fb6a5efcf9fc2",
@@ -7772,8 +7780,8 @@
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-hope/": {
-"hash": "f6bb37189c346f77740c18e20d62c1e0cb654e53",
-"lastmod": "2026-12-03"
+"hash": "99b8a7dc288669700c71fc1dd8e8fa4ea5dfe84a",
+"lastmod": "2026-12-04"
 },
 "/verses/bible-verses-about-love/": {
 "hash": "5f26f07db52e15b7622ee948282f0cedd1f4b8ae",
@@ -7788,8 +7796,8 @@
 "lastmod": "2026-12-03"
 },
 "/verses/bible-verses-about-peace/": {
-"hash": "9ca67c147ed3409e2267d40e8e6ca551ad94f8fb",
-"lastmod": "2026-12-03"
+"hash": "3fd419dc7fdf243fc89dfdaca74924a17c17fccc",
+"lastmod": "2026-12-04"
 },
 "/verses/bible-verses-about-prayer/": {
 "hash": "bd0e8fc1587083d4cc052e27d8f2b777298bd845",
@@ -7816,8 +7824,8 @@
 "lastmod": "2026-12-03"
 },
 "/verses/christmas-bible-verses/": {
-"hash": "9ea5c0112dc155300b1ce06ab5537e03b33d634f",
-"lastmod": "2026-12-03"
+"hash": "95216eaea2101777728d8b857383e1b565753aaa",
+"lastmod": "2026-12-04"
 },
 "/verses/ephesians-6-10-18/": {
 "hash": "6c73e68aaa685be3c2f08294509d8d01b6826e5e",
@@ -7854,6 +7862,10 @@
 "/verses/matthew-11-28/": {
 "hash": "6bf50928e2dd6c0cb7788e8ae6a6bd59d5b74997",
 "lastmod": "2026-12-03"
+},
+"/verses/new-year-bible-verses/": {
+"hash": "867529a02ae98131eda127b5dbcaf9b91a3b58eb",
+"lastmod": "2026-12-04"
 },
 "/verses/philippians-4-13/": {
 "hash": "68cd10970ef122ee19bd2914906062d4432e269d",
