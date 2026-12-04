@@ -1,13 +1,13 @@
 import json, os, re, subprocess, html
 from theme import head, header, footer, icon, svg, NAV, SOCIAL, APPSTORE, BASE, APP, LANGS, UI, listen_btn, size_ctl, PLAY_SVG
 
-SITE = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/site"
-DATA = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/app/UpVerse/Resources/Data"
-AUD = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/no_audio"
+SITE = "/home/claude/wt_combo"
+DATA = "/home/claude/upverse/UpVerse/Resources/Data"
+AUD = "/home/claude/upverse-audio/kjv3"
 KJ = json.load(open(f"{DATA}/kjv.json"))
 KJV, NAMES = KJ["books"], KJ["names"]
 TIM = json.load(open(f"{DATA}/books_audio.json"))
-SB = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/sb_site"
+SB = "/tmp/sb_combo"
 LANGALT = [(l, p) for l, p, _ in LANGS]
 
 SHOTS = [

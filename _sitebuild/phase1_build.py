@@ -1,7 +1,7 @@
 # exec'd from site.py after chapter_build.py. Phase 1 pages: policy pages, daily verse + devotionals,
 # audio Bible, saved verses, search, and the new English homepage helpers.
 import datetime
-SHARED = "/tmp/claude-0/-home-claude/389105e2-de2a-54d8-9235-216092764ad2/scratchpad/app/Shared/Data"
+SHARED = "/home/claude/upverse/Shared/Data"
 DAILY = json.load(open(f"{SHARED}/daily365.json"))
 DEVO = json.load(open(f"{DATA}/devotions.json"))
 
