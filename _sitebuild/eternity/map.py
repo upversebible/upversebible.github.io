@@ -1,6 +1,6 @@
 # era and event -> Doré plate number (La Grande Bible de Tours, 1866)
-ERA = {"creation":"OT-001","noah":"OT-008","patriarchs":"OT-011","exodus":"OT-039","promised-land":"OT-048","kings":"OT-092","prophets":"OT-110",
- "exile":"OT-122","awaiting":"OT-150","jesus":"NT-Gospel-163","early-church":"NT-Gospel-224","revelation":"NT-Gospel-241"}
+ERA = {"creation":"UV-creation","noah":"UV-noah","patriarchs":"OT-011","exodus":"UV-redsea","promised-land":"OT-048","kings":"UV-david","prophets":"UV-jonah",
+ "exile":"UV-furnace","awaiting":"OT-150","jesus":"UV-jesus","early-church":"NT-Gospel-224","revelation":"NT-Gospel-241"}
 EVENT = {"creation":"OT-001","the-fall":"OT-003","cain-and-abel":"OT-005","noahs-ark":"OT-008","the-flood":"OT-008","tower-of-babel":"OT-010",
  "call-of-abraham":"OT-011","sodom-and-gomorrah":"OT-013","abraham-and-isaac":"OT-016","isaac-and-rebekah":"OT-018","jacobs-ladder":"OT-021",
  "jacob-becomes-israel":"OT-024","joseph-and-his-brothers":"OT-026","joseph-in-egypt":"OT-027","joseph-reunited":"OT-028","birth-of-moses":"OT-031",
