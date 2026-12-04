@@ -186,8 +186,9 @@ votd21 = (f'<article class="votd" id="votd" data-i="{ti}" aria-labelledby="votd-
           '<p class="ok" id="vok" role="status" aria-live="polite"></p></div></article>')
 
 s = head("UpVerse Bible: Read & Listen to the KJV, Verse of the Day & Prayers",
-         "UpVerse Bible: read and listen to the whole King James Bible free, with a daily Bible verse, devotionals, prayers, Bible stories, and the free UpVerse Bible app for iPhone.",
-         p, lang="en", alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n'
+         "Read and listen to the King James Bible free online. Explore daily verses, prayers, Bible stories, and reading plans.",
+         p, lang="en", alternates=LANGALT, image=f"{BASE}/img/home/upverse-website-share.jpg",
+         extra='<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UpVerse Bible: Your free online King James Bible. Read the Bible, listen to the KJV, or find the verse of the day."><meta name="twitter:image:alt" content="UpVerse Bible: Your free online King James Bible. Read the Bible, listen to the KJV, or find the verse of the day.">\n' + f'<script type="application/ld+json">{ld}</script>\n'
          '<link rel="preload" as="image" href="/img/home/votd-jesus-640.webp" imagesrcset="/img/home/votd-jesus-640.webp 640w, /img/home/votd-jesus-960.webp 960w" imagesizes="(max-width:860px) 100vw, 560px">\n'
          + H21_CSS +
          '<script>(function(){var h=location.hash;if(h==="#support"||h==="#privacy"||h==="#terms")location.replace("/"+h.slice(1)+"/")})();</script>\n') + header("en", "/", active="home")
