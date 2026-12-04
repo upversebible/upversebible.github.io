@@ -64,7 +64,7 @@ s += '<p class="lead" style="max-width:none">Not as of today. A boat-shaped form
 s += '<div class="note"><strong>Our approach.</strong> We report what researchers have actually said and published, label every claim, and will update this page when results are released. No discovery of Noah\'s Ark has been established, and we will not say otherwise unless the evidence is published and independently confirmed.</div>'
 s += '<h2>What does the Bible say?</h2>'
 for r in ("Genesis 6:15", "Genesis 8:4"):
-    b, c, vs = parse_ref(r); s += quote(b, c, vs)
+    b, c, vs = parse_ref(r); s += scripture(b, c, vs)
 s += '<p>Genesis gives the ark\'s size as 300 by 50 by 30 cubits, roughly 450 by 75 by 45 feet. It says the ark rested on "the mountains of Ararat," the ancient region of Urartu, not necessarily the peak now called Mount Ararat.</p>'
 s += '<p class="links"><a href="/bible/genesis/6/">Read Genesis 6</a><a href="/bible/genesis/7/">Genesis 7</a><a href="/bible/genesis/8/">Genesis 8</a><a href="/bible/genesis/9/">Genesis 9</a><a href="/bible-timeline/noahs-ark/">Noah builds the ark</a><a href="/bible-timeline/the-flood/">The Flood</a><a href="/people-of-the-bible/noah/">Noah</a></p>'
 s += '<h2>The Durupınar site</h2><dl class="facts"><dt>Location</dt><dd>Near Üzengili, Doğubayazıt district, Ağrı Province, Turkey; about 18 miles (29 km) south of Mount Ararat</dd><dt>Size</dt><dd>About 538 feet (164 m) long</dd><dt>First noticed</dt><dd>Exposed in 1948; seen in aerial photographs in 1959</dd><dt>Current status</dt><dd>Fieldwork carried out in 2026; laboratory analysis pending</dd></dl>'
@@ -104,7 +104,7 @@ s += '<p class="lead" style="max-width:none">The Shroud of Turin is a linen clot
 s += '<div class="note"><strong>Our approach.</strong> We report what researchers have published and label every claim. Christian faith in the resurrection rests on the Scriptures and the witness of the apostles, not on any relic. Whatever the shroud turns out to be, it neither proves nor disproves the Gospel.</div>'
 s += '<h2>What does the Bible say?</h2>'
 for r in ("Matthew 27:59", "John 20:6-7"):
-    b, c, vs = parse_ref(r); s += quote(b, c, vs)
+    b, c, vs = parse_ref(r); s += scripture(b, c, vs)
 s += '<p>The Gospels describe Jesus\' body being wrapped in linen, "as the manner of the Jews is to bury" (John 19:40), and the grave clothes left behind in the empty tomb on the first Easter morning. They do not say what happened to the cloths afterward.</p>'
 s += '<p class="links"><a href="/bible/matthew/27/">Read Matthew 27</a><a href="/bible/john/19/">John 19</a><a href="/bible/john/20/">John 20</a><a href="/bible-timeline/burial/">The burial of Jesus</a><a href="/bible-timeline/resurrection/">The resurrection</a><a href="/life-of-jesus/">Life of Jesus</a></p>'
 s += '<h2>The shroud at a glance</h2><dl class="facts"><dt>What it is</dt><dd>A linen cloth woven in a three-to-one herringbone twill, about 14.3 by 3.6 feet (4.4 by 1.1 m)</dd><dt>The image</dt><dd>The faint front and back of a bearded man with wounds matching crucifixion; much clearer in a photographic negative</dd><dt>First certain record</dt><dd>About 1354, Lirey, France</dd><dt>Kept today</dt><dd>Cathedral of St. John the Baptist, Turin, Italy; owned by the Holy See since 1983</dd><dt>Carbon date</dt><dd>AD 1260–1390 (published 1989)</dd></dl>'

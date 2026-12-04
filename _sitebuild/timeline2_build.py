@@ -46,12 +46,12 @@ for i, (er, e) in enumerate(ALL_EV):
     if e["place"]: s += f'<div><b>Where</b>{html.escape(e["place"])}</div>'
     if e["people"]: s += f'<div><b>People</b>{html.escape(", ".join(e["people"]))}</div>'
     s += f'<div><b>Scripture</b>{html.escape(", ".join(e["refs"]))}</div></div>'
-    s += f'<h2>Key verse</h2>{quote(kb, kc, kv)}<div class="player"><strong>Listen to {key_ref}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
+    s += f'<h2>Key verse</h2>{scripture(kb, kc, kv)}<div class="player"><strong>Listen to {key_ref}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
     s += f'<p class="actions"><a class="btn" href="/bible/{bslug(rb)}/{rc}/">{svg("book")} Read the full Scripture: {bname(rb)} {rc}</a>'
     if e.get("story"): s += f'<a class="btn2" href="/stories/{e["story"]}/">Read the full story →</a>'
     s += '</p><h2>What happened</h2>' + "".join(f'<p>{html.escape(p)}</p>' for p in e["detail"])
     if len(e["refs"]) > 1:
-        s += '<h2>More Scripture</h2>' + "".join(quote(*pr_one(r)) + f'<p class="muted" style="margin:-6px 0 18px">{html.escape(r)}</p>' for r in e["refs"][1:])
+        s += '<h2>More Scripture</h2>' + "".join(scripture(*pr_one(r)) for r in e["refs"][1:])
     s += f'<h2>Why this story matters</h2><div class="interp"><p style="font-size:19px">{html.escape(e["why"])}</p><p class="lbl">Reflection by the UpVerse team, not Scripture</p></div>'
     def _score(j_x):
         j, (er2, x) = j_x

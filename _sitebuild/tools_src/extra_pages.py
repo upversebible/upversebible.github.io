@@ -175,7 +175,7 @@ def page_plan():
     s += ('<section style="padding:10px 0"><div class="wrap" style="max-width:820px"><div class="card"><h2 style="font-size:24px;margin:0 0 12px">How to keep going</h2>'
           '<p style="margin:0 0 8px">Pick a set time each day, and if you miss a day, simply pick up with today’s reading rather than trying to catch up all at once. '
           'The plan follows the order of the Bible, so you reach Matthew in early October; if you would like variety, add a psalm a day alongside it.</p>'
-          f'{nquote("Psalm 119:105")}<p class="muted" style="margin:0">Psalm 119:105</p></div></div></section>')
+          f'{nquote("Psalm 119:105")}</div></div></section>')
     days = plan_days(); d0 = datetime.date(PLAN_YEAR, 1, 1); months = {}
     for i, chs in enumerate(days):
         dt = d0 + datetime.timedelta(days=i); months.setdefault(dt.month, []).append((i + 1, dt, chs))
@@ -194,7 +194,7 @@ def page_plan():
 def wise_men_qa():
     f = f"{SITE}/bible-timeline/wise-men/index.html"
     if not os.path.exists(f): print("missing page bible-timeline/wise-men"); return 0
-    def q(r): return f'<blockquote>{nquote(r)}</blockquote><p class="muted" style="margin:-6px 0 18px">{html.escape(r)}</p>'
+    def q(r): return nquote(r)
     blk = ('<!--XP:wise-men-qa--><h2>Questions about the wise men</h2>'
            '<h3>How many wise men were there?</h3><p>Matthew does not give a number. The tradition of three comes from the three gifts: gold, frankincense and myrrh (Matthew 2:11).</p>'
            '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not the stable, and Herod afterward ordered the killing '

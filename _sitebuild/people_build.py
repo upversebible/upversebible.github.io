@@ -26,7 +26,7 @@ for slug, name, short, key, paras, evs, rel, places, test in PEOPLE:
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/people-of-the-bible/">People of the Bible</a> › {html.escape(name)}</p>'
     s += f'<span class="pill">{"Old" if test=="OT" else "New"} Testament</span><h1 class="h1">{html.escape(name)}</h1><p class="lead" style="max-width:none">{html.escape(short)}.</p>'
     s += f'<h2>Who {"were" if " and " in name else "was"} {html.escape(name.split(" (")[0])}?</h2>' + "".join(f'<p>{html.escape(x)}</p>' for x in paras)
-    s += f'<h2>Key verse</h2>{quote(b, c, vs)}<div class="player"><strong>Listen to {html.escape(key)}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
+    s += f'<h2>Key verse</h2>{scripture(b, c, vs)}<div class="player"><strong>Listen to {html.escape(key)}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
     s += f'<h2>Key events</h2>{ev_list(evs)}'
     if ARCH_BY_P.get(slug): s += '<h2>Archaeology</h2><p class="links">' + "".join(f'<a href="/biblical-archaeology/{a}/">{html.escape(t)}</a>' for a, t in ARCH_BY_P[slug]) + '</p>'
     if places: s += '<h2>Places</h2><p class="links">' + "".join(f'<a href="/places-of-the-bible/{l}/">{html.escape(PL_BY[l][1])}</a>' for l in places) + '</p>'

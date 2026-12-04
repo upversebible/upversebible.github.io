@@ -12,7 +12,7 @@ for slug, title, where, (b,c,vs), paras, faqs, anchor in STORIES:
     s += f'<section class="sec"><div class="wrap" style="max-width:820px"><p class="crumbs"><a href="/stories/">Bible stories</a> › {html.escape(title)}</p><span class="pill">Bible story · {where}</span><h1 class="h1">{html.escape(title if title.lower().startswith("the ") else "The story of " + title)}</h1>'
     if slug in STORY_ART: s += f'<figure class="sfig"><img src="/img/home/story-{slug}-v2-900.webp" srcset="/img/home/story-{slug}-v2-480.webp 480w, /img/home/story-{slug}-v2-900.webp 900w" sizes="(max-width:820px) 100vw, 760px" alt="{html.escape(STORY_ART[slug])}, painted in oil" width="900" height="1125"></figure>'
     s += "".join(f'<p class="prose">{html.escape(p)}</p>' for p in paras)
-    s += f'<h2 style="font-size:26px;margin:34px 0 12px">Key verses: {r}</h2>{quote(b,c,vs)}<div class="player"><strong>Listen to {r}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
+    s += f'<h2 style="font-size:26px;margin:34px 0 12px">Key verses: {r}</h2>{scripture(b,c,vs)}<div class="player"><strong>Listen to {r}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
     s += '<h2 style="font-size:26px;margin:40px 0 6px">Common questions</h2>' + "".join(f'<details open><summary>{html.escape(q)}</summary><p>{html.escape(an)}</p></details>' for q,an in faqs)
     s += f'<p class="muted" style="margin-top:26px">See where this story fits on the <a href="/bible-timeline/{EVENT_BY_STORY.get(slug, '')}{'/' if EVENT_BY_STORY.get(slug) else ''}">Bible timeline</a>.</p></div></section>'
     s += appbox()

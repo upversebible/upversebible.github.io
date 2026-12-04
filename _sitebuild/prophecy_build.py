@@ -9,7 +9,7 @@ def qrefs(refs):
     out = ""
     for r in refs:
         b, c, vs = parse_ref(r)
-        out += quote(b, c, vs) + f'<p class="muted" style="margin:-6px 0 14px"><a href="/bible/{bslug(b)}/{c}/#v{vs[0]}">{html.escape(r)}</a></p>'
+        out += scripture(b, c, vs)
     return out
 
 for slug, title, grp, cls, prefs, who, when, frefs, fwhen, ctx, expl, notes, rel in PROPHECIES2:

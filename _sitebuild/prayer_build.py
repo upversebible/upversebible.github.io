@@ -8,7 +8,7 @@ def verse_cards(refs):
     out = ""
     for b, c, vs in refs:
         r = ref(b, c, vs)
-        out += f'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">{r}</h3>{quote(b, c, vs)}<p class="actions" style="margin:6px 0 0"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">{svg("head")} Read &amp; listen to {bname(b)} {c}</a></p></div>'
+        out += f'<div class="card" style="margin-top:14px">{scripture(b, c, vs)}<p class="actions" style="margin:6px 0 0"><a class="btn2" href="/bible/{bslug(b)}/{c}/#v{vs[0]}">{svg("head")} Read &amp; listen to {bname(b)} {c}</a></p></div>'
     return out
 
 for slug, title, label, desc, intro, prayer, question, verses, related in PRAYERS:
@@ -44,7 +44,7 @@ s = head("The Lord's Prayer (KJV): Our Father Which Art in Heaven, Explained | U
 s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/prayers/">Prayers</a> › The Lord\'s Prayer</p>'
 s += f'<span class="pill">{svg("heart",16)} Matthew 6:9-13</span><h1 class="h1">The Lord\'s Prayer</h1>'
 s += '<p style="font-size:19px">When His disciples wanted to learn how to pray, Jesus gave them this prayer. These are His own words, shown in red, from the King James Version.</p>'
-s += quote(39, 6, [9, 10, 11, 12, 13])
+s += scripture(39, 6, [9, 10, 11, 12, 13])
 s += f'<p class="actions"><a class="btn2" href="/bible/matthew/6/#v9">{svg("head")} Listen to Matthew 6</a></p>'
 s += '<h2>What each line means</h2>'
 for (b, c, vs), note in LORDS_PRAYER_NOTES:
