@@ -200,6 +200,8 @@ TOPIC_EXTRA = {
    '<a href="#1-peter-5-7">1 Peter 5:7</a>: &ldquo;Casting all your care upon him; for he careth for you.&rdquo; '
    'If you would like words to pray, there is a <a href="/prayers/prayer-for-anxiety/">prayer for anxiety</a>. '
    'Or simply listen to the Bible read aloud on <a href="/the-bible-live/">The Bible, Live</a>.</p>'),
+ "bible-verses-about-peace": ('<p style="margin:14px 0">These Bible verses about peace begin with Jesus&rsquo; promise in <a href="#john-14-27">John 14:27</a>: &ldquo;Peace I leave with you, my peace I give unto you.&rdquo; <a href="#philippians-4-7">Philippians 4:7</a> speaks of the peace of God, which passeth all understanding (read the whole promise in <a href="/verses/philippians-4-6-7/">Philippians 4:6-7</a>). For words to pray, there is a <a href="/prayers/prayer-for-peace/">prayer for peace</a>, or you can listen to the Bible read aloud on <a href="/the-bible-live/">The Bible, Live</a>.</p>'),
+ "bible-verses-about-strength": ('<p style="margin:14px 0">When you feel weak, start with <a href="#philippians-4-13">Philippians 4:13</a>: &ldquo;I can do all things through Christ which strengtheneth me.&rdquo; Paul wrote it about contentment in every situation; <a href="/verses/philippians-4-13/">read what Philippians 4:13 means</a>. There is also a <a href="/prayers/prayer-for-strength/">prayer for strength</a>, and you can listen to the Bible read aloud on <a href="/the-bible-live/">The Bible, Live</a>.</p>'),
 }
 
 # ---------- topic pages ----------
