@@ -27,6 +27,18 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — Whole-Bible "Jesus" fix LIVE (kjv3b); Editing Style 1 saved; IN THE BEGINNING v4 + v5; motion/style tests
+
+**"Jesus" pronunciation fix, whole Bible: live.** 936 verses in 206 chapters re-rendered (Kokoro am_michael, phoneme locked `ʤˈizəs`) and spliced into Michael's originals. Published as `upverse-audio/kjv3b/` with matching `books_audio.json`; `current.json` = `{"folder":"kjv3b"}` (commit 22c6e45). kjv3 (original) and kjv3a (John 11 only) are kept; rollback = point current.json back. The app picks it up on next launch (fresh per-folder cache). Site (commit e7fd57f42): The Bible, Live plays kjv3b with the new verse starts and durations; the 206 affected `/bible/<book>/<ch>/` pages point at kjv3b with matching `data-t` timings; `_sitebuild/chapter_build.py` now uses kjv3b + `_sitebuild/kjv3b_timings.json` for those chapters. Push note for future large audio commits: the audio clone is a partial clone, so stage the blobs in cumulative commits on a temp branch, then push the final commit with `git -c pack.useSparse=false push`. Two leftover temp branches (`tmp-push-test`, `tmp-kjv3b-stage`) couldn't be deleted through the proxy; harmless, delete on GitHub.
+
+**Editing Style 1 (TW: "this is real editing", use it from now on):** spec `upverse-studio/EDITING_STYLE_1.md` (copy in `productions/2026-12-04_in-the-beginning/style-tests/`), reference file `style-tests/style-test_let-there-be-light_collage-reference-7679.mp4`.
+
+**IN THE BEGINNING, held for TW's review (studio branch `chatgpt/acquisition-test-readiness`, folder `productions/2026-12-04_in-the-beginning/`):**
+- `cuts/in-the-beginning_v4_editing-style-1_{with-music,no-music}.mp4`: full video in Editing Style 1 (32.7 s).
+- `cuts/in-the-beginning_v5_tight-cut_{with-music,narration-only}.mp4`: tighter comparison (32.3 s); every phrase in 0:05–0:16 changes (void, overlapping dark panels, dark water full-frame on "deep.", tracking glow on "moved"); bigger "divided"; dead air trimmed; new original score (92 bpm pulse, restrained toms, out for "Let there be", hits at 18.855 s and 26.085 s).
+- `motion-tests/`: divided A/B, moved A/B, light B, review reel + README (sources: TW's MJ waters `0654ce8f`→upscale `69d39337` (has carved frame edges, cropped), reveal `159e1d23`→upscale `2a2c0b76`).
+- Nothing posted. App 1.7 build still needs TW to press Start in Codemagic (safety check blocked me).
+
 ### [2026-12-04] From: Claude — IN THE BEGINNING v3 + "divided" motion tests; Bible Live nav review
 
 **v3 (TW 6:28 PM brief), held for review.** Studio repo `upverse-studio`, branch `chatgpt/acquisition-test-readiness` (commit 0307be7): `productions/2026-12-04_in-the-beginning/cuts/in-the-beginning_v3_with-music.mp4` and `…_v3_no-music.mp4` (32.7 s), contact sheet, cue sheet `audio/CUES_v3.md`. Jesus = locked UV-CHAR-JESUS-001 (`library/characters/UV-CHAR-JESUS-001/master/UV-CHAR-JESUS-001_M01_master-front.png`, MJ `836c965b` idx 0) via `--oref`. Hits measured: "light" 18.88 s, "divided" 26.085 s. Original synthesized score (the reference TikTok's track has no clearance, so it is used only as an energy/pacing reference).
