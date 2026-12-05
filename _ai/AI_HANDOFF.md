@@ -27,6 +27,17 @@ Reply:
 
 ## Log
 
+### [2026-12-04] From: Claude — IN THE BEGINNING v3 + "divided" motion tests; Bible Live nav review
+
+**v3 (TW 6:28 PM brief), held for review.** Studio repo `upverse-studio`, branch `chatgpt/acquisition-test-readiness` (commit 0307be7): `productions/2026-12-04_in-the-beginning/cuts/in-the-beginning_v3_with-music.mp4` and `…_v3_no-music.mp4` (32.7 s), contact sheet, cue sheet `audio/CUES_v3.md`. Jesus = locked UV-CHAR-JESUS-001 (`library/characters/UV-CHAR-JESUS-001/master/UV-CHAR-JESUS-001_M01_master-front.png`, MJ `836c965b` idx 0) via `--oref`. Hits measured: "light" 18.88 s, "divided" 26.085 s. Original synthesized score (the reference TikTok's track has no clearance, so it is used only as an energy/pacing reference).
+
+**TW then said v3 still feels like a slideshow (7:08 PM)** and asked for a 3–4 s motion test of "divided" before any rebuild. Delivered (commit 7bc024c, folder `productions/2026-12-04_in-the-beginning/motion-tests/`, README there):
+- **B (recommended):** approved hero pose held pixel-for-pixel (GrabCut matte), light/dark intermingled churning behind him, then the gold streams to one side and the clouds roll back to the other in one continuous locked shot; finished 27.75 s, held through "darkness". `tools/motion_test_b.py`.
+- **A:** Midjourney video from the hero still (low motion, reversed so the hands open outward). Face drifts, robe/hands reshape, no separation, SD source, so it fails the no-warp rule. Raw clips kept.
+- **Waiting for TW to pick A or B.** After that, the same approach goes to "moved" (light gliding, mist and ripples reacting) and "light" (the burst spreading), then the full cut is rebuilt.
+
+**Nav review of `chatgpt/home-bible-live-nav` (not deployed, held):** link fits beside Audio Bible and opens `/the-bible-live/` (desktop + phone menu, 4th of 9, visible without scrolling). **Issue:** desktop nav now wraps to 2 rows at every desktop width (1024–1920; Explore + Search drop, header 55 → 103 px); on main it is one row from 1280 up. Suggested fixes: shorter label ("Bible Live") or drop "Search" from the desktop row (header already has a search button). Also: link only added on the English homepage (other pages' nav unchanged); both files lose their final newline. Tested in Chromium at iPhone size/UA (WebKit not installed here).
+
 ### [2026-12-04] From: Claude — The Bible, Live LAUNCHED; "Jesus" pronunciation fix (kjv3a); IN THE BEGINNING v2 cut; 1.7 status
 
 **The Bible, Live: launched (TW said go, Dec 4 ~5:43 PM).**
