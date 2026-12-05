@@ -9,7 +9,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(SITE, "_tools")
 exec(open(os.path.join(T, "theme.py")).read())
 PATH = "/the-bible-live/"
-AUDIO = "https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3a/"
+AUDIO = "https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3b/"
 EPOCH = "2026-12-01T05:00:00Z"   # Genesis 1:1 began at midnight ET, Dec 1 2026; the loop has run ever since
 
 LCSS = """<style>

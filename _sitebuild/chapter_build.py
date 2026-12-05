@@ -1,5 +1,7 @@
 # exec'd from site.py: one page per KJV chapter (/bible/<book>/<chapter>/), one per book, and the /bible/ index.
 AUDIO_RAW = "https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3/"
+# "Jesus" pronunciation fix (Dec 4 2026): these chapters play from kjv3b with their own verse timings
+KJV3B = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/home/claude/site/_sitebuild", "kjv3b_timings.json")))
 
 def bslug(b):
     n = NAMES[b]
@@ -94,7 +96,8 @@ flat = [(b, c + 1) for b in range(66) for c in range(len(KJV[b]))]
 for i, (b, c) in enumerate(flat):
     verses = KJV[b][c - 1]; n = len(verses)
     r = f"{bname(b)} {c}"; path = f"/bible/{bslug(b)}/{c}/"
-    t = TIM.get(f"{b}_{c}", [0.0] * n)
+    t = KJV3B.get(f"{b}_{c}") or TIM.get(f"{b}_{c}", [0.0] * n)
+    au = AUDIO_RAW.replace("/kjv3/", "/kjv3b/") if f"{b}_{c}" in KJV3B else AUDIO_RAW
     first = verses[0]
     lead_ = f"Read and listen to {r} (KJV), all {n} verses read aloud. "
     room_ = 158 - len(lead_)
@@ -107,7 +110,7 @@ for i, (b, c) in enumerate(flat):
             {"@type": "ListItem", "position": 1, "name": "Bible", "item": BASE + "/bible/"},
             {"@type": "ListItem", "position": 2, "name": bfull(b), "item": f"{BASE}/bible/{bslug(b)}/"},
             {"@type": "ListItem", "position": 3, "name": r, "item": BASE + path}]},
-        {"@type": "AudioObject", "name": f"{r} KJV audio", "contentUrl": f"{AUDIO_RAW}b{b}_c{c}.m4a", "encodingFormat": "audio/mp4", "inLanguage": "en"}]})
+        {"@type": "AudioObject", "name": f"{r} KJV audio", "contentUrl": f"{au}b{b}_c{c}.m4a", "encodingFormat": "audio/mp4", "inLanguage": "en"}]})
     s = head(f"{r} KJV: Read & Listen (Audio Bible) | UpVerse Bible", desc, path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS}\n') + header(active="read")
     s += f'<section class="sec rd" style="padding-bottom:20px"><div class="wrap" style="max-width:760px">'
@@ -116,7 +119,7 @@ for i, (b, c) in enumerate(flat):
     s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
     s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
     s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
-    s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{AUDIO_RAW}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
+    s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{au}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
     s += '<div class="tools"><div class="grp"><label for="spd">Speed</label><select id="spd"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>'
     s += '<div class="grp"><span class="lbl" id="tsl">Text size</span><button id="fsm" type="button" aria-label="Smaller text">A−</button><span id="fsv" aria-live="polite">21</span><button id="fsp" type="button" aria-label="Larger text">A+</button></div>'
     s += '<label class="autol"><input type="checkbox" id="auto"> Auto-play next chapter</label></div></div>'
