@@ -22,7 +22,7 @@ s += f'''<section class="sec"><div class="wrap narrow"><img src="/icon-192.png" 
 <p><strong>Corrections.</strong> If you spot a mistake, please email us and we'll fix it.</p>
 <h2>The UpVerse Bible app</h2><p>The iPhone app adds Home and Lock Screen verse widgets, a scrolling feed of verses, quizzes and streaks, and a family-friendly Prayer Wall. The app has no ads. <a href="/app/">Learn about the app →</a></p>
 <h2>Follow UpVerse Bible</h2><p class="links">{"".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n, u in SOCIAL)}<a href="{APPSTORE}">App Store</a></p>
-<h2>Contact</h2><p class="mail" style="font-size:20px;font-weight:700"><a href="mailto:upverse.app@gmail.com">upverse.app@gmail.com</a></p>
+<h2 id="contact">Contact</h2><p class="mail" style="font-size:20px;font-weight:700"><a href="mailto:upverse.app@gmail.com">upverse.app@gmail.com</a></p>
 <p class="muted">See also our <a href="/privacy/">privacy policy</a>, <a href="/terms/">terms</a> and <a href="/support/">support page</a>.</p>
 </div></section>''' + footer()
 write(path, s); urls.append(path)
