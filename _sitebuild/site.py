@@ -193,13 +193,22 @@ for slug, b, c, vs, title, ctx in VERSES:
 {morelinks(slug)}{appbox()}{footer()}"""
     write(path, s); urls.append(path)
 
+# optional extra intro per topic page (SEO, Dec 5 2026: existing URL kept, no competing page)
+TOPIC_EXTRA = {
+ "bible-verses-about-anxiety": ('<p style="margin:14px 0">These are Bible verses for anxiety and worry you can come back to any time. '
+   'Start with <a href="#philippians-4-6-7">Philippians 4:6-7</a>, which turns worry into prayer, and '
+   '<a href="#1-peter-5-7">1 Peter 5:7</a>: &ldquo;Casting all your care upon him; for he careth for you.&rdquo; '
+   'If you would like words to pray, there is a <a href="/prayers/prayer-for-anxiety/">prayer for anxiety</a>. '
+   'Or simply listen to the Bible read aloud on <a href="/the-bible-live/">The Bible, Live</a>.</p>'),
+}
+
 # ---------- topic pages ----------
 for slug, key, label, intro, items in TOPICS:
     path = f"/verses/{slug}/"
     first = ", ".join(ref(b,c,vs) for b,c,vs in items[:2])
     s = head(f"Bible Verses About {label.title()} (KJV) | UpVerse Bible",
              f"Bible verses about {label} from the King James Version, including {first}, each read aloud.", path) + header()
-    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p><div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · King James Version</span></div></div></section>'
+    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p>{TOPIC_EXTRA.get(slug, "")}<div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · King James Version</span></div></div></section>'
     s += '<section style="padding:6px 0 30px"><div class="wrap vlist">'
     for b, c, vs in items:
         r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"
