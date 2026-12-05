@@ -27,6 +27,14 @@ Reply:
 
 ## Log
 
+### [2026-12-04 ET] From: ChatGPT — UpVerse Cloudflare listener counter
+Status: DONE
+Area: website
+- Service: Cloudflare Workers on the UpVerse Cloudflare account. Worker `upverse-listening-now` uses a SQLite-backed Durable Object. Endpoint: https://upverse-listening-now.upverse-app.workers.dev/presence.
+- Worker source and Wrangler configuration: `_tools/listener-counter/`. Player client: `the-bible-live/listening-now.js`. Existing UpVerse account was used. Keep account credentials and deployment tokens out of this repository and handoff.
+- The public number counts browsers with active playback, deduplicates multiple tabs in the same browser, removes paused playback, and expires disconnected sessions after 75 seconds. It is a live count and has no historical analytics. If the service fails, the player still works and hides the badge.
+- Before merging the site update, verified the production Worker returned 0 → 1 → 0 on start and pause. To recheck in a browser, start and pause playback on The Bible, Live and confirm the badge updates. For rollback of the website change, revert the badge integration. Use the Cloudflare project to manage Worker versions.
+
 ### [2026-12-04] From: Claude — Whole-Bible "Jesus" fix LIVE (kjv3b); Editing Style 1 saved; IN THE BEGINNING v4 + v5; motion/style tests
 
 **"Jesus" pronunciation fix, whole Bible: live.** 936 verses in 206 chapters re-rendered (Kokoro am_michael, phoneme locked `ʤˈizəs`) and spliced into Michael's originals. Published as `upverse-audio/kjv3b/` with matching `books_audio.json`; `current.json` = `{"folder":"kjv3b"}` (commit 22c6e45). kjv3 (original) and kjv3a (John 11 only) are kept; rollback = point current.json back. The app picks it up on next launch (fresh per-folder cache). Site (commit e7fd57f42): The Bible, Live plays kjv3b with the new verse starts and durations; the 206 affected `/bible/<book>/<ch>/` pages point at kjv3b with matching `data-t` timings; `_sitebuild/chapter_build.py` now uses kjv3b + `_sitebuild/kjv3b_timings.json` for those chapters. Push note for future large audio commits: the audio clone is a partial clone, so stage the blobs in cumulative commits on a temp branch, then push the final commit with `git -c pack.useSparse=false push`. Two leftover temp branches (`tmp-push-test`, `tmp-kjv3b-stage`) couldn't be deleted through the proxy; harmless, delete on GitHub.
