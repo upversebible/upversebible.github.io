@@ -23,6 +23,25 @@ for st in STORIES: STORY_PAGE.setdefault((st[3][0], st[3][1]), []).append((st[0]
 
 BOOKS_JS = json.dumps([[bfull(b), bslug(b), len(KJV[b])] for b in range(66)], separators=(",", ":"))
 CH_JS = """<script>(function(){var a=document.getElementById('chap-audio'),root=document.documentElement,box=document.querySelector('.vs');
+
+var modes=document.querySelector('.chapter-modes'), chapterPlayer=document.querySelector('.player.sticky');
+if(modes&&chapterPlayer&&a){
+  function showChapterMode(mode){
+    chapterPlayer.dataset.chapterView=mode;
+    modes.querySelectorAll('button').forEach(function(button){
+      button.setAttribute('aria-pressed',String(button.dataset.chapterMode===mode));
+    });
+  }
+  modes.addEventListener('click',function(event){
+    var button=event.target.closest('[data-chapter-mode]');
+    if(!button)return;
+    if(button.dataset.chapterMode==='read')a.pause();
+    showChapterMode(button.dataset.chapterMode);
+  });
+  a.addEventListener('play',function(){showChapterMode('listen')});
+  modes.hidden=false;
+  showChapterMode(a.paused?'read':'listen');
+}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
 var savedSize=+(ls('upv_reader_fs')||ls('upv_fs'));var fs=savedSize>=16&&savedSize<=34?savedSize:21;
 function setfs(n){fs=Math.max(16,Math.min(34,n));root.style.setProperty('--fs',fs+'px');ls('upv_reader_fs',fs);document.getElementById('fsv').textContent=fs}setfs(fs);
@@ -51,6 +70,7 @@ document.getElementById('vsave').onclick=function(){if(!sel)return;var L=[];try{
 if(!L.some(function(x){return x.r===r}))L.unshift({r:r,t:txt(sel),u:location.pathname+'#'+sel.id});ls('upv_saved',JSON.stringify(L.slice(0,500)));msg('Saved. See it under Saved verses.')};
 document.getElementById('vplay').onclick=function(){if(!sel)return;a.currentTime=parseFloat(sel.dataset.t||0);a.play()};})();</script>"""
 CH_CSS = """<style>:root{--fs:21px}
+.chapter-modes:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chapter-modes button{min-height:44px;padding:7px 16px;font:600 17px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}.chapter-modes button[aria-pressed="true"]{background:#4a352e;border-color:#4a352e;color:#fff7e9}.chapter-modes button:focus-visible{outline:2px solid var(--accentText);outline-offset:3px}.player[data-chapter-view="read"] .prow,.player[data-chapter-view="read"] .grp:has(#spd),.player[data-chapter-view="read"] .autol{display:none}.player[data-chapter-view="read"]{position:static}.rd .goto{margin-bottom:12px}
 .rdtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pn{display:flex;gap:8px;margin-top:14px}.pn a{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:500 26px/1 Inter,sans-serif;padding-bottom:3px}.pn a:hover{border-color:var(--accent);color:var(--accentText)}
 .player{padding:14px 16px}.tools{gap:8px 16px;margin-top:10px}.tools select,.tools button{font-size:15px}
 .vs a.vn{font:700 12.5px Inter,sans-serif}
@@ -96,11 +116,11 @@ for i, (b, c) in enumerate(flat):
     s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
     s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
     s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
-    s += f'<div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{AUDIO_RAW}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
+    s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{AUDIO_RAW}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
     s += '<div class="tools"><div class="grp"><label for="spd">Speed</label><select id="spd"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>'
     s += '<div class="grp"><span class="lbl" id="tsl">Text size</span><button id="fsm" type="button" aria-label="Smaller text">A−</button><span id="fsv" aria-live="polite">21</span><button id="fsp" type="button" aria-label="Larger text">A+</button></div>'
     s += '<label class="autol"><input type="checkbox" id="auto"> Auto-play next chapter</label></div></div>'
-    s += '<details class="goto"><summary>Go to another chapter</summary><div class="tools"><div class="grp"><label for="pbook">Book</label><select id="pbook"></select><label for="pch">Chapter</label><select id="pch"></select><button id="pgo" type="button">Go</button></div></div></details>'
+    s += '<details class="goto" open><summary>Go to another chapter</summary><div class="tools"><div class="grp"><label for="pbook">Book</label><select id="pbook"></select><label for="pch">Chapter</label><select id="pch"></select><button id="pgo" type="button">Go</button></div></div></details>'
     s += '<p class="rhint">Tap a verse number to listen from there. Tap a verse to copy, share or save it.</p>'
     s += f'<div class="vs" data-book="{bslug(b)}" data-ch="{c}" data-ref="{r}">'
     for v, txt in enumerate(verses, 1):
