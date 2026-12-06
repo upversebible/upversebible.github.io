@@ -314,6 +314,8 @@ function play(){st=Date.now();tries=0;setState('loading');loadCh(loc(now()),true
 var listenStarted=false,listenQualified=false,playedSeconds=0,lastMediaTime=null,lastSampleTime=null;
 function recordListen(event){
  var source=new URLSearchParams(location.search).get('utm_source');
+ if(!source){try{source=JSON.parse(sessionStorage.getItem('upv_utm')||'{}').s}catch(e){}}
+ if(!source&&/(^|\.)producthunt\.com$/i.test((document.referrer.split('/')[2]||'')))source='producthunt';
  var sources=['producthunt','us_church_newsletter','uk_christian_roundup','youtube','instagram','tiktok'];
  var channel=sources.indexOf(source)>=0?source:'other';
  if(window.goatcounter&&window.goatcounter.count){
