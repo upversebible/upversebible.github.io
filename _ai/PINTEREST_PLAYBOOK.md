@@ -104,7 +104,7 @@ For each page we want traffic to (e.g. a topic page or the reading plan):
 4. Alt text filled in; keyword file name.
 5. Link = the matching page + UTM tags; no shortener.
 6. Most relevant board.
-7. Scheduled at our steady daily pace (3–5/day while new), not in a burst.
+7. Scheduled at the account's approved pace. For Pack 1, use two per ET day.
 8. "AI-modified" set honestly.
 9. Never edit it after it's live.
 
@@ -127,7 +127,7 @@ Pinterest's [rate-limit guidance](https://help.pinterest.com/en/article/rate-lim
 
 - **Cadence fails the playbook.** Repository schedule has 30 pins across five days, exactly six each day. Six exceeds the approximate five-per-day ceiling and the one-to-two-per-day startup guidance. Actual publishing can trail the plan due to the native queue; this is an audit of the schedule and CSV, not a fresh Pinterest account count.
 - **Same-page spacing passes for Pack 1.** Compared all 30 CSV destinations after stripping UTMs and normalizing trailing slashes, then checked their canonical tags on website main. All 30 canonical URLs and all 30 `utm_content` values were distinct. Cadence is the issue. Continue enforcing seven days across later packs for repeat canonical targets; UTM variations do not reset spacing.
-- **Recommendation for TW approval:** Keep already-published pins in place. Use two distinct destinations per ET day for the remaining Pack 1 pins. Resolve any days already above that pace by moving only future pins, under TW's approval. Prioritize the strongest remaining Christmas destinations with the available seasonal slots, then the 2027 plan and evergreen need-based topics as eligible. Reassess before moving to three or four/day. Apply the same startup range in section 14 item 7 if adopted for the queue.
+- **TW approved on Dec 6:** Pack 1 now uses two distinct destinations per ET day. Already-published pins remain in place; only future dates were moved. The [revised schedule](https://github.com/upversebible/upverse-studio/blob/main/promo/pinterest/2026-12-pack-1/schedule.md) is the source for the remaining queue. Reassess before moving to three or four/day.
 - **First faith tests:** Compare a clean checklist-led 2027 reading-plan design with a specific KJV verse-list design and a utility-led Bible audio design. Match the pin promise to the exact destination, keep readable type, and compare new creative only after equivalent 7- and 28-day exposure windows. Track Pinterest outbound clicks and attributed site visits separately; use impressions/saves for diagnosis. If all pins stay at zero for a sustained period, check public pin visibility, claimed-domain status, alerts and destination reachability before assuming a platform penalty. Leave published pins with zero early reach alone.
 
 ## Sources
