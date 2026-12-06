@@ -2,6 +2,11 @@
 
 _Settled decisions approved by TW. Newest first. Don't reopen these without a strong reason, raised in `AI_HANDOFF.md` for TW to decide._
 
+## December 6, 2026
+- **Research method for growth ideas (TW, Dec 6).** For website traffic, SEO, app developer / App Store growth, Pinterest, Facebook, Instagram, TikTok and YouTube ideas, both assistants do deep dives that **include Reddit** (plus official platform guidance and practitioner write-ups), **write down all findings** in the shared notes, and **go by the newest findings and the highest-upvoted advice first**. Note dates and vote counts where available. (Claude's web tools currently can't open reddit.com; ChatGPT, or a Claude session with TW's Chrome, should cover Reddit directly.)
+- **Website content goes to Facebook only (TW, Dec 6).** Posts about upversebible.com (archaeology findings, news articles, website pages) go on Facebook, not Instagram, TikTok or YouTube. Pinterest pins that link to website pages follow `_ai/PINTEREST_PLAYBOOK.md`.
+- **Pinterest playbook is the standard (TW, Dec 6):** `_ai/PINTEREST_PLAYBOOK.md`, including TW's per-page method (section 13) and redoing rule-breaking pins as new designs (section 16).
+
 ## December 4, 2026
 - **Growth work is split (TW, Dec 4).**
   - **Claude owns Phase 3: analytics, tracking and performance measurement.** That covers Google Search Console, Bing Webmaster Tools, GoatCounter, GA4, App Store Connect analytics, Apple Ads results, social campaign performance, UTM attribution and website-to-app conversion tracking, daily/weekly baselines, and the shared performance tracker.
