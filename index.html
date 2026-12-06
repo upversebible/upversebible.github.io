@@ -351,6 +351,8 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 @media(prefers-reduced-motion:reduce){.h21 .live-tag span{animation:none}}
 .h21 .live-feature h2{margin:3px 0;color:inherit;font:700 clamp(24px,3vw,32px)/1.08 Georgia,serif;letter-spacing:-.025em}
 .h21 .live-feature p{margin:0;color:#f8ded6}
+#home-live-listeners{border:1px solid #df8f96;border-radius:999px;padding:3px 10px;color:#fff5e7;font-size:.85em;white-space:nowrap}
+@media(max-width:1120px){#home-live-listeners{display:none}}
 .h21 .live-feature a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 15px;border:1px solid #df8c92;border-radius:8px;background:#a73949;color:#fff8ed;font-weight:700;text-decoration:none}
 .h21 .live-feature a:hover{background:#8e2d3c}
 .h21 .live-feature a:focus-visible{outline:2px solid #fff8ed;outline-offset:4px}
@@ -380,7 +382,8 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <div class="w live-feature-inner"><div>
   <span class="live-tag"><span aria-hidden="true"></span> Live now</span>
   <h2 id="home-live-title">The Bible, Live</h2>
-  <p>A continuous 24/7 reading of the King James Bible.</p>
+  <p id="home-live-description">A continuous 24/7 reading of the King James Bible.</p>
+  <span id="home-live-listeners" hidden></span>
 </div>
   <a href="/the-bible-live/">Listen live <span aria-hidden="true">→</span></a>
 </div>
@@ -438,4 +441,86 @@ var b=box.querySelector('.vbody');if(b){b.textContent=(v.body.split('\n\n')[0]||
 <div class="foot-language"><label for="foot-language">Languages</label><select id="foot-language" onchange="window.location.assign(this.value)"><option value="/" selected>English</option><option value="/es/">Español</option><option value="/pt/">Português</option><option value="/fr/">Français</option><option value="/de/">Deutsch</option></select></div><noscript><p class="langs">Read UpVerse Bible in: <a href="/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/pt/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/de/" hreflang="de" lang="de">Deutsch</a></p></noscript><p class="social"><a href="https://www.facebook.com/profile.php?id=61596883869525" rel="me noopener" target="_blank">Facebook</a><a href="https://www.instagram.com/upversebible/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@upverse.bible" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@upversebible" rel="me noopener" target="_blank">YouTube</a></p><p class="copy">© 2026 UpVerse Bible · Scripture: King James Version (public domain in the U.S.) · Audio: AI narration</p></div></footer>
 <script>function upvMenu(b){var p=document.getElementById('mpanel'),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);if(o){var f=p.querySelector('a');f&&f.focus()}}document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('.mbtn[aria-expanded=true]');if(b){upvMenu(b);b.focus()}}});document.addEventListener('click',function(e){var b=document.querySelector('.mbtn[aria-expanded=true]');if(b&&!e.target.closest('#mpanel')&&!e.target.closest('.mbtn'))upvMenu(b)});(function(){var A=null,cur=null;function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}function st(b,on){b.setAttribute('aria-pressed',on?'true':'false');var l=b.querySelector('.lt');if(l)l.textContent=on?'Pause':'Listen'}document.addEventListener('click',function(e){var b=e.target.closest('.lbtn[data-src]');if(!b)return;if(!A){A=new Audio();A.preload='none';A.addEventListener('timeupdate',function(){if(cur){var m=cur.querySelector('.tm');if(m)m.textContent=fmt(A.currentTime)+' / '+fmt(A.duration)}});A.addEventListener('ended',function(){if(cur)st(cur,false)});A.addEventListener('pause',function(){if(cur)st(cur,false)});A.addEventListener('play',function(){if(cur)st(cur,true)})}if(cur===b&&!A.paused){A.pause();return}if(cur!==b){if(cur)st(cur,false);cur=b;A.src=b.dataset.src}A.play().catch(function(){st(b,false)})});var R=document.documentElement;function gs(){return parseInt(getComputedStyle(R).getPropertyValue('--fs'))||21}document.addEventListener('click',function(e){var b=e.target.closest('.fsc button[data-d]');if(!b)return;var n=Math.max(16,Math.min(34,gs()+(+b.dataset.d)));R.style.setProperty('--fs',n+'px');try{localStorage.setItem('upv_reader_fs',n)}catch(x){}})})();function upvTheme(){var d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}</script>
 <script>(function(){try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&!location.hash&&"scrollRestoration" in history){history.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)});addEventListener("pagehide",function(){history.scrollRestoration="auto"})}}catch(e){}})();</script><!--UPV-ANALYTICS--><script data-goatcounter="https://upversebible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){var PT='129874174',SK='upv_utm',AB={facebook:'fb',instagram:'ig',tiktok:'tt',youtube:'yt',google:'gg',bing:'bg'};function cl(v,n){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,n)}try{var q=new URLSearchParams(location.search),qs=q.get('utm_source');if(qs)sessionStorage.setItem(SK,JSON.stringify({s:qs,c:q.get('utm_campaign')||''}))}catch(x){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]');if(!a)return;var seg=cl(location.pathname.split('/')[1]||'home',30)||'home',t=null;try{t=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(x){}var ct='web-'+seg;if(t&&t.s){ct=((AB[cl(t.s,20)]||cl(t.s,8))+'-'+cl(t.c,30)).replace(/-$/,'').slice(0,40)}if(PT&&(a.href.indexOf('pt=')<0||(t&&t.s))){try{var u=new URL(a.href);u.searchParams.set('pt',PT);u.searchParams.set('ct',ct);u.searchParams.set('mt','8');a.href=u.toString()}catch(x){}}if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'appstore-click-'+seg,title:'App Store click',event:true});if(t&&t.s)window.goatcounter.count({path:'appstore-campaign-'+ct,title:'App Store click from campaign',event:true})}if(window.gtag)window.gtag('event','appstore_click',{section:seg,app_ct:ct})},true)})();</script><style>#upv-cb{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:var(--card,#fff);color:var(--text,#111);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 16px;font:16px/1.45 Inter,system-ui,sans-serif}#upv-cb p{margin:0 0 10px}#upv-cb .r{display:flex;gap:10px;flex-wrap:wrap}#upv-cb button{min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}#upv-cb .y{background:var(--btn,#111);color:var(--btnText,#fff);border:0}#upv-cb .n{background:transparent;color:var(--text,#111);border:1px solid var(--line,#ccc)}</style><script>(function(){var GA='G-5FLMSVD7FJ',K='upv_consent';function load(){if(window.__upvga)return;window.__upvga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA)}var c=null;try{c=localStorage.getItem(K)}catch(e){}if(/no-analytics/.test(location.hash)){c='no';try{localStorage.setItem(K,'no')}catch(e){}}if(c==='yes'){load();return}if(c==='no')return;var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(z&&!/^(Europe\/|Arctic\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe))/.test(z)){load();return}function show(){var b=document.createElement('div');b.id='upv-cb';b.setAttribute('role','region');b.setAttribute('aria-label','Analytics choice');b.innerHTML='<p>May we count your visit with Google Analytics? It uses cookies and helps us see which pages help people. <a href="/privacy/">Privacy</a></p><div class="r"><button class="y" type="button">OK</button><button class="n" type="button">No thanks</button></div>';function set(v){try{localStorage.setItem(K,v)}catch(e){}b.remove();if(v==='yes')load()}b.querySelector('.y').onclick=function(){set('yes')};b.querySelector('.n').onclick=function(){set('no')};document.body.appendChild(b)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()})();</script><!--/UPV-ANALYTICS-->
+<script>
+(function () {
+  const desktop = matchMedia('(min-width: 1121px)');
+  const label = document.getElementById('home-live-description');
+  const fallback = label.textContent;
+  // Use the playback epoch and chapter durations from The Bible, Live.
+  const epoch = Date.parse('2026-12-01T05:00:00Z');
+  let chapters, pending, timer, total = 0;
+
+  async function refresh() {
+    clearTimeout(timer);
+    if (!desktop.matches) {
+      label.textContent = fallback;
+      return;
+    }
+    if (document.hidden) return;
+    try {
+      if (!chapters) {
+        pending ||= fetch('/the-bible-live/data.json').then(async response => {
+          if (!response.ok) throw new Error('Live schedule unavailable');
+          const { c, d, n } = await response.json();
+          let index = 0;
+          let end = 0;
+          const schedule = c.flatMap((count, book) => Array.from({ length: count }, (_, chapter) => {
+            const seconds = d[index++];
+            if (!Number.isFinite(seconds) || seconds <= 0 || !n[book]) throw new Error('Invalid live schedule');
+            end += seconds;
+            return { name: n[book] + ' ' + (chapter + 1), end };
+          }));
+          if (!schedule.length || index !== d.length) throw new Error('Incomplete live schedule');
+          total = end;
+          return schedule;
+        }).catch(error => { pending = null; throw error; });
+        chapters = await pending;
+      }
+      clearTimeout(timer);
+      if (!desktop.matches || document.hidden) return;
+      const elapsed = (Date.now() - epoch) / 1000;
+      const position = ((elapsed % total) + total) % total;
+      const chapter = chapters.find(chapter => chapter.end > position);
+      const name = document.createElement('strong');
+      name.textContent = chapter.name;
+      label.replaceChildren('Now reading ', name);
+      timer = setTimeout(refresh, Math.max(50, (chapter.end - position) * 1000 + 25));
+    } catch {
+      label.textContent = fallback;
+      clearTimeout(timer);
+      if (desktop.matches && !document.hidden) timer = setTimeout(refresh, 60000);
+    }
+  }
+
+  const listenerBadge = document.getElementById('home-live-listeners');
+  let listenerTimer, request = 0;
+  async function refreshListeners() {
+    clearTimeout(listenerTimer);
+    const current = ++request;
+    if (!desktop.matches || document.hidden) {
+      listenerBadge.hidden = true;
+      return;
+    }
+    try {
+      const response = await fetch('https://upverse-listening-now.upverse-app.workers.dev/presence', {cache: 'no-store'});
+      if (!response.ok) throw new Error('Listener count unavailable');
+      const { count } = await response.json();
+      if (current !== request) return;
+      listenerBadge.hidden = !Number.isSafeInteger(count) || count < 1;
+      if (!listenerBadge.hidden) listenerBadge.textContent = count.toLocaleString() + ' listening now';
+    } catch {
+      if (current === request) listenerBadge.hidden = true;
+    }
+    if (current === request) listenerTimer = setTimeout(refreshListeners, 30000);
+  }
+  desktop.addEventListener('change', refreshListeners);
+  document.addEventListener('visibilitychange', refreshListeners);
+  refreshListeners();
+
+  desktop.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 </body></html>
