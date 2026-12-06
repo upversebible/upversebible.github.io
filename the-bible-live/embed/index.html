@@ -23,8 +23,10 @@ body{font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;co
 .dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:b 1.2s ease-in-out infinite}@keyframes b{50%{opacity:.2}}
 .name{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ref{margin:2px 0 0;font:700 16px/1.25 Inter,system-ui,sans-serif;letter-spacing:.02em}
-.vt{margin:0;font:400 17px/1.38 Georgia,"Times New Roman",serif;text-shadow:0 1px 10px #0009;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 auto;min-height:0;transition:opacity .4s}
-.vt.fade{opacity:0}.vt .r{color:#ff6b6b}
+.vt{margin:0 0 8px;flex:1 1 auto;min-height:0;overflow:hidden;transition:opacity .4s}
+.vi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 17px/1.36 Georgia,"Times New Roman",serif;text-shadow:0 1px 3px #000a}
+.vi.m{font-size:16px}.vi.s{font-size:15px}
+.vt.fade{opacity:0}.vi .r{color:#ff6b6b}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
 button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#111;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex:none}
 button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
@@ -32,8 +34,9 @@ button svg{width:13px;height:13px}
 .by{font-size:12px;color:#fff;opacity:.88;text-align:right;line-height:1.25}
 .by a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .msg{font-size:12px;opacity:.9}.msg[hidden]{display:none}
-@media (max-height:215px){.vt{-webkit-line-clamp:2;font-size:16px}.e{gap:4px;padding-top:10px}}
-@media (min-width:520px) and (min-height:260px){.ref{font-size:19px}.vt{font-size:22px}.top{font-size:12px}}
+@media (max-width:330px){.mi{display:none}}
+@media (max-height:215px){.e{gap:4px;padding-top:10px}}
+@media (min-width:520px) and (min-height:260px){.ref{font-size:19px}.vi{font-size:22px}.vi.m{font-size:20px}.vi.s{font-size:18px}.top{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}.sky,.vt{transition:none}}
 </style>
 </head>
@@ -46,7 +49,7 @@ button svg{width:13px;height:13px}
 <p class="msg" id="msg" role="status" hidden></p>
 <div class="row">
 <button type="button" id="join" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ic" d="M7 4.5v15l13-7.5z"/></svg><span id="jl">Listen live</span></button>
-<span class="by"><a href="https://upversebible.com/the-bible-live/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">The Bible, Live by UpVerse</a><br>Read by Michael (AI voice)</span>
+<span class="by"><a href="https://upversebible.com/the-bible-live/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">The Bible, Live by UpVerse</a><span class="mi"><br>Read by Michael (AI voice)</span></span>
 </div>
 </main>
 <script>(function(){
@@ -60,7 +63,10 @@ function now(){var s=((Date.now()-EP)/1000)%L;return s<0?s+L:s}
 function book(b){if(books[b])return books[b];return books[b]=fetch(BASE+'b/'+b+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.t||!j.v)throw 0;return j}).catch(function(e){delete books[b];throw e})}
 function verseAt(j,c,t){var ts=j.t[c-1],v=1;for(var k=0;k<ts.length;k++){if(ts[k]<=t)v=k+1}return v}
 function show(b,c,v,txt,rf){var key=b+':'+c+':'+v;if(key===cur)return;cur=key;var e=$('vt');$('ref').textContent=D.n[b]+' '+c+':'+v;e.classList.add('fade');
- setTimeout(function(){e.textContent='';txt.split(' ').forEach(function(w,k){var sp=document.createElement('span');sp.textContent=(k?' ':'')+w;if(rf&&(rf===1||rf.charAt(k)==='1'))sp.className='r';e.appendChild(sp)});e.classList.remove('fade')},250)}
+ setTimeout(function(){e.textContent='';var vi=document.createElement('span'),inn=document.createElement('span');vi.className='vi'+(txt.length>200?' s':txt.length>120?' m':'');txt.split(' ').forEach(function(w,k){var s=(k?' ':'')+w;if(rf&&(rf===1||rf.charAt(k)==='1')){var r=document.createElement('span');r.className='r';r.textContent=s;inn.appendChild(r)}else inn.appendChild(document.createTextNode(s))});vi.appendChild(inn);e.appendChild(vi);fit();e.classList.remove('fade')},250)}
+// one clamp, sized to the room left above the Listen row: whole lines only, a single ellipsis at the end
+function fit(){var e=$('vt'),vi=e.firstChild;if(!vi)return;var lh=parseFloat(getComputedStyle(vi).lineHeight)||22,n=Math.max(1,Math.floor((e.clientHeight+1)/lh));vi.style.webkitLineClamp=n;vi.style.maxHeight=(n*lh)+'px'}
+window.addEventListener('resize',fit);
 function tick(){var p=on&&!a.paused&&a.dataset.i?{i:+a.dataset.i,b:+a.dataset.b,c:+a.dataset.c,off:a.currentTime}:loc(now());var k=sceneFor(p.b);if(k!==scene){scene=k;$('sky').style.background=SKY[k]}
  book(p.b).then(function(j){var v=verseAt(j,p.c,p.off);show(p.b,p.c,v,j.v[p.c-1][v-1],j.r&&j.r[p.c+':'+v])}).catch(function(){if(!cur)$('ref').textContent='Still finding the reading…'})}
 var PLAY='M7 4.5v15l13-7.5z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z';
