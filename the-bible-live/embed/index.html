@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bible, Live (embed) | UpVerse Bible</title>
+<meta name="description" content="The King James Bible read aloud 24/7 on one shared schedule. A small player for church and blog websites.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://upversebible.com/the-bible-live/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<!-- Embeddable player for The Bible, Live. Same shared clock (EPOCH) and data (../data.json, ../b/<book>.json) as /the-bible-live/.
+     Framing is allowed on purpose (no frame-busting). Audio starts only when the visitor presses Listen.
+     Snippet and preview: /the-bible-live/#embed -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#14233a;overflow:hidden}
+.e{position:relative;height:100%;min-height:180px;display:flex;flex-direction:column;gap:6px;padding:12px 14px 10px;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg,#0e2a3a 0%,#1f5c6e 55%,#b8864a 100%);transition:background 3s ease}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0007 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:7px;background:#0007;border:1px solid #ff3b3b66;border-radius:7px;padding:6px 8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:b 1.2s ease-in-out infinite}@keyframes b{50%{opacity:.2}}
+.name{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref{margin:2px 0 0;font:700 16px/1.25 Inter,system-ui,sans-serif;letter-spacing:.02em}
+.vt{margin:0 0 8px;flex:1 1 auto;min-height:0;overflow:hidden;transition:opacity .4s}
+.vi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 17px/1.36 Georgia,"Times New Roman",serif;text-shadow:0 1px 3px #000a}
+.vi.m{font-size:16px}.vi.s{font-size:15px}
+.vt.fade{opacity:0}.vi .r{color:#ff6b6b}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#111;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex:none}
+button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+button svg{width:13px;height:13px}
+.by{font-size:12px;color:#fff;opacity:.88;text-align:right;line-height:1.25}
+.by a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.msg{font-size:12px;opacity:.9}.msg[hidden]{display:none}
+@media (max-width:330px){.mi{display:none}}
+@media (max-height:215px){.e{gap:4px;padding-top:10px}}
+@media (min-width:520px) and (min-height:260px){.ref{font-size:19px}.vi{font-size:22px}.vi.m{font-size:20px}.vi.s{font-size:18px}.top{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.sky,.vt{transition:none}}
+</style>
+</head>
+<body>
+<main class="e" aria-label="The Bible, Live">
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="top"><span class="tag"><span class="dot" aria-hidden="true"></span>Live</span><span class="name">The Bible, Live · KJV</span></div>
+<p class="ref" id="ref" aria-live="polite">Finding the reading…</p>
+<p class="vt" id="vt"></p>
+<p class="msg" id="msg" role="status" hidden></p>
+<div class="row">
+<button type="button" id="join" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ic" d="M7 4.5v15l13-7.5z"/></svg><span id="jl">Listen live</span></button>
+<span class="by"><a href="https://upversebible.com/the-bible-live/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">The Bible, Live by UpVerse</a><span class="mi"><br>Read by Michael (AI voice)</span></span>
+</div>
+</main>
+<script>(function(){
+var EP=Date.parse('2026-12-01T05:00:00Z'),AU='https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3b/',BASE='../';
+var D,cum=[],L=0,books={},cur='',a=new Audio(),on=false,state='idle',tok=0,wd=null,tries=0,scene='';
+var SKY={law:'linear-gradient(160deg,#2a1608 0%,#7a3d12 55%,#d39446 100%)',hist:'linear-gradient(160deg,#14233a 0%,#3d5a6e 55%,#c99560 100%)',poet:'linear-gradient(160deg,#0b1430 0%,#1d2f5e 55%,#4c5f93 100%)',proph:'linear-gradient(160deg,#120b22 0%,#3a2350 55%,#8a4f62 100%)',gosp:'linear-gradient(160deg,#0e2a3a 0%,#1f5c6e 55%,#b8864a 100%)',acts:'linear-gradient(160deg,#0b2240 0%,#1c4f7a 55%,#5d93b8 100%)',lett:'linear-gradient(160deg,#140c06 0%,#3b2310 55%,#7a4a22 100%)',rev:'linear-gradient(160deg,#1a1236 0%,#4b3a8a 55%,#c99a50 100%)'};
+function $(i){return document.getElementById(i)}
+function sceneFor(b){return b<5?'law':b<17?'hist':b<22?'poet':b<39?'proph':b<43?'gosp':b<44?'acts':b<65?'lett':'rev'}
+function loc(sec){var lo=0,hi=cum.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(cum[m]<=sec)lo=m;else hi=m-1}var b=0,k=lo;while(k>=D.c[b]){k-=D.c[b];b++}return{i:lo,b:b,c:k+1,off:sec-cum[lo]}}
+function now(){var s=((Date.now()-EP)/1000)%L;return s<0?s+L:s}
+function book(b){if(books[b])return books[b];return books[b]=fetch(BASE+'b/'+b+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.t||!j.v)throw 0;return j}).catch(function(e){delete books[b];throw e})}
+function verseAt(j,c,t){var ts=j.t[c-1],v=1;for(var k=0;k<ts.length;k++){if(ts[k]<=t)v=k+1}return v}
+function show(b,c,v,txt,rf){var key=b+':'+c+':'+v;if(key===cur)return;cur=key;var e=$('vt');$('ref').textContent=D.n[b]+' '+c+':'+v;e.classList.add('fade');
+ setTimeout(function(){e.textContent='';var vi=document.createElement('span'),inn=document.createElement('span');vi.className='vi'+(txt.length>200?' s':txt.length>120?' m':'');txt.split(' ').forEach(function(w,k){var s=(k?' ':'')+w;if(rf&&(rf===1||rf.charAt(k)==='1')){var r=document.createElement('span');r.className='r';r.textContent=s;inn.appendChild(r)}else inn.appendChild(document.createTextNode(s))});vi.appendChild(inn);e.appendChild(vi);fit();e.classList.remove('fade')},250)}
+// one clamp, sized to the room left above the Listen row: whole lines only, a single ellipsis at the end
+function fit(){var e=$('vt'),vi=e.firstChild;if(!vi)return;var lh=parseFloat(getComputedStyle(vi).lineHeight)||22,n=Math.max(1,Math.floor((e.clientHeight+1)/lh));vi.style.webkitLineClamp=n;vi.style.maxHeight=(n*lh)+'px'}
+window.addEventListener('resize',fit);
+function tick(){var p=on&&!a.paused&&a.dataset.i?{i:+a.dataset.i,b:+a.dataset.b,c:+a.dataset.c,off:a.currentTime}:loc(now());var k=sceneFor(p.b);if(k!==scene){scene=k;$('sky').style.background=SKY[k]}
+ book(p.b).then(function(j){var v=verseAt(j,p.c,p.off);show(p.b,p.c,v,j.v[p.c-1][v-1],j.r&&j.r[p.c+':'+v])}).catch(function(){if(!cur)$('ref').textContent='Still finding the reading…'})}
+var PLAY='M7 4.5v15l13-7.5z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z';
+function setState(s,m){state=s;$('jl').textContent=s==='playing'?'Pause':s==='loading'?'Starting…':s==='failed'?'Try again':'Listen live';$('ic').setAttribute('d',s==='playing'?PAUSE:PLAY);$('join').setAttribute('aria-pressed',s==='playing'?'true':'false');var e=$('msg');e.textContent=m||'';e.hidden=!m}
+function fail(m){if(!on)return;on=false;clearTimeout(wd);try{a.pause()}catch(x){}setState('failed',m||'The audio didn’t start. Check your connection and try again.')}
+function loadCh(p,seek){var t=++tok;clearTimeout(wd);a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=p.i;a.dataset.b=p.b;a.dataset.c=p.c;
+ a.addEventListener('loadedmetadata',function(){if(t!==tok||!on)return;if(seek&&p.off>1)a.currentTime=Math.min(p.off,(a.duration||p.off+1)-0.5);a.play().catch(function(e){if(t===tok&&on&&e&&e.name==='NotAllowedError')fail('Your browser blocked the audio. Tap Try again.')})},{once:true});
+ a.load();wd=setTimeout(function(){if(t===tok&&on&&state!=='playing'){if(tries++<1)loadCh(loc(now()),true);else fail()}},15000)}
+var counted=false;
+a.addEventListener('playing',function(){if(!on)return;clearTimeout(wd);tries=0;setState('playing');if(!counted){counted=true;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'bible-live-start-embed',title:'Bible Live start (embed)',event:true})}catch(x){}}});
+a.addEventListener('pause',function(){if(a.ended||!on)return;if(state==='playing'){on=false;setState('idle')}});
+a.addEventListener('ended',function(){if(!on)return;var p=loc(now()),i=+a.dataset.i;if(p.i===i||p.off>60)p=loc(cum[(i+1)%cum.length]+0.01);loadCh(p,p.off>3)});
+a.addEventListener('error',function(){if(!on)return;if(tries++<1){var t=tok;setTimeout(function(){if(on&&t===tok)loadCh(loc(now()),true)},1500)}else fail()});
+function resync(){if(!on||state!=='playing'||!a.dataset.i)return;var p=loc(now()),i=+a.dataset.i;if(p.i!==i){if(p.off>8)loadCh(p,true)}else if(Math.abs(p.off-a.currentTime)>8)a.currentTime=p.off}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)resync()});setInterval(resync,5000);
+$('join').onclick=function(){if(!L)return;if(state==='playing'||state==='loading'){on=false;tok++;clearTimeout(wd);a.pause();setState('idle')}else{on=true;tries=0;setState('loading');loadCh(loc(now()),true);a.play().catch(function(){})}};
+window.addEventListener('pageshow',function(ev){if(ev.persisted){on=false;tok++;try{a.pause()}catch(x){}setState('idle')}});
+var dtry=0;function loadData(){fetch(BASE+'data.json',dtry?{cache:'no-store'}:void 0).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.d||!j.c||!j.n||j.c.reduce(function(x,y){return x+y},0)!==j.d.length)throw 0;D=j;cum=[];L=0;for(var i=0;i<D.d.length;i++){cum.push(L);L+=D.d[i]}if(!(L>0))throw 0;$('msg').hidden=true;$('join').disabled=false;tick();setInterval(tick,500)})
+ .catch(function(){dtry++;$('ref').textContent='The reading schedule didn’t load.';var e=$('msg');e.textContent='Retrying…';e.hidden=false;setTimeout(loadData,Math.min(60000,2000*Math.pow(2,dtry-1)))})}
+loadData();
+})();</script>
+<script data-goatcounter="https://upversebible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
