@@ -93,12 +93,38 @@ Before each one, Claude searched the platform for UpVerse, upversebible.com and 
 
 | Platform | Submitted URL | Date | Status | Public listing URL | Blocker / flag |
 |---|---|---|---|---|---|
-| Curlie | (drafted by ChatGPT Dec 5, Online Bible category) | — | **NOT SUBMITTED** | — | **Republishing:** Curlie data is redistributed to partner sites under its data license, and the submission terms must be accepted. Waiting on TW to OK the terms. Free, with no reciprocal link. Search couldn't run (the page renders blank). |
+| Curlie | https://upversebible.com/ (Society › Religion & Spirituality › Christianity › Bible › Online) | Dec 6, 2026 | **SUBMITTED**, "suggestion received" (editor review; can take months) | — | **Republishing:** Curlie data is redistributed to partner sites under its data license, and the submission terms must be accepted. TW said to always accept site terms (Dec 6); Claude filled in the form and TW did the reCAPTCHA. Plain URL, since Curlie editors prefer canonical URLs. |
 | SeekFind (Got Questions Ministries) | — | — | **NOT SUBMITTED** | — | No submission form. It's a hand-picked index, and suggestions go by email to comments@seekfind.org. Email draft is waiting on TW's OK. Criteria: agrees with their Statement of Faith, ministry focus, not product-selling. Not yet listed (searched all 3 terms). |
 | Bonpounou Christian Web Directory | — | — | **NOT SUBMITTED** | — | **Reciprocal link required** (the form has a required "URL of reciprocal link in your website" field). Also asks for a contact's first and last name. Waiting on TW. |
 | AppDirectory.org | https://upversebible.com/?utm_source=appdirectory&utm_medium=referral | Dec 6, 2026 | **SUBMITTED**, in review ("may take months") | — (check later) | Free, with no reciprocal link. Tags: Free Resources, Search, Streaming, Miscellaneous. TW answered the human-check sum and submitted. The directory is mostly developer/SaaS, so acceptance is uncertain. |
 | Hype Star (hypestar.org) | — | — | **NOT SUBMITTED** | — | **Badge required:** new free listings must show a Hype Star badge on a public page of our site (reciprocal). Paid listings skip that but aren't on sale. No account needed. Waiting on TW. Not yet listed. |
 | Product Hunt | — | — | **SKIPPED (duplicate)** | https://www.producthunt.com/products/upverse-bible | Already launched ~Dec 3. |
+
+### Directory submissions: batch 2 of Dec 6, 2026 (ChatGPT's list #16–54; Claude, free path only)
+TW's standing rule (Dec 6): always accept a site's terms. Claude never types passwords or solves CAPTCHAs; TW finishes those. Accounts are created through Google sign-in on upverse.app.
+
+| Platform | Submitted URL | Date | Status | Public listing URL | Blocker / flag |
+|---|---|---|---|---|---|
+| LinkCentre | https://upversebible.com/?utm_source=linkcentre&utm_medium=referral | Dec 6 | **SUBMITTED**, pending review, #1758211 (~3 days) | (pending) linkcentre.com/profile/upversebible/ | Free, one listing per domain. $39 Fast Track declined. Category: Religion & Spirituality › Bible Resources. |
+| BestSitesIndex | https://upversebible.com/?utm_source=bestsitesindex&utm_medium=referral | Dec 6 | **SUBMITTED**, awaiting approval | — | Free "Regular Link", no reciprocal link. Society › Religion and Spirituality. TW did the CAPTCHA. Low-quality general directory. |
+| SiteLike | https://upversebible.com/ | Dec 6 | **LIVE** | https://www.sitelike.org/similar/upversebible.com/ | Free, auto-approved. |
+| ExactSeek | https://upversebible.com/ | Dec 6 | **SUBMITTED + email verified** | — | Free. Its terms include a SiteProNews newsletter subscription. |
+| Phyco | https://upversebible.com/?utm_source=phyco&utm_medium=referral | Dec 6 | **SUBMITTED + email confirmed**, in review (~2 days) | — | Free. Education & Learning. Screenshots taken from the live site. |
+| Indie App Catalog | https://apps.apple.com/us/app/id6839408539 | Dec 6 | **SUBMITTED** for verification | — | Free, no account needed. |
+| FeedSpot | — | — | **BLOCKED** | — | Needs an RSS feed; upversebible.com has none. Adding one is a website change that needs TW's OK. |
+| Blogarama | — | — | **BLOCKED** | — | Needs an RSS/blog feed (same as FeedSpot). |
+| Tipo Directory | — | — | **NEEDS TW** | — | Free, but needs an email + password account (Claude can't set passwords). |
+| Gimpsy | — | — | **FLAG: payment** | — | Free route closed since Sep 28 (14-month backlog). Paid only, $9–$49. |
+| Skaffe | — | — | **SKIPPED** | — | Site shows a browser certificate/security error. |
+| AppSafari | — | — | **SKIPPED (inactive)** | — | No working submit form; newest apps are from ~2014. |
+| Startup Collections | — | — | **SKIPPED (no fit)** | — | Only founder/business-tool categories. |
+| LaunchPedia | — | — | **SKIPPED** | — | Only paid promotion; it's a guide to launch tools. |
+| Fazier | — | — | **FLAG: reciprocal** | — | Free plan requires a backlink badge on our homepage or footer. |
+| LaunchIgniter | — | — | **FLAG: badge** | — | Free launch requires badge verification. Paid $12+. |
+| OpenHunts | — | — | **FLAG: badge or payment** | — | Account created (Google, upverse.app). Free has no badge but every free week through Jan 2028 is full. Badge skips the queue; Premium $9.90. Not submitted. |
+| TinyLaunch | — | — | **PAUSED** | — | Free Standard Launch, no badge. Google sign-in skipped the account chooser, so Claude couldn't confirm the account was upverse.app (no welcome email there). TW to confirm before submitting. |
+| Product Hunt, Uneed, Launching Next | — | — | **ALREADY DONE** | — | PH live; Uneed draft saved (free queue paused until Jan 1); Launching Next queued Dec 5. |
+| Still to check | — | — | **PENDING** | — | Peerlist, StartupBase, MicroLaunch, PitchWall, PeerPush, Submit Your Startup, SideProjectors, Startups.fyi, Startup Stash, Findly, Indie Apps, AppRaven. Drafts for TW's OK: Show HN, Indie Hackers, Startup88, 148Apps, AppAdvice. |
 
 ---
 
