@@ -154,7 +154,7 @@ def update_sitemap(paths):
         line = f"  <url><loc>{BASE}{u}</loc><lastmod>{store[u]['lastmod']}</lastmod></url>\n"
         pat = re.compile(r"  <url><loc>" + re.escape(BASE + u) + r"</loc><lastmod>[^<]*</lastmod></url>\n")
         sm = pat.sub(lambda m: line, sm) if pat.search(sm) else sm.replace("</urlset>", line + "</urlset>")
-    open(sm_p, "w").write(sm); json.dump(store, open(hp, "w"), indent=0, sort_keys=True)
+    open(sm_p, "w").write(sm); json.dump(store, open(hp, "w"), sort_keys=True, separators=(",", ":"))
 
 def run(make_audio=False):
     slugs = [full_slug(e[0]) for e in NEW_TOPICS]

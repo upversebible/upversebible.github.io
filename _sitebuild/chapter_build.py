@@ -3,6 +3,10 @@ AUDIO_RAW = "https://raw.githubusercontent.com/upversebible/upverse-audio/main/k
 # "Jesus" pronunciation fix (Dec 4 2026): these chapters play from kjv3b with their own verse timings
 KJV3B = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/home/claude/site/_sitebuild", "kjv3b_timings.json")))
 
+# Read/Listen chapter modes (PR #8) are live only on these pilot chapters; other chapters keep the pre-PR-8 reader.
+# To roll the feature out sitewide, empty this check (TW decision).
+MODES_PILOT = {"genesis/1", "psalms/23", "john/3"}
+
 def bslug(b):
     n = NAMES[b]
     n = re.sub(r"^III ", "3 ", n); n = re.sub(r"^II ", "2 ", n); n = re.sub(r"^I ", "1 ", n)
@@ -90,12 +94,16 @@ CH_CSS = """<style>:root{--fs:21px}
 .morech{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}.morech h2{font-size:22px!important;margin:0 0 10px!important}
 #vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - 20px)}
 #vbar[hidden]{display:none}@media(max-width:640px){#vbar{left:10px;right:10px;transform:none;max-width:none;justify-content:center;border-radius:18px}.player .prow{flex-direction:column;align-items:stretch;gap:6px}.player audio{flex:none;width:100%;height:44px}}#vbar button{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}#vref{font-weight:700;margin:0 6px}#vmsg{font-size:15px;color:var(--muted)}</style>"""
+CH_JS_BASE = CH_JS.replace("\nvar modes=document.querySelector('.chapter-modes'), chapterPlayer=document.querySelector('.player.sticky');\nif(modes&&chapterPlayer&&a){\n  function showChapterMode(mode){\n    chapterPlayer.dataset.chapterView=mode;\n    modes.querySelectorAll('button').forEach(function(button){\n      button.setAttribute('aria-pressed',String(button.dataset.chapterMode===mode));\n    });\n  }\n  modes.addEventListener('click',function(event){\n    var button=event.target.closest('[data-chapter-mode]');\n    if(!button)return;\n    if(button.dataset.chapterMode==='read')a.pause();\n    showChapterMode(button.dataset.chapterMode);\n  });\n  a.addEventListener('play',function(){showChapterMode('listen')});\n  modes.hidden=false;\n  showChapterMode(a.paused?'read':'listen');\n}\n", "", 1)
+CH_CSS_BASE = CH_CSS.replace('\n.chapter-modes:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chapter-modes button{min-height:44px;padding:7px 16px;font:600 17px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}.chapter-modes button[aria-pressed="true"]{background:#4a352e;border-color:#4a352e;color:#fff7e9}.chapter-modes button:focus-visible{outline:2px solid var(--accentText);outline-offset:3px}.player[data-chapter-view="read"] .prow,.player[data-chapter-view="read"] .grp:has(#spd),.player[data-chapter-view="read"] .autol{display:none}.player[data-chapter-view="read"]{position:static}.rd .goto{margin-bottom:12px}', "", 1)
+
 
 TOTAL = sum(len(KJV[b]) for b in range(66))
 flat = [(b, c + 1) for b in range(66) for c in range(len(KJV[b]))]
 for i, (b, c) in enumerate(flat):
     verses = KJV[b][c - 1]; n = len(verses)
     r = f"{bname(b)} {c}"; path = f"/bible/{bslug(b)}/{c}/"
+    _pilot = f"{bslug(b)}/{c}" in MODES_PILOT
     t = KJV3B.get(f"{b}_{c}") or TIM.get(f"{b}_{c}", [0.0] * n)
     au = AUDIO_RAW.replace("/kjv3/", "/kjv3b/") if f"{b}_{c}" in KJV3B else AUDIO_RAW
     first = verses[0]
@@ -112,18 +120,18 @@ for i, (b, c) in enumerate(flat):
             {"@type": "ListItem", "position": 3, "name": r, "item": BASE + path}]},
         {"@type": "AudioObject", "name": f"{r} KJV audio", "contentUrl": f"{au}b{b}_c{c}.m4a", "encodingFormat": "audio/mp4", "inLanguage": "en"}]})
     s = head(f"{r} KJV: Read & Listen (Audio Bible) | UpVerse Bible", desc, path,
-             extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS}\n') + header(active="read")
+             extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS if _pilot else CH_CSS_BASE}\n') + header(active="read")
     s += f'<section class="sec rd" style="padding-bottom:20px"><div class="wrap" style="max-width:760px">'
     s += f'<p class="crumbs"><a href="/bible/">Bible</a> › <a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}</a> › {c}</p>'
     _pv = flat[i - 1] if i else None; _nx = flat[i + 1] if i + 1 < len(flat) else None
     s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
     s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
     s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
-    s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{au}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
+    s += (f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div>' if _pilot else '') + f'<div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{au}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
     s += '<div class="tools"><div class="grp"><label for="spd">Speed</label><select id="spd"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>'
     s += '<div class="grp"><span class="lbl" id="tsl">Text size</span><button id="fsm" type="button" aria-label="Smaller text">A−</button><span id="fsv" aria-live="polite">21</span><button id="fsp" type="button" aria-label="Larger text">A+</button></div>'
     s += '<label class="autol"><input type="checkbox" id="auto"> Auto-play next chapter</label></div></div>'
-    s += '<details class="goto" open><summary>Go to another chapter</summary><div class="tools"><div class="grp"><label for="pbook">Book</label><select id="pbook"></select><label for="pch">Chapter</label><select id="pch"></select><button id="pgo" type="button">Go</button></div></div></details>'
+    s += ('<details class="goto" open>' if _pilot else '<details class="goto">') + '<summary>Go to another chapter</summary><div class="tools"><div class="grp"><label for="pbook">Book</label><select id="pbook"></select><label for="pch">Chapter</label><select id="pch"></select><button id="pgo" type="button">Go</button></div></div></details>'
     s += '<p class="rhint">Tap a verse number to listen from there. Tap a verse to copy, share or save it.</p>'
     s += f'<div class="vs" data-book="{bslug(b)}" data-ch="{c}" data-ref="{r}">'
     for v, txt in enumerate(verses, 1):
@@ -139,7 +147,7 @@ for i, (b, c) in enumerate(flat):
     s += '<div class="chnav">'
     s += f'<a class="btn2" href="/bible/{bslug(prev_[0])}/{prev_[1]}/">← {bname(prev_[0])} {prev_[1]}</a>' if prev_ else '<span></span>'
     s += f'<a class="btn2" id="nextch" href="/bible/{bslug(next_[0])}/{next_[1]}/">{bname(next_[0])} {next_[1]} →</a>' if next_ else '<span></span>'
-    s += '</div><p class="appmini"><img src="/icon-192.png" alt="" width="44" height="44"><span><b>UpVerse for iPhone:</b> a daily verse on your Home Screen, the full King James Bible and prayers. No ads.</span><a href="' + APP + '">Get the free app</a></p></div></section>' + '<div id="vbar" hidden role="toolbar" aria-label="Verse actions"><span id="vref"></span><button id="vplay" type="button">▶ Play</button><button id="vcopy" type="button">Copy</button><button id="vshare" type="button">Share</button><button id="vsave" type="button">Save</button><span id="vmsg" aria-live="polite"></span></div>' + f'<script>var BOOKS={BOOKS_JS};</script>' + CH_JS + footer()
+    s += '</div><p class="appmini"><img src="/icon-192.png" alt="" width="44" height="44"><span><b>UpVerse for iPhone:</b> a daily verse on your Home Screen, the full King James Bible and prayers. No ads.</span><a href="' + APP + '">Get the free app</a></p></div></section>' + '<div id="vbar" hidden role="toolbar" aria-label="Verse actions"><span id="vref"></span><button id="vplay" type="button">▶ Play</button><button id="vcopy" type="button">Copy</button><button id="vshare" type="button">Share</button><button id="vsave" type="button">Save</button><span id="vmsg" aria-live="polite"></span></div>' + f'<script>var BOOKS={BOOKS_JS};</script>' + (CH_JS if _pilot else CH_JS_BASE) + footer()
     write(path, s); urls.append(path)
 
 # book pages
@@ -147,7 +155,7 @@ for b in range(66):
     path = f"/bible/{bslug(b)}/"; nc = len(KJV[b])
     s = head(f"{bfull(b)} KJV - Read & Listen to All {nc} Chapters | UpVerse Bible",
              f"The book of {bfull(b)} in the King James Version: all {nc} chapter{'s' if nc > 1 else ''}, each read aloud, free.", path,
-             extra=CH_CSS) + header(active="read")
+             extra=CH_CSS_BASE) + header(active="read")
     s += f'<section class="sec"><div class="wrap" style="max-width:860px"><p class="crumbs"><a href="/bible/">Bible</a> › {html.escape(bfull(b))}</p>'
     s += f'<span class="pill">{"Old" if b < 39 else "New"} Testament · King James Version</span><h1 class="h1">The Book of {html.escape(bfull(b))}</h1>'
     s += f'<p class="lead">{nc} chapter{"s" if nc > 1 else ""}. Choose one to read it and hear it read aloud.</p><div class="chgrid">'

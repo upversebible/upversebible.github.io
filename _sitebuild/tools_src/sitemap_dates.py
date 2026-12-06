@@ -33,7 +33,7 @@ def write_sitemap(site, base, urls, today=None):
         lines.append(f"  <url><loc>{base}{u}</loc><lastmod>{lm}</lastmod></url>\n")
     open(sm_p, "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(lines) + "</urlset>\n")
     os.makedirs(os.path.dirname(hp), exist_ok=True)
-    json.dump(store, open(hp, "w"), indent=0, sort_keys=True)
+    json.dump(store, open(hp, "w"), sort_keys=True, separators=(",", ":"))
     return changed
 
 def sitemap_urls(site, base):

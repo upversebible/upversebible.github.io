@@ -372,7 +372,7 @@ def page_christmas():
           '<div class="xhero"><div><span class="pill">King James Version · Luke 2 &amp; Matthew 1–2</span>'
           '<h1 style="font-size:clamp(34px,5vw,50px);margin:16px 0 12px">The Christmas Story (KJV)</h1>'
           '<p class="lead" style="max-width:none">The first Christmas is told in two Gospels. Luke gives us the journey to Bethlehem, the baby laid in a manger '
-          'and the angels’ good news to shepherds in the fields. Matthew tells of Joseph’s dream and the wise men who followed a star. Here are both accounts '
+          'and the angels’ good news to shepherds in the fields. Matthew tells of Joseph’s dream and the wise men who followed a star. Here are the key passages from both accounts, '
           'word for word from the King James Bible, with the prophecies spoken centuries before. Press Listen on any passage to hear it read aloud '
           'and follow along verse by verse.</p>'
           '<div class="xcta"><a class="btn" href="#luke-2" data-xplay="luke-2">Listen to the Christmas story</a>'
