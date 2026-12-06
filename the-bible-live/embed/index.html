@@ -67,7 +67,7 @@ function show(b,c,v,txt,rf){var key=b+':'+c+':'+v;if(key===cur)return;cur=key;va
 // one clamp, sized to the room left above the Listen row: whole lines only, a single ellipsis at the end
 function fit(){var e=$('vt'),vi=e.firstChild;if(!vi)return;var lh=parseFloat(getComputedStyle(vi).lineHeight)||22,n=Math.max(1,Math.floor((e.clientHeight+1)/lh));vi.style.webkitLineClamp=n;vi.style.maxHeight=(n*lh)+'px'}
 window.addEventListener('resize',fit);
-function tick(){var p=on&&!a.paused&&a.dataset.i?{i:+a.dataset.i,b:+a.dataset.b,c:+a.dataset.c,off:a.currentTime}:loc(now());var k=sceneFor(p.b);if(k!==scene){scene=k;$('sky').style.background=SKY[k]}
+function tick(){var p=on&&state==='playing'&&!a.seeking&&!a.paused&&a.dataset.i?{i:+a.dataset.i,b:+a.dataset.b,c:+a.dataset.c,off:a.currentTime}:loc(now());var k=sceneFor(p.b);if(k!==scene){scene=k;$('sky').style.background=SKY[k]}
  book(p.b).then(function(j){var v=verseAt(j,p.c,p.off);show(p.b,p.c,v,j.v[p.c-1][v-1],j.r&&j.r[p.c+':'+v])}).catch(function(){if(!cur)$('ref').textContent='Still finding the reading…'})}
 var PLAY='M7 4.5v15l13-7.5z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z';
 function setState(s,m){state=s;$('jl').textContent=s==='playing'?'Pause':s==='loading'?'Starting…':s==='failed'?'Try again':'Listen live';$('ic').setAttribute('d',s==='playing'?PAUSE:PLAY);$('join').setAttribute('aria-pressed',s==='playing'?'true':'false');var e=$('msg');e.textContent=m||'';e.hidden=!m}
