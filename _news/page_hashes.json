@@ -7748,16 +7748,24 @@
 "lastmod": "2026-12-04"
 },
 "/verses/": {
-"hash": "21937dd3489858dd016f4b48489d84d1ddaa3fe5",
-"lastmod": "2026-12-04"
+"hash": "14479bc714ba5b6a387d34cef7601999c9a94a21",
+"lastmod": "2026-12-06"
 },
 "/verses/1-corinthians-13-4-7/": {
 "hash": "76cc96c0bc2cc2ba15c94696b30c827384aae9fe",
 "lastmod": "2026-12-04"
 },
+"/verses/bible-verses-about-angels/": {
+"hash": "4b0a23ddde08dbd6567e590969990b79db4c14c2",
+"lastmod": "2026-12-06"
+},
 "/verses/bible-verses-about-anxiety/": {
 "hash": "5452c988baba3748cc3231d654ffa95ef6953f84",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-baptism/": {
+"hash": "926a53cdfe8d54b28e05db89f4f4305013785c23",
+"lastmod": "2026-12-06"
 },
 "/verses/bible-verses-about-comfort/": {
 "hash": "f17ee0640a336db17d03113f7bee7780188112ff",
@@ -7771,6 +7779,10 @@
 "hash": "34f484e4924612bff6a11d82d0a860cf31335258",
 "lastmod": "2026-12-04"
 },
+"/verses/bible-verses-about-fasting/": {
+"hash": "d8e3595cfab014adb707d30878c8506d956c2e2a",
+"lastmod": "2026-12-06"
+},
 "/verses/bible-verses-about-fear/": {
 "hash": "5022cf1b9f2e9222cb55b36c16432a2b5efa85b3",
 "lastmod": "2026-12-04"
@@ -7778,6 +7790,10 @@
 "/verses/bible-verses-about-forgiveness/": {
 "hash": "7879d7b2559970fedc5f2835f82b3bf2b621139e",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-friendship/": {
+"hash": "b1919f11e9bacb3e533257443ee0016370cd7de1",
+"lastmod": "2026-12-06"
 },
 "/verses/bible-verses-about-grief/": {
 "hash": "bbb8d625b867ec386a1f8a47b4ba2c3124c484e7",
@@ -7787,9 +7803,17 @@
 "hash": "3eddc1cea5f89f39f1600dc62068d177ba3a6d79",
 "lastmod": "2026-12-04"
 },
+"/verses/bible-verses-about-heaven/": {
+"hash": "d11ee837be73afb3241b154ea677b52bf1377c9a",
+"lastmod": "2026-12-06"
+},
 "/verses/bible-verses-about-hope/": {
 "hash": "b11fed53b7885ee0094967a6ddf40f7873eaa950",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-joy/": {
+"hash": "ae0c8fb768ec16d89a95d443d0293b22e3a8a276",
+"lastmod": "2026-12-06"
 },
 "/verses/bible-verses-about-love/": {
 "hash": "4fa199e42567856cea3aab385136bb18dc5bf198",
@@ -7798,6 +7822,10 @@
 "/verses/bible-verses-about-marriage/": {
 "hash": "69fa979bf1a19a897d73b506a9bac24689e1f25b",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-money/": {
+"hash": "1a3789321a8bd0febbe960ecb6045074f141dff1",
+"lastmod": "2026-12-06"
 },
 "/verses/bible-verses-about-patience/": {
 "hash": "748ac5ce38bd0df2b41a144f6d6cf319c5f781c5",
@@ -7815,13 +7843,25 @@
 "hash": "b9e614a8e3c8e75b500cd30f101f32ee61047f34",
 "lastmod": "2026-12-04"
 },
+"/verses/bible-verses-about-salvation/": {
+"hash": "c2838ec21c64534f82e8d379c38f49ea9f78067d",
+"lastmod": "2026-12-06"
+},
 "/verses/bible-verses-about-strength/": {
 "hash": "1f9ca0d42e0a0341f18d5653043e4bd9942e5167",
 "lastmod": "2026-12-04"
 },
+"/verses/bible-verses-about-temptation/": {
+"hash": "dc588278b9a85bc737dfa4df4b64c2e15e22be45",
+"lastmod": "2026-12-06"
+},
 "/verses/bible-verses-about-thankfulness/": {
 "hash": "038424273d0056f3616baf22adc3ae018aad1cd4",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-the-holy-spirit/": {
+"hash": "471a9ec2a15d32604f1aa1801edc0c7d3475d9de",
+"lastmod": "2026-12-06"
 },
 "/verses/bible-verses-about-trust/": {
 "hash": "0c8560d77c6a806b926e2ed5672b73a34f9aef60",
@@ -7830,6 +7870,14 @@
 "/verses/bible-verses-about-wisdom/": {
 "hash": "51adfef106f35fa2d15a15c69c06e0cedd95a55b",
 "lastmod": "2026-12-04"
+},
+"/verses/bible-verses-about-work/": {
+"hash": "bb58832c3e3d4058509b9f53205e84f3f2fda10b",
+"lastmod": "2026-12-06"
+},
+"/verses/birthday-bible-verses/": {
+"hash": "b117216944d86f653fabb5e7c3fd1c78d99c87c0",
+"lastmod": "2026-12-06"
 },
 "/verses/christmas-bible-verses/": {
 "hash": "1741c00b0f346e1a22aaaac920e989a8633df6c4",
