@@ -351,6 +351,8 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 @media(prefers-reduced-motion:reduce){.h21 .live-tag span{animation:none}}
 .h21 .live-feature h2{margin:3px 0;color:inherit;font:700 clamp(24px,3vw,32px)/1.08 Georgia,serif;letter-spacing:-.025em}
 .h21 .live-feature p{margin:0;color:#f8ded6}
+#home-live-listeners{border:1px solid #df8f96;border-radius:999px;padding:3px 10px;color:#fff5e7;font-size:.85em;white-space:nowrap}
+@media(max-width:1120px){#home-live-listeners{display:none}}
 .h21 .live-feature a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 15px;border:1px solid #df8c92;border-radius:8px;background:#a73949;color:#fff8ed;font-weight:700;text-decoration:none}
 .h21 .live-feature a:hover{background:#8e2d3c}
 .h21 .live-feature a:focus-visible{outline:2px solid #fff8ed;outline-offset:4px}
@@ -381,6 +383,7 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
   <span class="live-tag"><span aria-hidden="true"></span> Live now</span>
   <h2 id="home-live-title">The Bible, Live</h2>
   <p id="home-live-description">A continuous 24/7 reading of the King James Bible.</p>
+  <span id="home-live-listeners" hidden></span>
 </div>
   <a href="/the-bible-live/">Listen live <span aria-hidden="true">→</span></a>
 </div>
@@ -488,6 +491,31 @@ var b=box.querySelector('.vbody');if(b){b.textContent=(v.body.split('\n\n')[0]||
       if (desktop.matches && !document.hidden) timer = setTimeout(refresh, 60000);
     }
   }
+
+  const listenerBadge = document.getElementById('home-live-listeners');
+  let listenerTimer, request = 0;
+  async function refreshListeners() {
+    clearTimeout(listenerTimer);
+    const current = ++request;
+    if (!desktop.matches || document.hidden) {
+      listenerBadge.hidden = true;
+      return;
+    }
+    try {
+      const response = await fetch('https://upverse-listening-now.upverse-app.workers.dev/presence', {cache: 'no-store'});
+      if (!response.ok) throw new Error('Listener count unavailable');
+      const { count } = await response.json();
+      if (current !== request) return;
+      listenerBadge.hidden = !Number.isSafeInteger(count) || count < 1;
+      if (!listenerBadge.hidden) listenerBadge.textContent = count.toLocaleString() + ' listening now';
+    } catch {
+      if (current === request) listenerBadge.hidden = true;
+    }
+    if (current === request) listenerTimer = setTimeout(refreshListeners, 30000);
+  }
+  desktop.addEventListener('change', refreshListeners);
+  document.addEventListener('visibilitychange', refreshListeners);
+  refreshListeners();
 
   desktop.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
