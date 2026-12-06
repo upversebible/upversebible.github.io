@@ -36,7 +36,7 @@ PAGES = [
         ('Live shared reading', 'Yes, The Bible, Live', 'No equivalent continuous shared-schedule stream found in its published features'),
         ('Study tools', 'Verse of the day with devotional and prayer, reading plans, topic pages', 'Commentaries and study Bibles (many with Plus), reading plans, devotionals'),
         ('Where it works', 'Website, plus an iPhone app with Home Screen and Lock Screen verse widgets', 'Website, iPhone and Android apps')],
-  source='Bible Gateway details are from <a href="https://www.biblegateway.com/plus/">Bible Gateway Plus</a>, <a href="https://www.biblegateway.com/app/">the Bible Gateway app page</a> and its App Store listing, checked December 6, 2026. Prices are standard US rates and can change.',
+  source='Bible Gateway details are from <a href="https://www.biblegateway.com/plus/">Bible Gateway Plus</a> and <a href="https://www.biblegateway.com/app/">the Bible Gateway app page</a>, checked December 6, 2026. Prices are standard US rates and can change.',
   verdict='If you compare translations side by side or want commentaries and study Bibles, Bible Gateway is hard to beat. If you want a clean, ad-free King James Bible, and the whole Bible read aloud live around the clock, UpVerse Bible is made for you.',
   faq=[('Is there a Bible website like Bible Gateway without ads?', 'Yes. UpVerse Bible is free on the web with no ads, no paywall and no account, and its English reading and audio use the King James Version. Bible Gateway is free with banner ads, and its paid Plus membership removes them.'),
        ('Can I listen to the KJV online for free?', 'Yes. Every chapter of the King James Bible plays on UpVerse Bible\'s audio Bible pages, and The Bible, Live reads the whole KJV aloud 24/7 on one shared schedule. The narration uses an AI voice.')]),
@@ -53,10 +53,10 @@ PAGES = [
         '<h2>What "free" means here</h2>'
         '<ul><li>No ads before, during or between chapters</li><li>No account or email needed</li><li>No subscription, trial or paywall</li><li>Works in supported modern browsers on phone or computer</li></ul>'
         '<h2>Good places to start</h2>'
-        '<p><a href="/audio-bible/">Psalm 23, Psalm 91, John 3 and more favorites</a> are listed at the top of the audio Bible page. For sleep, you can leave <a href="/the-bible-live/">The Bible, Live</a> playing.</p>'
+        '<p><a href="/audio-bible/">Psalm 23, Psalm 91, John 3 and more favorites</a> are listed at the top of the audio Bible page. For sleep, you can leave <a href="/the-bible-live/">The Bible, Live</a> playing. Whether it keeps playing with the screen locked or in the background depends on your browser and device.</p>'
         '<h2>About the voice</h2><p>The narration is AI narration of the King James text. If you prefer a human narrator or background music, paid apps such as Dwell offer those; UpVerse keeps it simple and free.</p>'),
   faq=[('Is there a completely free audio Bible with no ads?', 'Yes. UpVerse Bible plays every chapter of the King James Bible free, with no ads, no account and no subscription. The narration uses an AI voice.'),
-       ('Can I listen to the Bible all night?', 'Yes. The Bible, Live reads the whole King James Bible aloud around the clock, so you can leave it playing as you fall asleep.')]),
+       ('Can I listen to the Bible all night?', 'Yes. The Bible, Live reads the whole King James Bible aloud around the clock, so you can leave it playing as you fall asleep. Whether it keeps playing with the screen locked or in the background depends on your browser and device.')]),
  dict(slug='dwell-alternative', crumb='Dwell alternative', campaign='dwell_alt',
   title='Free Alternative to Dwell Audio Bible (KJV, No Subscription) | UpVerse Bible',
   desc='Looking for a free Dwell alternative? UpVerse Bible plays the whole King James Bible aloud free, with no ads or subscription, plus The Bible, Live: the KJV read aloud 24/7.',
@@ -69,7 +69,7 @@ PAGES = [
         ('Background music', 'No', 'Yes, optional'),
         ('Live shared reading', 'Yes, The Bible, Live', 'No equivalent continuous shared-schedule stream found in its published features'),
         ('Plans', 'Bible reading plan and verse of the day', '75+ listening plans and themed playlists'),
-        ('Where it works', 'Any web browser, plus a free iPhone app', 'iPhone and Android apps')],
+        ('Where it works', 'Supported modern browsers, plus a free iPhone app', 'iPhone and Android apps')],
   source='Dwell details are from its <a href="https://apps.apple.com/us/app/dwell-audio-bible/id1343917374">US App Store listing</a>, checked December 6, 2026. Prices can change.',
   verdict='If you want human narrators, background music, many listening plans, a sleep timer and offline listening, Dwell is worth its price. If you want to hear the King James Bible free, with nothing to sign up for, UpVerse Bible is made for you.',
   faq=[('Is there a free app like Dwell?', 'UpVerse Bible plays the whole King James Bible aloud for free, with no ads or subscription, on the web and in its free iPhone app. It uses an AI voice and has no background music.'),
