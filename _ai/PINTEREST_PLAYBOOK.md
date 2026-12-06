@@ -83,6 +83,20 @@ For each page we want traffic to (e.g. a topic page or the reading plan):
 7. Keywords in the pin title and description too (section 6).
 8. Be patient: she saw numbers rise week by week after about a month. Pinterest rewards consistency over volume.
 
+## 15. Field reports from people doing it (Dec 6 deep dive; Reddit itself was not reachable from Claude's tools, so these are practitioner write-ups and the Pinterest Business Community)
+- **Start slow, then scale:** one new blogger started at 1–2 pins/day to *different* pages for the first 2 weeks, then 3–4/day once pins got traction, generally capped at 5/day. 2–3 pins per article spread over ~10 days (today, +3–5 days, +7–10 days); a page repeated about once a week was not treated as spam. Zero impressions for the first ~10 days; real traffic after 2–3 months.
+- **Even old accounts wait:** an 11-year-old account says new pins often take up to a month to pick up. Pinterest staff confirm that zero early reach usually isn't a flag; they advise helpful, actionable pins and consistency. Most traction takes 6–9 months.
+- **Spacing:** keep at least 7 days between pins to the same page. Don't post batches of near-identical designs. Pins naturally fade after 30–90 days, so keep making fresh ones. Evenings (about 8–11 PM local) are a commonly cited peak, but consistency matters more than the hour.
+- **Native scheduler is fine** (some prefer it over third-party tools). Rotating old pins endlessly or mass repinning is the weakest tactic now.
+- **Act like a real user too:** save other people's good pins to our boards (relevant KJV/faith content), not only our own links.
+- **Judge by outbound clicks:** the pins that win name a specific need and promise a clear outcome, read in about 2 seconds on a phone, and link to a specific useful page.
+
+## 16. Fixing pins that break the rules (TW, Dec 6: "if it needs to delete the images and re-upload from the best practices we will do that")
+- Delete and redo pins that break the playbook: wrong size (not 2:3), wrong or broken link, no UTM, wrong board, KJV or text mistakes, or misleading text.
+- **Re-upload as a genuinely new design** (new image layout/background and new text), never the identical image: identical re-uploads count as duplicates and get very little reach (~11%).
+- **Don't delete pins only because they have no views yet.** Pins can take off months or years later; judge after 3–4+ weeks, and even then usually leave them up and make new pins instead.
+- Never edit a live pin's image, link or title; delete-and-redo (as a new design) or make a new pin.
+
 ## 14. Checklist before scheduling each pin
 1. New image (not a copy), 1000×1500, text readable on a phone, KJV checked word for word.
 2. Title starts with the searched phrase (40–60 characters).
@@ -104,6 +118,10 @@ For each page we want traffic to (e.g. a topic page or the reading plan):
 - Tailwind, hashtags vs keywords: https://www.tailwindapp.com/blog/pinterest-hashtags-vs-keywords-in-2025-what-actually-drives-discovery-and-when-to-use-each
 - Tailwind, video vs static pins: https://www.tailwindapp.com/blog/video-pins-vs-static-pins
 - Pingrow, how many pins per day: https://pingrow.co/blog/how-many-pins-per-day
+- Stray Curls, Pinterest traffic for a new blog: https://www.straycurls.com/what-does-pinterest-traffic-look-like-for-a-new-blog/
+- Pinning Artfully, Pinterest institutional knowledge: https://pinningartfully.substack.com/p/lets-talk-pinterest-institutional
+- Pinterest Business Community, 0 impressions on a new account (staff replies): https://community.pinterest.biz/t/getting-0-impressions-on-my-new-account/45961
+- Tailwind, why impressions drop while posting: https://www.tailwindapp.com/blog/pinterest-reach-drop-impressions
 - SortPin, 0 views on a new account: https://help.sortpin.com/pinterest-growth-and-analytics/pinterest-zero-views-impressions
 - SocialRails, Pinterest character limits: https://socialrails.com/blog/pinterest-character-limits-guide
 - Believers.site, Pinterest for Christian bloggers: https://believers.site/pinterest-for-christian-bloggers
