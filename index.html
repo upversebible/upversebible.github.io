@@ -507,7 +507,9 @@ var b=box.querySelector('.vbody');if(b){b.textContent=(v.body.split('\n\n')[0]||
       const { count } = await response.json();
       if (current !== request) return;
       listenerBadge.hidden = !Number.isSafeInteger(count) || count < 1;
-      if (!listenerBadge.hidden) listenerBadge.textContent = count.toLocaleString() + ' listening now';
+      if (!listenerBadge.hidden) {
+        listenerBadge.textContent = count === 1 ? '1 listener now' : count.toLocaleString() + ' listening now';
+      }
     } catch {
       if (current === request) listenerBadge.hidden = true;
     }
