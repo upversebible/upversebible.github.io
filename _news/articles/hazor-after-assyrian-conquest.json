@@ -1,0 +1,97 @@
+{
+ "slug": "hazor-after-assyrian-conquest",
+ "status": "published",
+ "kind": "news",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "significance": 2,
+ "headline": "After Assyria Destroyed Hazor in 732 BC, Only Squatters Remained, Study Finds",
+ "intro": "What happened to Hazor after the Assyrians took it? The Bible records that Tiglath-pileser III captured the city in the days of Pekah king of Israel (2 Kings 15:29). A new peer-reviewed study argues that afterward Hazor was not rebuilt as an Assyrian government center, as many textbooks say. Instead, local people briefly resettled the ruins in a poor village, and by the early 7th century BC the mound was largely abandoned.",
+ "evidence": "corroboration",
+ "verification": "peer-reviewed",
+ "sections": [
+  [
+   "What researchers discovered",
+   [
+    "Archaeologists Pnina Torn Broers, Débora Sandhaus and Igor Kreimerman, members of the Hazor expedition from the Hebrew University and the Israel Antiquities Authority, re-examined the layers usually labeled 'Assyrian period' together with new evidence.",
+    "The layer built right after the destruction (Stratum IV) was a poor settlement laid directly on the ruins, sometimes on the old fortifications. Its crooked fieldstone walls reused older walls and pillars, and the team found no city wall, no public building and no sign of organized government.",
+    "The pottery continues local Iron Age traditions with very few Assyrian-style vessels, and no Assyrian seals or cuneiform inscriptions were found. Pottery typical of the mid-to-late 7th century is nearly absent, so the village was abandoned early in that century.",
+    "Buildings once credited to the Assyrians, including the citadel, the authors redate to the Babylonian or, more likely, Persian period, after a long gap. Their article appeared in the Bulletin of the American Society of Overseas Research in November 2026."
+   ]
+  ],
+  [
+   "Historical context",
+   [
+    "In 732 BC the Assyrian king Tiglath-Pileser III campaigned through the Galilee, destroying Hazor, one of the largest cities in the land.",
+    "The authors see the same pattern at Tel Dan and Tel Kinrot: poor resettlements without Assyrian administration. They suggest the empire invested in the coastal road instead, and the Hula Valley declined.",
+    "Ten years later Samaria itself fell to Assyria (722 BC), ending the northern kingdom of Israel."
+   ]
+  ],
+  [
+   "Connection to Scripture",
+   [
+    "2 Kings 15:29 lists Hazor among the cities Tiglath-pileser took, adding that he carried the people captive to Assyria. A city left to a few returnees fits that picture of conquest and deportation (interpretation).",
+    "Hazor's earlier history also appears in Scripture: Joshua took Hazor (Joshua 11:10), and Solomon fortified it with Megiddo and Gezer (1 Kings 9:15)."
+   ]
+  ]
+ ],
+ "verses": [
+  "2 Kings 15:29",
+  "Joshua 11:10",
+  "1 Kings 9:15"
+ ],
+ "establishes": [
+  "Hazor was destroyed in the Assyrian campaign of 732 BC, a destruction long recognized by archaeologists.",
+  "The layer right after the destruction shows a poor local resettlement with local-style pottery and no Assyrian seals, inscriptions or public buildings."
+ ],
+ "uncertain": [
+  "The study challenges the long-held view of excavators Yigael Yadin and Amnon Ben-Tor; other scholars may dispute it.",
+  "Redating the citadel to the Babylonian or Persian period rests on architectural style and a small pottery collection, and the authors say the question is still being investigated.",
+  "The full article is paywalled; this report relies on the published abstract and a detailed summary by the Biblical Archaeology Society of Israel."
+ ],
+ "timeline": [
+  [
+   "fall-of-samaria",
+   "The Fall of Samaria"
+  ],
+  [
+   "kingdom-divided",
+   "The Kingdom Divided"
+  ]
+ ],
+ "people": [
+  [
+   "joshua",
+   "Joshua"
+  ],
+  [
+   "solomon",
+   "Solomon"
+  ]
+ ],
+ "prophecies": [],
+ "discoveries": [
+  [
+   "sennacheribs-prism",
+   "Sennacherib's Prism"
+  ]
+ ],
+ "sources": [
+  {
+   "label": "Hebrew University of Jerusalem research portal: Torn Broers, Sandhaus and Kreimerman, \"Resettling the Ruins: Hazor after the Destruction of 732 b.c.e.\", Bulletin of ASOR 396 (Nov 2026), DOI 10.1086/742930",
+   "url": "https://cris.huji.ac.il/en/publications/resettling-the-ruins-hazor-after-the-destruction-of-732-bce/",
+   "original": true
+  },
+  {
+   "label": "Biblical Archaeology Society of Israel summary, \"Hazor after the Assyrians: Refugees among the ruins\" (Nov 30, 2026)",
+   "url": "https://biblical-archaeology.org/en/publications/hazor-after-the-assyrians-refugees-among-the-ruins-new-research/"
+  },
+  {
+   "label": "BiblePlaces Blog, Weekend Roundup Part 1 (Dec 5, 2026)",
+   "url": "https://www.bibleplaces.com/blog/2026/12/weekend-roundup-part-1-318/"
+  }
+ ],
+ "image": null,
+ "seo_title": "Hazor After Assyria's 732 BC Conquest | UpVerse Bible",
+ "seo_description": "A peer-reviewed study finds that after Tiglath-Pileser III destroyed biblical Hazor, only squatters lived in its ruins. What it means for 2 Kings 15:29."
+}
