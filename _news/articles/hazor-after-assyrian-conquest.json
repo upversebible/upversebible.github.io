@@ -91,7 +91,10 @@
    "url": "https://www.bibleplaces.com/blog/2026/12/weekend-roundup-part-1-318/"
   }
  ],
- "image": null,
+ "image": {
+  "ref": "Tel Hazor, the citadel area (2013)",
+  "contextual": true
+ },
  "seo_title": "Hazor After Assyria's 732 BC Conquest | UpVerse Bible",
  "seo_description": "A peer-reviewed study finds that after Tiglath-Pileser III destroyed biblical Hazor, only squatters lived in its ruins. What it means for 2 Kings 15:29."
 }

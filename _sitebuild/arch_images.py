@@ -80,6 +80,14 @@ IMAGES = [
       "Excavation trenches on an ancient mound with palm trees beyond", "Excavations at Tell es-Sultan, the site of ancient Jericho."),
  _img("The synagogue at Capernaum", "0/0b/Kafarnaum_BW_7.JPG", 3620, 2398, "Berthold Werner", "Public domain", PD, "place:capernaum",
       "White limestone columns of an ancient synagogue", "The later limestone synagogue at Capernaum, built over earlier foundations from Jesus' time."),
+ # Self-hosted (Commons was unreachable from the build environment on 2026-12-06). License CC0 confirmed on the Commons file page by TW (screenshot), 2026-12-06.
+ dict(title="Tel Hazor, the citadel area (2013)", source_url="https://commons.wikimedia.org/wiki/File:Tel_Hazor_2013_Citadel.JPG",
+      file_url="https://upversebible.com/img/news/hazor-citadel-1920.jpg", thumb="https://upversebible.com/img/news/hazor-citadel-{w}.jpg", width=1920, height=1440,
+      creator="Wikimedia Commons contributor", holder="Wikimedia Commons contributor", license="CC0", license_url=CC0, attribution="Photo: Wikimedia Commons contributor (CC0)",
+      commercial=True, modifications="Resized and recompressed for the web", verified="2026-12-06", subject="news:hazor-after-assyrian-conquest",
+      local="/img/news/hazor-citadel-1920.jpg", alt="Low stone walls of excavated ruins on a mound, with green hills under a partly cloudy sky beyond",
+      caption="The citadel area at Tel Hazor in the Upper Galilee, photographed in 2013. The new study dates the citadel to the Babylonian or Persian period.",
+      kind="photo", status="approved", restrictions="", note="CC0 1.0 Universal Public Domain Dedication by the uploader; author name not yet recorded (Commons page unreachable from the build environment)."),
 ]
 # Records checked and NOT approved (kept for the record).
 REJECTED_IMAGES = [

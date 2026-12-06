@@ -744,6 +744,30 @@
    "status": "approved",
    "restrictions": "",
    "note": ""
+  },
+  {
+   "title": "Tel Hazor, the citadel area (2013)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tel_Hazor_2013_Citadel.JPG",
+   "file_url": "https://upversebible.com/img/news/hazor-citadel-1920.jpg",
+   "thumb": "https://upversebible.com/img/news/hazor-citadel-{w}.jpg",
+   "width": 1920,
+   "height": 1440,
+   "creator": "Wikimedia Commons contributor",
+   "holder": "Wikimedia Commons contributor",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Photo: Wikimedia Commons contributor (CC0)",
+   "commercial": true,
+   "modifications": "Resized and recompressed for the web",
+   "verified": "2026-12-06",
+   "subject": "news:hazor-after-assyrian-conquest",
+   "local": "/img/news/hazor-citadel-1920.jpg",
+   "alt": "Low stone walls of excavated ruins on a mound, with green hills under a partly cloudy sky beyond",
+   "caption": "The citadel area at Tel Hazor in the Upper Galilee, photographed in 2013. The new study dates the citadel to the Babylonian or Persian period.",
+   "kind": "photo",
+   "status": "approved",
+   "restrictions": "",
+   "note": "CC0 1.0 Universal Public Domain Dedication by the uploader; author name not yet recorded (Commons page unreachable from the build environment)."
   }
  ],
  "rejected": [

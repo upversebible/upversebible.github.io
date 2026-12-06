@@ -164,7 +164,7 @@ s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/
 s += '<p><strong>The Story of Eternity:</strong> all artwork is by Gustave Doré, from <i>La Grande Bible de Tours</i> (1866), in the public domain. The scans are derived from AionianBible.org by Nainoia Inc.</p>'
 s += '<p>We only use photographs whose licenses allow commercial use, and we credit every photographer. Images marked CC BY-SA are shared under the same license. If you are a rights holder and see an error, please <a href="/support/">contact us</a>.</p>'
 s += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15.5px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">Image</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">Creator</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">License</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">Used on</th></tr></thead><tbody>'
-_use = {k: (f"/places-of-the-bible/{k[6:]}/" if k.startswith("place:") else f"/biblical-archaeology/{k}/") for k in IMG_BY_SUBJ}
+_use = {k: (f"/places-of-the-bible/{k[6:]}/" if k.startswith("place:") else f"/archaeology-news/{k[5:]}/" if k.startswith("news:") else f"/biblical-archaeology/{k}/") for k in IMG_BY_SUBJ}
 for i in IMAGES:
     if i["status"] != "approved": continue
     lic = f'<a href="{i["license_url"]}" rel="license noopener" target="_blank">{i["license"]}</a>'
