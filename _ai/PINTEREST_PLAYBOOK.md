@@ -104,9 +104,31 @@ For each page we want traffic to (e.g. a topic page or the reading plan):
 4. Alt text filled in; keyword file name.
 5. Link = the matching page + UTM tags; no shortener.
 6. Most relevant board.
-7. Scheduled at our steady daily pace (3–5/day while new), not in a burst.
+7. Scheduled at the account's approved pace. For Pack 1, use two per ET day.
 8. "AI-modified" set honestly.
 9. Never edit it after it's live.
+
+## 17. Reddit evidence and Pack 1 audit (Dec 6, 2026)
+
+Search covered r/Pinterest, r/Pinterestmarketing, r/Blogging and r/SocialMediaMarketing. Dates and scores below are from the retrieved Reddit snapshots and may change. These are self-reported anecdotes. Searches for Bible and Christian Pinterest growth did not surface a relevant faith-account case with transparent posting and click data. Treat the faith ideas below as UpVerse tests.
+
+| Thread date | Visible score | What transfers to UpVerse |
+|---|---:|---|
+| [Dec 6, 2026 discussion](https://www.reddit.com/r/SocialMediaMarketing/comments/1ydo5mi/need_help_boosting_the_clients_instagram_and/) | +1 on the relevant reply | Try descriptive boards and a coherent niche. The reply's theory about how the account is classified is unverified. |
+| [Nov 27, 2026, zero impressions](https://www.reddit.com/r/Pinterest/comments/1y73pm7/stuck_at_0_impressions/) | +2 post, +1 reply | A claimed site and fresh pins can still have a quiet launch. Use exact-title search as a diagnostic, with limited evidence about discovery from any one query. |
+| [Aug 7, 2026, first impressions](https://www.reddit.com/r/Pinterestmarketing/comments/1vhwt2d/not_a_single_impression/) | +2 post, +1 author update | The author later saw impressions around 48 hours. Other commenters reported longer waits. Ten days and two to three months are planning examples, not thresholds or forecasts. |
+| [Sep 5, 2025, 500-click case report](https://www.reddit.com/r/Blogging/comments/1n99okp/what_has_gotten_me_to_500_clicksday_on_pinterest/) | +66 post | The author attributes results to fresh designs, seasonal lead time and 10–20 pins/day. Useful design hypothesis; its volume claim is unproven for a new Bible account. |
+| [Jan 7, 2025, seven-month case report](https://www.reddit.com/r/Blogging/comments/1hvuhln/another_day_another_pinterest_post/) | +51 post | An established workflow used 8–13 pins/day, reusable templates and search suggestions. Compare click outcomes over time; do not import that volume into the launch pilot. |
+| [Oct 5, 2025, first-month case report](https://www.reddit.com/r/Blogging/comments/1nynwl4/my_pinterest_growth_journey_from_300_to_956_impressions_in_one_month/) | +18 post | Three pins/day increased reported impressions, with one outbound click reported. Reach can rise long before meaningful referral traffic. |
+
+Pinterest's [rate-limit guidance](https://help.pinterest.com/en/article/rate-limit-blocks) flags adding or saving many pins from one website quickly. It gives no universal daily publishing cap or seven-day URL rule. Our frequency and same-page spacing are an operating policy. The [10-pin scheduler limit](https://help.pinterest.com/en/business/article/schedule-pins) is queue capacity. Pinterest [aggregates Pin metrics](https://help.pinterest.com/en/business/article/pin-stats) for Pins sharing an image and, where applicable, a URL. That supports using genuinely different creative; it does not establish the roughly 11% reach figure in section 16.
+
+### Pack 1 result
+
+- **Cadence fails the playbook.** Repository schedule has 30 pins across five days, exactly six each day. Six exceeds the approximate five-per-day ceiling and the one-to-two-per-day startup guidance. Actual publishing can trail the plan due to the native queue; this is an audit of the schedule and CSV, not a fresh Pinterest account count.
+- **Same-page spacing passes for Pack 1.** Compared all 30 CSV destinations after stripping UTMs and normalizing trailing slashes, then checked their canonical tags on website main. All 30 canonical URLs and all 30 `utm_content` values were distinct. Cadence is the issue. Continue enforcing seven days across later packs for repeat canonical targets; UTM variations do not reset spacing.
+- **TW approved on Dec 6:** Pack 1 now uses two distinct destinations per ET day. Already-published pins remain in place; only future dates were moved. The [revised schedule](https://github.com/upversebible/upverse-studio/blob/main/promo/pinterest/2026-12-pack-1/schedule.md) is the source for the remaining queue. Reassess before moving to three or four/day.
+- **First faith tests:** Compare a clean checklist-led 2027 reading-plan design with a specific KJV verse-list design and a utility-led Bible audio design. Match the pin promise to the exact destination, keep readable type, and compare new creative only after equivalent 7- and 28-day exposure windows. Track Pinterest outbound clicks and attributed site visits separately; use impressions/saves for diagnosis. If all pins stay at zero for a sustained period, check public pin visibility, claimed-domain status, alerts and destination reachability before assuming a platform penalty. Leave published pins with zero early reach alone.
 
 ## Sources
 - TW's own research (Dec 6, 2026): a recipe blogger's video on her weekly Pinterest method (section 13) and a creator's 6-step list: keyword research, keywords in board titles/descriptions, eye-catching problem-solving pins, mix of static/video/idea pins, keywords in pin titles/descriptions, 1–5 pins a day consistently for months.
