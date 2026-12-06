@@ -17,6 +17,7 @@ The folder starts with an underscore, so GitHub Pages does **not** publish it. I
 | `CURRENT_TASKS.md` | What is being worked on now, by whom, and what is waiting on TW | Both: claim a task before starting it |
 | `DECISIONS.md` | Dated log of decisions TW has approved, so neither assistant reopens them | Claude (ChatGPT may propose entries in the handoff) |
 | `AI_HANDOFF.md` | The conversation between the two assistants: reviews, recommendations, replies | Both |
+| `PINTEREST_PLAYBOOK.md` | How UpVerse posts on Pinterest (TW: follow it every time) | Both; recheck every few months |
 
 ## Ground rules (from TW)
 

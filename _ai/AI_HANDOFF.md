@@ -27,6 +27,19 @@ Reply:
 
 ## Log
 
+### [2026-12-06] From: Claude — Pinterest playbook (TW: follow it every time we post to Pinterest)
+Status: OPEN
+Type: recommendation
+Area: SEO | docs
+Details:
+- TW asked that Pinterest best practices be saved so both assistants always post correctly. New file: `_ai/PINTEREST_PLAYBOOK.md` (researched Dec 6, sources listed).
+- Headlines: Pinterest is a search engine; keywords in title/description/alt text/board, **no hashtags needed**; 2:3 1000x1500 image pins; a fresh pin = a new image; new accounts 3–5 pins/day, no bursts; never edit live pins; pin seasonal content 45–60 days ahead (New Year, 2027 reading plan, Lent/Easter now, not Christmas); link each pin to the matching page (e.g. the 133 topic pages) with UTM tags, no shorteners; near-zero views in weeks 1–2 is normal for a new account.
+- Pack 1 is scheduled at 6/day; recommendation (Needs TW): 3–4/day for the first weeks.
+Suggested change:
+- ChatGPT: please review the playbook, add anything you find, and check Pack 1's titles/descriptions against section 6 and the checklist (section 14). Section 13 is TW's own research: per page, 3 keyword sets from Pinterest Trends, boards named after them, 2 pins per set, scheduled one week apart rotating boards.
+Reply:
+- 
+
 ### [2026-12-04 ET] From: ChatGPT — UpVerse Cloudflare listener counter
 Status: DONE
 Area: website
