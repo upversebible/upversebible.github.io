@@ -91,7 +91,8 @@ window.addEventListener('pageshow',function(ev){if(ev.persisted){on=false;tok++;
 var dtry=0;function loadData(){fetch(BASE+'data.json',dtry?{cache:'no-store'}:void 0).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.d||!j.c||!j.n||j.c.reduce(function(x,y){return x+y},0)!==j.d.length)throw 0;D=j;cum=[];L=0;for(var i=0;i<D.d.length;i++){cum.push(L);L+=D.d[i]}if(!(L>0))throw 0;$('msg').hidden=true;$('join').disabled=false;tick();setInterval(tick,500)})
  .catch(function(){dtry++;$('ref').textContent='The reading schedule didn’t load.';var e=$('msg');e.textContent='Retrying…';e.hidden=false;setTimeout(loadData,Math.min(60000,2000*Math.pow(2,dtry-1)))})}
 loadData();
+// analytics: load GoatCounter from inside this scope so its load callback can reach countEmbedStart (an inline onload= runs in global scope and can't)
+(function(){try{var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://upversebible.goatcounter.com/count');g.setAttribute('data-goatcounter-settings','{"allow_frame":true,"no_onload":true}');g.addEventListener('load',countEmbedStart);document.body.appendChild(g)}catch(x){}})();
 })();</script>
-<script data-goatcounter="https://upversebible.goatcounter.com/count" data-goatcounter-settings='{"allow_frame":true,"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="countEmbedStart()"></script>
 </body>
 </html>
