@@ -30,7 +30,10 @@ window.setupUpverseListeningNow = function (audio, badge) {
       .then(({ count }) => {
         if (current !== latest || leaving) return;
         if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid count");
-        badge.textContent = `${count.toLocaleString()} listening now`;
+        // Never show "0 listening now": if this tab is playing, it counts as at least one listener.
+        const shown = playing ? Math.max(count, 1) : count;
+        if (shown < 1) { badge.hidden = true; return; }
+        badge.textContent = `${shown.toLocaleString()} listening now`;
         badge.hidden = false;
       })
       .catch(() => { if (current === latest) badge.hidden = true; });
