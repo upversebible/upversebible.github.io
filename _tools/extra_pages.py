@@ -275,6 +275,141 @@ def wise_men_qa():
     if t2 != t: open(f, "w").write(t2); return 1
     return 0
 
+# ---------------- Page 5: The Christmas Story (KJV) hub (Dec 2026, preview branch) ----------------
+# Full KJV text of Luke 2:1-20 and Matthew 1:18-2:12 (from search/kjv.json), each passage playable on the page from the
+# same chapter audio and verse timings as its /bible/ chapter page, plus the prophecies and a live countdown to the
+# next time The Bible, Live reaches these chapters (same shared clock + data.json as the player).
+def chapter_audio(b, c):
+    """(audio src, [verse start seconds]) exactly as the /bible/<book>/<c>/ reader uses them."""
+    t = open(f"{SITE}/bible/{bdir(b)}/{c}/index.html", encoding="utf-8").read()
+    src = re.search(r'<audio id="chap-audio"[^>]*\ssrc="([^"]+)"', t).group(1)
+    ts = [float(x) for x in re.findall(r'<p id="v\d+" data-t="([\d.]+)"', t)]
+    if len(ts) != len(KJVQ[b][c - 1]): raise SystemExit(f"timings mismatch {b} {c}")
+    return src, ts
+XMAS_STORY = [   # (anchor, heading, book, chapter, first verse, last verse, short lead-in)
+ ("luke-2", "The birth of Jesus and the shepherds", 41, 2, 1, 20,
+  "Luke tells of the journey to Bethlehem, the birth in a stable, the angel’s good news to shepherds keeping watch by night, and the shepherds’ visit to the manger."),
+ ("matthew-1", "Joseph’s dream and the birth of Jesus", 39, 1, 18, 25,
+  "Matthew tells the story from Joseph’s side: an angel tells him in a dream to take Mary as his wife and to name the child Jesus."),
+ ("matthew-2", "The wise men and the star", 39, 2, 1, 12,
+  "Wise men from the east follow a star to Jerusalem and on to Bethlehem, where they worship the young child and give him gold, frankincense and myrrh."),
+]
+XMAS_PROPHECY = [("Isaiah 7:14", "A virgin shall conceive: Matthew quotes this verse in Matthew 1:23."),
+                 ("Isaiah 9:6", "“For unto us a child is born”: the best-known Christmas prophecy, read in carol services every year."),
+                 ("Micah 5:2", "Bethlehem: the chief priests quote this verse to Herod in Matthew 2:5-6.")]
+XMAS_FAQ = [
+ ("Where is the Christmas story in the Bible?",
+  "The birth of Jesus is told in two Gospels: Luke 2:1-20 (the journey to Bethlehem, the manger, the angels and the shepherds) and Matthew 1:18-2:12 (Joseph’s dream and the visit of the wise men). Luke 1 tells of the angel Gabriel’s visit to Mary before the birth."),
+ ("Where was Jesus born?",
+  "In Bethlehem of Judaea, the city of David (Luke 2:4-7; Matthew 2:1). Mary laid him in a manger “because there was no room for them in the inn” (Luke 2:7)."),
+ ("Who were the first people told about the birth of Jesus?",
+  "Shepherds keeping watch over their flock by night near Bethlehem. An angel told them, “unto you is born this day in the city of David a Saviour, which is Christ the Lord” (Luke 2:11), and they went with haste to find the baby."),
+ ("How many wise men were there?",
+  "Matthew does not say. He names three gifts, gold, frankincense and myrrh (Matthew 2:11), and the tradition of three wise men comes from the three gifts."),
+ ("What does Emmanuel mean?",
+  "Matthew explains it himself: Emmanuel, “being interpreted is, God with us” (Matthew 1:23), quoting the prophecy of Isaiah 7:14."),
+]
+def xmas_passage(anchor, h, b, c, v0, v1, lead):
+    src, ts = chapter_audio(b, c)
+    t0 = ts[v0 - 1]; t1 = ts[v1] if v1 < len(ts) else 0   # 0 = play to the end of the chapter
+    r = f"{BOOKNAMES[b]} {c}:{v0}-{v1}"; u = f"/bible/{bdir(b)}/{c}/#v{v0}"
+    vs = " ".join(f'<span class="cv" id="{anchor}-{v}" data-t="{ts[v-1]}"><sup>{v}</sup>{html.escape(KJVQ[b][c-1][v-1])}</span>' for v in range(v0, v1 + 1))
+    return (f'<section class="xs" id="{anchor}" aria-labelledby="{anchor}-h"><div class="wrap" style="max-width:820px"><article class="card xcard">'
+            f'<p class="eyebrow">{html.escape(r)} · King James Version</p><h2 id="{anchor}-h">{html.escape(h)}</h2><p class="muted xlead">{html.escape(lead)}</p>'
+            f'<div class="vtools"><button class="lbtn xplay" type="button" data-psrc="{src}" data-start="{t0}" data-end="{t1}" data-for="{anchor}" aria-pressed="false" aria-label="Listen to {html.escape(r)}">'
+            f'<span class="pi">{PLAY_SVG}</span><span class="lt">Listen</span><span class="tm"></span><span class="by">· {html.escape(r)}, Michael (AI voice)</span></button>{size_ctl()}</div>'
+            f'<blockquote class="kjv xtext" data-passage="{b}_{c}_{v0}_{v1}">{vs}</blockquote>'
+            f'<p class="xmore"><a href="{u}">Read &amp; listen to all of {html.escape(BOOKNAMES[b])} {c} →</a></p></article></div></section>')
+XMAS_CSS = """<style>
+.xhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;align-items:center}
+.xhero figure{margin:0}.xhero img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:var(--shadow);filter:sepia(.18)}
+.xhero figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.xcta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.xcta .btn,.xcta .btn2{min-height:48px;display:inline-flex;align-items:center}
+.xjump{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;font-size:16px}.xjump a{font-weight:600}
+.xs{padding:12px 0}.xcard h2{margin:4px 0 6px;font-size:clamp(24px,3.4vw,30px)}.xlead{margin:0 0 12px}
+.xtext{margin:16px 0 0;font-size:var(--fs,21px)}.xtext .cv{transition:background .25s;border-radius:4px;padding:1px 0}.xtext .cv sup{margin-right:3px}
+.xtext .cv.on{background:var(--tint);box-shadow:0 0 0 3px var(--tint)}.xmore{margin:14px 0 0}
+.xlive{background:#101a2b;color:#fff;border-radius:18px;padding:22px 24px;display:grid;gap:10px}
+.xlive h2{color:#fff;margin:0;font-size:clamp(22px,3vw,28px)}.xlive p{margin:0;color:#e9e6df}.xlive a{color:#fff}
+.xlive .xl-tag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.xlive .xl-tag i{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b}
+.xlive ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.xlive li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff1f;padding:6px 0;font-size:16px}
+.xlive li b{font-variant-numeric:tabular-nums;white-space:nowrap}.xlive .btn{background:#fff;color:#111;justify-self:start}
+@media(max-width:760px){.xhero{grid-template-columns:1fr}.xhero figure{max-width:240px}}
+</style>"""
+XMAS_JS = """<script>(function(){
+var A=null,cur=null;function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function st(b,on){b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('.lt').textContent=on?'Pause':'Listen'}
+function clear(){[].forEach.call(document.querySelectorAll('.xtext .cv.on'),function(x){x.classList.remove('on')})}
+function hl(){if(!cur)return;var t=A.currentTime,s=+cur.dataset.start,e=+cur.dataset.end,m=cur.querySelector('.tm');if(m)m.textContent=fmt(t-s)+' / '+fmt((e||A.duration||0)-s);
+ if(e&&t>=e){A.pause();A.currentTime=s;clear();return}var on=null;[].forEach.call(document.querySelectorAll('#'+cur.dataset.for+' .cv'),function(x){if(+x.dataset.t<=t+.05)on=x});
+ [].forEach.call(document.querySelectorAll('.xtext .cv'),function(x){x.classList.toggle('on',x===on)})}
+function go(b){if(!A){A=new Audio();A.preload='none';A.addEventListener('timeupdate',hl);A.addEventListener('pause',function(){if(cur)st(cur,false)});A.addEventListener('play',function(){if(cur)st(cur,true)});A.addEventListener('ended',function(){if(cur)st(cur,false);clear()})}
+ if(cur===b&&!A.paused){A.pause();return}
+ if(cur!==b){if(cur)st(cur,false);clear();cur=b;var s=+b.dataset.start;if(A.src!==b.dataset.psrc){A.src=b.dataset.psrc;A.addEventListener('loadedmetadata',function(){A.currentTime=s},{once:true})}else A.currentTime=s}
+ A.play().catch(function(){st(b,false)})}
+document.addEventListener('click',function(e){var b=e.target.closest('.xplay');if(b){go(b);return}var h=e.target.closest('[data-xplay]');if(h){e.preventDefault();var t=document.querySelector('.xplay[data-for="'+h.dataset.xplay+'"]');if(t){document.getElementById(h.dataset.xplay).scrollIntoView({behavior:'smooth',block:'start'});go(t)}}});
+// The Bible, Live: when does the shared 24/7 reading next reach these chapters? (same clock + data as /the-bible-live/)
+var box=document.getElementById('xlive-when');if(!box||!window.fetch)return;var EP=Date.parse('%EPOCH%');
+function hm(s){s=Math.max(0,Math.round(s));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'}
+fetch('/the-bible-live/data.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){var cum=[],L=0,i;for(i=0;i<D.d.length;i++){cum.push(L);L+=D.d[i]}if(!(L>0))throw 0;
+ var now=((Date.now()-EP)/1000)%L;if(now<0)now+=L;function idx(b,c){var k=0;for(var j=0;j<b;j++)k+=D.c[j];return k+c-1}var h='';
+ [['Luke 2',41,2],['Matthew 1',39,1],['Matthew 2',39,2]].forEach(function(x){var k=idx(x[1],x[2]),s=cum[k],into=now-s,txt;
+  if(into>=0&&into<D.d[k])txt='<a href="/the-bible-live/">On now · listen live</a>';else{var dt=(s-now+L)%L;txt='in '+hm(dt)+' · '+new Date(Date.now()+dt*1000).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}
+  h+='<li><span>'+x[0]+'</span><b>'+txt+'</b></li>'});box.innerHTML=h;box.hidden=false}).catch(function(){})
+})();</script>"""
+def page_christmas():
+    path = "/christmas/"
+    title = "The Christmas Story in the Bible (KJV) | UpVerse Bible"
+    desc = "Read and listen to the Christmas story in the King James Bible: Luke 2:1-20 and Matthew 1:18-2:12 in full, with the prophecies of Isaiah and Micah."
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "The Christmas Story (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Bible stories", "/stories/"), ("The Christmas story", path)]),
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in XMAS_FAQ]}]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + XMAS_CSS) + header(active="")
+    s += ('<section class="sec" style="padding-bottom:16px"><div class="wrap" style="max-width:980px"><p class="crumbs"><a href="/stories/">Bible stories</a> › The Christmas story</p>'
+          '<div class="xhero"><div><span class="pill">King James Version · Luke 2 &amp; Matthew 1–2</span>'
+          '<h1 style="font-size:clamp(34px,5vw,50px);margin:16px 0 12px">The Christmas Story (KJV)</h1>'
+          '<p class="lead" style="max-width:none">The first Christmas is told in two Gospels. Luke gives us the journey to Bethlehem, the baby laid in a manger '
+          'and the angels’ good news to shepherds in the fields. Matthew tells of Joseph’s dream and the wise men who followed a star. Here are both accounts '
+          'in full, word for word from the King James Bible, with the prophecies spoken centuries before. Press Listen on any passage to hear it read aloud '
+          'and follow along verse by verse.</p>'
+          '<div class="xcta"><a class="btn" href="#luke-2" data-xplay="luke-2">Listen to the Christmas story</a>'
+          '<a class="btn2" href="/the-bible-live/">The Bible, Live</a></div>'
+          '<nav class="xjump" aria-label="On this page"><a href="#luke-2">Luke 2:1-20</a><a href="#matthew-1">Matthew 1:18-25</a><a href="#matthew-2">Matthew 2:1-12</a>'
+          '<a href="#prophecies">Prophecies</a><a href="#questions">Questions</a></nav></div>'
+          '<figure><img src="/story-of-eternity/art/NT-Gospel-162-480.webp" srcset="/story-of-eternity/art/NT-Gospel-162-480.webp 480w, /story-of-eternity/art/NT-Gospel-162-1000.webp 1000w" '
+          'sizes="(max-width:760px) 240px, 360px" width="480" height="595" alt="The shepherds kneel before the newborn Jesus in the manger, with Mary and Joseph beside him" fetchpriority="high">'
+          '<figcaption>The Nativity, engraving by Gustave Doré (1866). <a href="/image-credits/">Credits</a></figcaption></figure></div></div></section>')
+    for p in XMAS_STORY: s += xmas_passage(*p)
+    s += ('<section class="xs"><div class="wrap" style="max-width:820px"><div class="xlive" aria-labelledby="xlive-h"><span class="xl-tag"><i aria-hidden="true"></i>Live 24/7</span>'
+          '<h2 id="xlive-h">Hear the Christmas story on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole King James Bible aloud around the clock, on one shared schedule, so everyone listening hears the same verse at the same moment. '
+          'Here is when the reading next reaches the Christmas chapters (times shown in your time zone):</p>'
+          '<ul id="xlive-when" hidden></ul>'
+          '<p>Or start them yourself now: <a href="/bible/luke/2/">listen to Luke 2</a>, <a href="/bible/matthew/1/">Matthew 1</a> and <a href="/bible/matthew/2/">Matthew 2</a>.</p>'
+          '<a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="xs" id="prophecies" style="padding-top:26px"><div class="wrap" style="max-width:820px"><h2 style="margin:0 0 6px">Prophecies of the birth</h2>'
+          '<p class="muted" style="margin:0">Centuries before Bethlehem, the prophets spoke of a child to come. Matthew quotes two of these verses in his account.</p></div></section>')
+    for r, note in XMAS_PROPHECY:
+        s += verse_card(r)
+        s += f'<section style="padding:0 0 6px"><div class="wrap" style="max-width:820px"><p class="muted" style="margin:0 0 8px">{html.escape(note)}</p></div></section>'
+    s += ('<section style="padding:4px 0 10px"><div class="wrap" style="max-width:820px"><p style="margin:0">See all ten, each beside its fulfillment: '
+          '<a href="/bible-prophecies/birth-of-jesus/">Prophecies about the birth of Jesus →</a></p></div></section>')
+    s += ('<section class="sec" id="questions" style="padding-top:24px"><div class="wrap" style="max-width:820px"><h2>Questions about the Christmas story</h2>'
+          + "".join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in XMAS_FAQ) +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/verses/christmas-bible-verses/">Christmas Bible verses</a><a href="/stories/the-birth-of-jesus/">The birth of Jesus (story)</a>'
+          '<a href="/bible-timeline/annunciation/">The Annunciation</a><a href="/bible-timeline/birth-of-jesus/">The birth of Jesus (timeline)</a>'
+          '<a href="/bible-timeline/shepherds/">The shepherds and the angels</a><a href="/bible-timeline/wise-men/">The visit of the wise men</a>'
+          '<a href="/bible-timeline/presentation-at-temple/">Jesus presented at the Temple</a><a href="/bible-timeline/flight-into-egypt/">The flight into Egypt</a>'
+          '<a href="/life-of-jesus/">The life of Jesus</a><a href="/bible-prophecies/born-in-bethlehem/">Born in Bethlehem (prophecy)</a>'
+          '<a href="/bible-prophecies/virgin-birth/">Born of a virgin (prophecy)</a><a href="/prophecies-about-jesus/">Prophecies about Jesus</a>'
+          '<a href="/verses/bible-verses-about-peace/">Bible verses about peace</a><a href="/verses/bible-verses-about-hope/">Bible verses about hope</a>'
+          '<a href="/bible/luke/1/">Read Luke 1</a></p></div></section>')
+    s += appbox() + XMAS_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -286,10 +421,14 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["verses", "verses/bible-verses-about-hope", "verses/bible-verses-about-peace", "verses/christmas-bible-verses"]),
  "bible-reading-plan": (f'Bible reading plan for {PLAN_YEAR}', "/bible-reading-plan/",
      ["explore-the-bible", "bible", "verse-of-the-day"]),
+ "christmas-story": ('The Christmas story (KJV): read and listen', "/christmas/",
+     ["stories/the-birth-of-jesus", "verses/christmas-bible-verses", "bible-prophecies/birth-of-jesus", "bible-timeline/birth-of-jesus",
+      "bible-timeline/shepherds", "bible-timeline/wise-men", "bible-timeline/annunciation"]),
 }
-def link_blocks():
+def link_blocks(keys=None):
     n = 0
     for key, (label, url, pages) in LINKS.items():
+        if keys is not None and key not in keys: continue
         blk = (f'<!--XP:{key}--><section style="padding:6px 0 18px"><div class="wrap" style="max-width:820px"><p style="margin:0"><strong>See also:</strong> '
                f'<a href="{url}">{html.escape(label)}</a></p></div></section><!--/XP:{key}-->')
         for p in pages:
@@ -310,7 +449,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
