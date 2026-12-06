@@ -75,8 +75,12 @@ function fail(m){if(!on)return;on=false;clearTimeout(wd);try{a.pause()}catch(x){
 function loadCh(p,seek){var t=++tok;clearTimeout(wd);a.src=AU+'b'+p.b+'_c'+p.c+'.m4a';a.dataset.i=p.i;a.dataset.b=p.b;a.dataset.c=p.c;
  a.addEventListener('loadedmetadata',function(){if(t!==tok||!on)return;if(seek&&p.off>1)a.currentTime=Math.min(p.off,(a.duration||p.off+1)-0.5);a.play().catch(function(e){if(t===tok&&on&&e&&e.name==='NotAllowedError')fail('Your browser blocked the audio. Tap Try again.')})},{once:true});
  a.load();wd=setTimeout(function(){if(t===tok&&on&&state!=='playing'){if(tries++<1)loadCh(loc(now()),true);else fail()}},15000)}
-var counted=false;
-a.addEventListener('playing',function(){if(!on)return;clearTimeout(wd);tries=0;setState('playing');if(!counted){counted=true;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'bible-live-start-embed',title:'Bible Live start (embed)',event:true})}catch(x){}}});
+var counted=false, playbackStarted=false;
+function countEmbedStart(){
+ if(!playbackStarted||counted||!window.goatcounter||typeof window.goatcounter.count!=='function')return;
+ try{window.goatcounter.count({path:'bible-live-start-embed',title:'Bible Live start (embed)',event:true});counted=true}catch(x){}
+}
+a.addEventListener('playing',function(){if(!on)return;clearTimeout(wd);tries=0;setState('playing');playbackStarted=true;countEmbedStart()});
 a.addEventListener('pause',function(){if(a.ended||!on)return;if(state==='playing'){on=false;setState('idle')}});
 a.addEventListener('ended',function(){if(!on)return;var p=loc(now()),i=+a.dataset.i;if(p.i===i||p.off>60)p=loc(cum[(i+1)%cum.length]+0.01);loadCh(p,p.off>3)});
 a.addEventListener('error',function(){if(!on)return;if(tries++<1){var t=tok;setTimeout(function(){if(on&&t===tok)loadCh(loc(now()),true)},1500)}else fail()});
@@ -88,6 +92,6 @@ var dtry=0;function loadData(){fetch(BASE+'data.json',dtry?{cache:'no-store'}:vo
  .catch(function(){dtry++;$('ref').textContent='The reading schedule didn’t load.';var e=$('msg');e.textContent='Retrying…';e.hidden=false;setTimeout(loadData,Math.min(60000,2000*Math.pow(2,dtry-1)))})}
 loadData();
 })();</script>
-<script data-goatcounter="https://upversebible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://upversebible.goatcounter.com/count" data-goatcounter-settings='{"allow_frame":true,"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="countEmbedStart()"></script>
 </body>
 </html>
