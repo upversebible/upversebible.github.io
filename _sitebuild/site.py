@@ -370,5 +370,7 @@ write_sitemap(SITE, BASE, urls)  # lastmod changes only when a page's main conte
 _sh.copy(f"{SB}/tools_src/ld_enrich.py", f"{SITE}/_tools/ld_enrich.py")
 _sh.copy(f"{SB}/tools_src/extra_pages.py", f"{SITE}/_tools/extra_pages.py")
 _sp.run(["python3", "-I", f"{SITE}/_tools/extra_pages.py"], check=True)  # editor-approved seasonal pages + their links
+for _f in ("topic_pages.py", "topics_data.py", "topic_qc.py"): _sh.copy(f"{SB}/tools_src/{_f}", f"{SITE}/_tools/{_f}")
+_sp.run(["python3", "-I", f"{SITE}/_tools/topic_pages.py"], check=True)  # 133 more "Bible verses about <topic>" pages (Dec 2026)
 _sp.run(["python3", "-I", f"{SITE}/_tools/ld_enrich.py"], check=True)  # complete Article structured data
 print(len(urls), "pages")
