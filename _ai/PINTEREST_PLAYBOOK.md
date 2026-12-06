@@ -23,7 +23,7 @@ Account: pinterest.com/upversebible (business account, upversebible.com claimed,
 
 ## 4. What counts as a fresh pin
 - A **fresh pin = a new image**. Same graphic on another board, or with a new description, is not fresh.
-- New image on a URL we already pinned keeps ~64% of the reach; reusing the same image keeps ~11%. So for one page (e.g. a topic page), make several different designs over time, not copies.
+- For a page we already pinned, make genuinely different designs over time, not copies. The reported 64% and 11% figures are unverified creator anecdotes, not Pinterest benchmarks.
 - **Never edit a live pin's image, link or title** (it can reset its reach). Make a new pin instead.
 
 ## 5. Pin design
@@ -93,7 +93,7 @@ For each page we want traffic to (e.g. a topic page or the reading plan):
 
 ## 16. Fixing pins that break the rules (TW, Dec 6: "if it needs to delete the images and re-upload from the best practices we will do that")
 - Delete and redo pins that break the playbook: wrong size (not 2:3), wrong or broken link, no UTM, wrong board, KJV or text mistakes, or misleading text.
-- **Re-upload as a genuinely new design** (new image layout/background and new text), never the identical image: identical re-uploads count as duplicates and get very little reach (~11%).
+- **Re-upload as a genuinely new design** (new image layout/background and new text), never the identical image: identical re-uploads offer no fresh creative and may have aggregated metrics; no verified reach percentage is available.
 - **Don't delete pins only because they have no views yet.** Pins can take off months or years later; judge after 3–4+ weeks, and even then usually leave them up and make new pins instead.
 - Never edit a live pin's image, link or title; delete-and-redo (as a new design) or make a new pin.
 
@@ -121,11 +121,11 @@ Search covered r/Pinterest, r/Pinterestmarketing, r/Blogging and r/SocialMediaMa
 | [Jan 7, 2025, seven-month case report](https://www.reddit.com/r/Blogging/comments/1hvuhln/another_day_another_pinterest_post/) | +51 post | An established workflow used 8–13 pins/day, reusable templates and search suggestions. Compare click outcomes over time; do not import that volume into the launch pilot. |
 | [Oct 5, 2025, first-month case report](https://www.reddit.com/r/Blogging/comments/1nynwl4/my_pinterest_growth_journey_from_300_to_956_impressions_in_one_month/) | +18 post | Three pins/day increased reported impressions, with one outbound click reported. Reach can rise long before meaningful referral traffic. |
 
-Pinterest's [rate-limit guidance](https://help.pinterest.com/en/article/rate-limit-blocks) flags adding or saving many pins from one website quickly. It gives no universal daily publishing cap or seven-day URL rule. Our frequency and same-page spacing are an operating policy. The [10-pin scheduler limit](https://help.pinterest.com/en/business/article/schedule-pins) is queue capacity. Pinterest [aggregates Pin metrics](https://help.pinterest.com/en/business/article/pin-stats) for Pins sharing an image and, where applicable, a URL. That supports using genuinely different creative; it does not establish the roughly 11% reach figure in section 16.
+Pinterest's [rate-limit guidance](https://help.pinterest.com/en/article/rate-limit-blocks) flags adding or saving many pins from one website quickly. It gives no universal daily publishing cap or seven-day URL rule. Our frequency and same-page spacing are an operating policy. The [official native scheduler guidance](https://help.pinterest.com/en/business/article/schedule-pins), checked Dec 6, says you can have “up to 10 Pins scheduled for the future,” one at a time, up to 30 days ahead. This matches UpVerse’s observed 10/10 queue and is not a daily posting cap. Pinterest [aggregates Pin metrics](https://help.pinterest.com/en/business/article/pin-stats) for Pins sharing an image and, where applicable, a URL. That supports using genuinely different creative; it does not establish a fixed reach penalty for reusing an image.
 
 ### Pack 1 result
 
-- **Cadence fails the playbook.** Repository schedule has 30 pins across five days, exactly six each day. Six exceeds the approximate five-per-day ceiling and the one-to-two-per-day startup guidance. Actual publishing can trail the plan due to the native queue; this is an audit of the schedule and CSV, not a fresh Pinterest account count.
+- **Original cadence failed the playbook (before Dec 6 correction).** The original repository schedule had 30 pins across five days, exactly six each day. Six exceeds the approximate five-per-day ceiling and the one-to-two-per-day startup guidance. Actual publishing can trail the plan due to the native queue; this is an audit of the schedule and CSV, not a fresh Pinterest account count.
 - **Same-page spacing passes for Pack 1.** Compared all 30 CSV destinations after stripping UTMs and normalizing trailing slashes, then checked their canonical tags on website main. All 30 canonical URLs and all 30 `utm_content` values were distinct. Cadence is the issue. Continue enforcing seven days across later packs for repeat canonical targets; UTM variations do not reset spacing.
 - **TW approved on Dec 6:** Pack 1 now uses two distinct destinations per ET day. Already-published pins remain in place; only future dates were moved. The [revised schedule](https://github.com/upversebible/upverse-studio/blob/main/promo/pinterest/2026-12-pack-1/schedule.md) is the source for the remaining queue. Reassess before moving to three or four/day.
 - **First faith tests:** Compare a clean checklist-led 2027 reading-plan design with a specific KJV verse-list design and a utility-led Bible audio design. Match the pin promise to the exact destination, keep readable type, and compare new creative only after equivalent 7- and 28-day exposure windows. Track Pinterest outbound clicks and attributed site visits separately; use impressions/saves for diagnosis. If all pins stay at zero for a sustained period, check public pin visibility, claimed-domain status, alerts and destination reachability before assuming a platform penalty. Leave published pins with zero early reach alone.
