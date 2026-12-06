@@ -83,10 +83,22 @@ _Compiled by Claude, Dec 3, 2026, from the repo history (`git log`), the live si
 |---|---|
 | Official profiles linking to upversebible.com: YouTube (description + link + 11 keywords), Facebook Page (bio + website link), Instagram bio, TikTok bio | **DONE**. The Instagram link field can only be set from TW's phone, so **verify**. TikTok display-name change reverted (7-day limit), so **retry**. |
 | App Store listing → website (Marketing URL) | **DONE** |
-| Product Hunt | **PROPOSED**. TW has an account; launch date not set. |
-| SaaSHub, AlternativeTo | **PROPOSED**, not submitted |
+| Product Hunt | **LIVE** (launched ~Dec 3, 2026): https://www.producthunt.com/products/upverse-bible. Don't relaunch; it would be a duplicate. |
+| SaaSHub, AlternativeTo, ChristianPicks | Handled by ChatGPT Dec 5–6 (see studio `updates/LOG.md`). SaaSHub accepted, AlternativeTo in review, ChristianPicks live. |
 | Christian / Bible resource directories, church tech blogs, app review sites | **None contacted.** No outreach has been sent by Claude. |
 | Paid links / link schemes | **REJECTED** (never) |
+
+### Directory submissions: batch of Dec 6, 2026 (Claude, TW-approved, free path only)
+Before each one, Claude searched the platform for UpVerse, upversebible.com and 6839408539 and checked this tracker, the studio log and UpVerse Gmail. Tracking links use `utm_source=<platform>&utm_medium=referral`. **Review referred sessions and pageviews 28 days after each listing goes live.**
+
+| Platform | Submitted URL | Date | Status | Public listing URL | Blocker / flag |
+|---|---|---|---|---|---|
+| Curlie | (drafted by ChatGPT Dec 5, Online Bible category) | — | **NOT SUBMITTED** | — | **Republishing:** Curlie data is redistributed to partner sites under its data license, and the submission terms must be accepted. Waiting on TW to OK the terms. Free, with no reciprocal link. Search couldn't run (the page renders blank). |
+| SeekFind (Got Questions Ministries) | — | — | **NOT SUBMITTED** | — | No submission form. It's a hand-picked index, and suggestions go by email to comments@seekfind.org. Email draft is waiting on TW's OK. Criteria: agrees with their Statement of Faith, ministry focus, not product-selling. Not yet listed (searched all 3 terms). |
+| Bonpounou Christian Web Directory | — | — | **NOT SUBMITTED** | — | **Reciprocal link required** (the form has a required "URL of reciprocal link in your website" field). Also asks for a contact's first and last name. Waiting on TW. |
+| AppDirectory.org | https://upversebible.com/?utm_source=appdirectory&utm_medium=referral | Dec 6, 2026 | **SUBMITTED**, in review ("may take months") | — (check later) | Free, with no reciprocal link. Tags: Free Resources, Search, Streaming, Miscellaneous. TW answered the human-check sum and submitted. The directory is mostly developer/SaaS, so acceptance is uncertain. |
+| Hype Star (hypestar.org) | — | — | **NOT SUBMITTED** | — | **Badge required:** new free listings must show a Hype Star badge on a public page of our site (reciprocal). Paid listings skip that but aren't on sale. No account needed. Waiting on TW. Not yet listed. |
+| Product Hunt | — | — | **SKIPPED (duplicate)** | https://www.producthunt.com/products/upverse-bible | Already launched ~Dec 3. |
 
 ---
 
