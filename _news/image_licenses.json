@@ -752,11 +752,11 @@
    "thumb": "https://upversebible.com/img/news/hazor-citadel-{w}.jpg",
    "width": 1920,
    "height": 1440,
-   "creator": "Wikimedia Commons contributor",
-   "holder": "Wikimedia Commons contributor",
+   "creator": "Qasinka",
+   "holder": "Qasinka",
    "license": "CC0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "attribution": "Photo: Wikimedia Commons contributor (CC0)",
+   "attribution": "Photo: Qasinka (CC0)",
    "commercial": true,
    "modifications": "Resized and recompressed for the web",
    "verified": "2026-12-06",
@@ -767,7 +767,7 @@
    "kind": "photo",
    "status": "approved",
    "restrictions": "",
-   "note": "CC0 1.0 Universal Public Domain Dedication by the uploader; author name not yet recorded (Commons page unreachable from the build environment)."
+   "note": "CC0 1.0 Universal Public Domain Dedication by the author (own work, taken 9 February 2013; original 3968x2976). Details confirmed from the Commons file page by TW on 2026-12-06."
   }
  ],
  "rejected": [
