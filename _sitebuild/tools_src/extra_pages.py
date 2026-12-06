@@ -256,7 +256,7 @@ def wise_men_qa():
     def q(r): return nquote(r)
     blk = ('<!--XP:wise-men-qa--><h2>Questions about the wise men</h2>'
            '<h3>How many wise men were there?</h3><p>Matthew does not give a number. The tradition of three comes from the three gifts: gold, frankincense and myrrh (Matthew 2:11).</p>'
-           '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not the stable, and Herod afterward ordered the killing '
+           '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not at the manger, and Herod afterward ordered the killing '
            'of boys “from two years old and under, according to the time which he had diligently enquired of the wise men.” From this many readers infer the visit came some months, '
            'perhaps up to two years, after the birth. That is an inference; Matthew gives no date.</p>' + q("Matthew 2:16") +
            '<h3>What was the star?</h3><p>Matthew says the wise men saw “his star in the east” and that it “went before them” to Bethlehem (Matthew 2:2, 2:9). '

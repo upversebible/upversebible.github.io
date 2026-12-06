@@ -256,7 +256,7 @@ def wise_men_qa():
     def q(r): return nquote(r)
     blk = ('<!--XP:wise-men-qa--><h2>Questions about the wise men</h2>'
            '<h3>How many wise men were there?</h3><p>Matthew does not give a number. The tradition of three comes from the three gifts: gold, frankincense and myrrh (Matthew 2:11).</p>'
-           '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not the stable, and Herod afterward ordered the killing '
+           '<h3>When did they arrive?</h3><p>Later than the shepherds. Matthew says they found the child in “the house,” not at the manger, and Herod afterward ordered the killing '
            'of boys “from two years old and under, according to the time which he had diligently enquired of the wise men.” From this many readers infer the visit came some months, '
            'perhaps up to two years, after the birth. That is an inference; Matthew gives no date.</p>' + q("Matthew 2:16") +
            '<h3>What was the star?</h3><p>Matthew says the wise men saw “his star in the east” and that it “went before them” to Bethlehem (Matthew 2:2, 2:9). '
@@ -288,7 +288,7 @@ def chapter_audio(b, c):
     return src, ts
 XMAS_STORY = [   # (anchor, heading, book, chapter, first verse, last verse, short lead-in)
  ("luke-2", "The birth of Jesus and the shepherds", 41, 2, 1, 20,
-  "Luke tells of the journey to Bethlehem, the birth in a stable, the angel’s good news to shepherds keeping watch by night, and the shepherds’ visit to the manger."),
+  "Luke tells of the journey to Bethlehem, the baby laid in a manger, the angel’s good news to shepherds keeping watch by night, and the shepherds’ visit to the manger."),
  ("matthew-1", "Joseph’s dream and the birth of Jesus", 39, 1, 18, 25,
   "Matthew tells the story from Joseph’s side: an angel tells him in a dream to take Mary as his wife and to name the child Jesus."),
  ("matthew-2", "The wise men and the star", 39, 2, 1, 12,
@@ -361,7 +361,7 @@ fetch('/the-bible-live/data.json').then(function(r){if(!r.ok)throw 0;return r.js
 def page_christmas():
     path = "/christmas/"
     title = "The Christmas Story in the Bible (KJV) | UpVerse Bible"
-    desc = "Read and listen to the Christmas story in the King James Bible: Luke 2:1-20 and Matthew 1:18-2:12 in full, with the prophecies of Isaiah and Micah."
+    desc = "Read and listen to the Christmas story in the KJV: key passages from Luke 2 and Matthew 1–2, plus the prophecies of Isaiah and Micah."
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": "The Christmas Story (KJV)", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
         crumbs_ld([("Bible stories", "/stories/"), ("The Christmas story", path)]),
@@ -373,7 +373,7 @@ def page_christmas():
           '<h1 style="font-size:clamp(34px,5vw,50px);margin:16px 0 12px">The Christmas Story (KJV)</h1>'
           '<p class="lead" style="max-width:none">The first Christmas is told in two Gospels. Luke gives us the journey to Bethlehem, the baby laid in a manger '
           'and the angels’ good news to shepherds in the fields. Matthew tells of Joseph’s dream and the wise men who followed a star. Here are both accounts '
-          'in full, word for word from the King James Bible, with the prophecies spoken centuries before. Press Listen on any passage to hear it read aloud '
+          'word for word from the King James Bible, with the prophecies spoken centuries before. Press Listen on any passage to hear it read aloud '
           'and follow along verse by verse.</p>'
           '<div class="xcta"><a class="btn" href="#luke-2" data-xplay="luke-2">Listen to the Christmas story</a>'
           '<a class="btn2" href="/the-bible-live/">The Bible, Live</a></div>'
