@@ -373,5 +373,11 @@ _sp.run(["python3", "-I", f"{SITE}/_tools/extra_pages.py"], check=True)  # edito
 for _f in ("topic_pages.py", "topic_qc.py", "topics_data.py"):
     _sh.copy(f"{SB}/tools_src/{_f}", f"{SITE}/_tools/{_f}")
 _sp.run(["python3", "-I", f"{SITE}/_tools/topic_pages.py"], check=True)
+for _f in ("reading_time_pages.py", "bible_live_page.py"):  # tools that were run by hand on the live site; now part of the rebuild
+    _sh.copy(f"{SB}/tools_src/{_f}", f"{SITE}/_tools/{_f}")
+_sp.run(["python3", "-I", f"{SITE}/_tools/reading_time_pages.py"], check=True)  # reading-time cluster pages + See-also links
+_sp.run(["python3", "-I", f"{SITE}/_tools/bible_live_page.py"], check=True)  # /the-bible-live/ page + data
 _sp.run(["python3", "-I", f"{SITE}/_tools/ld_enrich.py"], check=True)  # complete Article structured data
+_sh.copy(f"{SB}/tools_src/hand_edits.py", f"{SITE}/_tools/hand_edits.py")
+_sp.run(["python3", "-I", f"{SITE}/_tools/hand_edits.py"], check=True)  # re-apply reviewed hand edits to published HTML (must run last)
 print(len(urls), "pages")

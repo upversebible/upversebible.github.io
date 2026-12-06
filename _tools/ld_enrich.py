@@ -51,7 +51,7 @@ def run(paths=None):
             return m.group(1) + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + m.group(3)
         t2 = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix, t, flags=re.S)
         if t2 != t: open(f, "w", encoding="utf-8").write(t2); changed += 1
-    json.dump(first, open(dp, "w"), indent=0, sort_keys=True)
+    json.dump(first, open(dp, "w"), sort_keys=True, separators=(",", ":"))
     print("pages with completed Article data:", changed)
 
 if __name__ == "__main__": run()
