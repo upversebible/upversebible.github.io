@@ -15,7 +15,11 @@ def item_page(kind, base, crumb, slug, title, key, ps, summary, detail, meaning,
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": f"{title}: {kind}", "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse"}},
         crumbs_ld([("Life of Jesus", "/life-of-jesus/"), (crumb, f"/life-of-jesus/{base}/"), (title, path)])]})
-    s = head(f"{title} ({ps[0].split(':')[0]}): {kind} of Jesus | UpVerse Bible", summary, path,
+    page_title = f"{title} ({ps[0].split(':')[0]}): {kind} of Jesus | UpVerse Bible"
+    if base == "miracles" and slug == "water-into-wine":
+        page_title = "Where Jesus Turned Water Into Wine (John 2:1–11 KJV) | UpVerse Bible"
+        summary = "The story of Jesus turning water into wine is in John 2:1–11. At a wedding in Cana, Jesus told the servants to fill six stone jars with water. John 2:11 calls this the beginning of his miracles."
+    s = head(page_title, summary, path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n') + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/life-of-jesus/">Life of Jesus</a> › <a href="/life-of-jesus/{base}/">{crumb}</a></p>'
     s += f'<span class="pill">{kind} of Jesus</span><h1 class="h1">{html.escape(title)}</h1><p class="lead" style="max-width:none">{html.escape(summary)}</p>'

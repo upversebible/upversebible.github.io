@@ -43,19 +43,34 @@ for i, dv in enumerate(DAILY):
     if slug in seen or not dev: continue
     seen.add(slug); DEVPAGES.append((i, r, slug, dv, dev, chap))
 
+DEVOTIONAL_CONTEXT = {
+    "luke-15-10": ("Jesus says there is joy in the presence of God's angels when one sinner repents. This is the conclusion of the parable of the lost coin in ", "/bible/luke/15/#v8", "Luke 15:8–10", "Read Luke 15:10 in the King James Version, see how it concludes the parable of the lost coin, and reflect with a short prayer."),
+    "mark-12-30": ("Asked which commandment comes first, Jesus says to love God with all your heart, soul, mind and strength. In the next verse he adds the command to love your neighbour as yourself. Read the exchange in ", "/bible/mark/12/#v28", "Mark 12:28–31", "Read Mark 12:30 in the King James Version, explore Jesus' answer about the greatest commandment, and reflect with a short prayer."),
+}
+
 for i, r, slug, dv, dev, chap in DEVPAGES:
     path = f"/devotional/{slug}/"
     txt = plain(dv["segs"])
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": f"{r} Devotional and Prayer",
                      "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse"},
                      "isPartOf": {"@type": "WebSite", "name": "UpVerse", "url": BASE + "/"}})
-    s = head(f"{r} Devotional & Prayer (KJV) | UpVerse Bible", f"A two-minute devotional and prayer on {r}: \"{txt[:62]}{'…' if len(txt) > 62 else ''}\" Reflect on the verse and pray it today.",
+    page_title = f"{r} Devotional & Prayer (KJV) | UpVerse Bible"
+    description = f"A two-minute devotional and prayer on {r}: \"{txt[:62]}{'…' if len(txt) > 62 else ''}\" Reflect on the verse and pray it today."
+    context = DEVOTIONAL_CONTEXT.get(slug)
+    if context:
+        page_title = f"{r} KJV — Verse, Meaning & Prayer | UpVerse Bible"
+        description = context[3]
+    s = head(page_title, description,
              path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="votd")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/verse-of-the-day/">Verse of the Day</a> › Devotionals › {html.escape(r)}</p>'
     s += f'<span class="pill">Daily devotional</span><h1 class="h1">{html.escape(r)}: devotional and prayer</h1>'
     s += f'<figure class="scripture big" style="margin-inline:0"><blockquote class="kjv">{seg_html(dv["segs"])}</blockquote><figcaption class="ref"><a href="{chap}">{html.escape(r)}</a><span class="kv">King James Version</span></figcaption></figure>'
     s += f'<div class="vtools"><a class="lbtn" href="{chap}"><span class="pi">{PLAY_SVG}</span><span>Read &amp; listen to the chapter</span></a>{size_ctl()}</div>'
-    s += '<section class="note"><p class="eyebrow">UpVerse devotional</p><h2>Reflection</h2>' + "".join(f"<p>{html.escape(x)}</p>" for x in dev["b"].split("\n\n"))
+    s += '<section class="note"><p class="eyebrow">UpVerse devotional</p><h2>Reflection</h2>'
+    if context:
+        intro, passage_url, passage_label, _ = context
+        s += f'<p>{html.escape(intro)}<a href="{passage_url}">{passage_label}</a>.</p>'
+    s += "".join(f"<p>{html.escape(x)}</p>" for x in dev["b"].split("\n\n"))
     s += f'<h2>Prayer</h2><p class="prayer">{html.escape(dev["p"])}</p>'
     s += '<p class="small">The reflection and prayer are written by the UpVerse team to help you think about the verse. They are not Scripture.</p></section>'
     s += '<p class="actions">' + (f'<a class="btn2" href="/verses/{slug}/">What {html.escape(r)} means →</a>' if os.path.exists(f"{SITE}/verses/{slug}/index.html") else '') + '<a class="btn2" href="/devotional/">All devotionals →</a><a class="btn2" href="/verse-of-the-day/">Today’s verse →</a></p>'

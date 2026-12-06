@@ -24,6 +24,12 @@ STORY_PAGE = {}
 for st in STORIES: STORY_PAGE.setdefault((st[3][0], st[3][1]), []).append((st[0], st[1]))
 
 BOOKS_JS = json.dumps([[bfull(b), bslug(b), len(KJV[b])] for b in range(66)], separators=(",", ":"))
+CHAPTER_CONTEXT_LINKS = {
+    ("john", 2, 11): ("/life-of-jesus/miracles/water-into-wine/", "Jesus turns water into wine: John 2:1–11"),
+    ("luke", 15, 10): ("/devotional/luke-15-10/", "Luke 15:10 devotional and prayer"),
+    ("mark", 12, 30): ("/devotional/mark-12-30/", "Mark 12:30 devotional and prayer"),
+}
+
 CH_JS = """<script>(function(){var a=document.getElementById('chap-audio'),root=document.documentElement,box=document.querySelector('.vs');
 
 var modes=document.querySelector('.chapter-modes'), chapterPlayer=document.querySelector('.player.sticky');
@@ -129,6 +135,10 @@ for i, (b, c) in enumerate(flat):
     for v, txt in enumerate(verses, 1):
         tv = t[v - 1] if v - 1 < len(t) else 0
         s += f'<p id="v{v}" data-t="{tv}"><a class="vn" href="#v{v}" data-t="{tv}">{v}</a><span>{vhtml(b, c, v)}</span></p>'
+        related = CHAPTER_CONTEXT_LINKS.get((bslug(b), c, v))
+        if related:
+            related_url, related_label = related
+            s += f'<div class="links"><a href="{related_url}">{related_label}</a></div>'
     s += '</div>'
     extra = [f'<a href="/verses/{sl}/">{html.escape(rr)}: {html.escape(tt)}</a>' for sl, rr, tt in VERSE_PAGE.get((b, c), [])]
     extra += [f'<a href="/stories/{sl}/">The story of {html.escape(tt)}</a>' for sl, tt in STORY_PAGE.get((b, c), [])]
