@@ -97,6 +97,37 @@ CH_CSS = """<style>:root{--fs:21px}
 #vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - 20px)}
 #vbar[hidden]{display:none}@media(max-width:640px){#vbar{left:10px;right:10px;transform:none;max-width:none;justify-content:center;border-radius:18px}.player .prow{flex-direction:column;align-items:stretch;gap:6px}.player audio{flex:none;width:100%;height:44px}}#vbar button{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}#vref{font-weight:700;margin:0 6px}#vmsg{font-size:15px;color:var(--muted)}</style>"""
 
+
+# The preview manifest is the allowlist: never link to a missing or non-pilot edition.
+BSB_PILOT_DIR = os.path.join(SITE, "bible", "bsb")
+try:
+    with open(os.path.join(BSB_PILOT_DIR, "preview-manifest.json"), encoding="utf-8") as manifest_file:
+        BSB_PILOT = json.load(manifest_file)
+except (OSError, ValueError):
+    BSB_PILOT = {}
+BSB_PILOT_CHAPTERS = BSB_PILOT.get("chapters", {}) if isinstance(BSB_PILOT, dict) and BSB_PILOT.get("previewOnly") is True else {}
+EDITION_PREVIEW_ASSETS = (
+    '<link rel="stylesheet" href="/assets/bible-editions/preview.css">'
+    '<script defer src="/assets/bible-editions/preview.js"></script>'
+)
+
+def chapter_edition_switch(book, chapter):
+    slug = bslug(book)
+    pilot_key = f"{slug}/{chapter}"
+    entry = BSB_PILOT_CHAPTERS.get(pilot_key) if isinstance(BSB_PILOT_CHAPTERS, dict) else None
+    if not isinstance(entry, dict) or entry.get("bookIndex") != book or entry.get("chapter") != chapter:
+        return ""
+    if not os.path.isfile(os.path.join(BSB_PILOT_DIR, slug, str(chapter), "index.html")):
+        return ""
+    kjv_path = f"/bible/{pilot_key}/"
+    bsb_path = f"/bible/bsb/{pilot_key}/"
+    return (
+        '<nav class="edition-switch" aria-label="Bible translation and narrator">'
+        f'<a href="{bsb_path}" data-edition-link data-chapter="{bsb_path}">Berean · Barry Hays</a>'
+        f'<a href="{kjv_path}" data-edition-link data-chapter="{kjv_path}" aria-current="page">KJV · Michael</a>'
+        '</nav>'
+    )
+
 TOTAL = sum(len(KJV[b]) for b in range(66))
 flat = [(b, c + 1) for b in range(66) for c in range(len(KJV[b]))]
 for i, (b, c) in enumerate(flat):
@@ -117,12 +148,13 @@ for i, (b, c) in enumerate(flat):
             {"@type": "ListItem", "position": 2, "name": bfull(b), "item": f"{BASE}/bible/{bslug(b)}/"},
             {"@type": "ListItem", "position": 3, "name": r, "item": BASE + path}]},
         {"@type": "AudioObject", "name": f"{r} KJV audio", "contentUrl": f"{au}b{b}_c{c}.m4a", "encodingFormat": "audio/mp4", "inLanguage": "en"}]})
+    edition_switch = chapter_edition_switch(b, c)
     s = head(f"{r} KJV: Read & Listen (Audio Bible) | UpVerse Bible", desc, path,
-             extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS}\n') + header(active="read")
+             extra=f'<script type="application/ld+json">{ld}</script>\n{CH_CSS}\n' + (EDITION_PREVIEW_ASSETS if edition_switch else "")) + header(active="read")
     s += f'<section class="sec rd" style="padding-bottom:20px"><div class="wrap" style="max-width:760px">'
     s += f'<p class="crumbs"><a href="/bible/">Bible</a> › <a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}</a> › {c}</p>'
     _pv = flat[i - 1] if i else None; _nx = flat[i + 1] if i + 1 < len(flat) else None
-    s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
+    s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p>' + edition_switch + '</div><nav class="pn" aria-label="Chapters">'
     s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
     s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
     s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{au}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
