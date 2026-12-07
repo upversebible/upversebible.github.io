@@ -1,0 +1,1 @@
+(() => { const links = document.querySelectorAll('[data-edition-link]'); const sync = () => { const hash = /^#v[1-9][0-9]*$/.test(location.hash) ? location.hash : ''; links.forEach(link => { link.href = link.dataset.chapter + hash; }); }; sync(); window.addEventListener('hashchange',sync); })();

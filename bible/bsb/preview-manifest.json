@@ -1,0 +1,37 @@
+{
+  "textEdition": "BSB",
+  "revision": "v5.24",
+  "source": "https://github.com/BSB-publishing/bsb2usfm/releases/tag/v5.24",
+  "sourceSHA256": "be31ef23eb38492de9e6e17983b7d46a1a4abe010bd1ff2ad3e338795d21233d",
+  "defaultAfterApproval": "bsb",
+  "previewOnly": true,
+  "chapters": {
+    "john/3": {
+      "bookIndex": 42,
+      "chapter": 3,
+      "verses": 36,
+      "textSHA256": "c0b471afb4f00f1d83259b8ea6877ca8136d390ed770f10cf1a201693c66d54c",
+      "audioStatus": "blocked_pending_text_audio_acceptance",
+      "audioURL": null,
+      "timingURL": null
+    },
+    "psalms/23": {
+      "bookIndex": 18,
+      "chapter": 23,
+      "verses": 6,
+      "textSHA256": "d7c25993203bf0eb5dd63744cba0c97b962668624acad5f60a4aa9b93bb66871",
+      "audioStatus": "blocked_pending_text_audio_acceptance",
+      "audioURL": null,
+      "timingURL": null
+    },
+    "matthew/5": {
+      "bookIndex": 39,
+      "chapter": 5,
+      "verses": 48,
+      "textSHA256": "508e1c1ce5cbe15abc7d395896478af12d0f14e93d96308ae65ba98a68fcbf04",
+      "audioStatus": "blocked_pending_text_audio_acceptance",
+      "audioURL": null,
+      "timingURL": null
+    }
+  }
+}
