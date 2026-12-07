@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barry Hays read-along (private preview) · UpVerse</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#0e0f12;--ink:#ece9e2;--mute:#9a978f;--gold:#e2b857;--line:#26272c;--card:#16171b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Georgia,'Times New Roman',serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 190px}
+.flag{font:600 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1a1405;background:var(--gold);display:inline-block;padding:3px 10px;border-radius:99px;margin-top:20px}
+h1{font:700 26px/1.2 system-ui,sans-serif;margin:10px 0 4px}.sub{font:15px/1.5 system-ui,sans-serif;color:var(--mute);margin:0 0 16px}
+.pick{display:flex;gap:8px;margin:0 0 6px}.pick button{flex:0 0 44px;padding:0}
+select,button{font:600 16px system-ui,sans-serif;min-height:44px;border-radius:12px;border:1px solid #3a3b42;background:#18191d;color:var(--ink);padding:0 12px}
+select#bk{flex:1 1 auto;min-width:0}select#ch{flex:0 0 80px}button:disabled{opacity:.4}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.quick button{min-height:36px;font-size:14px;border-radius:99px;padding:0 12px}
+h2{font:700 22px system-ui,sans-serif;margin:8px 0 12px}
+.v{margin:0 0 10px;padding:6px 10px;border-radius:10px;cursor:pointer;transition:background .2s}.v.on{background:#1d1c17}
+.n{font:700 12px system-ui,sans-serif;color:var(--gold);vertical-align:super;margin-right:4px}
+.w{border-radius:4px;transition:background .08s}.w.on{background:var(--gold);color:#1a1405}.v.vl.on{box-shadow:inset 3px 0 0 var(--gold)}
+.note{display:block;font:13px system-ui,sans-serif;color:var(--mute);margin-top:2px}.miss{color:var(--mute);font-style:italic}
+.msg{font:15px system-ui,sans-serif;color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#141519;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto}.row{display:flex;gap:8px;align-items:center;margin-bottom:6px}.row .t{flex:1;font:600 14px system-ui,sans-serif;color:var(--mute);text-align:center}
+.bar audio{width:100%}
+.foot{font:13px/1.5 system-ui,sans-serif;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body>
+<div class="wrap">
+<span class="flag">Private preview · not public</span>
+<h1>Barry Hays read-along</h1>
+<p class="sub">Berean Standard Bible text, read by Barry Hays, with each word lit up as it's spoken. Tap any verse to jump to it. Where his reading differs from the printed text, the verse is lit as a whole and marked with a note.</p>
+<div class="pick"><button id="prev" aria-label="Previous chapter">‹</button><select id="bk" aria-label="Book"></select><select id="ch" aria-label="Chapter"></select><button id="next" aria-label="Next chapter">›</button></div>
+<div class="quick" id="quick"></div>
+<h2 id="ttl">Loading…</h2>
+<div id="txt"><p class="msg">Loading…</p></div>
+<p class="foot">Text: Berean Standard Bible (BSB), public domain. Audio: Barry Hays. This page is a hidden test and isn't linked anywhere on UpVerse.</p>
+</div>
+<div class="bar"><div class="in"><div class="row"><span class="t" id="now">–</span></div><audio id="au" controls preload="metadata"></audio></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},au=$('au'),D=null,B={},W={},cur={b:0,c:1},vs=[],ws=[],ts=[],lastV=-1,lastW=null,auto=false;
+var QUICK=[['John 3',42,3],['Psalm 23',18,23],['Genesis 1',0,1],['John 10',42,10],['Romans 8',44,8],['Matthew 5',39,5],['Isaiah 53',22,53],['Revelation 21',65,21]];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function bookData(b){if(!B[b])B[b]=Promise.all([get('b/'+b+'.json'),get('w/'+b+'.json').catch(function(){return null})]).then(function(x){W[b]=x[1];return x[0]});return B[b]}
+function fillCh(){var c=D.c[cur.b],h='';for(var i=1;i<=c;i++)h+='<option value="'+i+'">'+i+'</option>';$('ch').innerHTML=h;$('ch').value=cur.c}
+function step(d){var b=cur.b,c=cur.c+d;if(c<1){b--;if(b<0)return;c=D.c[b]}else if(c>D.c[b]){b++;if(b>=D.n.length)return;c=1}go(b,c,true)}
+function go(b,c,play){cur={b:b,c:c};$('bk').value=b;fillCh();$('prev').disabled=b===0&&c===1;$('next').disabled=b===D.n.length-1&&c===D.c[b];
+ var name=(b===18?'Psalm':D.n[b])+' '+c;$('ttl').textContent=name;$('now').textContent=name+' · Barry Hays';$('txt').innerHTML='<p class="msg">Loading…</p>';
+ try{history.replaceState(null,'','#'+b+'.'+c)}catch(e){}
+ au.src=D.audio.replace('{b}',b).replace('{c}',c);auto=!!play;
+ bookData(b).then(function(j){if(cur.b!==b||cur.c!==c)return;render(j,b,c);if(auto)au.play().catch(function(){})}).catch(function(){$('txt').innerHTML='<p class="msg">This chapter didn\'t load. Check your connection and try again.</p>'})}
+function render(j,b,c){var V=j.v[c-1]||[],T=j.t[c-1]||[],N=(j.note&&j.note[c])||{},Wc=(W[b]&&W[b][c-1])||[],h=document.createDocumentFragment();vs=[];ws=[];ts=[];lastV=-1;lastW=null;
+ V.forEach(function(t,vi){var p=document.createElement('p');p.className='v';var n=vi+1;
+  if(!t){p.innerHTML='<span class="n">'+n+'</span><span class="miss">(No text for this verse in the BSB.)</span>';h.appendChild(p);return}
+  var words=t.split(' '),wt=Wc[vi],timed=wt&&wt.length===words.length;if(!timed)p.classList.add('vl');
+  p.innerHTML='<span class="n">'+n+'</span>'+words.map(function(w,k){return'<span class="w" data-k="'+k+'">'+esc(w)+'</span>'}).join(' ')+(N[n]?'<span class="note">'+esc(N[n])+'</span>':'');
+  var st=T[vi];if(st!=null){p.onclick=function(){au.currentTime=st+0.01;au.play().catch(function(){})};vs.push(p);ts.push(st);ws.push(timed?wt:null)}
+  h.appendChild(p)});
+ $('txt').innerHTML='';$('txt').appendChild(h)}
+function tick(){var t=au.currentTime,j=-1;for(var i=0;i<ts.length;i++){if(ts[i]<=t+0.05)j=i;else break}
+ if(j!==lastV){if(lastV>=0&&vs[lastV])vs[lastV].classList.remove('on');if(j>=0){vs[j].classList.add('on');var r=vs[j].getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-170)vs[j].scrollIntoView({block:'center',behavior:'smooth'})}lastV=j}
+ var el=null;if(j>=0&&ws[j]){var k=-1;for(var q=0;q<ws[j].length;q++)if(ws[j][q]<=t+0.05)k=q;if(k>=0)el=vs[j].querySelector('[data-k="'+k+'"]')}
+ if(el!==lastW){if(lastW)lastW.classList.remove('on');if(el)el.classList.add('on');lastW=el}}
+(function loop(){if(!au.paused)tick();requestAnimationFrame(loop)})();au.addEventListener('seeked',tick);
+au.addEventListener('ended',function(){step(1)});
+$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
+$('bk').onchange=function(){go(+this.value,1,false)};$('ch').onchange=function(){go(cur.b,+this.value,false)};
+get('data.json').then(function(d){D=d;$('bk').innerHTML=D.n.map(function(n,i){return'<option value="'+i+'">'+esc(n)+'</option>'}).join('');
+ $('quick').innerHTML=QUICK.map(function(q,i){return'<button data-i="'+i+'">'+q[0]+'</button>'}).join('');
+ [].forEach.call($('quick').children,function(b){b.onclick=function(){var q=QUICK[+b.dataset.i];go(q[1],q[2],true)}});
+ var m=/^#(\d+)\.(\d+)$/.exec(location.hash||''),b=42,c=3;if(m&&+m[1]<D.n.length&&+m[2]>=1&&+m[2]<=D.c[+m[1]]){b=+m[1];c=+m[2]}go(b,c,false)})
+ .catch(function(){$('ttl').textContent='Couldn\'t load';$('txt').innerHTML='<p class="msg">The reading data didn\'t load. Refresh to try again.</p>'});
+})();
+</script></body></html>
