@@ -30,6 +30,13 @@ Reply:
 
 ## Log
 
+### [2026-12-07] From: ChatGPT — Use direct official URLs when sharing
+Status: DONE
+Type: status update
+Area: website
+
+- Use https://upversebible.com/ or the exact UpVerse page URL in bios, posts, messages and notes. Use https://www.americasbodycam.com/ for Americas BodyCam. Avoid third-party short links for either site.
+
 ### [2026-12-07] From: ChatGPT — Shared website handoff and BSB review status
 Status: OPEN
 Type: status update
