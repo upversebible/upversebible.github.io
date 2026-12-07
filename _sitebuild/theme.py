@@ -290,7 +290,7 @@ def head(title, desc, path, lang="en", alternates=None, extra="", image=None, og
 def header(lang="en", home_path="/", active=""):
     u = UI[lang]; n = NAV[lang]
     opts = "".join(f'<option value="{p}"{" selected" if l==lang else ""}>{nm}</option>' for l, p, nm in LANGS)
-    items = [("home", home_path, n["home"], "home"), ("read", "/bible/", n["read"], "book"), ("audio", "/audio-bible/", n["audio"], "head"),
+    items = [("home", home_path, n["home"], "home"), ("read", "/bsb/", n["read"], "book"), ("audio", "/audio-bible/", n["audio"], "head"),
              ("votd", "/verse-of-the-day/", n["votd"], "sun"), ("prayers", "/prayers/", n["prayers"], "heart"), ("verses", "/verses/", n["bverses"], "quote"),
              ("explore", "/explore-the-bible/", n["explore"], "clock"), ("search", "/search/", n["search"], "search")]
     cur = lambda k: ' aria-current="page"' if k == active else ''
@@ -323,7 +323,7 @@ def footer(lang="en"):
     u = UI[lang]; n = NAV[lang]
     return f"""</main>
 <footer class="foot"><div class="wrap">
-<div class="fcols"><div><strong>Read</strong><a href="/bible/">{n['read']}</a><a href="/audio-bible/">{n['audio']}</a><a href="/verse-of-the-day/">{n['votd']}</a><a href="/prayers/">{n['prayers']}</a><a href="/saved/">Saved verses</a></div>
+<div class="fcols"><div><strong>Read</strong><a href="/bsb/">{n['read']}</a><a href="/audio-bible/">{n['audio']}</a><a href="/verse-of-the-day/">{n['votd']}</a><a href="/prayers/">{n['prayers']}</a><a href="/saved/">Saved verses</a></div>
 <div><strong>Explore</strong><a href="/explore-the-bible/">Explore the Bible</a><a href="/verses/">{n['bverses']}</a><a href="/stories/">{n['stories']}</a><a href="/bible-timeline/">Bible timeline</a><a href="/prophecies-about-jesus/">Prophecies about Jesus</a></div>
 <div><strong>UpVerse Bible</strong><a href="/about/">About UpVerse Bible</a><a href="/app/">UpVerse Bible app for iPhone</a><a href="/support/">{u['support']}</a><a href="/privacy/">{u['privacy']}</a><a href="/terms/">{u['terms']}</a></div></div>
 <p class="langs">Read UpVerse Bible in: <a href="/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/pt/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/de/" hreflang="de" lang="de">Deutsch</a></p><link rel="stylesheet" href="/assets/follow-upverse/v1.css"><section class="foot-follow" aria-labelledby="upv-follow-title"><h2 id="upv-follow-title">{FOLLOW_LABEL.get(lang, FOLLOW_LABEL["en"])}</h2><p class="social">{"".join(f'<a href="{u}" rel="me noopener" target="_blank"><span class="platform-name">{n}</span><span class="platform-icon platform-{n.lower()}" aria-hidden="true"></span></a>' for n, u in SOCIAL)}</p></section><p class="copy">© 2026 UpVerse Bible · Scripture: King James Version (public domain in the U.S.) · Audio: AI narration</p></div></footer>

@@ -125,6 +125,8 @@ for i, (b, c) in enumerate(flat):
     s += '<div class="rdtop"><div><h1 class="h1 rdh">' + r + '</h1><p class="rds">King James Version</p></div><nav class="pn" aria-label="Chapters">'
     s += (f'<a href="/bible/{bslug(_pv[0])}/{_pv[1]}/" aria-label="Previous chapter: {bname(_pv[0])} {_pv[1]}">‹</a>' if _pv else '')
     s += (f'<a href="/bible/{bslug(_nx[0])}/{_nx[1]}/" aria-label="Next chapter: {bname(_nx[0])} {_nx[1]}">›</a>' if _nx else '') + '</nav></div>'
+    s += (f'<a class="edsw" href="/bsb/{bslug(b)}/{c}/" style="display:inline-flex;font:600 15px Inter,system-ui,sans-serif;margin:0 0 14px" '
+          f'onclick="try{{localStorage.setItem(\'upv_ed\',\'bsb\')}}catch(e){{}}">Read {r} in the Berean Standard Bible, read by Barry Hays →</a>')  # Dec 7 2026: BSB is the default edition
     s += f'<div class="chapter-modes" role="group" aria-label="Chapter mode" hidden><button type="button" data-chapter-mode="read" aria-pressed="true">Read</button><button type="button" data-chapter-mode="listen" aria-pressed="false">Listen</button></div><div class="player sticky"><div class="prow"><strong>Listen</strong><audio id="chap-audio" controls preload="none" src="{au}b{b}_c{c}.m4a" aria-label="Listen to {r}"></audio></div>'
     s += '<div class="tools"><div class="grp"><label for="spd">Speed</label><select id="spd"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>'
     s += '<div class="grp"><span class="lbl" id="tsl">Text size</span><button id="fsm" type="button" aria-label="Smaller text">A−</button><span id="fsv" aria-live="polite">21</span><button id="fsp" type="button" aria-label="Larger text">A+</button></div>'
