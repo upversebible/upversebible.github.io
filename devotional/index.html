@@ -241,8 +241,8 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <a class="btn" href="https://apps.apple.com/app/id6839408539">Get UpVerse on the App Store</a></div></div></section><script>(function(){var d=new Date(),s=new Date(d.getFullYear(),0,0),day=Math.floor((d-s)/864e5),y=d.getFullYear();
 if(((y%4===0&&y%100!==0)||y%400===0)&&day>59)day--;var i=(day-1+365)%365;var box=document.querySelector('.start');if(!box||box.dataset.i==String(i))return;
 fetch('/daily/'+i+'.json').then(function(r){return r.json()}).then(function(v){function e(t){var x=document.createElement('div');x.textContent=t;return x.innerHTML}
-void v.segs.map(function(s){return s[1]?'<span class="r">'+e(s[0])+'</span>':e(s[0])}).join('');
-box.querySelector('.vr').textContent=v.ref;box.querySelectorAll('.vdev').forEach(function(a){a.href=v.url});box.querySelectorAll('.vchap').forEach(function(a){a.href=v.chap});
+void (v.bsb||v.segs).map(function(s){return s[1]?'<span class="r">'+e(s[0])+'</span>':e(s[0])}).join('');
+box.querySelector('.vr').textContent=v.ref+(box.querySelector('.vr').tagName==='CITE'?(v.bsb?' (BSB)':' (KJV)'):'');box.querySelectorAll('.vdev').forEach(function(a){a.href=v.url});box.querySelectorAll('.vchap').forEach(function(a){a.href=v.bsbchap||v.chap});box.querySelectorAll('.kv').forEach(function(k){k.textContent=v.bsb?'Berean Standard Bible':'King James Version'});
 var b=null;if(b){b.textContent=(v.body.split('\n\n')[0]||'')}var p=box.querySelector('.vpray');if(p){p.textContent=v.prayer}box.dataset.i=i;}).catch(function(){});})();</script></main>
 <footer class="foot"><div class="wrap">
 <div class="fcols"><div><strong>Read</strong><a href="/bsb/">Read the Bible</a><a href="/audio-bible/">Audio Bible</a><a href="/verse-of-the-day/">Verse of the Day</a><a href="/prayers/">Prayers</a><a href="/saved/">Saved verses</a></div>
