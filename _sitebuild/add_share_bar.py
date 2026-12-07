@@ -4,6 +4,7 @@ with the current version. Run from the repo root.
 
 v2 (Dec 6, after ChatGPT's source QA):
 - the no-JS Facebook link uses each page's own canonical URL (it always pointed at the home page);
+- the JS share/copy URL is built from the page's <link rel=canonical> (falls back to the path without index.html), so preview hosts and /index.html variants are never shared;
 - "Share" only appears where the browser has a share sheet; "Copy link" is always offered with JS;
 - a cancelled share (AbortError) stays quiet, any other share failure falls back to copying;
 - if copying is blocked, a selectable link box is shown instead of failing silently.
@@ -14,7 +15,7 @@ from urllib.parse import quote
 MARK, END = '<!--UPV-SHARE-->', '<!--/UPV-SHARE-->'
 SITE = 'https://upversebible.com/'
 
-JS = ('<script>(function(){var s=document.currentScript.parentNode,u=location.origin+location.pathname+"?utm_source=share&utm_medium=sharebar";'
+JS = ('<script>(function(){var s=document.currentScript.parentNode,c=document.querySelector(\'link[rel="canonical"]\'),b=((c&&c.href)||(location.origin+location.pathname.replace(/index\\.html$/,""))).split("#")[0],u=b+(b.indexOf("?")<0?"?":"&")+"utm_source=share&utm_medium=sharebar";'
       's.querySelector(".upv-fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u);'
       'var m=s.querySelector(".upv-share-msg"),f=s.querySelector(".upv-share-fallback"),sb=s.querySelector(".upv-share"),cb=s.querySelector(".upv-copy");'
       'function show(){f.value=u;f.hidden=false;f.focus();f.select();m.textContent="Copy this link to share it."}'
