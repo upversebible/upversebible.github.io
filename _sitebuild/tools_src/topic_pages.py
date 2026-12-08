@@ -96,7 +96,7 @@ def morelinks():
 
 def appbox():
     return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, an AI voice, with each verse highlighted. No ads.</p></div>
+<p style="margin:8px 0 0;max-width:560px">UpVerse is a free Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter of the Berean Standard Bible read aloud by Barry Hays, with each word highlighted. The KJV is one tap away. No ads.</p></div>
 <a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
 def crumbs_ld(items):
@@ -112,7 +112,7 @@ def render(entry, make_audio=False):
     s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(active="verses")
     s += (f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span>'
           f'<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">{html.escape(h1)}</h1><p class="lead">{html.escape(intro)} Listen to available verse recordings, open a passage in the chapter reader to hear the chapter, '
-          f'or <a href="/the-bible-live/">listen to the KJV Bible live, 24/7</a>.</p><div class="vtools">{size_ctl()}<span class="muted">{len(refs)} passages · King James Version</span></div></div></section>')
+          f'or <a href="/the-bible-live/">listen to the Bible live, 24/7</a>.</p><div class="vtools">{size_ctl()}<span class="muted">{len(refs)} passages · King James Version</span></div></div></section>')
     s += '<section style="padding:6px 0 30px"><div class="wrap vlist">'
     for r in refs:
         d = disp(r); u = chap_link(r); a = audio_for(r, make_audio); b, c, _ = nref(r)

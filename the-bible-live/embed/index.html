@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Bible, Live (embed) | UpVerse Bible</title>
-<meta name="description" content="The King James Bible read aloud 24/7 on one shared schedule. A small player for church and blog websites.">
+<meta name="description" content="The Berean Standard Bible read aloud by Barry Hays 24/7 on one shared schedule. A small player for church and blog websites.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://upversebible.com/the-bible-live/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -43,17 +43,17 @@ button svg{width:13px;height:13px}
 <body>
 <main class="e" aria-label="The Bible, Live">
 <div class="sky" id="sky" aria-hidden="true"></div>
-<div class="top"><span class="tag"><span class="dot" aria-hidden="true"></span>Live</span><span class="name">The Bible, Live · KJV</span></div>
+<div class="top"><span class="tag"><span class="dot" aria-hidden="true"></span>Live</span><span class="name">The Bible, Live · BSB</span></div>
 <p class="ref" id="ref" aria-live="polite">Finding the reading…</p>
 <p class="vt" id="vt"></p>
 <p class="msg" id="msg" role="status" hidden></p>
 <div class="row">
 <button type="button" id="join" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ic" d="M7 4.5v15l13-7.5z"/></svg><span id="jl">Listen live</span></button>
-<span class="by"><a href="https://upversebible.com/the-bible-live/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">The Bible, Live by UpVerse</a><span class="mi"><br>Read by Michael (AI voice)</span></span>
+<span class="by"><a href="https://upversebible.com/the-bible-live/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">The Bible, Live by UpVerse</a><span class="mi"><br>Read by Barry Hays</span></span>
 </div>
 </main>
 <script>(function(){
-var EP=Date.parse('2026-12-01T05:00:00Z'),AU='https://raw.githubusercontent.com/upversebible/upverse-audio/main/kjv3b/',BASE='../';
+var EP=Date.parse('2026-12-01T05:00:00Z'),AU='https://raw.githubusercontent.com/upversebible/upverse-audio/main/bsb-hays-v1/',BASE='../bsb/';
 var D,cum=[],L=0,books={},cur='',a=new Audio(),on=false,state='idle',tok=0,wd=null,tries=0,scene='';
 var SKY={law:'linear-gradient(160deg,#2a1608 0%,#7a3d12 55%,#d39446 100%)',hist:'linear-gradient(160deg,#14233a 0%,#3d5a6e 55%,#c99560 100%)',poet:'linear-gradient(160deg,#0b1430 0%,#1d2f5e 55%,#4c5f93 100%)',proph:'linear-gradient(160deg,#120b22 0%,#3a2350 55%,#8a4f62 100%)',gosp:'linear-gradient(160deg,#0e2a3a 0%,#1f5c6e 55%,#b8864a 100%)',acts:'linear-gradient(160deg,#0b2240 0%,#1c4f7a 55%,#5d93b8 100%)',lett:'linear-gradient(160deg,#140c06 0%,#3b2310 55%,#7a4a22 100%)',rev:'linear-gradient(160deg,#1a1236 0%,#4b3a8a 55%,#c99a50 100%)'};
 function $(i){return document.getElementById(i)}

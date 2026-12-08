@@ -172,7 +172,7 @@ s += "".join(f'<li><a href="/bible/{bslug(b)}/{c}/"><i aria-hidden="true">{svg("
 s += '</ul><h2>Every book</h2>'
 for label, rng in (("Old Testament", range(0, 39)), ("New Testament", range(39, 66))):
     s += f'<p class="bsec">{label}</p><div class="bgrid">' + "".join(f'<a href="/bible/{bslug(b)}/">{html.escape(bfull(b))}<small>{len(KJV[b])}</small></a>' for b in rng) + '</div>'
-s += '<p class="muted" style="margin-top:26px">The narration is an AI voice ("Michael", from the open Kokoro model), reading the King James text exactly as written.</p></div></section>' + appbox() + footer()
+s += '<p class="muted" style="margin-top:26px">The default narration is Barry Hays reading the Berean Standard Bible (free, CC0 recording). The King James Version is also available, read by an AI voice ("Michael", from the open Kokoro model) exactly as written.</p></div></section>' + appbox() + footer()
 write(path, s); urls.append(path)
 
 # ---------- search ----------

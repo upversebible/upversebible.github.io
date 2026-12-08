@@ -3,7 +3,7 @@ and a Kit line to the privacy page. Idempotent. Run from the repo root."""
 import glob
 MARK = '<!--UPV-EMAIL-SIGNUP-->'
 BOX = (MARK + '<section class="sec" id="daily-verse-email" style="padding-top:8px"><div class="wrap" style="max-width:640px;text-align:center">'
-       '<h2 style="margin:0 0 6px">Get a King James Bible verse in your inbox every day</h2>'
+       '<h2 style="margin:0 0 6px">Get a Bible verse in your inbox every day</h2>'
        '<p class="muted" style="margin:0 0 14px">Free. One short email a day. Unsubscribe anytime.</p>'
        '<script async data-uid="3afa9d5950" src="https://upverse.kit.com/3afa9d5950/index.js"></script>'
        '<noscript><p><a href="https://upverse.kit.com/3afa9d5950">Sign up for the daily verse</a></p></noscript>'

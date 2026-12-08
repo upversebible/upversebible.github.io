@@ -44,7 +44,7 @@ var W=null;fetch('/the-bible-live/bsb/w/'+box.dataset.b+'.json').then(function(r
 var last=null;function loop(){requestAnimationFrame(loop);if(a.paused||!W)return;var p=box.querySelector('p.on');if(!p){if(last){last.classList.remove('on');last=null}return}
 var v=+p.id.slice(1),wt=W[v-1],sp=p.querySelectorAll('.w'),el=null;if(wt&&wt.length===sp.length){var t=a.currentTime,k=-1;for(var q=0;q<wt.length;q++)if(wt[q]<=t+.05)k=q;if(k>=0)el=sp[k]}
 if(el!==last){if(last)last.classList.remove('on');if(el)el.classList.add('on');last=el}}requestAnimationFrame(loop);
-try{localStorage.setItem('upv_ed','bsb')}catch(e){}})();</script>"""
+try{localStorage.setItem('upv_ed','bsb')}catch(e){}})();</script><!--UPV-RESUME--><script src="/assets/resume.js?v=1" defer></script>"""
 
 def verse_html(b, c, v, txt, red):
     ws = txt.split(" ")

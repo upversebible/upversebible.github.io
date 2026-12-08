@@ -200,7 +200,7 @@ s += f"""<div class="h21">
 <p class="lead">Read and listen to all 66 books, pray, and find the right verse for whatever today brings.</p>
 <form class="sx" role="search" action="/search/" method="get"><label class="sr" for="hq">Search the Bible</label>{ic("search")}<input id="hq" name="q" type="search" placeholder="Search a verse, book or feeling"><button type="submit">Search</button></form>
 <div class="quick">Popular: <a href="/bible/john/3/#v16">John 3:16</a><a href="/bible/psalms/23/">Psalm 23</a><a href="/verses/bible-verses-about-peace/">Peace</a><a href="/verses/bible-verses-about-anxiety/">Anxiety</a></div>
-<a class="ct" id="cont" href="/bible/" hidden>{ic("book")}<span><small>Continue reading</small><strong id="contr"></strong></span><span class="go">{ARR}</span></a>
+<a class="ct" id="cont" href="/bible/" hidden>{ic("book")}<span><small>Continue reading</small><strong id="contr"></strong></span><span class="go">{ARR}</span></a><div data-continue-listening hidden></div><!--UPV-RESUME--><script src="/assets/resume.js?v=1" defer></script>
 </div>
 {votd21}
 </div></div>
