@@ -111,7 +111,7 @@ VERSES = [
 
 TOPICS = [
  ("bible-verses-about-anxiety", "anxiety", "anxiety and worry",
-  "When worry won't let go, these King James verses point back to God's care, peace and presence.",
+  "When worry won't let go, these Bible verses point back to God's care, peace and presence.",
   [(49,4,[6,7]),(59,5,[7]),(39,6,[34]),(22,41,[10]),(42,14,[27]),(18,94,[19]),(18,55,[22]),(22,26,[3])]),
  ("bible-verses-about-love", "love", "love",
   "What the Bible says about God's love for us and how we are called to love one another.",
@@ -199,7 +199,7 @@ for slug, key, label, intro, items in TOPICS:
     first = ", ".join(ref(b,c,vs) for b,c,vs in items[:2])
     s = head(f"Bible Verses About {label.title()} (KJV) | UpVerse Bible",
              f"Bible verses about {label} from the King James Version, including {first}, each read aloud.", path) + header()
-    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p><div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · King James Version</span></div></div></section>'
+    s += f'<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:820px"><span class="pill">King James Version</span><h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Bible verses about {label}</h1><p class="lead">{intro} Tap Listen to hear each one read aloud.</p><div class="vtools">{size_ctl()}<span class="muted">{len(items)} verses · Berean Standard Bible</span></div></div></section>'
     s += '<section style="padding:6px 0 30px"><div class="wrap vlist">'
     for b, c, vs in items:
         r = ref(b, c, vs); a = clip(f"t-{slugify(r)}", b, c, vs); u = f"/bible/{bslug(b)}/{c}/#v{vs[0]}"

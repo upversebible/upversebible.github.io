@@ -151,7 +151,7 @@ for slug, b, c, vs, title, ctx in VERSES:
 path = "/verses/bible-verses-about-anxiety/"
 s = head("Bible Verses About Anxiety (KJV, Read & Listen) | UpVerse Bible",
          "Comforting Bible verses about anxiety and worry from the King James Version, including Philippians 4:6-7 and 1 Peter 5:7, each read aloud.", path).replace("{SUB}", "Bible verses · King James Version")
-s += "<section><h2>Bible verses about anxiety and worry</h2><p>When worry won't let go, these King James verses point back to God's care, peace and presence. Tap play to hear each one read aloud.</p></section>\n"
+s += "<section><h2>Bible verses about anxiety and worry</h2><p>When worry won't let go, these Bible verses point back to God's care, peace and presence. Tap play to hear each one read aloud.</p></section>\n"
 for b, c, vs in ANXIETY:
     r = ref(b, c, vs); slug = "anx-" + re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-")
     a = clip(slug, b, c, vs)

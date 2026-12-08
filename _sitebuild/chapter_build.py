@@ -76,7 +76,7 @@ document.getElementById('vshare').onclick=function(){if(!sel)return;var r=cur.re
 if(navigator.share)navigator.share({title:r+' (KJV)',text:'\u201c'+txt(sel)+'\u201d \u2014 '+r,url:u}).catch(function(){});else window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u),'_blank','noopener')};
 document.getElementById('vsave').onclick=function(){if(!sel)return;var L=[];try{L=JSON.parse(ls('upv_saved')||'[]')}catch(e){}var r=cur.ref+':'+sel.id.slice(1);
 if(!L.some(function(x){return x.r===r}))L.unshift({r:r,t:txt(sel),u:location.pathname+'#'+sel.id});ls('upv_saved',JSON.stringify(L.slice(0,500)));msg('Saved. See it under Saved verses.')};
-document.getElementById('vplay').onclick=function(){if(!sel)return;a.currentTime=parseFloat(sel.dataset.t||0);a.play()};})();</script>"""
+document.getElementById('vplay').onclick=function(){if(!sel)return;a.currentTime=parseFloat(sel.dataset.t||0);a.play()};})();</script><!--UPV-RESUME--><script src="/assets/resume.js?v=1" defer></script>"""
 CH_CSS = """<style>:root{--fs:21px}
 .chapter-modes:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chapter-modes button{min-height:44px;padding:7px 16px;font:600 17px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}.chapter-modes button[aria-pressed="true"]{background:#4a352e;border-color:#4a352e;color:#fff7e9}.chapter-modes button:focus-visible{outline:2px solid var(--accentText);outline-offset:3px}.player[data-chapter-view="read"] .prow,.player[data-chapter-view="read"] .grp:has(#spd),.player[data-chapter-view="read"] .autol{display:none}.player[data-chapter-view="read"]{position:static}.rd .goto{margin-bottom:12px}
 .rdtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pn{display:flex;gap:8px;margin-top:14px}.pn a{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:500 26px/1 Inter,sans-serif;padding-bottom:3px}.pn a:hover{border-color:var(--accent);color:var(--accentText)}
@@ -175,7 +175,7 @@ s = head("Read the Bible Online Free: KJV Audio Bible, Every Chapter | UpVerse B
          "Read and listen to the whole King James Bible online, free: all 66 books and 1,189 chapters, each read aloud, with Jesus' words in red.", path) + header(active="read")
 s += ('<section class="sec"><div class="wrap"><span class="pill">King James Version</span><h1 class="h1">Read &amp; listen to the Bible</h1>'
       '<p class="lead">Choose a book, then a chapter. Every chapter can be read aloud.</p>'
-      '<a class="cont" id="cont" href="/bible/" hidden><span><small class="muted" style="display:block">Continue reading</small><strong id="contr"></strong></span><span class="btn2">Continue &rarr;</span></a>'
+      '<a class="cont" id="cont" href="/bible/" hidden><span><small class="muted" style="display:block">Continue reading</small><strong id="contr"></strong></span><span class="btn2">Continue &rarr;</span></a><div data-continue-listening hidden></div>'
       '<div class="sbox bfind"><label class="sr" for="bf">Find a book</label><input id="bf" type="search" placeholder="Find a book, e.g. Psalms or John" autocomplete="off"></div>')
 for label, groups in GROUPS:
     s += f'<div class="bgrp"><h2>{label}</h2>'
