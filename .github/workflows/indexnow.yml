@@ -1,0 +1,48 @@
+# Tell Bing (and other IndexNow engines) about pages that changed in each push to main.
+# Runs after GitHub Pages has had time to publish. Only changed index.html pages are sent.
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Collect changed pages
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" | grep -E '(^|/)index\.html$' | grep -vE '^(_|\.)' \
+            | sed -E 's#index\.html$##; s#^#https://upversebible.com/#' > urls.txt || true
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+          head -20 urls.txt
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.count != '0'
+        run: sleep 150
+      - name: Send to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          KEY = "b4f713708998cceca7eb20d42fc232b1"; HOST = "upversebible.com"
+          urls = [u.strip() for u in open("urls.txt") if u.strip()]
+          for i in range(0, len(urls), 9000):
+              body = {"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls[i:i+9000]}
+              req = urllib.request.Request("https://api.indexnow.org/indexnow", json.dumps(body).encode(),
+                                           {"Content-Type": "application/json; charset=utf-8"})
+              try:
+                  print("IndexNow", len(body["urlList"]), "URLs ->", urllib.request.urlopen(req, timeout=30).status)
+              except urllib.error.HTTPError as e:
+                  print("IndexNow HTTP", e.code, e.read()[:300]); raise
+          PY
