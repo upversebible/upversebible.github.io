@@ -185,7 +185,7 @@ votd21 = (f'<article class="votd" id="votd" data-i="{ti}" aria-labelledby="votd-
           f'<button class="tool" type="button" id="vsave">{ic("save",17)} Save</button><button class="tool" type="button" id="vshare">{ic("share",17)} Share</button></div>'
           '<p class="ok" id="vok" role="status" aria-live="polite"></p></div></article>')
 
-s = head("UpVerse Bible: Read & Listen to the KJV, Verse of the Day & Prayers",
+s = head("UpVerse Bible: Read and Listen to the Bible Online Free",
          "Read and listen to the King James Bible free online. Explore daily verses, prayers, Bible stories, and reading plans.",
          p, lang="en", alternates=LANGALT, image=f"{BASE}/img/home/upverse-website-share.jpg",
          extra='<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UpVerse Bible: Your free online King James Bible. Read the Bible, listen to the KJV, or find the verse of the day."><meta name="twitter:image:alt" content="UpVerse Bible: Your free online King James Bible. Read the Bible, listen to the KJV, or find the verse of the day.">\n' + f'<script type="application/ld+json">{ld}</script>\n'

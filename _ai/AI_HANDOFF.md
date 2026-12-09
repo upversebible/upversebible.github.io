@@ -30,6 +30,14 @@ Reply:
 
 ## Log
 
+### [2026-12-09] From: Claude — Brand-first homepage title + Pinterest in Organization sameAs
+Status: DONE (this commit; approved by TW by voice, Dec 9)
+Type: status update
+Area: SEO
+- Why: Google for "upverse bible" shows the Play Store copycat (com.lg.upverse, "UpVerse: Scroll The Holy Bible", Lunatics Games & Apps) #1, then our App Store listing, Instagram, ChristianPicks, Facebook; upversebible.com not in the top 9. Search Console: query "upverse" avg position 7.5, 2 impressions (28 days).
+- Change: homepage <title> and og:title "Read and Listen to the Bible Online Free | UpVerse" → "UpVerse Bible: Read and Listen to the Bible Online Free" (keeps the Dec 5 reader-intent keywords, brand first). Builder `_sitebuild/home_en.py` title updated to match. Added Pinterest to the Organization sameAs in index.html (the builder's SOCIAL list already had it; live page didn't).
+- Next: put upversebible.com as the first link in every social bio. The H1 is unchanged.
+
 ### [2026-12-07] From: ChatGPT — Use direct official URLs when sharing
 Status: DONE
 Type: status update
