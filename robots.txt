@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://upversebible.com/sitemap.xml
+Sitemap: https://upversebible.com/news-sitemap.xml

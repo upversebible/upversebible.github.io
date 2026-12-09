@@ -6,7 +6,13 @@
   datePublished -> only for pages first seen on or after 2026-12-04 (_news/page_dates.json); older pages get none,
                    because the repo history does not show when they were really first published
   dateModified  -> the page's sitemap <lastmod> (changes only when main content changes)
-Fields that already exist are never changed. Run after a full build or the news publisher:
+SEO standard (TW, Dec 9 2026, same as Americas BodyCam):
+  author     -> a bare {"name": "UpVerse"} author is upgraded to the editorial team with its /about/ url
+  byline     -> a visible "By the UpVerse Bible editorial team · Updated <date>" line under the H1 of every
+                Article page that doesn't already show one (news pages already do)
+  hubs       -> CollectionPage + ItemList + BreadcrumbList on the section hub pages that had no structured data
+  news sitemap -> /news-sitemap.xml with archaeology news from the last two days, listed in robots.txt
+Other fields that already exist are never changed. Run after a full build or the news publisher:
   python3 -I _tools/ld_enrich.py
 """
 import os, re, json, glob, datetime
@@ -47,11 +53,83 @@ def run(paths=None):
                                  ("dateModified", lastmod.get(rel, first[rel])), ("image", [og.group(1)] if og else None)):
                         if v is not None and k not in n: n[k] = v; touched = True
                     if "mainEntityOfPage" not in n: n["mainEntityOfPage"] = BASE + rel; touched = True
+                    a = n.get("author")
+                    if isinstance(a, dict) and a.get("name") == "UpVerse" and not a.get("url"):
+                        n["author"] = AUTHOR; touched = True
             if not touched: return m.group(0)
             return m.group(1) + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + m.group(3)
         t2 = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix, t, flags=re.S)
+        t2 = add_byline(t2, lastmod.get(rel))
         if t2 != t: open(f, "w", encoding="utf-8").write(t2); changed += 1
     json.dump(first, open(dp, "w"), indent=0, sort_keys=True)
     print("pages with completed Article data:", changed)
+    if paths is None:
+        print("hub pages given list markup:", enrich_hubs())
+    print("news sitemap URLs:", write_news_sitemap(first))
+
+MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def nice(d):
+    try: y, m, dd = (int(x) for x in d[:10].split("-")); return f"{MONTHS[m-1]} {dd}, {y}"
+    except Exception: return ""
+
+def add_byline(t, modified):
+    """Visible byline under the first H1 (Google: show who wrote it and when). Skips pages that already credit the team."""
+    if "uv-byline" in t or re.search(r"By the UpVerse Bible editorial team", t, re.I): return t
+    upd = f' · Updated <time datetime="{modified}">{nice(modified)}</time>' if modified and nice(modified) else ""
+    line = (f'<p class="uv-byline" style="font-size:15px;color:var(--muted);margin:6px 0 14px">By '
+            f'<a href="/about/" style="color:inherit">the UpVerse Bible editorial team</a>{upd}</p>')
+    return re.sub(r"(<h1[^>]*>.*?</h1>)", lambda m: m.group(1) + line, t, count=1, flags=re.S)
+
+HUBS = {"/devotional/": "Daily Bible devotionals", "/verses/": "Popular Bible verses", "/archaeology-news/": "Biblical archaeology news",
+        "/bible-timeline/": "Bible timeline", "/people-of-the-bible/": "People of the Bible", "/places-of-the-bible/": "Places of the Bible",
+        "/bible-prophecies/": "Bible prophecies", "/life-of-jesus/": "Life of Jesus", "/prayers/": "Prayers from the Bible",
+        "/stories/": "Bible stories", "/biblical-archaeology/": "Biblical archaeology"}
+def enrich_hubs():
+    n = 0
+    for hub, name in HUBS.items():
+        f = os.path.join(SITE, hub.strip("/"), "index.html")
+        if not os.path.exists(f): continue
+        t = open(f, encoding="utf-8").read()
+        if '"ItemList"' in t or "</head>" not in t: continue
+        body = t.split("<body", 1)[-1]
+        seen, items = set(), []
+        for href in re.findall(r'href="(' + re.escape(hub) + r'[a-z0-9-]+/)"', body):
+            if href not in seen: seen.add(href); items.append(href)
+        if not items: continue
+        title = re.search(r"<title>(.*?)</title>", t, re.S)
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": (title.group(1).split(" | ")[0] if title else name),
+               "url": BASE + hub, "isPartOf": {"@id": f"{BASE}/#website"}, "publisher": ORG,
+               "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+                              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + u} for i, u in enumerate(items[:100])]}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                  {"@type": "ListItem", "position": 2, "name": name, "item": BASE + hub}]}]
+        tag = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for x in ld)
+        open(f, "w", encoding="utf-8").write(t.replace("</head>", tag + "</head>", 1)); n += 1
+    return n
+
+def write_news_sitemap(first):
+    """Google News sitemap: archaeology news articles first published in the last two days (Google's rule)."""
+    cut = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    rows = []
+    for rel, d in sorted(first.items(), key=lambda kv: kv[1], reverse=True):
+        if not rel.startswith("/archaeology-news/") or rel == "/archaeology-news/" or d < cut: continue
+        f = os.path.join(SITE, rel.strip("/"), "index.html")
+        if not os.path.exists(f): continue
+        t = open(f, encoding="utf-8").read()
+        h = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
+        title = re.sub(r"<[^>]+>", "", h.group(1)).strip() if h else rel
+        esc = lambda x: x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        rows.append(f"<url><loc>{BASE}{rel}</loc><news:news><news:publication><news:name>UpVerse Bible</news:name>"
+                    f"<news:language>en</news:language></news:publication><news:publication_date>{d}</news:publication_date>"
+                    f"<news:title>{esc(title)}</news:title></news:news></url>")
+    open(os.path.join(SITE, "news-sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(rows) + ("\n" if rows else "") + "</urlset>\n")
+    rb = os.path.join(SITE, "robots.txt")
+    r = open(rb).read()
+    if "news-sitemap.xml" not in r:
+        open(rb, "w").write(r.rstrip("\n") + f"\nSitemap: {BASE}/news-sitemap.xml\n")
+    return len(rows)
 
 if __name__ == "__main__": run()
