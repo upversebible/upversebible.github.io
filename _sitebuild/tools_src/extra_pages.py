@@ -220,7 +220,7 @@ def page_plan_print():
            ".qpage h2{font-size:22px;margin:0 0 2px}.qpage .qsub{color:var(--muted);font-size:14px;margin:0 0 12px}"
            ".qcols{columns:2;column-gap:28px}.qrow{display:flex;gap:8px;align-items:baseline;break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}"
            ".qbox{flex:none;width:13px;height:13px;border:1.5px solid var(--text);border-radius:2px;transform:translateY(2px)}"
-           ".qdate{flex:none;width:56px;font-weight:600;white-space:nowrap}.qread{flex:1}.qfoot{color:var(--muted);font-size:13px;margin:10px 0 0}"
+           ".qdate{flex:none;width:56px;font-weight:600;white-space:nowrap}.qread{flex:1}.qfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}.qfoot img{display:block;width:96px;height:96px}.qfoot{color:var(--muted);font-size:13px;margin:10px 0 0}"
            "@media(max-width:640px){.qcols{columns:1}}"
            "@page{margin:0.45in 0.5in}"
            "@media print{html,body{background:#fff!important;color:#000!important}body{font:10pt/1.2 Georgia,'Times New Roman',serif}"
@@ -230,7 +230,7 @@ def page_plan_print():
            ".qpage h2{font:700 14pt Georgia,serif;color:#000;margin:0}.qpage .qsub{font-size:8.5pt;color:#333;margin:2px 0 6px}"
            ".qcols{columns:2;column-gap:0.25in}.qrow{font-size:10pt;line-height:1.12;padding:1pt 0;border-bottom:0.5pt solid #bbb;gap:5pt}"
            ".qbox{width:8pt;height:8pt;border:0.9pt solid #000;transform:translateY(1pt)}.qdate{width:0.5in}"
-           ".qfoot{font-size:8pt;color:#333;margin:5pt 0 0}a{color:#000;text-decoration:none}}</style>")
+           ".qfoot img{width:0.9in;height:0.9in}.qfoot{font-size:8pt;color:#333;margin:5pt 0 0}a{color:#000;text-decoration:none}}</style>")
     s = head(title, desc, path, image=f"{BASE}/img/home/upverse-reading-plan-share.jpg",
              extra='<meta name="robots" content="noindex,follow">\n' + css) + header(active="explore")
     s += ('<div class="pq"><header class="noprint"><p class="crumbs"><a href="/bible-reading-plan/">Bible reading plan</a> › Printable checklist</p>'
@@ -246,7 +246,7 @@ def page_plan_print():
         s += (f'<section class="qpage" aria-label="{names[qi]} {PLAN_YEAR}"><h2>{names[qi]} {PLAN_YEAR}</h2>'
               f'<p class="qsub">Bible reading plan · King James Version · Days {rows[0][0]}–{rows[-1][0]} of 365</p>'
               f'<div class="qcols">{li}</div>'
-              '<p class="qfoot">Missed a day? Just pick up with today’s reading. Read and listen free at upversebible.com/bible-reading-plan</p></section>')
+              '<div class="qfoot"><span>Missed a day? Just pick up with today’s reading. Read and listen free at upversebible.com/bible-reading-plan</span><img src="/img/home/reading-plan-church-qr.svg" width="96" height="96" alt="Scan to open the online Bible reading plan"></div></section>')
     s += '</div>' + footer(); write(path, s)   # utility page: noindex, not added to the sitemap
 
 # ---------------- Wise men Q&A block on the timeline page (approved Dec 4 2026) ----------------
