@@ -112,10 +112,14 @@ def write_news_sitemap(first):
     """Google News sitemap: archaeology news articles first published in the last two days (Google's rule)."""
     cut = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
     rows = []
-    for rel, d in sorted(first.items(), key=lambda kv: kv[1], reverse=True):
-        if not rel.startswith("/archaeology-news/") or rel == "/archaeology-news/" or d < cut: continue
+    news = [(rel, d) for rel, d in sorted(first.items(), key=lambda kv: kv[1], reverse=True)
+            if rel.startswith("/archaeology-news/") and rel != "/archaeology-news/"
+            and os.path.exists(os.path.join(SITE, rel.strip("/"), "index.html"))]
+    recent = [x for x in news if x[1] >= cut]
+    # Google rejects an empty news sitemap ("Missing XML tag"), so with nothing new it lists the latest
+    # article; Google simply ignores news entries older than two days.
+    for rel, d in (recent or news[:1]):
         f = os.path.join(SITE, rel.strip("/"), "index.html")
-        if not os.path.exists(f): continue
         t = open(f, encoding="utf-8").read()
         h = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
         title = re.sub(r"<[^>]+>", "", h.group(1)).strip() if h else rel
@@ -130,6 +134,6 @@ def write_news_sitemap(first):
     r = open(rb).read()
     if "news-sitemap.xml" not in r:
         open(rb, "w").write(r.rstrip("\n") + f"\nSitemap: {BASE}/news-sitemap.xml\n")
-    return len(rows)
+    return len(recent)
 
 if __name__ == "__main__": run()
