@@ -29,8 +29,8 @@ CARD = (CARD_MARK +
 
 BAR_MARK = '<!--UPV-APPBAR-->'
 BAR = (BAR_MARK +
-       '<div id="upv-appbar" hidden role="region" aria-label="Get the UpVerse app" style="position:fixed;left:0;right:0;bottom:0;z-index:9998;'
-       'display:flex;gap:12px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));'
+       '<div id="upv-appbar" role="region" aria-label="Get the UpVerse app" style="position:fixed;left:0;right:0;bottom:0;z-index:9998;'
+       'display:none;gap:12px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));'
        'background:var(--card,#fff);color:var(--text,#111);border-top:1px solid var(--line,#ddd);box-shadow:0 -4px 18px rgba(0,0,0,.12);'
        'font:15px/1.35 Inter,system-ui,sans-serif">'
        '<button type="button" class="upv-x" aria-label="Close" style="flex:none;width:32px;height:32px;border:0;background:transparent;'
@@ -45,8 +45,8 @@ BAR = (BAR_MARK +
        'safari=ios&&/Safari\\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\\/|FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Pinterest|LinkedInApp|Twitter/.test(ua);'
        'var t=0;try{t=+localStorage.getItem(K)||0}catch(e){}'
        'if(!force&&(!ios||safari||Date.now()-t<6048e5))return;'
-       'b.hidden=false;document.body.style.paddingBottom=(b.offsetHeight+8)+"px";'
-       'b.querySelector(".upv-x").onclick=function(){b.hidden=true;document.body.style.paddingBottom="";'
+       'b.style.display="flex";document.body.style.paddingBottom=(b.offsetHeight+8)+"px";'
+       'b.querySelector(".upv-x").onclick=function(){b.style.display="none";document.body.style.paddingBottom="";'
        'try{localStorage.setItem(K,String(Date.now()))}catch(e){}}})();</script><!--/UPV-APPBAR-->\n')
 
 
