@@ -31,11 +31,14 @@ Expected impact with evidence, effort, and the metric that proves it (GoatCounte
 
 ## 4. Known gap (Dec 10, 2026)
 This task can't read dashboards (no Chrome), so its pace check depends on numbers other tasks log. If no fresh number exists, say so plainly and flag it; don't plan in the dark for weeks.
+- Status Dec 10, 2026: still no dated GoatCounter **page-view** total logged anywhere (only visits: Dec 5 = 63, Dec 6 ≈ 40; Search Console 29 clicks Dec 2–10). Blocked 5+ days. Whoever has TW's Chrome: log GoatCounter page views per day since Dec 5 in upverse-studio `updates/LOG.md`.
+- Bottleneck lesson (Dec 10): the Pinterest queue (our only daily volume channel) stalls when a pack waits on review. Clear review fixes the same day they're logged, before drafting anything new.
 
 ## 5. What worked on our site / what didn't
 (Filled in from closed tests in `_ai/EXPERIMENTS.md`. Newest first. Each line: date · idea · result · test id.)
 
 ## Sources (checked Dec 10, 2026)
+- Pinterest brand moments guide 2026 (plan seasonal pins ahead of the moment; confirms our 45–60-day rule): https://business.pinterest.com/blog/pinterest-brand-moments-guide-2026/
 - Preferred sources (Dec 4, 2026): https://developers.google.com/search/docs/appearance/preferred-sources
 - Facebook link limits: https://www.socialmediaexaminer.com/what-facebooks-new-link-rules-mean-for-your-2026-strategy/
 - Pinterest research: `_ai/PINTEREST_PLAYBOOK.md` (Dec 6, 2026)
