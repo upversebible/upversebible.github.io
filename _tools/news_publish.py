@@ -34,6 +34,11 @@ patch("biblical-archaeology/index.html", "<!--LATEST-->", "<!--/LATEST-->", late
 patch("index.html", "<!--HOME-NEWS-->", "<!--/HOME-NEWS-->", home_news_block(arts)[len("<!--HOME-NEWS-->"):-len("<!--/HOME-NEWS-->")])
 patch("biblical-archaeology/noahs-ark-discovery/index.html", "<!--ARK-UPDATES-->", "<!--/ARK-UPDATES-->", ark_updates_html())
 
+# BSB is the default edition (TW, Dec 7-8 2026): re-apply it to the pages just written, BEFORE the sitemap
+# compares page hashes (otherwise every page looks changed and the BSB quotes disappear from news pages).
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, "-I", os.path.join(T, "add_bsb_quotes.py")], cwd=SITE, check=True, capture_output=True)
+subprocess.run([_sys.executable, os.path.join(SITE, "_sitebuild", "bsb_default.py")], cwd=SITE, check=True, capture_output=True)
 exec(open(os.path.join(T, "sitemap_dates.py")).read())
 _all = sitemap_urls(SITE, BASE)
 for u in urls + ["/", "/biblical-archaeology/", "/biblical-archaeology/noahs-ark-discovery/"]:

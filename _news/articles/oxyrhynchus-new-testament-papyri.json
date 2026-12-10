@@ -1,0 +1,101 @@
+{
+ "slug": "oxyrhynchus-new-testament-papyri",
+ "status": "published",
+ "kind": "news",
+ "published": "2026-12-10",
+ "updated": "2026-12-10",
+ "significance": 3,
+ "headline": "About 40 Unpublished New Testament Papyri Identified in Oxford's Oxyrhynchus Collection",
+ "intro": "No lost Bible has been found, but the number of known early New Testament manuscripts is set to grow sharply. Researchers working on the Oxyrhynchus papyri at Oxford say they have identified about 170 unpublished Christian manuscripts, roughly 40 of them containing New Testament passages. The texts have not yet been dated or published.",
+ "evidence": "investigation",
+ "verification": "preliminary",
+ "sections": [
+  [
+   "What researchers discovered",
+   [
+    "A new research project, Christian Books from Oxyrhynchus, launched on November 24, 2026 with funding from the UK's Arts and Humanities Research Council. It brings together the University of Oxford, University College London and the University of Birmingham, and is led by papyrologist Nikolaos Gonis of UCL. It is planned to run until October 2030.",
+    "Going through papyri that have been stored at Oxford since they were dug up more than a century ago, the team reports about 170 Christian manuscripts that have never been published. According to reports of the announcement, about 40 contain New Testament text, about 120 contain parts of the Greek translation of the Old Testament (the Septuagint), and about 10 are other early Christian writings.",
+    "The researchers have not said which New Testament books or verses the fragments contain, and Gonis has said the team is not yet ready to assign dates. Many pieces are small, dirty or crumpled and need conservation before they can be fully read. The team's aim is to prepare the first scholarly editions of the texts."
+   ]
+  ],
+  [
+   "Historical context",
+   [
+    "Oxyrhynchus (modern el-Bahnasa) was a provincial town in Roman Egypt. Between 1896 and 1907, Bernard Grenfell and Arthur Hunt excavated its ancient rubbish mounds, where the dry climate had preserved hundreds of thousands of papyrus fragments: letters, tax records, classical literature and Christian books. The collection belongs to the Egypt Exploration Society and is housed in Oxford, and it has been published volume by volume for over a century.",
+    "About 110 biblical manuscripts from the site had already been published, including some of the earliest surviving copies of New Testament books. Fairfield University scholar T. C. Schmidt, who is not part of the project, noted that only one or two new New Testament manuscripts are usually identified in a year, so a group of about 40 is unusually large. He expects most to date to the third to fifth centuries AD; the oldest surviving New Testament manuscripts date to the second century.",
+    "Schmidt also cautioned against reports that these are unknown Bible passages. Some fragments may be the first papyrus copies of verses so far known only from later parchment or paper manuscripts, but they are copies of known texts."
+   ]
+  ],
+  [
+   "Connection to Scripture",
+   [
+    "Paul asked Timothy to bring \"the books, but especially the parchments\" (2 Timothy 4:13), a reminder that early Christians valued written copies of Scripture. Oxyrhynchus shows the same thing in practice: an ordinary town in Egypt where Christians owned, read and eventually discarded worn copies of the Gospels, the letters and the Old Testament in Greek.",
+    "Interpretation: For many readers, each early copy is another witness to how carefully the text was handed down, in keeping with Jesus' words, \"Heaven and earth shall pass away, but my words shall not pass away\" (Matthew 24:35). What these particular fragments add will only be known once they are dated, identified and published."
+   ]
+  ]
+ ],
+ "verses": [
+  "2 Timothy 4:13",
+  "Matthew 24:35",
+  "Isaiah 40:8",
+  "Luke 1:3"
+ ],
+ "establishes": [
+  "A funded project (Oxford, UCL, Birmingham) has begun cataloguing and editing unpublished Christian papyri from Oxyrhynchus.",
+  "The team reports about 170 such manuscripts, about 40 with New Testament text."
+ ],
+ "uncertain": [
+  "Which New Testament books and verses the fragments contain has not been disclosed.",
+  "No dates have been assigned; outside estimates of the third to fifth centuries are not the team's findings.",
+  "Counts are preliminary and may change as fragments are conserved and identified.",
+  "Claims of 'lost' or unknown Bible passages are not supported; the texts are copies of known books."
+ ],
+ "timeline": [
+  [
+   "apostolic-letters",
+   "The apostolic letters"
+  ],
+  [
+   "spread-of-christianity",
+   "The gospel spreads across the empire"
+  ]
+ ],
+ "people": [
+  [
+   "paul",
+   "Paul"
+  ]
+ ],
+ "prophecies": [],
+ "discoveries": [
+  [
+   "dead-sea-scrolls",
+   "Dead Sea Scrolls"
+  ]
+ ],
+ "sources": [
+  {
+   "label": "University of Oxford, Faculty of Classics: Christian Books from Oxyrhynchus",
+   "url": "https://www.classics.ox.ac.uk/article/christian-books-from-oxyrhynchus",
+   "original": true
+  },
+  {
+   "label": "BiblePlaces Blog: Weekend Roundup, Part 2 (Dec 6, 2026)",
+   "url": "https://www.bibleplaces.com/blog/2026/12/weekend-roundup-part-2-323/",
+   "original": false
+  },
+  {
+   "label": "RealTech Media: About 40 New Testament papyri identified at Oxyrhynchus (Dec 5, 2026, citing the Daily Mail)",
+   "url": "https://realtech.media/news/rt-8af284134b661153fcdb6115_ucl_led_team/",
+   "original": false
+  },
+  {
+   "label": "Euro Weekly News (Dec 6, 2026)",
+   "url": "https://euroweeklynews.com/2026/12/06/170-forgotten-bible-manuscripts-discovered-after-1000-years-could-rewrite-early-christian-history/",
+   "original": false
+  }
+ ],
+ "image": null,
+ "seo_title": "40 New Testament Papyri Found at Oxford | UpVerse Bible",
+ "seo_description": "Scholars report about 170 unpublished Christian papyri from Oxyrhynchus, Egypt, including about 40 New Testament texts. What is known and what is not yet."
+}
