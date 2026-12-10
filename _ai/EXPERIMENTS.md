@@ -26,7 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
-(none yet)
+### T-20261210-1 · Noah's Ark story → investigation: FAQ + internal link · SEO agent
+- Change: added the FAQ "Has Noah's Ark been found?" (plain answer: not as of today; Durupınar still studied; lab results expected early 2027) to /stories/noahs-ark/, visible and in its FAQPage data, with a link to /biblical-archaeology/noahs-ark-discovery/ (commit: this one)
+- Why: Search Console 28 days (data starts Dec 2): the investigation page had 98 impressions, 1 click, average position 10.4, just off page 1. The story page, which Google already shows for Noah searches, didn't link to it.
+- Should move: "noah's ark found" (5 impr, pos 60.8), "did they find noah's ark 2026" (4, 17.5), "noah's ark found 2026" (11, 9.5): position and clicks for /biblical-archaeology/noahs-ark-discovery/; impressions for /stories/noahs-ark/
+- Pages: changed /stories/noahs-ark/ (link source) and target /biblical-archaeology/noahs-ark-discovery/ (unchanged itself); control /biblical-archaeology/dead-sea-scrolls/ (12 impr, pos 40.8), unchanged
+- Baseline: investigation page 98 impr, 1 click, pos 10.4 (28 days to Dec 10 read, data from Dec 2)
+- Check on: Dec 24 (early look) and Jan 7, 2027 (verdict)
+- Result:
+- Verdict:
+- Lesson:
+
 
 ## Closed tests
 (none yet)

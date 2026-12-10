@@ -27,3 +27,33 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
+
+Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows are the same). Site: 29 clicks, 5.02K impressions, CTR 0.6%, average position 51.7. Indexing: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 9), news-sitemap.xml Success (read Dec 9).
+
+| Date | Query or page | Avg position | Impressions | Clicks |
+|---|---|---|---|---|
+| 2026-12-10 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-10 | page /the-bible-live/ | 6.8 | 6 | 0 |
+| 2026-12-10 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-10 | page /bible-reading-time-calculator/ (most queries anonymized) | 7.4 | 119 | 0 |
+| 2026-12-10 | "if i read one chapter of the bible a day how long will it take" | 10.0 | 3 | 0 |
+| 2026-12-10 | "bible reading time calculator" | 11.0 | 1 | 0 |
+| 2026-12-10 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-10 | "how long will it take to read the bible" | 66.0 | 3 | 0 |
+| 2026-12-10 | page /how-long-does-it-take-to-read-the-bible/ | 42.7 | 27 | 0 |
+| 2026-12-10 | page /bible-reading-plan/ | 42.3 | 4 | 1 |
+| 2026-12-10 | "bible verse of the day" (broad, tracked) | 99.3 | 38 | 1 |
+| 2026-12-10 | "verse of the day" (broad, tracked) | 93.6 | 25 | 0 |
+| 2026-12-10 | page /verse-of-the-day/ | 76.5 | 350 | 13 |
+| 2026-12-10 | page /biblical-archaeology/noahs-ark-discovery/ | 10.4 | 98 | 1 |
+| 2026-12-10 | "noah's ark found 2026" | 9.5 | 11 | 0 |
+| 2026-12-10 | "did they find noah's ark 2026" | 17.5 | 4 | 0 |
+| 2026-12-10 | "noah's ark found" | 60.8 | 5 | 0 |
+| 2026-12-10 | "luke 10:20 kjv" | 11.2 | 9 | 0 |
+| 2026-12-10 | "what did god say when jesus was baptised" | 65.0 | 12 | 0 |
+| 2026-12-10 | "paalm 47" | 54.1 | 13 | 0 |
+| 2026-12-10 | "psalm 23" | 54.8 | 9 | 0 |
+| 2026-12-10 | "zechariah 13 kjv audio" | 17.7 | 3 | 0 |
+| 2026-12-10 | "upverse" | 7.5 | 2 | 0 |
+| 2026-12-10 | page /prayers/the-lords-prayer/ | 69.3 | 122 | 0 |
+| 2026-12-10 | page /bible/psalms/23/ | 49.8 | 61 | 0 |
