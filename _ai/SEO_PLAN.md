@@ -1,5 +1,7 @@
 # UpVerse Bible SEO plan
 
+> **Every agent, every run (TW, Dec 10 2026):** read `_ai/playbooks/HOW_AGENTS_LEARN.md` and your own playbook in `_ai/playbooks/` (SEO agent → `SEO_AGENT.md`, traffic agent → `TRAFFIC_AGENT.md`) before doing anything else, check due tests in `_ai/EXPERIMENTS.md`, and log every change there as a test before you ship it. On Sundays, run your weekly study session and update your playbook.
+
 TW's standard (Dec 9, 2026): the same SEO approach as Americas BodyCam, for everything we create. Owned by the daily UpVerse SEO task; ChatGPT and the Growth Desk read this too. Newest notes first.
 
 ## Target searches (priority order: where a new site can win first)
