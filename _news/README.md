@@ -10,6 +10,9 @@ Publish with: `python3 _tools/news_publish.py`, then commit and push.
 
 **Rule:** an item becomes `published` only after the editor approves it in the UpVerse Editorial Dashboard.
 
+
+**Images are required (TW, Dec 10 2026):** every published article must have an image. Find an openly licensed, commercial-use photo on Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA; check the license via the Commons API `prop=imageinfo&iiprop=url|size|extmetadata` or the file page). A contextual photo of the site, region or a comparable artifact is fine (`contextual: true`). Add the record to `_sitebuild/arch_images.py` (`_img(...)` hotlinks Commons) and to `image_licenses.json`, then set `image.ref`. Never press/agency photos. If no licensed image can be found, the item is not ready to publish.
+
 ## Article fields
 
 ```json
