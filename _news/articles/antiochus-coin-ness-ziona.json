@@ -84,7 +84,10 @@
    "url": "https://livescience.com/archaeology/middle-east/2-200-year-old-coin-of-evil-kings-war-elephant-discovered-in-israel-and-it-has-a-connection-to-the-first-hanukkah"
   }
  ],
- "image": null,
+ "image": {
+  "ref": "Seleucid silver tetradrachm with the head of Zeus (Antioch mint)",
+  "contextual": true
+ },
  "seo_title": "Antiochus IV Coin Found in Israel | UpVerse Bible",
  "seo_description": "A 2,200-year-old coin of Antiochus IV, the king behind the Hanukkah story, was found in Israel. What it shows and how it connects to John 10 and Daniel."
 }

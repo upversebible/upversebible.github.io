@@ -81,7 +81,10 @@
    "url": "https://www.jpost.com/archaeology/article-917102"
   }
  ],
- "image": null,
+ "image": {
+  "ref": "The Temple Mount, Jerusalem",
+  "contextual": true
+ },
  "seo_title": "Tyche Seal Found in Temple Mount Soil | UpVerse Bible",
  "seo_description": "A 2,100-year-old clay seal, apparently showing the goddess Tyche, was found in Temple Mount soil. What it shows about Jerusalem in the Hanukkah era."
 }

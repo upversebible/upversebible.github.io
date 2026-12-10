@@ -86,6 +86,12 @@ IMAGES = [
  _img("Papyrus 21 (P.Oxy. 1227), Gospel of Matthew", "0/0c/Papyrus_21_verso.jpg", 1662, 817, "Unknown scribe (3rd century); photo public domain", "Public domain", PD, "news:oxyrhynchus-new-testament-papyri",
       "A brown, fragmentary papyrus sheet covered in faded Greek handwriting", "Papyrus 21 (P.Oxy. 1227), a 3rd-century fragment of Matthew 12 from Oxyrhynchus, published long ago; not one of the newly identified papyri.",
       note="Muhlenberg College, Theol. Pap. 3. Public domain per the Commons file page, checked 2026-12-10."),
+ _img("Seleucid silver tetradrachm with the head of Zeus (Antioch mint)", "4/46/T%C3%A9tradrachme_royaume_Seleucide_repr%C3%A9sentation_de_Zeus.jpg", 2000, 918, "cgb.fr", "CC BY-SA 3.0", BYSA3, "news:antiochus-coin-ness-ziona",
+      "Both sides of a silver coin: a bearded laureate head on one side, a seated god holding a figure on the other", "A Seleucid silver tetradrachm from the Antioch mint showing Zeus, from the coinage of the kingdom Antiochus IV ruled. Not the coin found at Ness Ziona.",
+      note="License CC BY-SA 3.0 read from the Commons file page API on 2026-12-10."),
+ _img("The Temple Mount, Jerusalem", "5/5e/HarHabait.JPG", 2608, 1952, "arikb", "CC BY-SA 3.0", BYSA3, "news:tyche-seal-temple-mount-sifting",
+      "The golden Dome of the Rock on the wide stone platform of the Temple Mount, with the Old City around it", "The Temple Mount in Jerusalem, where the sifted soil came from.",
+      note="License CC BY-SA 3.0 read from the Commons file page API on 2026-12-10."),
  # Self-hosted (Commons was unreachable from the build environment on 2026-12-06). License CC0 confirmed on the Commons file page by TW (screenshot), 2026-12-06.
  dict(title="Tel Hazor, the citadel area (2013)", source_url="https://commons.wikimedia.org/wiki/File:Tel_Hazor_2013_Citadel.JPG",
       file_url="https://upversebible.com/img/news/hazor-citadel-1920.jpg", thumb="https://upversebible.com/img/news/hazor-citadel-{w}.jpg", width=1920, height=1440,
