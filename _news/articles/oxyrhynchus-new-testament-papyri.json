@@ -95,7 +95,10 @@
    "original": false
   }
  ],
- "image": null,
+ "image": {
+  "ref": "Papyrus 21 (P.Oxy. 1227), Gospel of Matthew",
+  "contextual": true
+ },
  "seo_title": "40 New Testament Papyri Found at Oxford | UpVerse Bible",
  "seo_description": "Scholars report about 170 unpublished Christian papyri from Oxyrhynchus, Egypt, including about 40 New Testament texts. What is known and what is not yet."
 }

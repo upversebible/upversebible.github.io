@@ -85,7 +85,10 @@
    "original": false
   }
  ],
- "image": null,
+ "image": {
+  "ref": "Ancient synagogue ruins at Korazim (Chorazin)",
+  "contextual": true
+ },
  "seo_title": "Jesus-Era Lamp Found at Chorazin | UpVerse Bible",
  "seo_description": "Tourists at Chorazin found a Herodian oil lamp, the first object there clearly from Jesus' time. What it shows about the town Jesus rebuked."
 }

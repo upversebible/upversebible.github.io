@@ -80,6 +80,12 @@ IMAGES = [
       "Excavation trenches on an ancient mound with palm trees beyond", "Excavations at Tell es-Sultan, the site of ancient Jericho."),
  _img("The synagogue at Capernaum", "0/0b/Kafarnaum_BW_7.JPG", 3620, 2398, "Berthold Werner", "Public domain", PD, "place:capernaum",
       "White limestone columns of an ancient synagogue", "The later limestone synagogue at Capernaum, built over earlier foundations from Jesus' time."),
+ _img("Ancient synagogue ruins at Korazim (Chorazin)", "c/c6/9.17_%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-5.jpg", 4854, 3236, "Liorca", "CC BY-SA 4.0", BYSA4, "news:chorazin-herodian-lamp",
+      "Black basalt ruins with a standing column stump and green trees under a blue sky", "Basalt ruins of the later synagogue at Korazim National Park, the site of ancient Chorazin (photographed 2017).",
+      note="Wiki Loves Monuments Israel 2017; license CC BY-SA 4.0 read from the Commons file page API on 2026-12-10."),
+ _img("Papyrus 21 (P.Oxy. 1227), Gospel of Matthew", "0/0c/Papyrus_21_verso.jpg", 1662, 817, "Unknown scribe (3rd century); photo public domain", "Public domain", PD, "news:oxyrhynchus-new-testament-papyri",
+      "A brown, fragmentary papyrus sheet covered in faded Greek handwriting", "Papyrus 21 (P.Oxy. 1227), a 3rd-century fragment of Matthew 12 from Oxyrhynchus, published long ago; not one of the newly identified papyri.",
+      note="Muhlenberg College, Theol. Pap. 3. Public domain per the Commons file page, checked 2026-12-10."),
  # Self-hosted (Commons was unreachable from the build environment on 2026-12-06). License CC0 confirmed on the Commons file page by TW (screenshot), 2026-12-06.
  dict(title="Tel Hazor, the citadel area (2013)", source_url="https://commons.wikimedia.org/wiki/File:Tel_Hazor_2013_Citadel.JPG",
       file_url="https://upversebible.com/img/news/hazor-citadel-1920.jpg", thumb="https://upversebible.com/img/news/hazor-citadel-{w}.jpg", width=1920, height=1440,

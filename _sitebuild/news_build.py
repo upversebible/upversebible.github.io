@@ -57,7 +57,7 @@ def og_url(a):
 NFIG_CSS = """<style>.nfig{margin:18px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.nfig img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover}
 .nfig figcaption{padding:10px 14px;font-size:16px;line-height:1.45}.nfig .cr{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}.nfig .cr a{color:var(--muted)}
 .tag-ctx,.tag-ph{display:inline-block;font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.tag-ph{color:var(--muted)}.tag-ctx{color:#fff;background:#4B515B;padding:3px 8px;border-radius:5px}
-.nthumb{display:block;width:calc(100% + 52px);margin:-26px -26px 16px;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;background:var(--bg2)}
+.h21 img.nthumb,img.nthumb{max-width:none}.nthumb{display:block;width:calc(100% + 52px);max-width:none;height:auto;margin:-26px -26px 16px;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;background:var(--bg2)}
 .nthumb.ph{display:flex;align-items:flex-end;padding:14px 18px;color:#fff;font:700 15px Inter,sans-serif;letter-spacing:.03em}</style>"""
 def ncredit(i):
     lic = f'<a href="{i["license_url"]}" rel="license noopener" target="_blank">{i["license"]}</a>' if i["license"] != "Public domain" else "public domain"
