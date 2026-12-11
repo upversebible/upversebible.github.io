@@ -15,7 +15,7 @@ SEO standard (TW, Dec 9 2026, same as Americas BodyCam):
 Other fields that already exist are never changed. Run after a full build or the news publisher:
   python3 -I _tools/ld_enrich.py
 """
-import os, re, json, glob, datetime
+import os, re, json, glob, datetime, html
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://upversebible.com"
 ORG = {"@id": f"{BASE}/#organization"}
@@ -39,7 +39,9 @@ def run(paths=None):
         if rel.startswith("/_"): continue
         t = open(f, encoding="utf-8").read()
         if '"Article"' not in t and '"NewsArticle"' not in t and '"BlogPosting"' not in t: continue
-        first.setdefault(rel, today)
+        if rel not in first:   # a page's own datePublished wins over "first seen today" (news published by another tool)
+            dpm = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', t)
+            first[rel] = dpm.group(1) if dpm else today
         og = re.search(r'<meta property="og:image" content="([^"]+)"', t)
         def fix(m):
             raw = m.group(2)
@@ -122,7 +124,7 @@ def write_news_sitemap(first):
         f = os.path.join(SITE, rel.strip("/"), "index.html")
         t = open(f, encoding="utf-8").read()
         h = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
-        title = re.sub(r"<[^>]+>", "", h.group(1)).strip() if h else rel
+        title = html.unescape(re.sub(r"<[^>]+>", "", h.group(1))).strip() if h else rel   # unescape first, or &#x27; is escaped twice
         esc = lambda x: x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         rows.append(f"<url><loc>{BASE}{rel}</loc><news:news><news:publication><news:name>UpVerse Bible</news:name>"
                     f"<news:language>en</news:language></news:publication><news:publication_date>{d}</news:publication_date>"

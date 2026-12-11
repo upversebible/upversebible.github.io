@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261211-1 · Reading-time page: "How long does it take to listen to the whole Bible?" · SEO agent
+- Change: added a short visible FAQ (and a second FAQPage question) to /how-long-does-it-take-to-read-the-bible/: about 86 hours for the BSB read by Barry Hays (85 h 35 min; OT 65 h 1 min, NT 20 h 34 min, summed from the 1,189 chapter lengths in the-bible-live/bsb/data.json), 101 h 52 min for the KJV (Michael), ~14 min a day for a year; links to /bsb/genesis/1/ and /the-bible-live/. Also in `_tools/reading_time_pages.py` (listen_faq) so a rebuild keeps it.
+- Why: Search Console (data Dec 3–9): the page had 49 impressions, 0 clicks, average position 35.6; listening queries sat low: "how long does it take to listen to the bible" 4 impr pos 50.8, "how long is the bible audiobook" 2 impr pos 11.0. The page only mentioned KJV audio in passing and never answered the listening question directly, nor mentioned the BSB audio.
+- Should move: position and impressions for "how long does it take to listen to the bible", "how long is the bible audiobook", "how long will it take to read the bible" (3 impr, pos 66.0) on this page
+- Pages: changed /how-long-does-it-take-to-read-the-bible/; control /bible-reading-time-calculator/ (168 impr, pos 7.4), unchanged
+- Baseline: page 49 impr, 0 clicks, pos 35.6 (Dec 3–9, all data)
+- Check on: Dec 25 (early look) and Jan 8, 2027 (verdict). Seasonal: "read the Bible in a year" searches rise late Dec, so compare against the control page and the whole site.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261210-1 · Noah's Ark story → investigation: FAQ + internal link · SEO agent
 - Change: added the FAQ "Has Noah's Ark been found?" (plain answer: not as of today; Durupınar still studied; lab results expected early 2027) to /stories/noahs-ark/, visible and in its FAQPage data, with a link to /biblical-archaeology/noahs-ark-discovery/ (commit: this one)
 - Why: Search Console 28 days (data starts Dec 2): the investigation page had 98 impressions, 1 click, average position 10.4, just off page 1. The story page, which Google already shows for Noah searches, didn't link to it.

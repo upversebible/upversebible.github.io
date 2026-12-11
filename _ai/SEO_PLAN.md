@@ -28,10 +28,45 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 11, 2026 (data Dec 3–9; the 28-day view shows the same numbers, so 7 = 28 days). Site: 38 clicks, 10.1K impressions, CTR 0.4%, average position 55.1. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 10), news-sitemap.xml Success (2 URLs, read Dec 10). No errors.
+
 Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows are the same). Site: 29 clicks, 5.02K impressions, CTR 0.6%, average position 51.7. Indexing: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 9), news-sitemap.xml Success (read Dec 9).
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-11 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-11 | page /the-bible-live/ | 10.1 | 13 | 0 |
+| 2026-12-11 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |
+| 2026-12-11 | "free bible audio online" | 23.0 | 1 | 1 |
+| 2026-12-11 | "audio bible online free" | 10.0 | 2 | 0 |
+| 2026-12-11 | "audio bible" (broad, tracked) | 43.3 | 3 | 0 |
+| 2026-12-11 | page /bible-reading-time-calculator/ (most queries anonymized) | 7.4 | 168 | 0 |
+| 2026-12-11 | page /how-long-does-it-take-to-read-the-bible/ (changed today, T-20261211-1) | 35.6 | 49 | 0 |
+| 2026-12-11 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-11 | "if i read one chapter of the bible a day how long will it take" | 10.0 | 3 | 0 |
+| 2026-12-11 | "how long will it take to read the bible" | 66.0 | 3 | 0 |
+| 2026-12-11 | "how long is the bible audiobook" | 11.0 | 2 | 0 |
+| 2026-12-11 | page /bible-reading-plan/ | 36.0 | 7 | 1 |
+| 2026-12-11 | "bible verse of the day" (broad, tracked) | 101.9 | 53 | 1 |
+| 2026-12-11 | "verse of the day" (broad, tracked) | 90.6 | 33 | 0 |
+| 2026-12-11 | "daily bible verse" (broad, tracked) | 86.2 | 22 | 0 |
+| 2026-12-11 | page /verse-of-the-day/ | 76.6 | 521 | 18 |
+| 2026-12-11 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1 running) | 10.1 | 121 | 1 |
+| 2026-12-11 | "noah's ark found 2026" | 9.7 | 12 | 0 |
+| 2026-12-11 | "did they find noah's ark 2026" | 13.9 | 7 | 0 |
+| 2026-12-11 | "noah's ark" | 12.5 | 4 | 0 |
+| 2026-12-11 | page /archaeology-news/could-noahs-ark-have-been-found/ | 48.5 | 54 | 0 |
+| 2026-12-11 | page /stories/noahs-ark/ | 48.4 | 27 | 0 |
+| 2026-12-11 | "luke 10:20 kjv" | 10.4 | 13 | 0 |
+| 2026-12-11 | "mark 12:30 kjv" | 10.8 | 9 | 0 |
+| 2026-12-11 | "luke 17:21 kjv" | 8.4 | 7 | 0 |
+| 2026-12-11 | "mark 8:36 kjv" | 10.0 | 4 | 0 |
+| 2026-12-11 | "psalm 46 audio" | 15.0 | 3 | 0 |
+| 2026-12-11 | "zechariah 13 kjv audio" | 17.7 | 3 | 0 |
+| 2026-12-11 | "bible verses about change and new beginnings" | 16.7 | 3 | 0 |
+| 2026-12-11 | page /prayers/the-lords-prayer/ | 68.6 | 187 | 0 |
+| 2026-12-11 | page /bible/psalms/23/ | 51.3 | 101 | 0 |
+| 2026-12-11 | "upverse" | 7.5 | 2 | 0 |
 | 2026-12-10 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-10 | page /the-bible-live/ | 6.8 | 6 | 0 |
 | 2026-12-10 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |

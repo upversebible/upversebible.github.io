@@ -36,6 +36,23 @@ W = sum(r[2] for r in D); OTW = sum(r[2] for r in D[:39]); NTW = W - OTW
 AUD = sum(r[3] for r in D) / 60; OTA = sum(r[3] for r in D[:39]) / 60; NTA = AUD - OTA
 SIL, ALD = W / SILENT, W / ALOUD
 def ph(minutes): return f"{minutes / 60:.0f}"   # whole hours for prose
+# BSB (Barry Hays) chapter lengths in seconds, from The Bible, Live schedule data
+_B = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+BSBA = sum(_B["d"]) / 60; _ot = sum(_B["c"][:39]); BOTA = sum(_B["d"][:_ot]) / 60; BNTA = BSBA - BOTA
+
+LISTEN_Q = "How long does it take to listen to the whole Bible?"
+def listen_faq():
+    """Short FAQ (SEO test T-20261211-1): answers "how long does it take to listen to the Bible"."""
+    ans = (f"About {ph(BSBA)} hours. The Berean Standard Bible read by Barry Hays, the default audio on UpVerse, runs {hm(BSBA)} "
+           f"from Genesis to Revelation ({hm(BOTA)} for the Old Testament, {hm(BNTA)} for the New Testament). "
+           f"The King James Version read by Michael, an AI voice, runs {hm(AUD)}. "
+           f"Listening to the BSB in one year takes about {BSBA / 365:.0f} minutes a day.")
+    h = ('<section style="padding:6px 0"><div class="wrap" style="max-width:820px"><div class="card">'
+         f'<h2 style="font-size:24px;margin:0 0 10px">{LISTEN_Q}</h2>'
+         f'<p style="margin:0 0 8px">{html.escape(ans)}</p>'
+         '<p style="margin:0">Every chapter plays free in your browser: start with <a href="/bsb/genesis/1/">Genesis 1 (BSB audio)</a>, '
+         'or join <a href="/the-bible-live/">The Bible, Live</a>, which plays the whole Bible aloud around the clock.</p></div></div></section>')
+    return h, {"@type": "Question", "name": LISTEN_Q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
 
 def page_stat():
     path = STAT
@@ -49,7 +66,7 @@ def page_stat():
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": "How long does it take to read the Bible?", "description": desc, "inLanguage": "en",
          "mainEntityOfPage": BASE + path, "citation": SRC},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}, listen_faq()[1]]},
         crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("How long to read the Bible", path)])]}).replace("<", "\\u003c")
     s = head(title, desc, path, image=f"{BASE}/img/home/upverse-reading-plan-share.jpg",
              extra=f'<script type="application/ld+json">{ld}</script>\n'
@@ -93,6 +110,7 @@ def page_stat():
           '<p class="muted" style="margin:0 0 12px">King James Version. Tap a book to start reading or listening.</p>'
           '<div class="tbl"><table class="rt"><thead><tr><th>Book</th><th>Chapters</th><th>Words</th><th>Silent</th><th>Aloud</th><th>UpVerse audio</th></tr></thead>'
           f'<tbody>{"".join(rows)}</tbody></table></div></div></div></section>')
+    s += listen_faq()[0]
     s += ('<section style="padding:6px 0"><div class="wrap" style="max-width:820px"><div class="card">'
           '<h2 style="font-size:24px;margin:0 0 10px">How we worked this out</h2>'
           f'<p style="margin:0 0 8px"><strong>Words.</strong> We counted every word of the King James text used on this site and in the UpVerse app: {W:,} words in '
