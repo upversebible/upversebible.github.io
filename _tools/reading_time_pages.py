@@ -123,7 +123,7 @@ def page_stat():
           'The narration is Michael, an AI voice, reading at a calm pace with a pause between verses, so it runs longer than a fast reader would.</p></div></div></section>')
     s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Keep going</h2><p class="links">'
           f'<a href="{CALC}">Bible reading time calculator</a><a href="/bible-reading-plan/">2027 Bible reading plan</a>'
-          '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
+          '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
 
 def page_calc():
@@ -189,7 +189,7 @@ def page_calc():
           '["what","how","mins","start","end"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>')
     s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Keep going</h2><p class="links">'
           f'<a href="{STAT}">How long does it take to read the Bible?</a><a href="/bible-reading-plan/">2027 Bible reading plan</a>'
-          '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
+          '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
 
 LINKS = {"rt": (["bible-reading-plan", "audio-bible", "bible", "explore-the-bible", "app"],

@@ -196,7 +196,7 @@ def page_plan():
               f'<ul style="list-style:none;padding:0;margin:12px 0 0">{li}</ul></details></div></section>')
     s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Keep reading</h2><p class="links">'
           '<a href="/bible/">Read the Bible</a><a href="/verses/new-year-bible-verses/">New Year Bible verses</a><a href="/bible-timeline/">Bible timeline</a>'
-          '<a href="/verse-of-the-day/">Verse of the day</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+          '<a href="/verse-of-the-day/">Verse of the day</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
 
 def day_text(chs):   # plain text for print: "Genesis 1–3", "Exodus 40; Leviticus 1–2"

@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261211-2 · The Bible, Live: "24/7 live audio Bible" title + internal links · Claude (interactive, TW)
+- Change: /the-bible-live/ title "Listen to the Bible Live, 24/7 | UpVerse" → "24/7 Live Audio Bible, Free Online | The Bible, Live"; meta/og description now opens "A free 24/7 live audio Bible…". New "The Bible, Live (24/7 audio Bible)" links on /bible-reading-plan/, /bible-reading-time-calculator/ and /how-long-does-it-take-to-read-the-bible/ (generators `_tools/extra_pages.py`, `_tools/reading_time_pages.py` updated too). Branch claude/bible-live-seo.
+- Why: page sits ~10.1 avg position (13 impressions, 0 clicks, Dec 3–9) with no impressions yet on the target searches; titles that match the query wording and more internal links are the standard first lever. Visible FAQ + FAQPage and app links were already on the page.
+- Should move: impressions/position for "24/7 audio Bible", "live audio Bible", "Bible read aloud 24/7", "Bible livestream"; page clicks.
+- Pages: /the-bible-live/ (+3 linking pages). Control: /audio-bible/ (unchanged).
+- Baseline: /the-bible-live/ pos 10.1, 13 impressions, 0 clicks (Search Console Dec 3–9); target queries 0 impressions.
+- Check on: Dec 25 (early), Jan 8 2027 (verdict)
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261211-1 · Reading-time page: "How long does it take to listen to the whole Bible?" · SEO agent
 - Change: added a short visible FAQ (and a second FAQPage question) to /how-long-does-it-take-to-read-the-bible/: about 86 hours for the BSB read by Barry Hays (85 h 35 min; OT 65 h 1 min, NT 20 h 34 min, summed from the 1,189 chapter lengths in the-bible-live/bsb/data.json), 101 h 52 min for the KJV (Michael), ~14 min a day for a year; links to /bsb/genesis/1/ and /the-bible-live/. Also in `_tools/reading_time_pages.py` (listen_faq) so a rebuild keeps it.
 - Why: Search Console (data Dec 3–9): the page had 49 impressions, 0 clicks, average position 35.6; listening queries sat low: "how long does it take to listen to the bible" 4 impr pos 50.8, "how long is the bible audiobook" 2 impr pos 11.0. The page only mentioned KJV audio in passing and never answered the listening question directly, nor mentioned the BSB audio.
