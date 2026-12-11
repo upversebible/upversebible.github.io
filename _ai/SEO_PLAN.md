@@ -25,6 +25,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 3. Request indexing for new pages right after publishing (Search Console is on upverse.app@gmail.com).
 4. Mentions: share genuinely useful pages where people already ask (Reddit threads about audio Bibles and reading plans, Facebook groups), following each community's rules.
 
+5. (Traffic agent, Dec 11) BSB wording on verse topic pages: 133 of 195 /verses/ pages show BSB first but their list header still says "N passages · King James Version", and 69 intros say "(KJV)" (e.g. /verses/bible-verses-about-purpose/: "These Bible verses about purpose (KJV)…"). Fix in the generator so the header and intro say BSB (KJV alongside). Metric: none directly (accuracy); 24 of these pages get Pinterest pack 5 traffic from Dec 31, so fix before then.
+
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 

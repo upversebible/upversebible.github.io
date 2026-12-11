@@ -22,6 +22,7 @@ First version: Dec 10, 2026. Updated every Sunday by the traffic agent's study s
 - **Facebook Page:** the older audience. Meta caps Pages without a paid subscription at about 2 link posts a month; links in the first comment aren't capped. Source: Social Media Examiner, Feb 5, 2026.
 - **Google Discover:** large images (1200 px+), fresh archaeology news and strong (honest) titles.
 - **"Add to favorites" button** (Google, Dec 4, 2026): readers who add us see us more in Top Stories and AI answers. Needs TW (design).
+- **Seasonal pin timing (Dec 11, 2026):** Pinterest's 2026 brand-moments guide and Tailwind's Valentine's timeline both say to publish before searches rise, not on the day. Our rule is 45–60 days ahead. So Valentine's pins (love, marriage, friendship) should go out from early January. Lent pins (fasting, repentance) should go out from late December or early January for Ash Wednesday, Feb 10. Pack 5 does this. Sources: https://business.pinterest.com/blog/pinterest-brand-moments-guide-2026/ · https://www.tailwindapp.com/blog/valentines-day-marketing-pinterest
 - **Seasons:** New Year reading plans (late Dec – mid Jan, the biggest Bible-site traffic window of the year), Lent (Ash Wednesday Feb 10, 2027), Easter (Mar 28, 2027). Prepare 4–8 weeks ahead.
 - **Churches and ministries:** resource pages and newsletters that link free Bible tools (The Bible, Live is the hook). Outreach needs TW; signed "UpVerse Team" from upverse.app@gmail.com when approved.
 - **Bing / IndexNow:** keep running; check Bing Webmaster Tools monthly.
@@ -32,6 +33,7 @@ Expected impact with evidence, effort, and the metric that proves it (GoatCounte
 ## 4. Known gap (Dec 10, 2026)
 This task can't read dashboards (no Chrome), so its pace check depends on numbers other tasks log. If no fresh number exists, say so plainly and flag it; don't plan in the dark for weeks.
 - Status Dec 10, 2026: still no dated GoatCounter **page-view** total logged anywhere (only visits: Dec 5 = 63, Dec 6 ≈ 40; Search Console 29 clicks Dec 2–10). Blocked 5+ days. Whoever has TW's Chrome: log GoatCounter page views per day since Dec 5 in upverse-studio `updates/LOG.md`.
+- Status Dec 11, 2026: still no page-view total. Best logged figure is GoatCounter **visits** Dec 4–11 = 286 (incl. own visits; interactive session). Goal pace needs ~2,330 page views by Dec 11; even if each visit were ~2 views we would be at roughly a quarter of pace. Blocked 6 days on page views.
 - Bottleneck lesson (Dec 10): the Pinterest queue (our only daily volume channel) stalls when a pack waits on review. Clear review fixes the same day they're logged, before drafting anything new.
 
 ## 5. What worked on our site / what didn't
