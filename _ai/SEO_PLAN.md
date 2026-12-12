@@ -27,6 +27,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 5. (Traffic agent, Dec 11) BSB wording on verse topic pages: 133 of 195 /verses/ pages show BSB first but their list header still says "N passages · King James Version", and 69 intros say "(KJV)" (e.g. /verses/bible-verses-about-purpose/: "These Bible verses about purpose (KJV)…"). Fix in the generator so the header and intro say BSB (KJV alongside). Metric: none directly (accuracy); 24 of these pages get Pinterest pack 5 traffic from Dec 31, so fix before then.
 
+6. (Traffic agent, Dec 12) **Lent reading plan page** at `/lent-reading-plan/` (stable URL, year in title; Google advises one URL per recurring season). Full spec, 40-day table (Ash Wednesday Feb 10 → Easter Mar 28, 2027, Sundays excluded) and FAQ in upverse-studio `promo/seasonal/2027-lent-reading-plan/`. Build on a preview branch by ~Dec 23 so it can be indexed 6+ weeks before Ash Wednesday; TW approves before main. Metric: impressions/clicks for "lent reading plan", "lent bible reading plan 2027", "40 day lent reading plan"; log the test when shipped (check Feb 3 / Mar 3).
+
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
