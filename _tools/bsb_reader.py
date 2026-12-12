@@ -127,7 +127,7 @@ path = "/bsb/"
 s = head("Read the Bible Online Free (BSB Audio Bible, Every Chapter) | UpVerse Bible",
          "Read and listen to the whole Bible online, free: the Berean Standard Bible, all 66 books and 1,189 chapters, read aloud by Barry Hays, with Jesus' words in red.", path) + header(active="read")
 s += ('<section class="sec"><div class="wrap"><span class="pill">Berean Standard Bible</span><h1 class="h1">Read &amp; listen to the Bible</h1>'
-      '<p class="lead">Choose a book, then a chapter. Every chapter is read aloud by Barry Hays. Prefer the King James Version? <a href="/bible/" onclick="try{localStorage.setItem(\'upv_ed\',\'kjv\')}catch(e){}">Read the KJV</a>.</p>'
+      '<p class="lead">The Berean Standard Bible (BSB) audio Bible, free in your browser: all 66 books and 1,189 chapters, read aloud by Barry Hays, with each word highlighted as he reads. Choose a book, then a chapter, or listen along around the clock on <a href="/the-bible-live/">The Bible, Live</a>. Prefer the King James Version? <a href="/bible/" onclick="try{localStorage.setItem(\'upv_ed\',\'kjv\')}catch(e){}">Read the KJV</a>.</p>'
       '<div class="sbox bfind"><label class="sr" for="bf">Find a book</label><input id="bf" type="search" placeholder="Find a book, e.g. Psalms or John" autocomplete="off"></div>')
 for label, groups in GROUPS:
     s += f'<div class="bgrp"><h2>{label}</h2>'

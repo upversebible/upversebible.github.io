@@ -21,7 +21,7 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 ## Next (in order)
 1. The Bible, Live page: make sure the title, H1 and first paragraph say "24/7 live audio Bible" plainly; add a short FAQ (is it free, which translation, who reads it, can I join anytime).
-2. BSB hub: an intro on /bsb/ that says "Berean Standard Bible audio, read by Barry Hays, free in your browser".
+2. ~~BSB hub intro~~ Done Dec 12 (T-20261212-1). Next for BSB: watch whether /bsb/ gets impressions; if not by Dec 26, consider the title.
 3. Request indexing for new pages right after publishing (Search Console is on upverse.app@gmail.com).
 4. Mentions: share genuinely useful pages where people already ask (Reddit threads about audio Bibles and reading plans, Facebook groups), following each community's rules.
 
@@ -30,12 +30,47 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 12, 2026 (data Dec 4–10; 28-day view: 47 clicks, 13.1K impressions, pos 55.4, data starts Dec 2). Site 7 days: 46 clicks, 13.1K impressions, CTR 0.4%, average position 55.4. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 11), news-sitemap.xml Success (2 URLs, read Dec 12). No errors.
+
 Read Dec 11, 2026 (data Dec 3–9; the 28-day view shows the same numbers, so 7 = 28 days). Site: 38 clicks, 10.1K impressions, CTR 0.4%, average position 55.1. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 10), news-sitemap.xml Success (2 URLs, read Dec 10). No errors.
 
 Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows are the same). Site: 29 clicks, 5.02K impressions, CTR 0.6%, average position 51.7. Indexing: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 9), news-sitemap.xml Success (read Dec 9).
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-12 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-12 | page /the-bible-live/ | 11.5 | 19 | 0 |
+| 2026-12-12 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |
+| 2026-12-12 | 67 /bsb/ chapter pages combined (changed /bsb/ hub today, T-20261212-1) | 31.7 (weighted) | 118 | 0 |
+| 2026-12-12 | page /audio-bible/ | 26.0 | 62 | 2 |
+| 2026-12-12 | "audio bible online free" | 21.8 | 4 | 1 |
+| 2026-12-12 | "free bible audio online" | 23.0 | 1 | 1 |
+| 2026-12-12 | "audio bible" (broad, tracked) | 44.2 | 4 | 0 |
+| 2026-12-12 | "luke 7 audio" | 8.3 | 3 | 0 |
+| 2026-12-12 | "psalm 46 audio" | 15.0 | 3 | 0 |
+| 2026-12-12 | "obadiah kjv audio" | 43.0 | 3 | 0 |
+| 2026-12-12 | page /bible-reading-time-calculator/ (queries anonymized) | 7.8 | 182 | 0 |
+| 2026-12-12 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 37.4 | 58 | 0 |
+| 2026-12-12 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-12 | "if i read one chapter of the bible a day how long will it take" | 10.0 | 3 | 0 |
+| 2026-12-12 | page /bible-reading-plan/ | 41.4 | 13 | 2 |
+| 2026-12-12 | "bible verse of the day" (broad, tracked) | 105.3 | 59 | 1 |
+| 2026-12-12 | "verse of the day" (broad, tracked) | 90.4 | 37 | 1 |
+| 2026-12-12 | "daily bible verse" (broad, tracked) | 84.5 | 26 | 0 |
+| 2026-12-12 | page /verse-of-the-day/ | 77.6 | 581 | 23 |
+| 2026-12-12 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 10.1 | 121 | 1 |
+| 2026-12-12 | "noah's ark found 2026" | 9.7 | 12 | 0 |
+| 2026-12-12 | "did they find noah's ark 2026" | 13.9 | 7 | 0 |
+| 2026-12-12 | "noah's ark" | 12.5 | 4 | 0 |
+| 2026-12-12 | page /archaeology-news/could-noahs-ark-have-been-found/ | 46.7 | 60 | 0 |
+| 2026-12-12 | "luke 10:20 kjv" | 10.2 | 16 | 0 |
+| 2026-12-12 | "mark 12:30 kjv" | 10.8 | 9 | 0 |
+| 2026-12-12 | "prayer for forgiveness" | 49.6 | 17 | 0 |
+| 2026-12-12 | "bible verses about marriage" | 85.3 | 15 | 0 |
+| 2026-12-12 | "psalm 23" | 55.1 | 14 | 0 |
+| 2026-12-12 | page /prayers/the-lords-prayer/ | 67.9 | 221 | 0 |
+| 2026-12-12 | page /bible/psalms/23/ | 51.2 | 113 | 0 |
+| 2026-12-12 | "upverse" | 6.6 | 5 | 0 |
 | 2026-12-11 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-11 | page /the-bible-live/ | 10.1 | 13 | 0 |
 | 2026-12-11 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |

@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261212-1 · BSB hub: plain "BSB audio Bible" first paragraph · SEO agent
+- Change: /bsb/ lead paragraph now opens "The Berean Standard Bible (BSB) audio Bible, free in your browser: all 66 books and 1,189 chapters, read aloud by Barry Hays, with each word highlighted as he reads…" and links to /the-bible-live/ (was "Choose a book, then a chapter. Every chapter is read aloud by Barry Hays."). Title, H1 and description unchanged. Also in `_tools/bsb_reader.py`.
+- Why: SEO_PLAN Next #2. Search Console (Dec 4–10): 67 /bsb/ chapter pages had 118 impressions, 0 clicks, weighted position 31.7; /bsb/ hub itself had no impressions and no BSB/Berean query has shown yet. The hub never said "BSB audio Bible" in its text.
+- Should move: impressions/position for "BSB audio Bible", "Berean Standard Bible audio" and impressions for /bsb/.
+- Pages: /bsb/. Control: /bible/ (KJV hub, unchanged) and the /bsb/ chapter pages (unchanged).
+- Baseline: /bsb/ 0 impressions; BSB/Berean queries 0 impressions; /bsb/ chapter pages 118 impr, 0 clicks, pos 31.7 (Search Console Dec 4–10).
+- Check on: Dec 26 (early), Jan 9 2027 (verdict)
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261211-2 · The Bible, Live: "24/7 live audio Bible" title + internal links · Claude (interactive, TW)
 - Change: /the-bible-live/ title "Listen to the Bible Live, 24/7 | UpVerse" → "24/7 Live Audio Bible, Free Online | The Bible, Live"; meta/og description now opens "A free 24/7 live audio Bible…". New "The Bible, Live (24/7 audio Bible)" links on /bible-reading-plan/, /bible-reading-time-calculator/ and /how-long-does-it-take-to-read-the-bible/ (generators `_tools/extra_pages.py`, `_tools/reading_time_pages.py` updated too). Branch claude/bible-live-seo.
 - Why: page sits ~10.1 avg position (13 impressions, 0 clicks, Dec 3–9) with no impressions yet on the target searches; titles that match the query wording and more internal links are the standard first lever. Visible FAQ + FAQPage and app links were already on the page.
