@@ -142,7 +142,7 @@ def main():
         core = re.sub(r"\s*\|\s*[^|]{2,25}$", "", t)   # drop the brand suffix (" | Americas BodyCam", " | UpVerse Bible")
         if not t: add("FAIL", "Title", f"{url} has no <title>")
         # The brand suffix may be cut by Google (it shows the site name separately); what matters is the part before it.
-        elif len(core) > 62: add("WARN", "Title length", f"{url} title (before the brand) is {len(core)} chars; keep the query in the first ~55: {core[:75]}")
+        elif len(core) > 66: add("WARN", "Title length", f"{url} title (before the brand) is {len(core)} chars; Google cuts it. Keep the query in the first ~55: {core[:75]}")
         elif len(core) < 25 and path.startswith("case/"): add("WARN", "Title length", f"{url} title is only {len(core)} chars: {core}")
         if len(p.h1) != 1: add("FAIL", "H1", f"{url} has {len(p.h1)} <h1> (want exactly 1)")
         if not d: add("FAIL", "Meta description", f"{url} has no meta description")

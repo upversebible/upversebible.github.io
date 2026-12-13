@@ -18,7 +18,7 @@ def item_page(kind, base, crumb, slug, title, key, ps, summary, detail, meaning,
     page_title = f"{title} ({ps[0].split(':')[0]}): {kind} of Jesus | UpVerse Bible"
     if base == "miracles" and slug == "water-into-wine":
         page_title = "Where Jesus Turned Water Into Wine (John 2:1–11 KJV) | UpVerse Bible"
-        summary = "The story of Jesus turning water into wine is in John 2:1–11. At a wedding in Cana, Jesus told the servants to fill six stone jars with water. John 2:11 calls this the beginning of his miracles."
+        summary = "Jesus turns water into wine at a wedding in Cana (John 2:1–11): six stone jars of water become wine, the first of his miracles."
     s = head(page_title, summary, path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n') + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/life-of-jesus/">Life of Jesus</a> › <a href="/life-of-jesus/{base}/">{crumb}</a></p>'
@@ -72,7 +72,7 @@ write(path, s); urls.append(path)
 path = "/life-of-jesus/"
 ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The Life of Jesus Christ: Timeline, Miracles and Teachings", "inLanguage": "en"},
                  crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Life of Jesus", path)])]})
-s = head("Life of Jesus Timeline: Birth, Ministry, Miracles, Death & Resurrection | UpVerse Bible",
+s = head("Life of Jesus Timeline: Birth, Ministry, Miracles & Resurrection | UpVerse Bible",
          "The life of Jesus Christ in order: His birth in Bethlehem, baptism, disciples, teachings, parables and miracles, the final week, crucifixion, resurrection and ascension.",
          path, extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n') + header(active="explore")
 s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Life of Jesus</p><span class="pill">The Gospels</span>'

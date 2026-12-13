@@ -17,7 +17,9 @@ for slug, title, grp, cls, prefs, who, when, frefs, fwhen, ctx, expl, notes, rel
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": f"{title}: prophecy and fulfillment", "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse Bible"}},
         crumbs_ld([("Bible prophecies", "/bible-prophecies/"), (title, path)])]})
-    s = head(f"{title} ({prefs[0]}): Prophecy & Fulfillment | UpVerse Bible", f"{prefs[0]} and {frefs[0]} side by side: {expl}", path,
+    ptitle = f"{title} ({prefs[0]}): Prophecy & Fulfillment"
+    if len(ptitle) > 66: ptitle = f"{title}: {prefs[0]} Prophecy"   # SEO_CHECKS (Dec 13 2026): Google cuts titles past ~66 chars
+    s = head(f"{ptitle} | UpVerse Bible", f"{prefs[0]} and {frefs[0]} side by side: {expl}", path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}{P_CSS}\n') + header(active="explore")
     s += f'<section class="sec"><div class="wrap" style="max-width:960px"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/bible-prophecies/">Bible prophecies</a> › {html.escape(title)}</p>'
     s += f'<span class="pill">{"Messianic prophecy" if grp=="messianic" else "Historical prophecy"}</span><h1 class="h1">{html.escape(title)}</h1><div>{badges(cls)}</div>'
@@ -47,14 +49,14 @@ s += '<h2>Prophecies of the future</h2><div class="grid"><a class="card" href="/
 write(path, s); urls.append(path)
 
 path = "/prophecies-about-jesus/"
-s = head("Messianic Prophecies: Old Testament Prophecies About Jesus Fulfilled | UpVerse Bible", f"{len(MES)} Old Testament prophecies about Jesus side by side with the New Testament: born in Bethlehem, born of a virgin, riding on a donkey, pierced, raised from the dead.", path, extra=tl_css() + P_CSS) + header(active="explore")
+s = head("Messianic Prophecies: Old Testament Prophecies About Jesus | UpVerse Bible", f"{len(MES)} Old Testament prophecies about Jesus side by side with the New Testament: born in Bethlehem, born of a virgin, riding on a donkey, pierced, raised from the dead.", path, extra=tl_css() + P_CSS) + header(active="explore")
 s += '<section class="sec"><div class="wrap"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/bible-prophecies/">Bible prophecies</a> › About Jesus</p><span class="pill">Messianic prophecy</span><h1 class="h1">Messianic prophecies about Jesus</h1>'
 s += '<p class="lead" style="max-width:720px">Old Testament passages the New Testament connects to Jesus, written centuries before His birth. Open any one to see the prophecy and its fulfillment side by side, with the original context.</p>'
 s += plist(MES) + legend + '</div></section>' + appbox() + footer()
 write(path, s); urls.append(path)
 
 path = "/bible-prophecies/future/"
-s = head("Bible Prophecy About the Future: Second Coming, Judgment & New Earth | UpVerse Bible", "What the Bible says about the future: Christ's return, the resurrection, the final judgment and the new heaven and earth, with the main Christian views explained simply and no date-setting.", path, extra=tl_css() + P_CSS) + header(active="explore")
+s = head("Bible Prophecy of the Future: Second Coming, Judgment, New Earth | UpVerse Bible", "What the Bible says about the future: Christ's return, the resurrection, the final judgment and the new heaven and earth, with the main Christian views explained simply and no date-setting.", path, extra=tl_css() + P_CSS) + header(active="explore")
 s += '<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/bible-prophecies/">Bible prophecies</a> › The future</p><span class="pill">' + badges(["future"]) + '</span><h1 class="h1">What the Bible says about the future</h1>'
 s += '<p style="font-size:19px">The Bible looks forward to Christ\'s return and the renewal of all things. Christians agree on that hope while differing on the details and order of events. Jesus said, "But of that day and hour knoweth no man" (Matthew 24:36), so we never set dates or tie prophecy to today\'s headlines.</p>'
 for t, refs, note in FUTURE:

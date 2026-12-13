@@ -25,7 +25,7 @@ def table(other, rows):
 PAGES = [
  dict(slug='bible-gateway-alternative', crumb='Bible Gateway alternative', campaign='biblegateway_alt',
   title='Free, Ad-Free KJV Alternative to Bible Gateway | UpVerse Bible',
-  desc='Looking for a Bible Gateway alternative without ads? UpVerse Bible is a free King James Bible with no ads or account, plus The Bible, Live: the whole KJV read aloud 24/7.',
+  desc='A Bible Gateway alternative with no ads or account: UpVerse Bible is free, with The Bible, Live, the whole Bible read aloud 24/7.',
   h1='A free, ad-free KJV alternative to Bible Gateway',
   lead='Bible Gateway is one of the most useful Bible websites there is, with hundreds of translations and deep study tools. If you mostly read the King James Version and want a calm page with no banner ads, here\'s an honest look at UpVerse Bible next to it.',
   other='Bible Gateway',
@@ -59,7 +59,7 @@ PAGES = [
        ('Can I listen to the Bible all night?', 'Yes. The Bible, Live reads the whole King James Bible aloud around the clock, so you can leave it playing as you fall asleep.')]),
  dict(slug='dwell-alternative', crumb='Dwell alternative', campaign='dwell_alt',
   title='Free Alternative to Dwell Audio Bible (KJV, No Subscription) | UpVerse Bible',
-  desc='Looking for a free Dwell alternative? UpVerse Bible plays the whole King James Bible aloud free, with no ads or subscription, plus The Bible, Live: the KJV read aloud 24/7.',
+  desc='A free Dwell alternative: UpVerse Bible reads the whole Bible aloud with no ads or subscription, plus The Bible, Live, read aloud 24/7.',
   h1='A free alternative to the Dwell audio Bible',
   lead='Dwell is a beautifully made audio Bible app with professional narrators and background music, and it\'s a paid subscription. If you\'d like to listen to the King James Bible for free, here\'s an honest look at UpVerse Bible next to it.',
   other='Dwell: Audio Bible',

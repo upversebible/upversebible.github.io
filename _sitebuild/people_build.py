@@ -47,7 +47,9 @@ for slug, name, status, short, paras, evs, ppl in PLACES:
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": f"{name} in the Bible", "about": {"@type": "Place", "name": name}, "inLanguage": "en"},
         crumbs_ld([("Places of the Bible", "/places-of-the-bible/"), (name, path)])]})
-    s = head(f"{name} in the Bible: History & Bible Stories | UpVerse Bible", f"{name}: {short}. What happened there in the Bible, with the key stories and people.", path,
+    ptl = f"{name} in the Bible: History & Bible Stories"
+    if len(ptl) > 66: ptl = f"{name} in the Bible: History & Stories"   # SEO_CHECKS (Dec 13 2026)
+    s = head(f"{ptl} | UpVerse Bible", f"{name}: {short}. What happened there in the Bible, with the key stories and people.", path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{GAL_CSS}\n', image=og_image("place:" + slug)) + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/places-of-the-bible/">Places of the Bible</a> › {html.escape(name)}</p>'
     s += f'<span class="pill">{STATUS[status]}</span><h1 class="h1">{html.escape(name)}</h1><p class="lead" style="max-width:none">{html.escape(short)}.</p>' + gallery("place:" + slug, eager=True)

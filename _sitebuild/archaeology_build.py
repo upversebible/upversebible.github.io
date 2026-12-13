@@ -29,7 +29,10 @@ for slug, title, cat, claims, facts, paras, est, notest, refs, evs, ppl, srcs in
          "publisher": {"@id": f"{BASE}/#organization"}, "citation": [u for _, u in srcs]},
         crumbs_ld([("Biblical Archaeology", "/biblical-archaeology/"), (short, path)])]})
     TITLE_OVERRIDE = {"tel-dan-stele": "Tel Dan Stele: Evidence of King David (House of David) | UpVerse Bible"}
-    s = head(TITLE_OVERRIDE.get(slug, f"{short}: Biblical Archaeology Evidence | UpVerse Bible"), f"{short}: what it is, when it was found, what it confirms about the Bible and what it does not. Evidence clearly labeled, with sources.", path,
+    atitle = f"{short}: Biblical Archaeology Evidence"
+    if len(atitle) > 66: atitle = f"{short}: Bible Archaeology"   # SEO_CHECKS (Dec 13 2026)
+    if len(atitle) > 66: atitle = short
+    s = head(TITLE_OVERRIDE.get(slug, f"{atitle} | UpVerse Bible"), f"{short}: what it is, when it was found, what it confirms about the Bible and what it does not. Evidence clearly labeled, with sources.", path,
              extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n{ARCH_CSS}\n{GAL_CSS}\n', image=og_image(slug)) + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore</a> › <a href="/biblical-archaeology/">Biblical Archaeology</a> › {html.escape(short)}</p>'
     s += f'<h1 class="h1">{html.escape(title)}</h1>' + gallery(slug, eager=True)

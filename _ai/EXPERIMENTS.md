@@ -84,3 +84,7 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Closed tests
 (none yet)
+
+## 2026-12-13 · Claude (TW: "make any fixes needed now") · titles and descriptions Google was cutting
+- **Change:** 15 titles shortened so Google shows them in full (≤ 66 characters before " | UpVerse Bible"): 9 prophecy pages ("X: Isaiah 53:12 Prophecy"), 3 archaeology pages, Life of Jesus, Messianic Prophecies, Prophecy of the Future, Galilee. 16 meta descriptions cut to under 155 characters (de/es/fr/pt audio/online/reading-plan pages, Bible Gateway/Dwell alternatives, Water into wine, Story of Eternity). Builders updated so rebuilds keep the new versions.
+- **Should move:** CTR on those URLs. **Check:** 2027-01-10. If clicks fall while impressions hold, restore the old title or description from git.
