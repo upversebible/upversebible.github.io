@@ -19,6 +19,20 @@ python3 -I _tools/seo_audit.py --dist . --base https://upversebible.com --out _a
 
 Baseline, Dec 13 2026, upversebible.com: 1 FAIL (Story of Eternity had no H1 in its first HTML; fixed the same day), 43 WARN (27 prophecy titles a bit long, 16 meta descriptions over 160 chars, mostly the de/es/fr/pt pages), 3,400+ pages. americasbodycam.com: 0 FAIL, 59 WARN, 70/100. The WARNs: 57 case titles over 62 characters before " | Americas BodyCam", 2 articles heavy with em dashes, and no llms.txt (added the same day).
 
+
+## Agents fix these themselves (TW, Dec 13 2026: "they should be able to fix themselves, they shouldn't need me")
+No approval from TW is needed for anything in the audit report. Every SEO agent run (cloud or Bionic):
+1. Run the audit and fix every FAIL in the same run.
+2. Then fix up to **10 WARNs per run**, highest impact first (pages with Search Console impressions, then the newest pages):
+   - **Long titles:** rewrite to about 40–60 characters before the brand. Keep the place, "bodycam" (or the verse/topic for UpVerse) and the event at the front; never drop the words people search for.
+   - **Long descriptions:** rewrite to under 155 characters with the same facts.
+   - **Em dashes and AI words:** rewrite the sentences (section 5).
+   - **Thin pages and weak internal links:** add facts and links (section 4).
+   - **Never change a URL or slug.** Never remove a section, heading or link.
+3. Log each change as one line in `_ai/EXPERIMENTS.md` (page, before → after, check date 28 days later). If a test shows a page lost clicks, put the old version back. That's the "makes it better" proof TW's Dec 12 rule asks for, so no need to ask first.
+4. Build, run the tests and the audit, push. Report to TW only in the weekly scoreboard, not per fix.
+Only these still go to TW: anything that costs money, new accounts, or deleting or unpublishing a page.
+
 ## 1. Technical (Claude SEO: seo-technical, seo-sitemap)
 - One self-referencing canonical per page. No accidental `noindex`. A noindex page never goes in sitemap.xml, and every indexable page does.
 - Redirects: one hop at most, 301 for permanent moves.
@@ -49,7 +63,7 @@ Baseline, Dec 13 2026, upversebible.com: 1 FAIL (Story of Eternity had no H1 in 
 - **Meta description:** under 155 characters, unique, contains a plain fact (not a teaser).
 - Structural changes move clicks; cosmetic ones don't. Only change a page when it fails a check here. No tiny wording tweaks just to touch a file.
 - Don't add FAQPage markup everywhere. Visible Q&A text is enough for AI extraction.
-- Titles are SEO. Retitle only with a reason logged in `_ai/EXPERIMENTS.md` (TW's Dec 12 rule: "don't remove anything SEO related unless it makes it better"). Pages with Search Console impressions and a low click rate come first.
+- Titles are SEO. Agents retitle on their own (see "Agents fix these themselves" above), each change logged as a test in `_ai/EXPERIMENTS.md`. Pages with Search Console impressions and a low click rate come first.
 
 ## 4. Internal links (SEO Skills: internal-linking)
 - Every case page gets at least 2 contextual links from other pages: hubs, same-agency or same-state cases, "Watch next". Links in the nav and footer don't count.

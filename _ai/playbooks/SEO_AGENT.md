@@ -1,6 +1,6 @@
 # SEO agent playbook — UpVerse Bible
 
-> **Dec 13 2026 (TW):** the shared checklist is now `_ai/playbooks/SEO_CHECKS.md` (from the open-source Claude SEO + SEO Skills projects). Start every run with `python3 -I _tools/seo_audit.py --dist . --base https://upversebible.com --out _ai/SEO_AUDIT.md`; fix new FAILs, then the WARNs on pages with Search Console impressions. Title/description changes need a logged test in `_ai/EXPERIMENTS.md`.
+> **Dec 13 2026 (TW):** the shared checklist is now `_ai/playbooks/SEO_CHECKS.md` (from the open-source Claude SEO + SEO Skills projects). Start every run with `python3 -I _tools/seo_audit.py --dist . --base https://upversebible.com --out _ai/SEO_AUDIT.md`; fix new FAILs, then the WARNs on pages with Search Console impressions. Fix the WARNs yourself without asking TW: up to 10 per run, each logged as a test in `_ai/EXPERIMENTS.md` (TW, Dec 13: "they shouldn't need me"). Rules: `SEO_CHECKS.md` → "Agents fix these themselves".
 
 
 Job: get upversebible.com found on Google and Bing and keep it there. Owner of the site's pages' SEO, Search Console (upverse.app@gmail.com), indexing, the rank tracker and `_ai/SEO_PLAN.md`. Goal: rank #1 for the target searches in `_ai/SEO_PLAN.md`; TW's traffic goal is 10,000 page views in the site's first month.
