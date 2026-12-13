@@ -32,6 +32,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 13, 2026 (data Dec 5–11; 28-day view: 53 clicks, 15.9K impressions, pos 54.6, data starts Dec 2). Site 7 days: 52 clicks, 15.7K impressions, CTR 0.3%, average position 54.6. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 12), news-sitemap.xml Success (2 URLs, read Dec 12). No errors.
+
 Read Dec 12, 2026 (data Dec 4–10; 28-day view: 47 clicks, 13.1K impressions, pos 55.4, data starts Dec 2). Site 7 days: 46 clicks, 13.1K impressions, CTR 0.4%, average position 55.4. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 11), news-sitemap.xml Success (2 URLs, read Dec 12). No errors.
 
 Read Dec 11, 2026 (data Dec 3–9; the 28-day view shows the same numbers, so 7 = 28 days). Site: 38 clicks, 10.1K impressions, CTR 0.4%, average position 55.1. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,408 discovered, read Dec 10), news-sitemap.xml Success (2 URLs, read Dec 10). No errors.
@@ -40,6 +42,43 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-13 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-13 | page /the-bible-live/ | 10.4 | 25 | 0 |
+| 2026-12-13 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |
+| 2026-12-13 | 72 /bsb/ chapter pages combined | 35.2 (weighted) | 195 | 0 |
+| 2026-12-13 | page /audio-bible/ | 24.9 | 90 | 2 |
+| 2026-12-13 | "audio bible online free" | 17.8 | 6 | 1 |
+| 2026-12-13 | "audio bible" (broad, tracked) | 44.2 | 4 | 0 |
+| 2026-12-13 | "bible audio" | 39.2 | 4 | 0 |
+| 2026-12-13 | "luke 7 audio" | 8.3 | 3 | 0 |
+| 2026-12-13 | "psalm 46 audio" | 13.8 | 4 | 0 |
+| 2026-12-13 | "talking bible online listen free" | 9.7 | 3 | 0 |
+| 2026-12-13 | page /bible-reading-time-calculator/ | 7.8 | 195 | 0 |
+| 2026-12-13 | "bible reading time calculator" | 12.5 | 2 | 0 |
+| 2026-12-13 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 36.1 | 61 | 0 |
+| 2026-12-13 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-13 | "how long is the bible audiobook" | 11.0 | 3 | 0 |
+| 2026-12-13 | page /bible-reading-plan/ | 30.4 | 25 | 2 |
+| 2026-12-13 | "bible verse of the day" (broad, tracked) | 104.5 | 66 | 1 |
+| 2026-12-13 | "verse of the day" (broad, tracked) | 94.0 | 40 | 2 |
+| 2026-12-13 | "daily bible verse" (broad, tracked) | 85.1 | 28 | 0 |
+| 2026-12-13 | "bible verse for today" | 83.3 | 15 | 5 |
+| 2026-12-13 | page /verse-of-the-day/ | 78.0 | 604 | 27 |
+| 2026-12-13 | "bible verses about marriage" (changed page today, T-20261213-1) | 84.6 | 17 | 0 |
+| 2026-12-13 | "bible verses about death" | 73.7 | 13 | 0 |
+| 2026-12-13 | "bible verses about evangelism" | 73.2 | 13 | 0 |
+| 2026-12-13 | "elijah in the bible" | 57.1 | 11 | 0 |
+| 2026-12-13 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 10.0 | 109 | 1 |
+| 2026-12-13 | "noah's ark found 2026" | 9.7 | 12 | 0 |
+| 2026-12-13 | "did they find noah's ark 2026" | 13.9 | 7 | 0 |
+| 2026-12-13 | page /archaeology-news/could-noahs-ark-have-been-found/ | 43.8 | 60 | 0 |
+| 2026-12-13 | "luke 10:20 kjv" | 10.2 | 16 | 0 |
+| 2026-12-13 | "prayer for forgiveness" | 49.6 | 17 | 0 |
+| 2026-12-13 | "psalm 23" | 51.1 | 18 | 0 |
+| 2026-12-13 | page /prayers/the-lords-prayer/ | 67.1 | 251 | 0 |
+| 2026-12-13 | page /bible/psalms/23/ | 50.3 | 124 | 0 |
+| 2026-12-13 | page /people-of-the-bible/moses/ | 64.4 | 124 | 0 |
+| 2026-12-13 | "upverse" | 6.6 | 5 | 0 |
 | 2026-12-12 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-12 | page /the-bible-live/ | 11.5 | 19 | 0 |
 | 2026-12-12 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |

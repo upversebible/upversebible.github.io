@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261213-1 · Marriage verses: plain "What does the Bible say about marriage?" intro + BSB description · SEO agent
+- Change: /verses/bible-verses-about-marriage/ lead paragraph now answers the search ("What does the Bible say about marriage? It begins in Genesis, where a man and his wife "become one flesh" (Genesis 2:24)… Here are 8 passages in the Berean Standard Bible (BSB), with the King James Version alongside…"; was "King James verses about marriage, love between husband and wife, and keeping a covenant."). Meta/og description now "What does the Bible say about marriage? 8 verses in the BSB with the KJV alongside…" (was "…from the King James Version…", wrong since the page went BSB-first). Title, H1 and verses unchanged. Quotes copied from the page's own BSB text. Edited in the page HTML (the topic generator `_sitebuild/site.py` predates the BSB post-processing; its KJV wording is plan Next #5).
+- Why: Search Console Dec 5–11: "bible verses about marriage" 17 impressions, average position 84.6, 0 clicks: the target-category (verse pages) query with the most impressions and position worse than 10 (tied with "prayer for forgiveness", not a target category). 201 site pages already link to it, so internal links were not the gap.
+- Should move: position/impressions for "bible verses about marriage", "what does the bible say about marriage".
+- Pages: /verses/bible-verses-about-marriage/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/ (13 impr each, pos ~73, unchanged).
+- Baseline: query 17 impr, pos 84.6, 0 clicks (Dec 5–11).
+- Check on: Dec 27 (early), Jan 10 2027 (verdict). December spam update rolling out since Dec 8 and a December core update is preannounced: check the Status Dashboard before judging.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261212-1 · BSB hub: plain "BSB audio Bible" first paragraph · SEO agent
 - Change: /bsb/ lead paragraph now opens "The Berean Standard Bible (BSB) audio Bible, free in your browser: all 66 books and 1,189 chapters, read aloud by Barry Hays, with each word highlighted as he reads…" and links to /the-bible-live/ (was "Choose a book, then a chapter. Every chapter is read aloud by Barry Hays."). Title, H1 and description unchanged. Also in `_tools/bsb_reader.py`.
 - Why: SEO_PLAN Next #2. Search Console (Dec 4–10): 67 /bsb/ chapter pages had 118 impressions, 0 clicks, weighted position 31.7; /bsb/ hub itself had no impressions and no BSB/Berean query has shown yet. The hub never said "BSB audio Bible" in its text.
