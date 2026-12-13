@@ -68,6 +68,39 @@ def run(paths=None):
     if paths is None:
         print("hub pages given list markup:", enrich_hubs())
     print("news sitemap URLs:", write_news_sitemap(first))
+    print("llms.txt sections:", write_llms_txt())
+
+# llms.txt (TW, Dec 13 2026, from the Claude SEO checklist; see _ai/playbooks/SEO_CHECKS.md): a plain map of the site
+# for AI assistants. Optional and unproven for ranking, but free. Lists only pages that exist.
+LLMS_SECTIONS = [
+    ("The Bible, Live", "the-bible-live", "24/7 shared-clock audio Bible: everyone hears the same verse at the same moment"),
+    ("Read the Bible", "bible", "every chapter online, Berean Standard Bible (default) and King James Version"),
+    ("Audio Bible", "audio-bible", "free audio Bible, no ads"),
+    ("Verse of the Day", "verse-of-the-day", "a daily verse with art"),
+    ("The Story of Eternity", "story-of-eternity", "interactive Bible timeline: 147 events in 12 eras"),
+    ("Bible timeline", "bible-timeline", "the Bible in chronological order"),
+    ("Life of Jesus", "life-of-jesus", "the events of Jesus's life in order"),
+    ("Prophecies about Jesus", "prophecies-about-jesus", "Old Testament prophecies and their fulfillment"),
+    ("Bible prophecies", "bible-prophecies", "prophecies and fulfillments"),
+    ("People of the Bible", "people-of-the-bible", "who's who in Scripture"),
+    ("Places of the Bible", "places-of-the-bible", "biblical places"),
+    ("Biblical archaeology", "biblical-archaeology", "finds that touch the biblical text"),
+    ("Archaeology news", "archaeology-news", "new biblical archaeology discoveries"),
+    ("Bible reading plan", "bible-reading-plan", "read the Bible in a year"),
+    ("Prayers", "prayers", "prayers from Scripture"),
+    ("Stories", "stories", "Bible stories"),
+    ("Verses by topic", "verses", "Bible verses by topic"),
+    ("The UpVerse app", "app", "free iPhone app: scroll Bible verses instead of reels"),
+    ("About", "about", "who makes UpVerse"),
+]
+def write_llms_txt():
+    rows = [f"- [{name}]({BASE}/{slug}/): {what}" for name, slug, what in LLMS_SECTIONS
+            if os.path.exists(os.path.join(SITE, slug, "index.html"))]
+    body = ("# UpVerse Bible\n\n> Read and listen to the Bible free online, with no ads: the full Berean Standard Bible and King James "
+            "Version, a 24/7 live audio Bible (The Bible, Live), daily verses, timelines, prophecies, archaeology and the "
+            "UpVerse iPhone app.\n\n## Sections\n\n" + "\n".join(rows) + "\n")
+    open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write(body)
+    return len(rows)
 
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 def nice(d):

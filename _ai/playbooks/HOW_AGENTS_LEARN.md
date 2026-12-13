@@ -14,6 +14,7 @@ Order of trust when two sources disagree: our own test results > Google's/Pinter
 
 | Agent | Playbook | Scheduled task |
 |---|---|---|
+| **Every agent that writes or changes pages** | `_ai/playbooks/SEO_CHECKS.md` (+ run `_tools/seo_audit.py`) | all (TW, Dec 13 2026) |
 | SEO agent | `_ai/playbooks/SEO_AGENT.md` | UpVerse SEO agent (daily 6:22 AM ET) |
 | Traffic agent | `_ai/playbooks/TRAFFIC_AGENT.md` | UpVerse traffic agent (daily 1:36 PM ET) |
 | Pinterest agent | `_ai/PINTEREST_PLAYBOOK.md` | UpVerse Pinterest agent (daily) |

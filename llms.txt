@@ -1,0 +1,25 @@
+# UpVerse Bible
+
+> Read and listen to the Bible free online, with no ads: the full Berean Standard Bible and King James Version, a 24/7 live audio Bible (The Bible, Live), daily verses, timelines, prophecies, archaeology and the UpVerse iPhone app.
+
+## Sections
+
+- [The Bible, Live](https://upversebible.com/the-bible-live/): 24/7 shared-clock audio Bible: everyone hears the same verse at the same moment
+- [Read the Bible](https://upversebible.com/bible/): every chapter online, Berean Standard Bible (default) and King James Version
+- [Audio Bible](https://upversebible.com/audio-bible/): free audio Bible, no ads
+- [Verse of the Day](https://upversebible.com/verse-of-the-day/): a daily verse with art
+- [The Story of Eternity](https://upversebible.com/story-of-eternity/): interactive Bible timeline: 147 events in 12 eras
+- [Bible timeline](https://upversebible.com/bible-timeline/): the Bible in chronological order
+- [Life of Jesus](https://upversebible.com/life-of-jesus/): the events of Jesus's life in order
+- [Prophecies about Jesus](https://upversebible.com/prophecies-about-jesus/): Old Testament prophecies and their fulfillment
+- [Bible prophecies](https://upversebible.com/bible-prophecies/): prophecies and fulfillments
+- [People of the Bible](https://upversebible.com/people-of-the-bible/): who's who in Scripture
+- [Places of the Bible](https://upversebible.com/places-of-the-bible/): biblical places
+- [Biblical archaeology](https://upversebible.com/biblical-archaeology/): finds that touch the biblical text
+- [Archaeology news](https://upversebible.com/archaeology-news/): new biblical archaeology discoveries
+- [Bible reading plan](https://upversebible.com/bible-reading-plan/): read the Bible in a year
+- [Prayers](https://upversebible.com/prayers/): prayers from Scripture
+- [Stories](https://upversebible.com/stories/): Bible stories
+- [Verses by topic](https://upversebible.com/verses/): Bible verses by topic
+- [The UpVerse app](https://upversebible.com/app/): free iPhone app: scroll Bible verses instead of reels
+- [About](https://upversebible.com/about/): who makes UpVerse
