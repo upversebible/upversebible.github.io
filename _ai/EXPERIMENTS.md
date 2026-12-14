@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261214-1 · Audio Bible hub: "Free Audio Bible Online" H1 + plain answer first paragraph · SEO agent
+- Change: /audio-bible/ opening only: H1 "Listen to the Bible" → "Free Audio Bible Online"; lead paragraph now answers the search ("Listen to the whole Bible free online, all 1,189 chapters, right here in your browser. No app, no account and no ads. Barry Hays reads the Berean Standard Bible (BSB) by default, or you can choose the King James Version (KJV)…"). Title, description and the rest of the page unchanged. Edited in the page HTML (`_sitebuild/phase1_build.py` still has the old KJV-era text; the live page was post-processed since).
+- Why: Search Console Dec 6–12: "audio bible online free" 8 impr, pos 15.5, 1 click: the target query (BSB/audio, target 2) with the most impressions and position worse than 10. Same cluster: "free online audio bible" 4 @ 18.2, "free audio bible" 4 @ 28.2, "free audio bible online" 4 @ 7.8. The page (140 impr, pos 23.6) had no "audio Bible" wording in its H1 or first paragraph.
+- Should move: position/clicks for "audio bible online free", "free audio bible", "free online audio bible", "free audio bible online"; page /audio-bible/ position and clicks.
+- Pages: /audio-bible/. Control: /bible-reading-plan/ (33 impr, pos 26.6, unchanged) and the whole site.
+- Baseline (Dec 6–12): query "audio bible online free" 8 impr, pos 15.5, 1 click; page /audio-bible/ 140 impr, pos 23.6, 2 clicks. Site 16.7K impr, pos 54.5.
+- Check on: Dec 28 (early), Jan 11 2027 (verdict). December spam update window (Dec 8–22): check the Status Dashboard before judging.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261213-1 · Marriage verses: plain "What does the Bible say about marriage?" intro + BSB description · SEO agent
 - Change: /verses/bible-verses-about-marriage/ lead paragraph now answers the search ("What does the Bible say about marriage? It begins in Genesis, where a man and his wife "become one flesh" (Genesis 2:24)… Here are 8 passages in the Berean Standard Bible (BSB), with the King James Version alongside…"; was "King James verses about marriage, love between husband and wife, and keeping a covenant."). Meta/og description now "What does the Bible say about marriage? 8 verses in the BSB with the KJV alongside…" (was "…from the King James Version…", wrong since the page went BSB-first). Title, H1 and verses unchanged. Quotes copied from the page's own BSB text. Edited in the page HTML (the topic generator `_sitebuild/site.py` predates the BSB post-processing; its KJV wording is plan Next #5).
 - Why: Search Console Dec 5–11: "bible verses about marriage" 17 impressions, average position 84.6, 0 clicks: the target-category (verse pages) query with the most impressions and position worse than 10 (tied with "prayer for forgiveness", not a target category). 201 site pages already link to it, so internal links were not the gap.

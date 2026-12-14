@@ -32,6 +32,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 14, 2026 (data Dec 6–12; 28-day view: 61 clicks, 17.9K impressions, pos 54.4, data starts Dec 2). Site 7 days: 57 clicks, 16.7K impressions, CTR 0.3%, average position 54.5. **Indexing jumped (report updated Dec 10): 2.88K indexed (was 1.62K), 537 not: 530 discovered – currently not indexed, 4 redirects, 2 noindex, 1 crawled – currently not indexed** (the 578 "crawled – not indexed" were mostly indexed). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 14), news-sitemap.xml Success (1 URL, read Dec 13). No errors.
+
 Read Dec 13, 2026 (data Dec 5–11; 28-day view: 53 clicks, 15.9K impressions, pos 54.6, data starts Dec 2). Site 7 days: 52 clicks, 15.7K impressions, CTR 0.3%, average position 54.6. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 12), news-sitemap.xml Success (2 URLs, read Dec 12). No errors.
 
 Read Dec 12, 2026 (data Dec 4–10; 28-day view: 47 clicks, 13.1K impressions, pos 55.4, data starts Dec 2). Site 7 days: 46 clicks, 13.1K impressions, CTR 0.4%, average position 55.4. Indexing unchanged: 1.62K indexed, 583 not (578 crawled – currently not indexed, 3 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,410 discovered, read Dec 11), news-sitemap.xml Success (2 URLs, read Dec 12). No errors.
@@ -42,6 +44,48 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-14 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-14 | page /the-bible-live/ | 10.1 | 27 | 0 |
+| 2026-12-14 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |
+| 2026-12-14 | 96 /bsb/ chapter pages combined | 30.9 (weighted) | 274 | 0 |
+| 2026-12-14 | page /audio-bible/ (changed today, T-20261214-1) | 23.6 | 140 | 2 |
+| 2026-12-14 | "audio bible online free" | 15.5 | 8 | 1 |
+| 2026-12-14 | "free online audio bible" | 18.2 | 4 | 0 |
+| 2026-12-14 | "free audio bible" | 28.2 | 4 | 0 |
+| 2026-12-14 | "free audio bible online" | 7.8 | 4 | 0 |
+| 2026-12-14 | "audio bible" (broad, tracked) | 44.2 | 4 | 0 |
+| 2026-12-14 | "bible audio" | 40.8 | 5 | 0 |
+| 2026-12-14 | "scripture audio" | 28.0 | 5 | 0 |
+| 2026-12-14 | "psalm 46 audio" | 13.0 | 5 | 0 |
+| 2026-12-14 | "galatians 6 audio" | 68.3 | 6 | 0 |
+| 2026-12-14 | page /bible-reading-time-calculator/ | 7.9 | 204 | 0 |
+| 2026-12-14 | "bible reading time calculator" | 12.5 | 2 | 0 |
+| 2026-12-14 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 34.4 | 65 | 0 |
+| 2026-12-14 | "how long is the bible audiobook" | 10.6 | 5 | 0 |
+| 2026-12-14 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-14 | page /bible-reading-plan/ | 26.6 | 33 | 2 |
+| 2026-12-14 | "bible verse of the day" (broad, tracked) | 108.0 | 62 | 1 |
+| 2026-12-14 | "verse of the day" (broad, tracked) | 94.8 | 40 | 2 |
+| 2026-12-14 | "daily bible verse" (broad, tracked) | 81.1 | 28 | 0 |
+| 2026-12-14 | "bible verse for today" | 87.0 | 12 | 6 |
+| 2026-12-14 | page /verse-of-the-day/ | 78.4 | 581 | 29 |
+| 2026-12-14 | "bible verses about marriage" (T-20261213-1) | 83.5 | 15 | 0 |
+| 2026-12-14 | page /verses/bible-verses-about-marriage/ | 63.7 | 85 | 0 |
+| 2026-12-14 | "bible verses about death" (control) | 73.9 | 14 | 0 |
+| 2026-12-14 | "bible verses about evangelism" (control) | 71.5 | 14 | 0 |
+| 2026-12-14 | "prayer for forgiveness" | 47.2 | 21 | 0 |
+| 2026-12-14 | "psalm 23" | 48.1 | 21 | 0 |
+| 2026-12-14 | "elijah in the bible" | 57.1 | 11 | 0 |
+| 2026-12-14 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 9.8 | 88 | 0 |
+| 2026-12-14 | "noah's ark found 2026" | 10.1 | 8 | 0 |
+| 2026-12-14 | "did they find noah's ark 2026" | 8.8 | 5 | 0 |
+| 2026-12-14 | page /archaeology-news/could-noahs-ark-have-been-found/ | 42.3 | 57 | 0 |
+| 2026-12-14 | page /archaeology-news/chorazin-herodian-lamp/ | 4.9 | 16 | 0 |
+| 2026-12-14 | "luke 10:20 kjv" | 10.2 | 16 | 0 |
+| 2026-12-14 | page /prayers/the-lords-prayer/ | 66.3 | 231 | 0 |
+| 2026-12-14 | page /people-of-the-bible/moses/ | 63.7 | 133 | 0 |
+| 2026-12-14 | page /bible/psalms/23/ | 49.6 | 122 | 0 |
+| 2026-12-14 | "upverse" | 6.6 | 5 | 0 |
 | 2026-12-13 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-13 | page /the-bible-live/ | 10.4 | 25 | 0 |
 | 2026-12-13 | Target 2 (BSB audio): any "BSB"/"Berean" query; page /bsb/ | no impressions | 0 | 0 |
