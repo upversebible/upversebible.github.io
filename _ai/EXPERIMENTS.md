@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261215-1 · Heart verses: plain "What does the Bible say about the heart?" intro, BSB description, 3 links in · SEO agent
+- Change: /verses/bible-verses-about-the-heart/ lead paragraph now answers the search with four short BSB quotes from the page itself (Proverbs 4:23, Jeremiah 17:9, Ezekiel 36:26, 1 Samuel 16:7); it said "(KJV)" although the page is BSB-first. Meta/og/Article description now "What does the Bible say about the heart? 10 verses in the BSB with the KJV alongside…" (was "from the King James Version"); list header says Berean Standard Bible. New links to it from /verses/bible-verses-about-broken-heart/, /verses/bible-verses-about-repentance/ and /verses/psalm-37-4/ (only 5 pages linked to it before). Title, H1 and verses unchanged. Edited in the page HTML.
+- Why: Search Console Dec 7–13: "bible verses about the heart" 14 impressions, position 53.6, 0 clicks: the target-category query with the most impressions and position worse than 10 that isn't already in a test ("bible verses about death", 24 impr, is a control page for T-20261213-1 and stays unchanged until Jan 10).
+- Should move: position/impressions for "bible verses about the heart", "what does the bible say about the heart".
+- Pages: /verses/bible-verses-about-the-heart/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two.
+- Baseline (Dec 7–13): query 14 impr, pos 53.6, 0 clicks; page 39 impr, pos 58.5, 0 clicks.
+- Check on: Dec 29 (early), Jan 12 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261214-1 · Audio Bible hub: "Free Audio Bible Online" H1 + plain answer first paragraph · SEO agent
 - Change: /audio-bible/ opening only: H1 "Listen to the Bible" → "Free Audio Bible Online"; lead paragraph now answers the search ("Listen to the whole Bible free online, all 1,189 chapters, right here in your browser. No app, no account and no ads. Barry Hays reads the Berean Standard Bible (BSB) by default, or you can choose the King James Version (KJV)…"). Title, description and the rest of the page unchanged. Edited in the page HTML (`_sitebuild/phase1_build.py` still has the old KJV-era text; the live page was post-processed since).
 - Why: Search Console Dec 6–12: "audio bible online free" 8 impr, pos 15.5, 1 click: the target query (BSB/audio, target 2) with the most impressions and position worse than 10. Same cluster: "free online audio bible" 4 @ 18.2, "free audio bible" 4 @ 28.2, "free audio bible online" 4 @ 7.8. The page (140 impr, pos 23.6) had no "audio Bible" wording in its H1 or first paragraph.
