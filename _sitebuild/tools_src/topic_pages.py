@@ -79,7 +79,7 @@ def page_title(h1):
     return t if len(t) <= 60 else f"{titlecase(h1)} | UpVerse Bible"
 def mid(h1):
     w = h1.split()[0]
-    return h1 if w in ("Bible", "Easter", "Thanksgiving", "Christmas", "New") else h1[0].lower() + h1[1:]
+    return h1 if w in ("Bible", "Easter", "Thanksgiving", "Christmas", "Advent", "New") else h1[0].lower() + h1[1:]
 def page_desc(h1, refs):
     n, m = len(refs), mid(h1)
     for d in (f"{n} {m} from the King James Version, including {disp(refs[0])} and {disp(refs[1])}. Read them or listen free.",

@@ -12844,8 +12844,8 @@
 "lastmod": "2026-12-08"
 },
 "/verses/": {
-"hash": "60a29b1337d50e6236ba20ed28e74b5f7b70fb46",
-"lastmod": "2026-12-08"
+"hash": "a5601def227a6b344cf25b8548c7f52e2dd46853",
+"lastmod": "2026-12-15"
 },
 "/verses/1-corinthians-13-4-7/": {
 "hash": "cc1d28883464f71d9b3d621f6c12db670d1f3c3a",
@@ -12862,6 +12862,10 @@
 "/verses/2-timothy-1-7/": {
 "hash": "915ce202a0a92c6d0c6b5f6e50338d37807f992a",
 "lastmod": "2026-12-06"
+},
+"/verses/advent-bible-verses/": {
+"hash": "a8ee44d1e827106fbdcba8a14d7ec2ce49283d22",
+"lastmod": "2026-12-15"
 },
 "/verses/bible-verses-about-addiction/": {
 "hash": "99615b81be2b0c0e78da344f91ea7e8bffd9b18b",
