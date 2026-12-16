@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261216-4 · Lent reading plan page · Claude (interactive, TW approved)
+- Change: new /lent-reading-plan/ and /lent-reading-plan/print/ (noindex), built by `_tools/lent_page.py`; "See also" links from 7 pages; in the sitemap.
+- Why: seasonal searches need a page indexed weeks before Ash Wednesday (Feb 10, 2027).
+- Should move: impressions and clicks for "lent reading plan", "lent bible reading plan 2027", "40 day lent reading plan", "lent reading plan printable"; Pinterest visits once Lent pins point here.
+- Pages: /lent-reading-plan/. Control: /verses/bible-verses-about-fasting/.
+- Baseline: 0 (new page).
+- Check on: Feb 3 (early), Mar 3, 2027 (verdict)
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261216-3 · App button right under the verse on Verse of the Day · Claude (interactive, TW)
 - Change: /verse-of-the-day/ gets "Get a daily verse on iPhone" (App Store) directly under the verse, before the devotional; hidden on Android. Builder: `_sitebuild/phase1_build.py`. Title, description, H1 and verse unchanged.
 - Why: the page brings 24 of the site's 44 Google clicks (Dec 8-14), and the whole site had 0 App Store clicks in GoatCounter Dec 9-16.
