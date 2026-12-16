@@ -26,6 +26,28 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261216-2 · BSB wording on 130 topic pages (accuracy) · SEO agent
+- Change: 130 BSB-first /verses/ topic pages no longer call themselves KJV: list header "N passages · Berean Standard Bible", intro "(KJV)" → "(BSB, with the KJV alongside)", meta/og/Article description "from the King James Version" → "in the BSB with the KJV alongside", related link "The Bible, Live: the BSB read aloud 24/7". Same rule added to `_sitebuild/bsb_default.py`. Titles, H1s, verses and "Updated" dates unchanged.
+- Why: traffic agent's handoff (SEO_PLAN Next #5); the pages show the BSB first.
+- Should move: nothing expected (accuracy). Watch that KJV-worded queries on these pages don't drop.
+- Pages: 130 topic pages. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/ (left as they were).
+- Baseline (Dec 8–14): site 16.2K impr, pos 54.9; /verses/bible-verses-about-unity/ 128 @ 72.3, /joy/ 118 @ 68.8, /gods-love/ 178 @ 79.8.
+- Check on: Dec 30 (early), Jan 13 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
+### T-20261216-1 · Jesus verses: plain "What does the Bible say about Jesus?" intro, BSB description, 3 links in · SEO agent
+- Change: /verses/bible-verses-about-jesus/ lead paragraph now answers the search with four short BSB quotes from the page itself (John 1:14, John 14:6, Isaiah 9:6, Hebrews 13:8). Meta/og/Article description now "What does the Bible say about Jesus? 10 verses in the BSB with the KJV alongside…". New links to it from /life-of-jesus/, /prophecies-about-jesus/ and /verses/bible-verses-about-salvation/ (only 5 pages linked to it before). Title, H1 and verses unchanged. Edited in the page HTML.
+- Why: Search Console Dec 8–14: "scripture jesus" 20 impr @ 64.0, the target-category query with the most impressions and position worse than 10 that isn't in a test or a control. Same cluster: "jesus verses" 13 @ 48.9, "jesus verses in the bible" 11 @ 33.5, "jesus bible verses" 11 @ 40.8, "scripture about jesus" 11 @ 56.9.
+- Should move: position/impressions for those five queries and the page.
+- Pages: /verses/bible-verses-about-jesus/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two. Christmas can lift searches about Jesus: compare with /prophecies-about-jesus/ and the whole site.
+- Baseline (Dec 8–14): page 169 impr, pos 54.1, 0 clicks; queries above, 0 clicks.
+- Check on: Dec 30 (early), Jan 13 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261215-1 · Heart verses: plain "What does the Bible say about the heart?" intro, BSB description, 3 links in · SEO agent
 - Change: /verses/bible-verses-about-the-heart/ lead paragraph now answers the search with four short BSB quotes from the page itself (Proverbs 4:23, Jeremiah 17:9, Ezekiel 36:26, 1 Samuel 16:7); it said "(KJV)" although the page is BSB-first. Meta/og/Article description now "What does the Bible say about the heart? 10 verses in the BSB with the KJV alongside…" (was "from the King James Version"); list header says Berean Standard Bible. New links to it from /verses/bible-verses-about-broken-heart/, /verses/bible-verses-about-repentance/ and /verses/psalm-37-4/ (only 5 pages linked to it before). Title, H1 and verses unchanged. Edited in the page HTML.
 - Why: Search Console Dec 7–13: "bible verses about the heart" 14 impressions, position 53.6, 0 clicks: the target-category query with the most impressions and position worse than 10 that isn't already in a test ("bible verses about death", 24 impr, is a control page for T-20261213-1 and stays unchanged until Jan 10).

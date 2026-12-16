@@ -298,6 +298,13 @@ def convert(s, stats):
     s = LBTN_RE.sub(lbtn, s)
 
     s = s.replace('<span class="pill">King James Version</span>', '<span class="pill">Berean Standard Bible</span>')
+    # topic pages (/verses/): the header, intro, description and live link name the BSB too (Dec 16, 2026)
+    if re.search(r'<span class="muted">\d+ passages · King James Version</span>', s):
+        s = re.sub(r'(<span class="muted">\d+ passages · )King James Version(</span>)', r'\1Berean Standard Bible\2', s)
+        s = re.sub(r'<p class="lead">.*?</p>', lambda m: re.sub(r' in the King James Version (are|tell)\b', r', in the BSB with the KJV alongside, \1',
+                   m.group(0).replace('(KJV)', '(BSB, with the KJV alongside)')), s, count=1, flags=re.S)
+        s = re.sub(r'(\d+ [^"<]{0,70}?) from the King James Version, including', r'\1 in the BSB with the KJV alongside, including', s)
+        s = s.replace('The Bible, Live: KJV read aloud 24/7', 'The Bible, Live: the BSB read aloud 24/7')
     return s
 
 def main(paths):
