@@ -42,7 +42,11 @@ R = [
      '<p class="by"><span id="edl">Berean Standard Bible, read by Barry Hays</span>, on one shared reading schedule. · by <a href="/app/">UpVerse</a></p>'
      '<p class="ed" style="margin:-18px 0 22px"><a id="edsw" href="?ed=kjv" style="color:#fff;font:600 14px Inter,system-ui,sans-serif;opacity:.85">Switch to the King James Version</a></p>', 1),
     ("The whole King James Bible plays from Genesis 1:1", "The whole Bible plays from Genesis 1:1", 1),
-    ("A full reading takes about four and a quarter days,", "A full reading takes about four days,", 1),
+    # BSB audio is 85 h 35 min (sum of the-bible-live/bsb/data.json "d"); the KJV is just over 100 hours (Dec 16 2026)
+    ("A full reading takes about four and a quarter days, so over a month the whole Bible is read about seven times.",
+     'A full reading takes a little over three and a half days, so over a month the whole Bible is read about eight times.', 1),
+    ('About 102 hours, a little over four days of nonstop listening. That means the whole Bible is read aloud about seven times every month on The Bible, Live.',
+     'About 86 hours, a little over three and a half days of nonstop listening, in the Berean Standard Bible read by Barry Hays. That means the whole Bible is read aloud about eight times every month on The Bible, Live. The King James Version takes a little longer: just over 100 hours, or about seven times a month.', None),
     ("The narration is Michael, an AI voice, reading every chapter of the King James Version.",
      "By default it is the Berean Standard Bible, read by Barry Hays. You can switch to the King James Version, read by Michael, an AI voice.", 1),
     ("Scripture: King James Version (public domain in the U.S.) · Audio: AI narration",

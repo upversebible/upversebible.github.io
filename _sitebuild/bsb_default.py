@@ -318,6 +318,9 @@ def main(paths):
             t2 = convert(t, stats)
             if t2 != t:
                 t = t2 if MARK in t2 else t2.replace('</body>', MARK + '</body>', 1)
+        if MARK in t:                           # footer credit names the BSB + Barry Hays (same text as _tools/bsb_footer.py)
+            t = t.replace('Scripture: King James Version (public domain in the U.S.) · Audio: AI narration',
+                          'Scripture: Berean Standard Bible (public domain) and King James Version (public domain in the U.S.) · Audio: Barry Hays (public domain) and AI narration')
         if t != s:
             open(p, 'w', encoding='utf-8').write(t); stats['pages'] += 1
     return stats

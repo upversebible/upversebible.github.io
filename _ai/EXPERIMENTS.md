@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261216-3 · App button right under the verse on Verse of the Day · Claude (interactive, TW)
+- Change: /verse-of-the-day/ gets "Get a daily verse on iPhone" (App Store) directly under the verse, before the devotional; hidden on Android. Builder: `_sitebuild/phase1_build.py`. Title, description, H1 and verse unchanged.
+- Why: the page brings 24 of the site's 44 Google clicks (Dec 8-14), and the whole site had 0 App Store clicks in GoatCounter Dec 9-16.
+- Should move: GoatCounter events `votd-app-button` and `appstore-click-verse-of-the-day`; App Store Connect campaign `web-verse-of-the-day`.
+- Pages: /verse-of-the-day/. Control: /audio-bible/ (button position unchanged).
+- Baseline: 0 App Store clicks from this page since tracking began (Nov 27-Dec 16); 26 visits Dec 9-16.
+- Check on: Dec 30 (+14), Jan 13 (+28)
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261216-2 · BSB wording on 130 topic pages (accuracy) · SEO agent
 - Change: 130 BSB-first /verses/ topic pages no longer call themselves KJV: list header "N passages · Berean Standard Bible", intro "(KJV)" → "(BSB, with the KJV alongside)", meta/og/Article description "from the King James Version" → "in the BSB with the KJV alongside", related link "The Bible, Live: the BSB read aloud 24/7". Same rule added to `_sitebuild/bsb_default.py`. Titles, H1s, verses and "Updated" dates unchanged.
 - Why: traffic agent's handoff (SEO_PLAN Next #5); the pages show the BSB first.
