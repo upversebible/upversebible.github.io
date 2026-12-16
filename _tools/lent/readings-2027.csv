@@ -1,0 +1,48 @@
+date,weekday,day,reading,links,section,listen_min,read_min,audio_note
+2027-02-10,Wed,1,Psalm 6,/bsb/psalms/6/,Penitential psalms,1.3,0.7,
+2027-02-11,Thu,2,Psalm 32,/bsb/psalms/32/,Penitential psalms,1.8,0.9,
+2027-02-12,Fri,3,Psalm 38,/bsb/psalms/38/,Penitential psalms,2.6,1.4,
+2027-02-13,Sat,4,Psalm 51,/bsb/psalms/51/,Penitential psalms,2.7,1.4,
+2027-02-14,Sun,,Sunday: rest or catch up (not counted in the 40 days),,Sunday,,,
+2027-02-15,Mon,5,Psalm 102,/bsb/psalms/102/,Penitential psalms,3.2,1.9,
+2027-02-16,Tue,6,Psalms 130 and 143,/bsb/psalms/130/ /bsb/psalms/143/,Penitential psalms,2.9,1.5,
+2027-02-17,Wed,7,Matthew 1,/bsb/matthew/1/,Gospel of Matthew,3.9,2.2,
+2027-02-18,Thu,8,Matthew 2,/bsb/matthew/2/,Gospel of Matthew,3.8,2.4,
+2027-02-19,Fri,9,Matthew 3,/bsb/matthew/3/,Gospel of Matthew,2.7,1.6,
+2027-02-20,Sat,10,Matthew 4,/bsb/matthew/4/,Gospel of Matthew,3.6,2.1,
+2027-02-21,Sun,,Sunday: rest or catch up (not counted in the 40 days),,Sunday,,,
+2027-02-22,Mon,11,Matthew 5,/bsb/matthew/5/,Gospel of Matthew,6.6,4.2,
+2027-02-23,Tue,12,Matthew 6,/bsb/matthew/6/,Gospel of Matthew,5.2,3.2,
+2027-02-24,Wed,13,Matthew 7,/bsb/matthew/7/,Gospel of Matthew,4.1,2.4,
+2027-02-25,Thu,14,Matthew 8,/bsb/matthew/8/,Gospel of Matthew,4.9,2.8,
+2027-02-26,Fri,15,Matthew 9,/bsb/matthew/9/,Gospel of Matthew,5.4,3.2,
+2027-02-27,Sat,16,Matthew 10,/bsb/matthew/10/,Gospel of Matthew,5.9,3.4,
+2027-02-28,Sun,,Sunday: rest or catch up (not counted in the 40 days),,Sunday,,,
+2027-03-01,Mon,17,Matthew 11,/bsb/matthew/11/,Gospel of Matthew,4.7,2.6,
+2027-03-02,Tue,18,Matthew 12,/bsb/matthew/12/,Gospel of Matthew,7.5,4.5,
+2027-03-03,Wed,19,Matthew 13,/bsb/matthew/13/,Gospel of Matthew,8.6,5.3,
+2027-03-04,Thu,20,Matthew 14,/bsb/matthew/14/,Gospel of Matthew,4.7,2.8,
+2027-03-05,Fri,21,Matthew 15,/bsb/matthew/15/,Gospel of Matthew,5.1,3.0,
+2027-03-06,Sat,22,Matthew 16,/bsb/matthew/16/,Gospel of Matthew,4.5,2.7,
+2027-03-07,Sun,,Sunday: rest or catch up (not counted in the 40 days),,Sunday,,,
+2027-03-08,Mon,23,Matthew 17,/bsb/matthew/17/,Gospel of Matthew,4.1,2.4,
+2027-03-09,Tue,24,Matthew 18,/bsb/matthew/18/,Gospel of Matthew,5.3,3.3,
+2027-03-10,Wed,25,Matthew 19,/bsb/matthew/19/,Gospel of Matthew,4.7,2.7,
+2027-03-11,Thu,26,Matthew 20,/bsb/matthew/20/,Gospel of Matthew,4.8,2.9,
+2027-03-12,Fri,27,Matthew 21,/bsb/matthew/21/,Gospel of Matthew,7.5,4.5,
+2027-03-13,Sat,28,Matthew 22,/bsb/matthew/22/,Gospel of Matthew,5.5,3.3,
+2027-03-14,Sun,,Sunday: rest or catch up (not counted in the 40 days),,Sunday,,,
+2027-03-15,Mon,29,Matthew 23,/bsb/matthew/23/,Gospel of Matthew,5.9,3.3,
+2027-03-16,Tue,30,Matthew 24,/bsb/matthew/24/,Gospel of Matthew,7.1,4.3,
+2027-03-17,Wed,31,Matthew 25,/bsb/matthew/25/,Gospel of Matthew,6.8,4.2,
+2027-03-18,Thu,32,Isaiah 50:4–11,/bsb/isaiah/50/#v4,The Servant foretold,1.8,1.0,/bsb/isaiah/50/ plays the whole chapter; verses 4–11 run from about 0:52 to 2:38
+2027-03-19,Fri,33,Isaiah 52:13–53:12,/bsb/isaiah/52/#v13 /bsb/isaiah/53/,The Servant foretold,3.5,1.9,/bsb/isaiah/52/ plays the whole chapter; verses 13–15 run from about 2:31 to 3:04
+2027-03-20,Sat,34,Psalm 22,/bsb/psalms/22/,The Servant foretold,4.1,2.3,
+2027-03-21,Sun,,Palm Sunday (optional): Matthew 21:1–11,/bsb/matthew/21/,Sunday,1.6,0.9,/bsb/matthew/21/ plays the whole chapter; verses 1–11 run from about 0:00 to 1:34
+2027-03-22,Mon,35,Matthew 26:1–16,/bsb/matthew/26/,Holy Week,1.9,1.1,/bsb/matthew/26/ plays the whole chapter; verses 1–16 run from about 0:00 to 1:55
+2027-03-23,Tue,36,Matthew 26:17–35,/bsb/matthew/26/#v17,Holy Week,2.7,1.7,/bsb/matthew/26/ plays the whole chapter; verses 17–35 run from about 1:55 to 4:40
+2027-03-24,Wed,37,Matthew 26:36–75,/bsb/matthew/26/#v36,Holy Week,6.2,3.7,/bsb/matthew/26/ plays the whole chapter; verses 36–75 run from about 4:40 to 10:51
+2027-03-25,Thu,38,Matthew 27:1–31,/bsb/matthew/27/,Holy Week,4.5,2.6,/bsb/matthew/27/ plays the whole chapter; verses 1–31 run from about 0:00 to 4:29
+2027-03-26,Fri,39,Matthew 27:32–56,/bsb/matthew/27/#v32,Holy Week (Good Friday),3.4,2.0,/bsb/matthew/27/ plays the whole chapter; verses 32–56 run from about 4:29 to 7:53
+2027-03-27,Sat,40,Matthew 27:57–66,/bsb/matthew/27/#v57,Holy Week (Holy Saturday),1.5,0.9,/bsb/matthew/27/ plays the whole chapter; verses 57–66 run from about 7:53 to 9:21
+2027-03-28,Sun,,Easter Sunday: Matthew 28,/bsb/matthew/28/,Sunday,2.9,1.7,
