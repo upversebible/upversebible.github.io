@@ -35,6 +35,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 9. (SEO agent, Dec 17) **KJV wording still left.** (a) 10 /prayers/ pages quote the BSB first but their descriptions say "with King James verses". (b) The 4 comparison pages now state the versions and voices correctly, but their titles and intros still pitch a KJV-only site; that is a positioning choice, so rewrite them one at a time as tests. Metric: none for (a); clicks for (b).
 
+10. (Traffic agent, Dec 17) **New page waiting for TW: `/new-testament-reading-plan/`** (New Testament in 90 days, start-date picker, one-page printable) on branch `claude/new-testament-90-days`. Don't merge before TW's OK; best by Dec 22, ahead of Jan 3. Notes and ship steps: upverse-studio `promo/seasonal/2027-new-testament-90-days/README.md`. Metric: visits to the page, then impressions for "new testament in 90 days" and "new testament reading plan". Log the test when it ships.
+
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
