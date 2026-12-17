@@ -305,6 +305,9 @@ def convert(s, stats):
                    m.group(0).replace('(KJV)', '(BSB, with the KJV alongside)')), s, count=1, flags=re.S)
         s = re.sub(r'(\d+ [^"<]{0,70}?) from the King James Version, including', r'\1 in the BSB with the KJV alongside, including', s)
         s = s.replace('The Bible, Live: KJV read aloud 24/7', 'The Bible, Live: the BSB read aloud 24/7')
+    # older topic intros said "King James verses" (Dec 17, 2026)
+    s = s.replace('<p class="lead">King James verses', '<p class="lead">Bible verses', 1)
+    s = s.replace('"Fear thou not; For I am with thee" Tap', '"Do not fear, for I am with you" (Isaiah 41:10). Tap', 1)
     return s
 
 def main(paths):

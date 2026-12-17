@@ -8,10 +8,10 @@ ROW = '<tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 8
 TH = ('<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:16px;margin-top:18px">'
       '<thead><tr style="text-align:left;border-bottom:2px solid var(--line)"><th style="padding:10px 8px"></th>'
       '<th style="padding:10px 8px">UpVerse Bible</th><th style="padding:10px 8px">{}</th></tr></thead><tbody>')
-LIVE_P = ('<p><a href="/the-bible-live/">The Bible, Live</a> reads the whole King James Bible aloud, 24 hours a day, on one shared '
+LIVE_P = ('<p><a href="/the-bible-live/">The Bible, Live</a> reads the whole Bible aloud, 24 hours a day, on one shared '
           'schedule. Everyone who opens it hears the same verse at the same moment, like a live broadcast, and the current verse is '
           'shown on screen as it\'s read. You don\'t pick a chapter or press play on a playlist: you just join the reading in progress. '
-          'It\'s free, needs no sign-up, and works in your phone\'s browser. The narration uses an AI voice.</p>')
+          'It\'s free, needs no sign-up, and works in your phone\'s browser. Barry Hays reads the Berean Standard Bible (BSB); the KJV uses an AI voice.</p>')
 TRY = ('<h2>Try it</h2><p><a href="/the-bible-live/">Listen to The Bible, Live</a> · <a href="/audio-bible/">Audio Bible by chapter</a> · '
        '<a href="/bible/">Read the King James Bible</a> · <a href="/verse-of-the-day/">Today\'s verse and devotional</a> · '
        '<a href="https://apps.apple.com/us/app/id6839408539">Get the free iPhone app</a></p>')
@@ -30,16 +30,16 @@ PAGES = [
   lead='Bible Gateway is one of the most useful Bible websites there is, with hundreds of translations and deep study tools. If you mostly read the King James Version and want a calm page with no banner ads, here\'s an honest look at UpVerse Bible next to it.',
   other='Bible Gateway',
   rows=[('Price', 'Free, no ads, no purchases', 'Free with banner ads; Bible Gateway Plus removes ads for $6.99 a month or $69.99 a year'),
-        ('Bible versions', 'King James Version only', '200+ translations'),
+        ('Bible versions', 'Berean Standard Bible and King James Version', '200+ translations'),
         ('Account', 'None needed', 'Free account for notes and plans; required for Plus'),
-        ('Audio', 'Every KJV chapter read aloud (AI voice), plus The Bible, Live 24/7', 'Audio Bibles in 15+ languages'),
+        ('Audio', 'Every chapter read aloud, in the BSB (Barry Hays) or KJV (AI voice), plus The Bible, Live 24/7', 'Audio Bibles in 15+ languages'),
         ('Live shared reading', 'Yes, The Bible, Live', 'No'),
         ('Study tools', 'Verse of the day with devotional and prayer, reading plans, topic pages', 'Commentaries and study Bibles (many with Plus), reading plans, devotionals'),
         ('Where it works', 'Website, plus an iPhone app with Home Screen and Lock Screen verse widgets', 'Website, iPhone and Android apps')],
   source='Bible Gateway details are from biblegateway.com/plus and its App Store listing, checked December 6, 2026.',
   verdict='If you compare translations side by side or want commentaries and study Bibles, Bible Gateway is hard to beat. If you want a clean, ad-free King James Bible, and the whole Bible read aloud live around the clock, UpVerse Bible is made for you.',
   faq=[('Is there a Bible website like Bible Gateway without ads?', 'Yes. UpVerse Bible is free with no ads, no purchases and no account, focused on the King James Version. Bible Gateway is free with banner ads, and its paid Plus membership removes them.'),
-       ('Can I listen to the KJV online for free?', 'Yes. Every chapter of the King James Bible plays on UpVerse Bible\'s audio Bible pages, and The Bible, Live reads the whole KJV aloud 24/7 on one shared schedule. The narration uses an AI voice.')]),
+       ('Can I listen to the KJV online for free?', 'Yes. Every chapter of the King James Bible plays on UpVerse Bible\'s audio Bible pages, and The Bible, Live reads the whole Bible aloud 24/7 on one shared schedule. Barry Hays reads the Berean Standard Bible (BSB); the KJV uses an AI voice.')]),
  dict(slug='free-audio-bible-no-ads', crumb='Free audio Bible with no ads', campaign='audio_no_ads',
   title='Free Audio Bible With No Ads (KJV): Listen Online 24/7 | UpVerse Bible',
   desc='Listen to the King James Bible free, with no ads, no sign-up and no subscription. Play any chapter, or join The Bible, Live: the whole KJV read aloud 24/7.',
@@ -54,9 +54,9 @@ PAGES = [
         '<ul><li>No ads before, during or between chapters</li><li>No account or email needed</li><li>No subscription, trial or paywall</li><li>Works on any phone or computer browser</li></ul>'
         '<h2>Good places to start</h2>'
         '<p><a href="/audio-bible/">Psalm 23, Psalm 91, John 3 and more favorites</a> are listed at the top of the audio Bible page. For sleep, many listeners leave <a href="/the-bible-live/">The Bible, Live</a> playing.</p>'
-        '<h2>About the voice</h2><p>The narration is an AI voice reading the King James text exactly as written. If you prefer a human narrator or background music, paid apps such as Dwell offer those; UpVerse keeps it simple and free.</p>'),
-  faq=[('Is there a completely free audio Bible with no ads?', 'Yes. UpVerse Bible plays every chapter of the King James Bible free, with no ads, no account and no subscription. The narration uses an AI voice.'),
-       ('Can I listen to the Bible all night?', 'Yes. The Bible, Live reads the whole King James Bible aloud around the clock, so you can leave it playing as you fall asleep.')]),
+        '<h2>About the voice</h2><p>Barry Hays, a human narrator, reads the Berean Standard Bible (BSB). The King James Version uses an AI voice. If you prefer background music or a choice of narrators, paid apps such as Dwell offer those; UpVerse keeps it simple and free.</p>'),
+  faq=[('Is there a completely free audio Bible with no ads?', 'Yes. UpVerse Bible plays every chapter of the King James Bible free, with no ads, no account and no subscription. Barry Hays reads the Berean Standard Bible (BSB); the KJV uses an AI voice.'),
+       ('Can I listen to the Bible all night?', 'Yes. The Bible, Live reads the whole Bible aloud around the clock, so you can leave it playing as you fall asleep.')]),
  dict(slug='dwell-alternative', crumb='Dwell alternative', campaign='dwell_alt',
   title='Free Alternative to Dwell Audio Bible (KJV, No Subscription) | UpVerse Bible',
   desc='A free Dwell alternative: UpVerse Bible reads the whole Bible aloud with no ads or subscription, plus The Bible, Live, read aloud 24/7.',
@@ -64,16 +64,16 @@ PAGES = [
   lead='Dwell is a beautifully made audio Bible app with professional narrators and background music, and it\'s a paid subscription. If you\'d like to listen to the King James Bible for free, here\'s an honest look at UpVerse Bible next to it.',
   other='Dwell: Audio Bible',
   rows=[('Price', 'Free, no ads, no purchases', 'Subscription: $9.99 a month or $59.99 a year (US), after a 7-day free trial'),
-        ('Bible versions', 'King James Version only', 'Several versions to choose from'),
-        ('Voices', 'AI narration of the KJV', 'Professional narrators, several voices'),
+        ('Bible versions', 'Berean Standard Bible and King James Version', 'Several versions to choose from'),
+        ('Voices', 'Barry Hays (BSB), AI narration (KJV)', 'Professional narrators, several voices'),
         ('Background music', 'No', 'Yes, optional'),
         ('Live shared reading', 'Yes, The Bible, Live', 'No'),
         ('Plans', 'Bible reading plan and verse of the day', '75+ listening plans and themed playlists'),
         ('Where it works', 'Any web browser, plus a free iPhone app', 'iPhone and Android apps')],
   source='Dwell details are from its US App Store listing, checked December 6, 2026. Prices can change.',
   verdict='If you want human narrators, background music and many listening plans, Dwell is worth its price. If you want to hear the King James Bible free, with nothing to sign up for, UpVerse Bible is made for you.',
-  faq=[('Is there a free app like Dwell?', 'UpVerse Bible plays the whole King James Bible aloud for free, with no ads or subscription, on the web and in its free iPhone app. It uses an AI voice and has no background music.'),
-       ('Can I listen to the whole Bible without choosing a chapter?', 'Yes. The Bible, Live reads the whole King James Bible aloud around the clock on one shared schedule, with the current verse on screen. Open it any time to join in.')]),
+  faq=[('Is there a free app like Dwell?', 'UpVerse Bible plays the whole King James Bible aloud for free, with no ads or subscription, on the web and in its free iPhone app. Barry Hays reads the BSB, an AI voice reads the KJV, and there is no background music.'),
+       ('Can I listen to the whole Bible without choosing a chapter?', 'Yes. The Bible, Live reads the whole Bible aloud around the clock on one shared schedule, with the current verse on screen. Open it any time to join in.')]),
 ]
 
 

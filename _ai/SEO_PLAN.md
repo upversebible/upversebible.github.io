@@ -31,10 +31,14 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 7. (Traffic agent, Dec 15) **Listening times still use the KJV audio on two BSB-first pages.** Fix before the New Year traffic. /the-bible-live/ (visible FAQ and FAQPage data): "About 102 hours, a little over four days… about seven times every month", plus "about four days… about seven times" in the intro. The default BSB audio is 85 h 35 min (summed from `the-bible-live/bsb/data.json`): about 3.6 days, about eight times a month; the KJV is the 102 hours. /bible-reading-plan/: "17 minutes of listening" a day is KJV; the BSB is about 14. Sources: `_tools/bible_live_page.py`, `_tools/extra_pages.py` and `_sitebuild/tools_src/extra_pages.py`. /the-bible-live/ is in test T-20261211-2, so leave its title and description alone. Metric: none (accuracy). **Done Dec 16 (Claude, TW):** BSB times on both pages and in `_tools/bible_live_bsb.py` + both `extra_pages.py` copies.
 
-8. (Traffic agent, Dec 16) **Two small fixes before January traffic.** (a) /the-bible-live/ on phones: long chapter names spill out of the "Reading now" tile ("2 Chronicles 3" runs past its box at 360, 390 and 430 px; element `#cdn`). Let the name wrap or shrink. Title and description stay as they are (test T-20261211-2). (b) KJV wording left on BSB-first pages: 25 /verses/ pages, mostly single-verse ones, plus the 4 comparison pages say The Bible, Live "reads the whole King James Bible aloud" (the default is the BSB; check the comparison pages in context), and 11 topic intros still say "King James verses" (protection, peace, comfort, prayer, fear, wisdom, healing, thankfulness, patience, family, trust). Prayer, patience and family get Pinterest pack 6 pins from Jan 14. Metric: none (accuracy and phone layout).
+8. **Done Dec 17 (SEO agent, T-20261217-2).** (Traffic agent, Dec 16) **Two small fixes before January traffic.** (a) /the-bible-live/ on phones: long chapter names spill out of the "Reading now" tile ("2 Chronicles 3" runs past its box at 360, 390 and 430 px; element `#cdn`). Let the name wrap or shrink. Title and description stay as they are (test T-20261211-2). (b) KJV wording left on BSB-first pages: 25 /verses/ pages, mostly single-verse ones, plus the 4 comparison pages say The Bible, Live "reads the whole King James Bible aloud" (the default is the BSB; check the comparison pages in context), and 11 topic intros still say "King James verses" (protection, peace, comfort, prayer, fear, wisdom, healing, thankfulness, patience, family, trust). Prayer, patience and family get Pinterest pack 6 pins from Jan 14. Metric: none (accuracy and phone layout).
+
+9. (SEO agent, Dec 17) **KJV wording still left.** (a) 10 /prayers/ pages quote the BSB first but their descriptions say "with King James verses". (b) The 4 comparison pages now state the versions and voices correctly, but their titles and intros still pitch a KJV-only site; that is a positioning choice, so rewrite them one at a time as tests. Metric: none for (a); clicks for (b).
 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
+
+Read Dec 17, 2026 (data Dec 9–15; 28-day view: 76 clicks, 21.5K impressions, pos 54.1, data starts Dec 2). Site 7 days: 41 clicks, 14.4K impressions, CTR 0.3%, average position 54.5. Daily impressions have fallen since about Dec 10 and Dec 15 is the lowest of the week (the newest day can still be incomplete); average position held. Indexing (report through Dec 13): 2.88K indexed, 531 not (518 discovered – currently not indexed, 7 crawled – currently not indexed, was 1; 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,412 discovered, read Dec 17), news-sitemap.xml Success (1 URL, read Dec 17). Generative AI report: 2 impressions, 0 clicks in 7 days (3 since Dec 2). Google News: first 5 impressions, all Dec 15, one each for /about/, /privacy/, /biblical-archaeology/, /verses/romans-8-28/ and the Noah's Ark news article. No errors.
 
 Read Dec 16, 2026 (data Dec 8–14; 28-day view: 73 clicks, 21.3K impressions, pos 54.1, data starts Dec 2). Site 7 days: 44 clicks, 16.2K impressions, CTR 0.3%, average position 54.9. Indexing unchanged: 2.88K indexed, 537 not (530 discovered – currently not indexed, 4 redirects, 2 noindex, 1 crawled – currently not indexed). Sitemaps: sitemap.xml Success (3,411 discovered, read Dec 15), news-sitemap.xml Success (1 URL, read Dec 15). No errors.
 
@@ -52,6 +56,72 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-17 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-17 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-17 | page /the-bible-live/ (T-20261211-2) | 8.9 | 29 | 0 |
+| 2026-12-17 | "bible live" | 8.3 | 3 | 0 |
+| 2026-12-17 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-17 | page /bsb/ (first impressions; T-20261212-1) | 25.0 | 2 | 0 |
+| 2026-12-17 | 187 /bsb/ chapter pages combined (first clicks, both on Micah 4) | 28.3 (weighted) | 534 | 2 |
+| 2026-12-17 | page /audio-bible/ (T-20261214-1) | 20.6 | 172 | 3 |
+| 2026-12-17 | "audio bible online free" | 14.5 | 10 | 1 |
+| 2026-12-17 | "free online audio bible" | 9.5 | 10 | 0 |
+| 2026-12-17 | "free audio bible online" | 6.7 | 3 | 0 |
+| 2026-12-17 | "audio bible online" | 21.8 | 5 | 1 |
+| 2026-12-17 | "free audio bible" | 28.8 | 5 | 0 |
+| 2026-12-17 | "audio bible" (broad, tracked) | 42.2 | 5 | 0 |
+| 2026-12-17 | "bible audio" | 39.2 | 5 | 0 |
+| 2026-12-17 | "scripture audio" | 28.0 | 5 | 0 |
+| 2026-12-17 | "daily bible verse audio" | 23.2 | 4 | 0 |
+| 2026-12-17 | "luke 12 audio" | 10.5 | 4 | 0 |
+| 2026-12-17 | "psalm 46 audio" | 9.7 | 3 | 0 |
+| 2026-12-17 | page /bible-reading-time-calculator/ | 8.3 | 117 | 1 |
+| 2026-12-17 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 26.4 | 32 | 0 |
+| 2026-12-17 | "how long does it take to read the bible" | 62.7 | 3 | 0 |
+| 2026-12-17 | "how long is the bible audiobook" | 10.3 | 3 | 0 |
+| 2026-12-17 | page /bible-reading-plan/ | 20.7 | 55 | 2 |
+| 2026-12-17 | "bible verse of the day" (broad, tracked) | 107.8 | 56 | 0 |
+| 2026-12-17 | "verse of the day" (broad, tracked) | 82.1 | 51 | 2 |
+| 2026-12-17 | "daily bible verse" (broad, tracked) | 80.2 | 32 | 0 |
+| 2026-12-17 | "bible verse for today" | 85.6 | 13 | 7 |
+| 2026-12-17 | "kjv verse of the day" | 44.0 | 10 | 6 |
+| 2026-12-17 | page /verse-of-the-day/ (T-20261216-3) | 76.6 | 495 | 23 |
+| 2026-12-17 | "bible verses about gossip" (page changed today, T-20261217-1) | 40.9 | 14 | 0 |
+| 2026-12-17 | "gossip in the bible kjv" | 28.8 | 4 | 0 |
+| 2026-12-17 | page /verses/bible-verses-about-gossip/ | 52.8 | 49 | 0 |
+| 2026-12-17 | "scripture jesus" (T-20261216-1) | 63.6 | 20 | 0 |
+| 2026-12-17 | "jesus verses" | 48.9 | 13 | 0 |
+| 2026-12-17 | "jesus verses in the bible" | 33.5 | 11 | 0 |
+| 2026-12-17 | "jesus bible verses" | 39.4 | 11 | 0 |
+| 2026-12-17 | "scripture about jesus" | 57.2 | 10 | 0 |
+| 2026-12-17 | page /verses/bible-verses-about-jesus/ | 52.9 | 157 | 0 |
+| 2026-12-17 | "bible verses about the heart" (T-20261215-1) | 54.0 | 12 | 0 |
+| 2026-12-17 | page /verses/bible-verses-about-the-heart/ | 61.2 | 36 | 0 |
+| 2026-12-17 | "bible verses about marriage" (T-20261213-1) | 82.0 | 9 | 0 |
+| 2026-12-17 | page /verses/bible-verses-about-marriage/ | 60.9 | 82 | 0 |
+| 2026-12-17 | "bible verses about death" (control) | 73.0 | 24 | 0 |
+| 2026-12-17 | "bible verses about evangelism" (control) | 58.4 | 8 | 0 |
+| 2026-12-17 | "verses about relationships" | 82.0 | 13 | 0 |
+| 2026-12-17 | "bible verses about the holy spirit" | 57.5 | 12 | 0 |
+| 2026-12-17 | "bible verses about joy" | 72.2 | 12 | 0 |
+| 2026-12-17 | "bible verses about worship" | 85.3 | 12 | 0 |
+| 2026-12-17 | "prayer for forgiveness" | 45.3 | 14 | 0 |
+| 2026-12-17 | page /prayers/prayer-for-forgiveness/ | 43.3 | 88 | 0 |
+| 2026-12-17 | "psalm 23" | 42.6 | 17 | 0 |
+| 2026-12-17 | "psalms 37 4" | 38.8 | 10 | 0 |
+| 2026-12-17 | "matthew 6 33" | 57.8 | 12 | 0 |
+| 2026-12-17 | "moses" | 56.5 | 12 | 0 |
+| 2026-12-17 | "noah's ark found" | 54.3 | 10 | 0 |
+| 2026-12-17 | page /archaeology-news/could-noahs-ark-have-been-found/ | 40.6 | 59 | 0 |
+| 2026-12-17 | page /archaeology-news/chorazin-herodian-lamp/ | 4.7 | 27 | 0 |
+| 2026-12-17 | "texas tourists archaeology chorazin" | 4.5 | 23 | 0 |
+| 2026-12-17 | page /archaeology-news/oxyrhynchus-new-testament-papyri/ | 6.8 | 45 | 1 |
+| 2026-12-17 | "mark 12:30 kjv" | 11.0 | 7 | 0 |
+| 2026-12-17 | "luke 10:20 kjv" | 9.0 | 5 | 0 |
+| 2026-12-17 | page /prayers/the-lords-prayer/ | 65.4 | 121 | 0 |
+| 2026-12-17 | page /people-of-the-bible/moses/ | 62.4 | 103 | 0 |
+| 2026-12-17 | page /bible/psalms/23/ | 46.6 | 104 | 0 |
+| 2026-12-17 | "upverse" | 9.9 | 7 | 0 |
 | 2026-12-16 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-16 | page /the-bible-live/ (T-20261211-2) | 9.8 | 32 | 0 |
 | 2026-12-16 | "bible live" | 8.3 | 3 | 0 |

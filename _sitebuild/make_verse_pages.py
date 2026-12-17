@@ -103,7 +103,7 @@ def build(slug, b, c, vs, title, ctx):
            f'<figure class="scripture big" style="margin-inline:0"><blockquote class="kjv">{quote}</blockquote><figcaption class="ref"><a href="{reader}">{r}</a><span class="kv">King James Version</span></figcaption></figure>\n'
            f'<p class="actions"><a class="btn" href="/the-bible-live/?utm_source=verse_page&amp;utm_medium=internal&amp;utm_campaign={slug}">Listen to The Bible, Live</a> <a class="btn2" href="{reader}">Hear {rname(b)} {c} read aloud</a></p>\n'
            f'<section class="note" aria-labelledby="mean"><p class="eyebrow">UpVerse commentary</p><h2 id="mean">What does {r} mean?</h2><p>{html.escape(ctx)}</p><p class="small">Written by the UpVerse team to help you understand the verse. It is not Scripture.</p></section>\n'
-           f'<p class="small" style="margin-top:18px"><a href="/the-bible-live/">The Bible, Live</a> reads the whole King James Bible aloud 24/7 on one shared schedule (AI voice). Open it any time to join the reading in progress.</p>\n'
+           f'<p class="small" style="margin-top:18px"><a href="/the-bible-live/">The Bible, Live</a> plays the whole Berean Standard Bible aloud 24/7, read by Barry Hays, on one shared schedule. Open it any time to join the reading in progress.</p>\n'
            f'<p class="actions"><a class="btn2" href="{reader}">Read all of {rname(b)} {c} →</a></p></div></section>')
     s = re.sub(r'<main id="main">\n<section class="sec"><div class="wrap" style="max-width:820px">.*?</div></section>\n', lambda _: '<main id="main">\n' + top + '\n', s, count=1, flags=re.S)
     # popular-verses list: add the new pages after the existing ones

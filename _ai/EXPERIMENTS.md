@@ -26,6 +26,28 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261217-2 · The Bible, Live wording and phone tile (accuracy) · SEO agent
+- Change: 25 single-verse pages now say The Bible, Live "plays the whole Berean Standard Bible aloud 24/7, read by Barry Hays" (was the KJV, AI voice). 11 topic intros open "Bible verses…" (was "King James verses…"; the fear page now quotes Isaiah 41:10 in the BSB). The 4 comparison pages list both versions and who reads each. /the-bible-live/ "Reading now" tile wraps long chapter names. Builders updated: `make_verse_pages.py`, `make_compare_pages.py`, `bsb_default.py`, `bible_live_page.py`. Titles, descriptions and H1s unchanged.
+- Why: traffic agent's handoff (SEO_PLAN Next #8).
+- Should move: nothing expected (accuracy and phone layout). Watch that KJV-worded queries on these pages don't drop.
+- Pages: 25 verse, 11 topic, 4 comparison, /the-bible-live/ (layout only, so T-20261211-2 stays valid). Control: the two topic controls.
+- Baseline (Dec 9–15): site 14.4K impr, pos 54.5.
+- Check on: Dec 31 (early), Jan 14 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
+### T-20261217-1 · Gossip verses: plain "What does the Bible say about gossip?" intro, description, 3 links in · SEO agent
+- Change: /verses/bible-verses-about-gossip/ lead paragraph now answers the search with four short BSB quotes from the page itself (Proverbs 16:28, 11:13, 26:20; Ephesians 4:29). Meta/og/Article description now opens "What does the Bible say about gossip?". New links to it from the friendship, lying and anger topic pages (only /verses/ and the words page linked to it before). Title, H1 and verses unchanged. Edited in the page HTML.
+- Why: Search Console Dec 9–15: "bible verses about gossip" 14 impr @ 40.9, the topic-verse query with the most impressions and position worse than 10 that isn't in a test or a control.
+- Should move: "bible verses about gossip", "gossip in the bible kjv" (4 @ 28.8), "bible scriptures about gossip" (3 @ 53.3), and the page.
+- Pages: /verses/bible-verses-about-gossip/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two.
+- Baseline (Dec 9–15): page 49 impr, pos 52.8, 0 clicks; queries above, 0 clicks.
+- Check on: Dec 31 (early), Jan 14 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261216-4 · Lent reading plan page · Claude (interactive, TW approved)
 - Change: new /lent-reading-plan/ and /lent-reading-plan/print/ (noindex), built by `_tools/lent_page.py`; "See also" links from 7 pages; in the sitemap.
 - Why: seasonal searches need a page indexed weeks before Ash Wednesday (Feb 10, 2027).
