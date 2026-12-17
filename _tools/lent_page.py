@@ -136,4 +136,4 @@ def main():
     if f"<loc>{B}{PATH}</loc>" not in s:
         open("sitemap.xml", "w", encoding="utf-8").write(s.replace("</urlset>", f"  <url><loc>{B}{PATH}</loc><lastmod>{dt.date.today()}</lastmod></url>\n</urlset>"))
     print("title", len(TITLE), "desc", len(DESC), "print title", len(PTITLE))
-main()
+if __name__ == "__main__": main()
