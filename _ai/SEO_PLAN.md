@@ -37,6 +37,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 10. (Traffic agent, Dec 17) **New page waiting for TW: `/new-testament-reading-plan/`** (New Testament in 90 days, start-date picker, one-page printable) on branch `claude/new-testament-90-days`. Don't merge before TW's OK; best by Dec 22, ahead of Jan 3. Notes and ship steps: upverse-studio `promo/seasonal/2027-new-testament-90-days/README.md`. Metric: visits to the page, then impressions for "new testament in 90 days" and "new testament reading plan". Log the test when it ships.
 
+11. (Traffic agent, Dec 18) **Holy Week day by day: `/holy-week/` (+ `/holy-week/print/`, noindex).** Spec, 8-day table (Palm Sunday Mar 21 → Easter Mar 28, 2027), computed BSB listening times and verse quotes copied from our own `/bsb/` pages: upverse-studio `promo/seasonal/2027-holy-week-day-by-day/` (`README.md`, `table.md`, `build.py`). Build on a preview branch in mid-January; TW approves before main; live by about Feb 1. Not urgent before New Year. Metric: impressions/clicks for "holy week timeline", "holy week day by day", "holy week reading plan"; log the test when shipped (judge early April).
+
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
