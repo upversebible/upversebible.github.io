@@ -110,8 +110,8 @@ PRAYERS = [
   [(18,107,[1]),(51,5,[18]),(18,100,[4,5]),(50,3,[17]),(58,1,[17])],
   ["bible-verses-about-thankfulness", "bible-verses-about-love"]),
  ("prayer-for-forgiveness", "Prayer for Forgiveness", "a prayer for forgiveness",
-  "A prayer asking God for forgiveness, and for the grace to forgive others, with King James verses about God's mercy.",
-  ["\"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.\" God's forgiveness isn't earned by feeling bad enough. It is received by being honest with Him.",
+  "A short prayer for forgiveness you can pray today, the prayers for mercy the Bible itself records (Psalm 51, Luke 18:13), and BSB verses with the KJV alongside.",
+  ["Below is a short prayer for forgiveness you can pray right now, then the prayers for mercy the Bible itself records. The promise behind them is 1 John 1:9: \"If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.\" God's forgiveness isn't earned by feeling bad enough. It is received by being honest with Him.",
    "Jesus also tied our forgiveness to forgiving others. This prayer asks for both: to be forgiven, and to let go of what others owe us."],
   ["Lord, I have sinned against You and against others. I'm not going to hide it or make excuses. I confess [name what you have done].",
    "Thank You that Jesus died for this sin too. Forgive me and make me clean. Create in me a clean heart, and give me the strength to turn away from it.",
@@ -186,3 +186,8 @@ MORE_TOPICS = [
   "King James verses about patience and waiting on the Lord when answers are slow.",
   [(18,27,[14]),(22,40,[31]),(44,12,[12]),(47,6,[9]),(58,1,[2,3,4]),(18,37,[7]),(24,3,[25,26]),(20,3,[1])]),
 ]
+
+# Visible questions and answers (SEO_CHECKS 3b). Answer HTML is trusted, written by the team. Dec 18, 2026 (T-20261218-1).
+PRAYER_QUESTIONS = {
+ "prayer-for-forgiveness": [('Is there a prayer for forgiveness in the Bible?', 'Yes. Psalm 51 is King David\'s prayer for forgiveness. Its heading reads: "When Nathan the prophet came to him after his adultery with Bathsheba." The story is in <a href="/bsb/2-samuel/12/">2 Samuel 12</a>. It begins: "Have mercy on me, O God, according to Your loving devotion; according to Your great compassion, blot out my transgressions" (Psalm 51:1). <a href="/bsb/psalms/51/">Read or listen to Psalm 51</a>, read aloud in the BSB by Barry Hays.'), ('What is the shortest prayer for forgiveness?', 'Seven words in Luke 18:13. In a parable Jesus told, a tax collector stood at a distance, beat his breast and said, "God, have mercy on me, a sinner!" Jesus said that this man, rather than the proud Pharisee beside him, "went home justified" (Luke 18:14). <a href="/bsb/luke/18/#v9">Read the parable in Luke 18</a>.'), ('Will God forgive me?', 'The Bible\'s promise is for anyone who confesses: "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness" (1 John 1:9). Psalm 103:12 says how far: "As far as the east is from the west, so far has He removed our transgressions from us."'), ('Do I have to forgive others to be forgiven?', 'Jesus said so, right after He taught the Lord\'s Prayer: "For if you forgive men their trespasses, your heavenly Father will also forgive you. But if you do not forgive men their trespasses, neither will your Father forgive yours" (Matthew 6:14-15). The prayer itself asks, "forgive us our debts, as we also have forgiven our debtors." See <a href="/prayers/the-lords-prayer/">the Lord\'s Prayer, line by line</a>.')],
+}

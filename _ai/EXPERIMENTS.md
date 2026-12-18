@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261218-1 · Prayer for forgiveness: answer-first intro (BSB), new description, 4 visible questions · SEO agent
+- Change: description now "A short prayer for forgiveness you can pray today, the prayers for mercy the Bible itself records (Psalm 51, Luke 18:13), and BSB verses with the KJV alongside." (was "...with King James verses about God's mercy"). First paragraph says what the page gives, then quotes 1 John 1:9 in the BSB (was the KJV). New visible section "Questions about praying for forgiveness" (no FAQPage markup): Is there a prayer for forgiveness in the Bible? (Psalm 51 with its heading, link to 2 Samuel 12 and the BSB audio), What is the shortest prayer for forgiveness? (Luke 18:13-14), Will God forgive me? (1 John 1:9, Psalm 103:12), Do I have to forgive others to be forgiven? (Matthew 6:14-15 after the Lord's Prayer, link to /prayers/the-lords-prayer/). Every quote checked against the site's own BSB files. Title and H1 unchanged. Builder: `_sitebuild/prayers_data.py` (PRAYER_QUESTIONS) + `prayer_build.py`.
+- Why: "prayer for forgiveness" is the target-type query with the most impressions not already under a test (Dec 10–16: 10 impr, pos 47.3; plus "prayer for forgiveness in the bible" 7 / 32.9, "prayer of forgiveness" 5 / 37.2, "prayers for forgiveness" 5 / 40.0, "forgiveness prayer" 3 / 21.7). SEO_CHECKS 3b: information gain (passage context, BSB audio) and the questions behind the search.
+- Should move: position and impressions for the forgiveness-prayer queries; page position.
+- Pages: /prayers/prayer-for-forgiveness/. Control: /prayers/the-lords-prayer/ (81 impr, pos 64.5, unchanged except it gains no link) and /verses/bible-verses-about-forgiveness/ (24 impr, pos 43.5, unchanged).
+- Baseline (Dec 10–16): page 68 impr, 0 clicks, pos 42.1. Site 11.5K impr, pos 53.3.
+- Check on: Jan 1 (early), Jan 15 2027 (verdict). Check the Status Dashboard for the December core update before judging.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261217-2 · The Bible, Live wording and phone tile (accuracy) · SEO agent
 - Change: 25 single-verse pages now say The Bible, Live "plays the whole Berean Standard Bible aloud 24/7, read by Barry Hays" (was the KJV, AI voice). 11 topic intros open "Bible verses…" (was "King James verses…"; the fear page now quotes Isaiah 41:10 in the BSB). The 4 comparison pages list both versions and who reads each. /the-bible-live/ "Reading now" tile wraps long chapter names. Builders updated: `make_verse_pages.py`, `make_compare_pages.py`, `bsb_default.py`, `bible_live_page.py`. Titles, descriptions and H1s unchanged.
 - Why: traffic agent's handoff (SEO_PLAN Next #8).

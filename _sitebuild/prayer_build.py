@@ -27,6 +27,9 @@ for slug, title, label, desc, intro, prayer, question, verses, related in PRAYER
     s += f'<button class="btn2" type="button" onclick="var u=location.href.split(\'#\')[0]+\'?utm_source=share&utm_medium=prayer\';if(navigator.share)navigator.share({{title:document.title,url:u}}).catch(function(){{}});else window.open(\'https://www.facebook.com/sharer/sharer.php?u=\'+encodeURIComponent(u),\'_blank\',\'noopener\')">Share</button></p>'
     s += '<p class="muted">This prayer was written by the UpVerse team as a guide. Pray it as it is, or in your own words. The Bible verses below are Scripture; the prayer is not.</p>'
     s += f'<h2>Pray with Scripture</h2>{verse_cards(verses)}'
+    _qa = globals().get("PRAYER_QUESTIONS", {}).get(slug)
+    if _qa:
+        s += '<h2>Questions about praying for ' + html.escape(title.split(' for ', 1)[-1].lower()) + '</h2>' + ''.join(f'<h3>{html.escape(q)}</h3><p style="font-size:19px">{a}</p>' for q, a in _qa)
     s += f'<h2>Something to think about</h2><p style="font-size:19px">{html.escape(question)}</p>'
     rel = [f'<a href="/verses/{t}/">{html.escape(TOPIC_TITLE[t])}</a>' for t in related if t in TOPIC_TITLE]
     rel += [f'<a href="/prayers/{p[0]}/">{html.escape(p[1])}</a>' for p in PRAYERS if p[0] != slug][:6]

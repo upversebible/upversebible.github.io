@@ -5,7 +5,7 @@
   "name": "UpVerse Bible",
   "url": "https://upversebible.com/"
  },
- "generated": "2026-12-18T11:23:10Z",
+ "generated": "2026-12-18T11:27:35Z",
  "entities": [
   {
    "entityId": "e_publisher",
@@ -715,11 +715,11 @@
    "entityId": "e_prayer_prayer_for_forgiveness",
    "@type": "Concept",
    "name": "Prayer for Forgiveness",
-   "description": "A prayer asking God for forgiveness, and for the grace to forgive others, with King James verses about God's mercy.",
+   "description": "A short prayer for forgiveness you can pray today, the prayers for mercy the Bible itself records (Psalm 51, Luke 18:13), and BSB verses with the KJV alongside.",
    "hasChunks": [
     {
      "chunkId": "c_prayer_prayer_for_forgiveness",
-     "text": "A prayer asking God for forgiveness, and for the grace to forgive others, with King James verses about God's mercy.",
+     "text": "A short prayer for forgiveness you can pray today, the prayers for mercy the Bible itself records (Psalm 51, Luke 18:13), and BSB verses with the KJV alongside.",
      "sourceUrl": "https://upversebible.com/prayers/prayer-for-forgiveness/",
      "pageTitle": "Prayer for Forgiveness",
      "publisher": "UpVerse Bible",

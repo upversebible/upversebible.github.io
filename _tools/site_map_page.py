@@ -55,7 +55,7 @@ def site_map(urls):
             books[seg[0]].setdefault(seg[1], []).append(int(seg[2]) if seg[2].isdigit() else 0)
         elif seg[0] in books and len(seg) == 2: landing.add(u)
         elif seg[0] in groups and len(seg) > 1: groups[seg[0]].append(u)
-        elif seg[0] in dict(OTHER_LANGS) or u in (path, "/entitymap/"): continue
+        elif seg[0] in dict(OTHER_LANGS) or u == path: continue
         else: main.append(u)
     s = head("Site Map | UpVerse Bible", "Every page on UpVerse Bible in one list: the Bible by book, verses by topic, stories, prayers, timelines, people, places and archaeology.", path, extra=SMAP_CSS) + header()
     s += ('<section class="sec"><div class="wrap smapw" style="max-width:980px"><p class="crumbs"><a href="/">Home</a> › Site map</p>'
