@@ -410,6 +410,116 @@ def page_christmas():
           '<a href="/bible/luke/1/">Read Luke 1</a></p></div></section>')
     s += appbox() + XMAS_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 6: How to catch up on a Bible reading plan (daily page, Dec 18 2026) ----------------
+# Catch-up times are computed from the BSB audio the site plays (the-bible-live/bsb/data.json, seconds per chapter)
+# over the same 365-day plan as /bible-reading-plan/ (plan_days()), so they stay right if the plan or audio changes.
+CATCHUP_JS = """<script>(function(){var box=document.getElementById('cu-live');if(!box||!window.fetch)return;var EP=Date.parse('%EPOCH%');
+function hm(s){s=Math.max(0,Math.round(s));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'}
+fetch('/the-bible-live/bsb/data.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){var L=0,i,k=0,s=0;for(i=0;i<D.d.length;i++)L+=D.d[i];if(!(L>0))throw 0;
+ var now=((Date.now()-EP)/1000)%L;if(now<0)now+=L;for(i=0;i<D.d.length;i++){if(s+D.d[i]>now){k=i;break}s+=D.d[i]}
+ var b=0,c=k;while(c>=D.c[b]){c-=D.c[b];b++}var nm=(D.n[b]==='Psalms'?'Psalm':D.n[b])+' '+(c+1),dt=L-now;
+ box.innerHTML='<li><span>Reading now</span><b><a href="/the-bible-live/">'+nm+'</a></b></li><li><span>Back to Genesis 1</span><b>in '+hm(dt)+' · '+new Date(Date.now()+dt*1000).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</b></li>';box.hidden=false}).catch(function(){})})();</script>"""
+CATCHUP_CSS = """<style>
+.cu h2{margin:28px 0 10px}.cu h3{margin:22px 0 6px;font-size:21px}.cu ol{padding-left:22px}.cu ol li{margin:0 0 10px}
+.cu-tbl{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 4px}.cu-tbl th,.cu-tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cu-tbl th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.cu-tbl td:last-child,.cu-tbl th:last-child{text-align:right;white-space:nowrap}
+.cu-wrap{overflow-x:auto}.cu .blockquote-gap{margin:10px 0 0}
+.cu-live{background:#101a2b;color:#fff;border-radius:18px;padding:22px 24px;display:grid;gap:10px;margin:14px 0}
+.cu-live h2{color:#fff;margin:0;font-size:clamp(22px,3vw,28px)}.cu-live p{margin:0;color:#e9e6df}.cu-live a{color:#fff}
+.cu-live ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.cu-live li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid #ffffff1f;padding:6px 0;font-size:16px}
+.cu-live li b{font-variant-numeric:tabular-nums}.cu-live .btn{background:#fff;color:#111;justify-self:start}
+</style>"""
+def catchup_minutes():
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    chs = [(b, c) for b in range(66) for c in range(1, len(KJVQ[b]) + 1)]
+    if len(D["d"]) != len(chs): raise SystemExit("BSB audio data does not match the chapter list")
+    sec = dict(zip(chs, D["d"]))
+    return [sum(sec[ch] for ch in day) / 60 for day in plan_days()], sum(D["d"])
+def hmin(m):
+    m = int(round(m)); return f"{m // 60} hour{'s' if m // 60 > 1 else ''} {m % 60} minutes" if m >= 60 else f"{m} minutes"
+def page_catchup():
+    path = "/how-to-catch-up-on-a-bible-reading-plan/"
+    days = plan_days(); mins, total = catchup_minutes()
+    week = sum(mins) / len(mins) * 7; per_week = round(sum(len(d) for d in days) / len(days) * 7)
+    title = "How to Catch Up on a Bible Reading Plan | UpVerse Bible"
+    desc = (f"Behind on your Bible reading plan? Read today's reading first, then listen to what you missed: "
+            f"a week of our {PLAN_YEAR} plan is about {int(round(week))} minutes of audio.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "How to catch up on a Bible reading plan", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible reading plan", "/bible-reading-plan/"), ("How to catch up", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS) + header(active="explore")
+    d0 = datetime.date(PLAN_YEAR, 1, 1); rows = ""
+    for w in range(4):
+        a, z = w * 7, w * 7 + 7; chs = [ch for d in days[a:z] for ch in d]
+        da, dz = d0 + datetime.timedelta(days=a), d0 + datetime.timedelta(days=z - 1)
+        rows += (f'<tr><td style="white-space:nowrap">{da.strftime("%b")} {da.day}–{dz.day}</td><td><a href="/bsb/{_bslug(chs[0][0])}/{chs[0][1]}/">{html.escape(day_text(chs))}</a>'
+                 f' <span class="muted">({len(chs)} chapters)</span></td><td>{int(round(sum(mins[a:z]))) // 60} h {int(round(sum(mins[a:z]))) % 60} min</td></tr>')
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-reading-plan/">Bible reading plan</a> › How to catch up</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">How to catch up on a Bible reading plan</h1>'
+          '<p class="lead" style="max-width:none">If you fall behind on a Bible reading plan, you don’t need to start over. Read today’s reading first, so you are '
+          'back on the plan’s date, then make up the missed days a little at a time or listen to them. In our '
+          f'<a href="/bible-reading-plan/">{PLAN_YEAR} reading plan</a> an average week is {per_week} chapters, about {hmin(week)} of audio in the BSB, so a missed week '
+          'fits into two evenings of listening. Scripture sets no daily chapter count, and Lamentations 3:22–23 says the LORD’s mercies “are new every morning.”</p>'
+          '<h2>Four ways to catch up</h2><ol>'
+          '<li><strong>Read today’s reading first.</strong> Then the dates on your plan are true again and you are not further behind tomorrow. The missed days become extra reading you can spread out.</li>'
+          f'<li><strong>Add one extra chapter a day.</strong> A missed week of our plan is about {per_week} chapters, so one extra chapter a day brings you level in about three weeks; two extra chapters, in under two.</li>'
+          '<li><strong>Listen to the missed days.</strong> Every chapter on the plan opens in the <a href="/bsb/">Berean Standard Bible reader</a> with its audio, so you can catch up on a walk, '
+          'a drive or while you do the dishes. The times below are the real length of each recording.</li>'
+          '<li><strong>Reset the dates.</strong> If you are a month or more behind, treat the plan’s dates as day numbers and carry on from where you stopped. '
+          'You will finish a little later, and you will still read every chapter.</li></ol>'
+          f'<h2>How long a missed week takes to hear</h2><p>Listening time for the first four weeks of the {PLAN_YEAR} plan, added up from the BSB audio each chapter page plays:</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl"><thead><tr><th>Days</th><th>Reading</th><th>Listening</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          f'<p class="muted" style="margin:6px 0 0">Across the whole year a day of the plan is about {int(round(sum(mins) / len(mins)))} minutes of audio. The longest day, '
+          f'{day_text(days[mins.index(max(mins))])}, is about {int(round(max(mins)))} minutes. Reading silently is usually faster: see '
+          '<a href="/how-long-does-it-take-to-read-the-bible/">how long it takes to read the Bible</a>, or work out your own pace with the '
+          '<a href="/bible-reading-time-calculator/">Bible reading time calculator</a>.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Or listen along with The Bible, Live</h2>'
+          f'<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule: {int(total // 3600)} hours {int(round(total % 3600 / 60))} minutes from Genesis 1 to Revelation 22, then it starts again. '
+          'If a plan has slipped, you can join wherever it is and hear Scripture with everyone listening at that moment.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Scripture for when you fall behind</h2>'
+          '<h3>Lamentations 3:21–23: new every morning</h3><p>These lines are spoken by a man who says “I am the man who has seen affliction” (Lamentations 3:1). '
+          'The book grieves over the ruin of Jerusalem (Lamentations 1:7), whose fall is told in 2 Kings 25. In the middle of the lament he turns to hope, and the next verse goes on: '
+          '“The LORD is my portion” (Lamentations 3:24).</p>' + nquote("Lamentations 3:21-23") +
+          '<h3>Nehemiah 8:3: a whole morning of listening</h3><p>After the wall of Jerusalem was finished (Nehemiah 6:15), the people gathered in the square before the Water Gate. They asked Ezra '
+          'to bring out the Book of the Law (Nehemiah 8:1). On the first day of the seventh month he read it aloud and they listened for hours. In verse 8 they explain what was read so the people could understand.</p>'
+          + nquote("Nehemiah 8:3") +
+          '<h3>Acts 17:11: every day</h3><p>Paul and Silas had been sent away from Thessalonica by night (Acts 17:10). In Berea the listeners checked what they heard against the Scriptures, '
+          'daily. Acts praises them for examining the Scriptures every day.</p>' + nquote("Acts 17:11") +
+          '<h2>BSB and KJV: two wordings readers ask about</h2>'
+          '<p><strong>Lamentations 3:22.</strong> The KJV reads “It is of the Lord’s mercies that we are not consumed, because his compassions fail not.” The BSB reads “Because of the loving devotion '
+          'of the LORD we are not consumed, for His mercies never fail.” The KJV’s “mercies” and the BSB’s “loving devotion” translate the same Hebrew word, <em>chesed</em>. '
+          'Both translations agree on the line people remember: “They are new every morning.”</p>'
+          '<p><strong>Acts 17:11.</strong> The KJV says they “searched the scriptures daily”; the BSB says they “examined the Scriptures every day.” The KJV opens with “These were more noble”; '
+          'the BSB names them, “Now the Bereans were more noble-minded.”</p>'
+          '<h2>Questions about falling behind</h2>'
+          '<h3>What should I do if I fall behind on my Bible reading plan?</h3><p>Read today’s reading first, then make up the missed chapters a little at a time; the LORD’s mercies '
+          '“are new every morning” (Lamentations 3:23), and so is your next reading. Listening to the missed days is the quickest way back.</p>'
+          '<h3>Should I start my Bible reading plan over?</h3><p>Usually not: Psalm 1:2 praises meditating on God’s law “day and night” but sets no pace, so keep the current date and fold the missed chapters in.'
+          ' If you are far behind and would rather begin again, treat the dates as day numbers.</p>' + nquote("Psalm 1:2") +
+          '<h3>Is it wrong to miss a day of Bible reading?</h3><p>The Bible commends daily attention to God’s word (Acts 17:11) but gives no reading schedule. A plan that '
+          'covers the Bible in a year is a modern tool to help you do that. Missing a day only means the plan’s dates and your place differ for a while.</p>'
+          f'<h3>How long does it take to catch up a week?</h3><p>An average week of our {PLAN_YEAR} plan ({per_week} chapters) is about {hmin(week)} of listening, far less than the morning of listening in Nehemiah 8:3. '
+          f'The first week, Genesis 1–22, is about {hmin(sum(mins[:7]))}. Reading silently usually takes less time: our plan works out at about 10 minutes of reading a day.</p>'
+          '<h3>Can I listen to the Bible instead of reading it?</h3><p>Yes: Revelation 1:3 blesses both “the one who reads aloud the words of this prophecy” and “those who hear.” John addresses the book to seven churches (Revelation 1:4). '
+          'In Nehemiah 8:3 the whole assembly listened from daybreak until noon.</p>' + nquote("Revelation 1:3") +
+          '<p>Here the KJV reads “they that hear… and keep”; the BSB reads “those who hear and obey.”</p>'
+          '<h3>How do I stay on track once I have caught up?</h3><p>Choose a set time, such as before breakfast or on the way to work, and keep it daily, like the Bereans who examined the Scriptures '
+          '“every day” (Acts 17:11). Tick each day on the <a href="/bible-reading-plan/print/">printable checklist</a>, and if a full year feels long, a shorter plan such as the '
+          '<a href="/lent-reading-plan/">Lent reading plan</a> keeps Sundays free for catching up.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/bible-reading-plan/print/">Printable reading plan checklist</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/audio-bible/">Free audio Bible</a>'
+          '<a href="/verses/new-year-bible-verses/">New Year Bible verses</a><a href="/bsb/lamentations/3/">Read and listen to Lamentations 3</a>'
+          '<a href="/bible-reading-time-calculator/">Bible reading time calculator</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+    s += appbox() + CATCHUP_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -424,6 +534,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
  "christmas-story": ('The Christmas story (KJV): read and listen', "/christmas/",
      ["stories/the-birth-of-jesus", "verses/christmas-bible-verses", "bible-prophecies/birth-of-jesus", "bible-timeline/birth-of-jesus",
       "bible-timeline/shepherds", "bible-timeline/wise-men", "bible-timeline/annunciation"]),
+ "catch-up-reading-plan": ('How to catch up on a Bible reading plan', "/how-to-catch-up-on-a-bible-reading-plan/",
+     ["bible-reading-plan", "lent-reading-plan", "verses/new-year-bible-verses", "bible-reading-time-calculator", "how-long-does-it-take-to-read-the-bible"]),
 }
 def link_blocks(keys=None):
     n = 0
@@ -449,7 +561,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
