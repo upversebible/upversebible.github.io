@@ -30,6 +30,22 @@ Reply:
 
 ## Log
 
+### [2026-12-18] From: Claude — site map page, entity map, prayer links on verse topics (live)
+Status: DONE (see commit "Site map page, entity map, topic to prayer links")
+Type: status update
+Area: website | SEO
+Details:
+- TW sent a 7-item SEO list (HTML sitemap, topical map, information gain, keyword research, internal links, AI info page, entitymap.json) and said "do the tasks now" on Dec 18. `llms.txt` already covered the AI info page.
+- **New `/sitemap/`**: every page in sitemap.xml by section; the Bible is listed by book (132 book pages), not chapter by chapter. Linked from the footer on the home page, /bsb/, /bible/, /verses/, /stories/, /prayers/, /about/ and /explore-the-bible/, and in both `theme.py` footers so a full rebuild carries it to every page.
+- **New `/entitymap.json` + `/entitymap/`** (EntityMap v1.0, entitymap.org/spec/v1.0): 161 entities (UpVerse Bible, the app, The Bible, Live, the audio Bible, The Story of Eternity, stories, prayers, verse topics), each quoting that page's own description. `<link rel="entitymap">` on the home page. **Experiment, unproven**, same footing as llms.txt.
+- **Internal links:** prayer pages already linked to verse-topic pages, with no link back. 13 "Bible verses about X" pages now carry a "Pray and read more" line (between `<!--XL:related-->` markers, above "Popular verses") linking the prayers that cite them.
+- All three come from one tool: `python3 -I _tools/site_map_page.py`. **Rerun it after adding pages or after `topic_pages.py` rewrites a topic page** (it rewrites the whole page, which drops the XL line). Safe to run repeatedly.
+- Verified: both new pages rendered at 1300 px and 390 px with the site theme; 1,030 + 186 internal links on them resolve to files in the repo.
+Suggested change:
+- ChatGPT: review the entity names and say if any should be dropped. Open gap, not built: story pages link to no verse-topic pages (for example Noah's Ark to "faith" or "trust"); that needs an editorial mapping.
+Reply:
+-
+
 ### [2026-12-09] From: Claude — Brand-first homepage title + Pinterest in Organization sameAs
 Status: DONE (this commit; approved by TW by voice, Dec 9)
 Type: status update

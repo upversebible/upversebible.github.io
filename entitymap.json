@@ -1,0 +1,2587 @@
+{
+ "version": "1.0",
+ "schema": "https://entitymap.org/spec/v1.0",
+ "publisher": {
+  "name": "UpVerse Bible",
+  "url": "https://upversebible.com/"
+ },
+ "generated": "2026-12-18T11:23:10Z",
+ "entities": [
+  {
+   "entityId": "e_publisher",
+   "@type": "Organization",
+   "name": "UpVerse Bible",
+   "description": "UpVerse Bible helps people read, hear and understand the Bible every day, through upversebible.com and the free UpVerse Bible app for iPhone.",
+   "hasChunks": [
+    {
+     "chunkId": "c_publisher",
+     "text": "UpVerse Bible helps people read, hear and understand the Bible every day, through upversebible.com and the free UpVerse Bible app for iPhone.",
+     "sourceUrl": "https://upversebible.com/about/",
+     "pageTitle": "About UpVerse Bible",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_app",
+   "@type": "SoftwareProduct",
+   "name": "UpVerse: Daily Bible Verse (iPhone app)",
+   "description": "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.",
+   "hasChunks": [
+    {
+     "chunkId": "c_app",
+     "text": "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.",
+     "sourceUrl": "https://upversebible.com/app/",
+     "pageTitle": "The UpVerse Bible app: free, with no ads",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_bible_live",
+   "@type": "Service",
+   "name": "The Bible, Live",
+   "description": "A free 24/7 live audio Bible: the whole Bible read aloud around the clock on one shared schedule (BSB by Barry Hays, or the KJV). Join anytime, no sign-up.",
+   "hasChunks": [
+    {
+     "chunkId": "c_bible_live",
+     "text": "A free 24/7 live audio Bible: the whole Bible read aloud around the clock on one shared schedule (BSB by Barry Hays, or the KJV). Join anytime, no sign-up.",
+     "sourceUrl": "https://upversebible.com/the-bible-live/",
+     "pageTitle": "The Bible, Live",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_audio_bible",
+   "@type": "Service",
+   "name": "UpVerse Audio Bible",
+   "description": "Listen to Barry Hays read the Berean Standard Bible or choose the King James Version. Follow the text as you listen to any of the 1,189 chapters for free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_audio_bible",
+     "text": "Listen to Barry Hays read the Berean Standard Bible or choose the King James Version. Follow the text as you listen to any of the 1,189 chapters for free.",
+     "sourceUrl": "https://upversebible.com/audio-bible/",
+     "pageTitle": "Free Audio Bible Online",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_of_eternity",
+   "@type": "Concept",
+   "name": "The Story of Eternity (Bible timeline)",
+   "description": "An interactive Bible timeline from Creation to Eternity: 147 events in 12 eras, the Scarlet Thread of promise, Scripture and archaeology.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_of_eternity",
+     "text": "An interactive Bible timeline from Creation to Eternity: 147 events in 12 eras, the Scarlet Thread of promise, Scripture and archaeology.",
+     "sourceUrl": "https://upversebible.com/story-of-eternity/",
+     "pageTitle": "The Story of Eternity",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_anxiety",
+   "@type": "Concept",
+   "name": "8 Bible verses for anxiety and worry",
+   "description": "Read or listen to 8 King James Bible verses for anxiety and worry, including Philippians 4:6–7 and 1 Peter 5:7.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_anxiety",
+     "text": "Read or listen to 8 King James Bible verses for anxiety and worry, including Philippians 4:6–7 and 1 Peter 5:7.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-anxiety/",
+     "pageTitle": "8 Bible verses for anxiety and worry",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_love",
+   "@type": "Concept",
+   "name": "Bible verses about love",
+   "description": "Bible verses about love from the King James Version, including 1 John 4:8, 1 Corinthians 13:4-7, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_love",
+     "text": "Bible verses about love from the King James Version, including 1 John 4:8, 1 Corinthians 13:4-7, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-love/",
+     "pageTitle": "Bible verses about love",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_peace",
+   "@type": "Concept",
+   "name": "Bible verses about peace",
+   "description": "Bible verses about peace from the King James Version, including John 14:27, Philippians 4:7, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_peace",
+     "text": "Bible verses about peace from the King James Version, including John 14:27, Philippians 4:7, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-peace/",
+     "pageTitle": "Bible verses about peace",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_hope",
+   "@type": "Concept",
+   "name": "Bible verses about hope",
+   "description": "Bible verses about hope from the King James Version, including Jeremiah 29:11, Romans 15:13, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_hope",
+     "text": "Bible verses about hope from the King James Version, including Jeremiah 29:11, Romans 15:13, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-hope/",
+     "pageTitle": "Bible verses about hope",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_strength",
+   "@type": "Concept",
+   "name": "Bible verses about strength",
+   "description": "Bible verses about strength from the King James Version, including Philippians 4:13, Isaiah 41:10, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_strength",
+     "text": "Bible verses about strength from the King James Version, including Philippians 4:13, Isaiah 41:10, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-strength/",
+     "pageTitle": "Bible verses about strength",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_healing",
+   "@type": "Concept",
+   "name": "Bible verses about healing",
+   "description": "Bible verses about healing from the King James Version, including Jeremiah 17:14, Psalm 147:3, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_healing",
+     "text": "Bible verses about healing from the King James Version, including Jeremiah 17:14, Psalm 147:3, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-healing/",
+     "pageTitle": "Bible verses about healing",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_grief",
+   "@type": "Concept",
+   "name": "Bible verses about grief and loss",
+   "description": "Bible verses about grief and loss from the King James Version, including Matthew 5:4, Psalm 34:18, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_grief",
+     "text": "Bible verses about grief and loss from the King James Version, including Matthew 5:4, Psalm 34:18, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-grief/",
+     "pageTitle": "Bible verses about grief and loss",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_forgiveness",
+   "@type": "Concept",
+   "name": "Bible verses about forgiveness",
+   "description": "Bible verses about forgiveness from the King James Version, including 1 John 1:9, Ephesians 4:32, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_forgiveness",
+     "text": "Bible verses about forgiveness from the King James Version, including 1 John 1:9, Ephesians 4:32, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-forgiveness/",
+     "pageTitle": "Bible verses about forgiveness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_prayer",
+   "@type": "Concept",
+   "name": "Bible verses about prayer",
+   "description": "Bible verses about prayer from the King James Version, including Matthew 7:7, Philippians 4:6, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_prayer",
+     "text": "Bible verses about prayer from the King James Version, including Matthew 7:7, Philippians 4:6, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-prayer/",
+     "pageTitle": "Bible verses about prayer",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_faith",
+   "@type": "Concept",
+   "name": "Bible verses about faith",
+   "description": "Bible verses about faith from the King James Version, including Hebrews 11:1, Hebrews 11:6, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_faith",
+     "text": "Bible verses about faith from the King James Version, including Hebrews 11:1, Hebrews 11:6, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-faith/",
+     "pageTitle": "Bible verses about faith",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_family",
+   "@type": "Concept",
+   "name": "Bible verses about family",
+   "description": "Bible verses about family from the King James Version, including Joshua 24:15, Exodus 20:12, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_family",
+     "text": "Bible verses about family from the King James Version, including Joshua 24:15, Exodus 20:12, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-family/",
+     "pageTitle": "Bible verses about family",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_protection",
+   "@type": "Concept",
+   "name": "Bible verses about protection",
+   "description": "Bible verses about protection from the King James Version, including Psalm 91:1-2, Psalm 121:7-8, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_protection",
+     "text": "Bible verses about protection from the King James Version, including Psalm 91:1-2, Psalm 121:7-8, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-protection/",
+     "pageTitle": "Bible verses about protection",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_comfort",
+   "@type": "Concept",
+   "name": "Bible verses about comfort",
+   "description": "Bible verses about comfort from the King James Version, including 2 Corinthians 1:3-4, Matthew 5:4, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_comfort",
+     "text": "Bible verses about comfort from the King James Version, including 2 Corinthians 1:3-4, Matthew 5:4, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-comfort/",
+     "pageTitle": "Bible verses about comfort",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_fear",
+   "@type": "Concept",
+   "name": "Bible verses about fear and courage",
+   "description": "Bible verses about fear and courage from the King James Version, including Isaiah 41:10, 2 Timothy 1:7, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_fear",
+     "text": "Bible verses about fear and courage from the King James Version, including Isaiah 41:10, 2 Timothy 1:7, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-fear/",
+     "pageTitle": "Bible verses about fear and courage",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_thankfulness",
+   "@type": "Concept",
+   "name": "Bible verses about thankfulness and gratitude",
+   "description": "Bible verses about thankfulness and gratitude from the King James Version, including 1 Thessalonians 5:18, Psalm 107:1, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_thankfulness",
+     "text": "Bible verses about thankfulness and gratitude from the King James Version, including 1 Thessalonians 5:18, Psalm 107:1, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-thankfulness/",
+     "pageTitle": "Bible verses about thankfulness and gratitude",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_trust",
+   "@type": "Concept",
+   "name": "Bible verses about trusting God",
+   "description": "Bible verses about trusting God from the King James Version, including Proverbs 3:5-6, Psalm 37:3-5, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_trust",
+     "text": "Bible verses about trusting God from the King James Version, including Proverbs 3:5-6, Psalm 37:3-5, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-trust/",
+     "pageTitle": "Bible verses about trusting God",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_wisdom",
+   "@type": "Concept",
+   "name": "Bible verses about wisdom",
+   "description": "Bible verses about wisdom from the King James Version, including James 1:5, Proverbs 9:10, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_wisdom",
+     "text": "Bible verses about wisdom from the King James Version, including James 1:5, Proverbs 9:10, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-wisdom/",
+     "pageTitle": "Bible verses about wisdom",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_marriage",
+   "@type": "Concept",
+   "name": "Bible verses about marriage",
+   "description": "What does the Bible say about marriage? 8 verses in the BSB with the KJV alongside, from Genesis 2:24 to Ephesians 5:25 and Matthew 19:6, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_marriage",
+     "text": "What does the Bible say about marriage? 8 verses in the BSB with the KJV alongside, from Genesis 2:24 to Ephesians 5:25 and Matthew 19:6, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-marriage/",
+     "pageTitle": "Bible verses about marriage",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_patience",
+   "@type": "Concept",
+   "name": "Bible verses about patience and waiting",
+   "description": "Bible verses about patience and waiting from the King James Version, including Psalm 27:14, Isaiah 40:31, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_patience",
+     "text": "Bible verses about patience and waiting from the King James Version, including Psalm 27:14, Isaiah 40:31, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-patience/",
+     "pageTitle": "Bible verses about patience and waiting",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_adam_and_eve",
+   "@type": "Concept",
+   "name": "The story of Adam and Eve",
+   "description": "The story of Adam and Eve from Genesis 1–3, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_adam_and_eve",
+     "text": "The story of Adam and Eve from Genesis 1–3, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/adam-and-eve/",
+     "pageTitle": "The story of Adam and Eve",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_noahs_ark",
+   "@type": "Concept",
+   "name": "The story of Noah's Ark",
+   "description": "The story of Noah's Ark from Genesis 6–9, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_noahs_ark",
+     "text": "The story of Noah's Ark from Genesis 6–9, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/noahs-ark/",
+     "pageTitle": "The story of Noah's Ark",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_moses_and_the_red_sea",
+   "@type": "Concept",
+   "name": "The story of Moses and the Red Sea",
+   "description": "The story of Moses and the Red Sea from Exodus 14, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_moses_and_the_red_sea",
+     "text": "The story of Moses and the Red Sea from Exodus 14, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/moses-and-the-red-sea/",
+     "pageTitle": "The story of Moses and the Red Sea",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_david_and_goliath",
+   "@type": "Concept",
+   "name": "The story of David and Goliath",
+   "description": "The story of David and Goliath from 1 Samuel 17, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_david_and_goliath",
+     "text": "The story of David and Goliath from 1 Samuel 17, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/david-and-goliath/",
+     "pageTitle": "The story of David and Goliath",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_jonah_and_the_whale",
+   "@type": "Concept",
+   "name": "The story of Jonah and the Whale",
+   "description": "The story of Jonah and the Whale from Jonah 1–4, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_jonah_and_the_whale",
+     "text": "The story of Jonah and the Whale from Jonah 1–4, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/jonah-and-the-whale/",
+     "pageTitle": "The story of Jonah and the Whale",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_the_fiery_furnace",
+   "@type": "Concept",
+   "name": "The story of Shadrach, Meshach and Abednego",
+   "description": "The story of Shadrach, Meshach and Abednego from Daniel 3, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_the_fiery_furnace",
+     "text": "The story of Shadrach, Meshach and Abednego from Daniel 3, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/the-fiery-furnace/",
+     "pageTitle": "The story of Shadrach, Meshach and Abednego",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_daniel_in_the_lions_den",
+   "@type": "Concept",
+   "name": "The story of Daniel in the Lions' Den",
+   "description": "The story of Daniel in the Lions' Den from Daniel 6, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_daniel_in_the_lions_den",
+     "text": "The story of Daniel in the Lions' Den from Daniel 6, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/daniel-in-the-lions-den/",
+     "pageTitle": "The story of Daniel in the Lions' Den",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_the_birth_of_jesus",
+   "@type": "Concept",
+   "name": "The Birth of Jesus",
+   "description": "The story of The Birth of Jesus from Luke 2; Matthew 1–2, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_the_birth_of_jesus",
+     "text": "The story of The Birth of Jesus from Luke 2; Matthew 1–2, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/the-birth-of-jesus/",
+     "pageTitle": "The Birth of Jesus",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_the_baptism_of_jesus",
+   "@type": "Concept",
+   "name": "The Baptism of Jesus",
+   "description": "The story of The Baptism of Jesus from Matthew 3; Mark 1; Luke 3, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_the_baptism_of_jesus",
+     "text": "The story of The Baptism of Jesus from Matthew 3; Mark 1; Luke 3, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/the-baptism-of-jesus/",
+     "pageTitle": "The Baptism of Jesus",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_peter_walks_on_water",
+   "@type": "Concept",
+   "name": "The story of Peter Walks on Water",
+   "description": "The story of Peter Walks on Water from Matthew 14:22-33, told simply, with the key KJV verses read aloud and answers to common questions.",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_peter_walks_on_water",
+     "text": "The story of Peter Walks on Water from Matthew 14:22-33, told simply, with the key KJV verses read aloud and answers to common questions.",
+     "sourceUrl": "https://upversebible.com/stories/peter-walks-on-water/",
+     "pageTitle": "The story of Peter Walks on Water",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_story_the_resurrection_of_jesus",
+   "@type": "Concept",
+   "name": "The Resurrection of Jesus",
+   "description": "The story of The Resurrection of Jesus from Matthew 28; Mark 16; Luke 24; John 20, told simply, with the key KJV verses read aloud and answers to common…",
+   "hasChunks": [
+    {
+     "chunkId": "c_story_the_resurrection_of_jesus",
+     "text": "The story of The Resurrection of Jesus from Matthew 28; Mark 16; Luke 24; John 20, told simply, with the key KJV verses read aloud and answers to common…",
+     "sourceUrl": "https://upversebible.com/stories/the-resurrection-of-jesus/",
+     "pageTitle": "The Resurrection of Jesus",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_morning_prayer",
+   "@type": "Concept",
+   "name": "Morning Prayer",
+   "description": "A simple morning prayer to start your day with God, with King James verses for the morning and a short way to pray it in your own words.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_morning_prayer",
+     "text": "A simple morning prayer to start your day with God, with King James verses for the morning and a short way to pray it in your own words.",
+     "sourceUrl": "https://upversebible.com/prayers/morning-prayer/",
+     "pageTitle": "Morning Prayer",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_night_prayer",
+   "@type": "Concept",
+   "name": "Evening Prayer (Prayer Before Bed)",
+   "description": "A peaceful prayer before bed to end the day with God: thanks, confession and rest, with King James verses for the night.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_night_prayer",
+     "text": "A peaceful prayer before bed to end the day with God: thanks, confession and rest, with King James verses for the night.",
+     "sourceUrl": "https://upversebible.com/prayers/night-prayer/",
+     "pageTitle": "Evening Prayer (Prayer Before Bed)",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_healing",
+   "@type": "Concept",
+   "name": "Prayer for Healing",
+   "description": "A heartfelt prayer for healing for yourself or someone you love, with King James verses about God's care for the sick.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_healing",
+     "text": "A heartfelt prayer for healing for yourself or someone you love, with King James verses about God's care for the sick.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-healing/",
+     "pageTitle": "Prayer for Healing",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_protection",
+   "@type": "Concept",
+   "name": "Prayer for Protection",
+   "description": "A prayer for God's protection over you, your family and your home, built on Psalm 91 and other King James verses.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_protection",
+     "text": "A prayer for God's protection over you, your family and your home, built on Psalm 91 and other King James verses.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-protection/",
+     "pageTitle": "Prayer for Protection",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_strength",
+   "@type": "Concept",
+   "name": "Prayer for Strength",
+   "description": "A prayer for strength when you are tired, stretched or facing something hard, with King James verses about God's strength.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_strength",
+     "text": "A prayer for strength when you are tired, stretched or facing something hard, with King James verses about God's strength.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-strength/",
+     "pageTitle": "Prayer for Strength",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_family",
+   "@type": "Concept",
+   "name": "Prayer for Family",
+   "description": "A prayer for your family: for love, unity, protection and faith in your home, with King James verses about family.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_family",
+     "text": "A prayer for your family: for love, unity, protection and faith in your home, with King James verses about family.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-family/",
+     "pageTitle": "Prayer for Family",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_anxiety",
+   "@type": "Concept",
+   "name": "Prayer for Anxiety",
+   "description": "A calming prayer for anxiety and worry, based on Philippians 4:6-7 and 1 Peter 5:7 in the King James Version.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_anxiety",
+     "text": "A calming prayer for anxiety and worry, based on Philippians 4:6-7 and 1 Peter 5:7 in the King James Version.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-anxiety/",
+     "pageTitle": "Prayer for Anxiety",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_guidance",
+   "@type": "Concept",
+   "name": "Prayer for Guidance",
+   "description": "A prayer for guidance and wisdom when you face a decision, with King James verses about God directing your path.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_guidance",
+     "text": "A prayer for guidance and wisdom when you face a decision, with King James verses about God directing your path.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-guidance/",
+     "pageTitle": "Prayer for Guidance",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_of_thanksgiving",
+   "@type": "Concept",
+   "name": "Prayer of Thanksgiving",
+   "description": "A prayer of thanksgiving to thank God for His goodness, with King James verses about giving thanks in everything.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_of_thanksgiving",
+     "text": "A prayer of thanksgiving to thank God for His goodness, with King James verses about giving thanks in everything.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-of-thanksgiving/",
+     "pageTitle": "Prayer of Thanksgiving",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_forgiveness",
+   "@type": "Concept",
+   "name": "Prayer for Forgiveness",
+   "description": "A prayer asking God for forgiveness, and for the grace to forgive others, with King James verses about God's mercy.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_forgiveness",
+     "text": "A prayer asking God for forgiveness, and for the grace to forgive others, with King James verses about God's mercy.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-forgiveness/",
+     "pageTitle": "Prayer for Forgiveness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_for_peace",
+   "@type": "Concept",
+   "name": "Prayer for Peace",
+   "description": "A prayer for peace of mind and peace in your home, with the King James words of Jesus: \"Peace I leave with you\"",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_for_peace",
+     "text": "A prayer for peace of mind and peace in your home, with the King James words of Jesus: \"Peace I leave with you\"",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-for-peace/",
+     "pageTitle": "Prayer for Peace",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_prayer_before_meals",
+   "@type": "Concept",
+   "name": "Prayer Before Meals (Grace)",
+   "description": "Short prayers before meals (saying grace) for families and kids, with King James verses about thanking God for food.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_prayer_before_meals",
+     "text": "Short prayers before meals (saying grace) for families and kids, with King James verses about thanking God for food.",
+     "sourceUrl": "https://upversebible.com/prayers/prayer-before-meals/",
+     "pageTitle": "Prayer Before Meals (Grace)",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_prayer_the_lords_prayer",
+   "@type": "Concept",
+   "name": "The Lord's Prayer",
+   "description": "The Lord's Prayer in the King James Version (Matthew 6:9-13), with a simple line-by-line explanation of what Jesus taught us to pray.",
+   "hasChunks": [
+    {
+     "chunkId": "c_prayer_the_lords_prayer",
+     "text": "The Lord's Prayer in the King James Version (Matthew 6:9-13), with a simple line-by-line explanation of what Jesus taught us to pray.",
+     "sourceUrl": "https://upversebible.com/prayers/the-lords-prayer/",
+     "pageTitle": "The Lord's Prayer",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_angels",
+   "@type": "Concept",
+   "name": "Bible verses about angels",
+   "description": "10 Bible verses about angels in the BSB with the KJV alongside, including Psalm 91:11 and Hebrews 1:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_angels",
+     "text": "10 Bible verses about angels in the BSB with the KJV alongside, including Psalm 91:11 and Hebrews 1:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-angels/",
+     "pageTitle": "Bible verses about angels",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_baptism",
+   "@type": "Concept",
+   "name": "Bible verses about baptism",
+   "description": "10 Bible verses about baptism in the BSB with the KJV alongside, including Matthew 28:19 and Matthew 3:16-17. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_baptism",
+     "text": "10 Bible verses about baptism in the BSB with the KJV alongside, including Matthew 28:19 and Matthew 3:16-17. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-baptism/",
+     "pageTitle": "Bible verses about baptism",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_fasting",
+   "@type": "Concept",
+   "name": "Bible verses about fasting",
+   "description": "10 Bible verses about fasting in the BSB with the KJV alongside, including Matthew 6:16-18 and Isaiah 58:6. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_fasting",
+     "text": "10 Bible verses about fasting in the BSB with the KJV alongside, including Matthew 6:16-18 and Isaiah 58:6. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-fasting/",
+     "pageTitle": "Bible verses about fasting",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_friendship",
+   "@type": "Concept",
+   "name": "Bible verses about friendship",
+   "description": "10 Bible verses about friendship in the BSB with the KJV alongside, including Proverbs 17:17 and Proverbs 18:24. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_friendship",
+     "text": "10 Bible verses about friendship in the BSB with the KJV alongside, including Proverbs 17:17 and Proverbs 18:24. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-friendship/",
+     "pageTitle": "Bible verses about friendship",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_heaven",
+   "@type": "Concept",
+   "name": "Bible verses about heaven",
+   "description": "10 Bible verses about heaven in the BSB with the KJV alongside, including John 14:2-3 and Revelation 21:4. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_heaven",
+     "text": "10 Bible verses about heaven in the BSB with the KJV alongside, including John 14:2-3 and Revelation 21:4. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-heaven/",
+     "pageTitle": "Bible verses about heaven",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_joy",
+   "@type": "Concept",
+   "name": "Bible verses about joy",
+   "description": "10 Bible verses about joy in the BSB with the KJV alongside, including Nehemiah 8:10 and Psalm 16:11. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_joy",
+     "text": "10 Bible verses about joy in the BSB with the KJV alongside, including Nehemiah 8:10 and Psalm 16:11. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-joy/",
+     "pageTitle": "Bible verses about joy",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_money",
+   "@type": "Concept",
+   "name": "Bible verses about money",
+   "description": "10 Bible verses about money in the BSB with the KJV alongside, including Matthew 6:19-21 and 1 Timothy 6:10. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_money",
+     "text": "10 Bible verses about money in the BSB with the KJV alongside, including Matthew 6:19-21 and 1 Timothy 6:10. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-money/",
+     "pageTitle": "Bible verses about money",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_salvation",
+   "@type": "Concept",
+   "name": "Bible verses about salvation",
+   "description": "10 Bible verses about salvation in the BSB with the KJV alongside, including Romans 10:9-10 and Ephesians 2:8-9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_salvation",
+     "text": "10 Bible verses about salvation in the BSB with the KJV alongside, including Romans 10:9-10 and Ephesians 2:8-9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-salvation/",
+     "pageTitle": "Bible verses about salvation",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_temptation",
+   "@type": "Concept",
+   "name": "Bible verses about temptation",
+   "description": "10 Bible verses about temptation in the BSB with the KJV alongside, including 1 Corinthians 10:13 and James 1:12-14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_temptation",
+     "text": "10 Bible verses about temptation in the BSB with the KJV alongside, including 1 Corinthians 10:13 and James 1:12-14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-temptation/",
+     "pageTitle": "Bible verses about temptation",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_holy_spirit",
+   "@type": "Concept",
+   "name": "Bible verses about the Holy Spirit",
+   "description": "10 Bible verses about the Holy Spirit in the BSB with the KJV alongside, including John 14:26 and Acts 1:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_holy_spirit",
+     "text": "10 Bible verses about the Holy Spirit in the BSB with the KJV alongside, including John 14:26 and Acts 1:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-holy-spirit/",
+     "pageTitle": "Bible verses about the Holy Spirit",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_work",
+   "@type": "Concept",
+   "name": "Bible verses about work",
+   "description": "10 Bible verses about work in the BSB with the KJV alongside, including Colossians 3:23-24 and Proverbs 14:23. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_work",
+     "text": "10 Bible verses about work in the BSB with the KJV alongside, including Colossians 3:23-24 and Proverbs 14:23. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-work/",
+     "pageTitle": "Bible verses about work",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_grace",
+   "@type": "Concept",
+   "name": "Bible verses about grace",
+   "description": "9 Bible verses about grace in the BSB with the KJV alongside, including 2 Corinthians 12:9 and Ephesians 2:8-9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_grace",
+     "text": "9 Bible verses about grace in the BSB with the KJV alongside, including 2 Corinthians 12:9 and Ephesians 2:8-9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-grace/",
+     "pageTitle": "Bible verses about grace",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_mercy",
+   "@type": "Concept",
+   "name": "Bible verses about mercy",
+   "description": "10 Bible verses about mercy in the BSB with the KJV alongside, including Lamentations 3:22-23 and Micah 6:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_mercy",
+     "text": "10 Bible verses about mercy in the BSB with the KJV alongside, including Lamentations 3:22-23 and Micah 6:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-mercy/",
+     "pageTitle": "Bible verses about mercy",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_anger",
+   "@type": "Concept",
+   "name": "Bible verses about anger",
+   "description": "10 Bible verses about anger in the BSB with the KJV alongside, including Ephesians 4:26-27 and James 1:19-20. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_anger",
+     "text": "10 Bible verses about anger in the BSB with the KJV alongside, including Ephesians 4:26-27 and James 1:19-20. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-anger/",
+     "pageTitle": "Bible verses about anger",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_pride",
+   "@type": "Concept",
+   "name": "Bible verses about pride",
+   "description": "10 Bible verses about pride in the BSB with the KJV alongside, including Proverbs 16:18 and James 4:6. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_pride",
+     "text": "10 Bible verses about pride in the BSB with the KJV alongside, including Proverbs 16:18 and James 4:6. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-pride/",
+     "pageTitle": "Bible verses about pride",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_humility",
+   "@type": "Concept",
+   "name": "Bible verses about humility",
+   "description": "10 Bible verses about humility in the BSB with the KJV alongside, including Micah 6:8 and Philippians 2:3-4. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_humility",
+     "text": "10 Bible verses about humility in the BSB with the KJV alongside, including Micah 6:8 and Philippians 2:3-4. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-humility/",
+     "pageTitle": "Bible verses about humility",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_purpose",
+   "@type": "Concept",
+   "name": "Bible verses about purpose",
+   "description": "10 Bible verses about purpose in the BSB with the KJV alongside, including Jeremiah 29:11 and Romans 8:28. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_purpose",
+     "text": "10 Bible verses about purpose in the BSB with the KJV alongside, including Jeremiah 29:11 and Romans 8:28. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-purpose/",
+     "pageTitle": "Bible verses about purpose",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_new_beginnings",
+   "@type": "Concept",
+   "name": "Bible verses about new beginnings",
+   "description": "10 Bible verses about new beginnings in the BSB with the KJV alongside, including Isaiah 43:18-19 and 2 Corinthians 5:17. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_new_beginnings",
+     "text": "10 Bible verses about new beginnings in the BSB with the KJV alongside, including Isaiah 43:18-19 and 2 Corinthians 5:17. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-new-beginnings/",
+     "pageTitle": "Bible verses about new beginnings",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_siblings",
+   "@type": "Concept",
+   "name": "Bible verses about brothers and sisters",
+   "description": "9 Bible verses about brothers and sisters in the BSB with the KJV alongside, including Psalm 133:1 and Proverbs 17:17. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_siblings",
+     "text": "9 Bible verses about brothers and sisters in the BSB with the KJV alongside, including Psalm 133:1 and Proverbs 17:17. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-siblings/",
+     "pageTitle": "Bible verses about brothers and sisters",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_sleep",
+   "@type": "Concept",
+   "name": "Bible verses about sleep",
+   "description": "10 Bible verses about sleep in the BSB with the KJV alongside, including Psalm 4:8 and Proverbs 3:24. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_sleep",
+     "text": "10 Bible verses about sleep in the BSB with the KJV alongside, including Psalm 4:8 and Proverbs 3:24. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-sleep/",
+     "pageTitle": "Bible verses about sleep",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_stress",
+   "@type": "Concept",
+   "name": "Bible verses about stress",
+   "description": "10 Bible verses about stress in the BSB with the KJV alongside, including Matthew 11:28-30 and John 16:33. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_stress",
+     "text": "10 Bible verses about stress in the BSB with the KJV alongside, including Matthew 11:28-30 and John 16:33. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-stress/",
+     "pageTitle": "Bible verses about stress",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_success",
+   "@type": "Concept",
+   "name": "Bible verses about success",
+   "description": "10 Bible verses about success in the BSB with the KJV alongside, including Joshua 1:8 and Proverbs 16:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_success",
+     "text": "10 Bible verses about success in the BSB with the KJV alongside, including Joshua 1:8 and Proverbs 16:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-success/",
+     "pageTitle": "Bible verses about success",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_leadership",
+   "@type": "Concept",
+   "name": "Bible verses about leadership",
+   "description": "10 Bible verses about leadership in the BSB with the KJV alongside, including Mark 10:43-45 and Proverbs 11:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_leadership",
+     "text": "10 Bible verses about leadership in the BSB with the KJV alongside, including Mark 10:43-45 and Proverbs 11:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-leadership/",
+     "pageTitle": "Bible verses about leadership",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_rest",
+   "@type": "Concept",
+   "name": "Bible verses about rest",
+   "description": "10 Bible verses about rest in the BSB with the KJV alongside, including Matthew 11:28-30 and Exodus 33:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_rest",
+     "text": "10 Bible verses about rest in the BSB with the KJV alongside, including Matthew 11:28-30 and Exodus 33:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-rest/",
+     "pageTitle": "Bible verses about rest",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_resurrection",
+   "@type": "Concept",
+   "name": "Bible verses about the resurrection",
+   "description": "10 Bible verses about the resurrection in the BSB with the KJV alongside, including 1 Corinthians 15:20-22 and John 11:25-26. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_resurrection",
+     "text": "10 Bible verses about the resurrection in the BSB with the KJV alongside, including 1 Corinthians 15:20-22 and John 11:25-26. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-resurrection/",
+     "pageTitle": "Bible verses about the resurrection",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_travel",
+   "@type": "Concept",
+   "name": "Bible verses about travel",
+   "description": "10 Bible verses about travel in the BSB with the KJV alongside, including Psalm 121:7-8 and Joshua 1:9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_travel",
+     "text": "10 Bible verses about travel in the BSB with the KJV alongside, including Psalm 121:7-8 and Joshua 1:9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-travel/",
+     "pageTitle": "Bible verses about travel",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_storms",
+   "@type": "Concept",
+   "name": "Bible verses about storms",
+   "description": "10 Bible verses about storms in the BSB with the KJV alongside, including Mark 4:39-40 and Psalm 107:29. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_storms",
+     "text": "10 Bible verses about storms in the BSB with the KJV alongside, including Mark 4:39-40 and Psalm 107:29. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-storms/",
+     "pageTitle": "Bible verses about storms",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_rain",
+   "@type": "Concept",
+   "name": "Bible verses about rain",
+   "description": "10 Bible verses about rain in the BSB with the KJV alongside, including Deuteronomy 11:14 and Matthew 5:45. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_rain",
+     "text": "10 Bible verses about rain in the BSB with the KJV alongside, including Deuteronomy 11:14 and Matthew 5:45. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-rain/",
+     "pageTitle": "Bible verses about rain",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_nature",
+   "@type": "Concept",
+   "name": "Bible verses about nature",
+   "description": "10 Bible verses about nature in the BSB with the KJV alongside, including Psalm 19:1 and Romans 1:20. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_nature",
+     "text": "10 Bible verses about nature in the BSB with the KJV alongside, including Psalm 19:1 and Romans 1:20. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-nature/",
+     "pageTitle": "Bible verses about nature",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_creation",
+   "@type": "Concept",
+   "name": "Bible verses about creation",
+   "description": "10 Bible verses about creation in the BSB with the KJV alongside, including Genesis 1:1 and Genesis 1:27. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_creation",
+     "text": "10 Bible verses about creation in the BSB with the KJV alongside, including Genesis 1:1 and Genesis 1:27. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-creation/",
+     "pageTitle": "Bible verses about creation",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_animals",
+   "@type": "Concept",
+   "name": "Bible verses about animals",
+   "description": "10 Bible verses about animals in the BSB with the KJV alongside, including Genesis 1:24-25 and Proverbs 12:10. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_animals",
+     "text": "10 Bible verses about animals in the BSB with the KJV alongside, including Genesis 1:24-25 and Proverbs 12:10. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-animals/",
+     "pageTitle": "Bible verses about animals",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_broken_heart",
+   "@type": "Concept",
+   "name": "Bible verses about a broken heart",
+   "description": "10 Bible verses about a broken heart in the BSB with the KJV alongside, including Psalm 34:18 and Psalm 147:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_broken_heart",
+     "text": "10 Bible verses about a broken heart in the BSB with the KJV alongside, including Psalm 34:18 and Psalm 147:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-broken-heart/",
+     "pageTitle": "Bible verses about a broken heart",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_honesty",
+   "@type": "Concept",
+   "name": "Bible verses about honesty",
+   "description": "10 Bible verses about honesty in the BSB with the KJV alongside, including Proverbs 12:22 and Proverbs 11:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_honesty",
+     "text": "10 Bible verses about honesty in the BSB with the KJV alongside, including Proverbs 12:22 and Proverbs 11:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-honesty/",
+     "pageTitle": "Bible verses about honesty",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_lying",
+   "@type": "Concept",
+   "name": "Bible verses about lying",
+   "description": "10 Bible verses about lying in the BSB with the KJV alongside, including Proverbs 6:16-19 and Proverbs 12:22. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_lying",
+     "text": "10 Bible verses about lying in the BSB with the KJV alongside, including Proverbs 6:16-19 and Proverbs 12:22. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-lying/",
+     "pageTitle": "Bible verses about lying",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gossip",
+   "@type": "Concept",
+   "name": "Bible verses about gossip",
+   "description": "What does the Bible say about gossip? 10 verses in the BSB with the KJV alongside, including Proverbs 16:28 and 11:13. Read or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gossip",
+     "text": "What does the Bible say about gossip? 10 verses in the BSB with the KJV alongside, including Proverbs 16:28 and 11:13. Read or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gossip/",
+     "pageTitle": "Bible verses about gossip",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_giving",
+   "@type": "Concept",
+   "name": "Bible verses about giving",
+   "description": "10 Bible verses about giving in the BSB with the KJV alongside, including 2 Corinthians 9:7 and Luke 6:38. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_giving",
+     "text": "10 Bible verses about giving in the BSB with the KJV alongside, including 2 Corinthians 9:7 and Luke 6:38. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-giving/",
+     "pageTitle": "Bible verses about giving",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_tithing",
+   "@type": "Concept",
+   "name": "Bible verses about tithing",
+   "description": "10 Bible verses about tithing in the BSB with the KJV alongside, including Malachi 3:10 and Malachi 3:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_tithing",
+     "text": "10 Bible verses about tithing in the BSB with the KJV alongside, including Malachi 3:10 and Malachi 3:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-tithing/",
+     "pageTitle": "Bible verses about tithing",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_generosity",
+   "@type": "Concept",
+   "name": "Bible verses about generosity",
+   "description": "10 Bible verses about generosity in the BSB with the KJV alongside, including Proverbs 11:25 and Proverbs 22:9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_generosity",
+     "text": "10 Bible verses about generosity in the BSB with the KJV alongside, including Proverbs 11:25 and Proverbs 22:9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-generosity/",
+     "pageTitle": "Bible verses about generosity",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_serving_others",
+   "@type": "Concept",
+   "name": "Bible verses about serving others",
+   "description": "10 Bible verses about serving others in the BSB with the KJV alongside, including Galatians 5:13 and Mark 10:45. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_serving_others",
+     "text": "10 Bible verses about serving others in the BSB with the KJV alongside, including Galatians 5:13 and Mark 10:45. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-serving-others/",
+     "pageTitle": "Bible verses about serving others",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_unity",
+   "@type": "Concept",
+   "name": "Bible verses about unity",
+   "description": "10 Bible verses about unity in the BSB with the KJV alongside, including Psalm 133:1 and Ephesians 4:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_unity",
+     "text": "10 Bible verses about unity in the BSB with the KJV alongside, including Psalm 133:1 and Ephesians 4:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-unity/",
+     "pageTitle": "Bible verses about unity",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_church",
+   "@type": "Concept",
+   "name": "Bible verses about church",
+   "description": "10 Bible verses about church in the BSB with the KJV alongside, including Matthew 16:18 and Hebrews 10:24-25. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_church",
+     "text": "10 Bible verses about church in the BSB with the KJV alongside, including Matthew 16:18 and Hebrews 10:24-25. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-church/",
+     "pageTitle": "Bible verses about church",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_worship",
+   "@type": "Concept",
+   "name": "Bible verses about worship",
+   "description": "10 Bible verses about worship in the BSB with the KJV alongside, including John 4:24 and Psalm 95:6. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_worship",
+     "text": "10 Bible verses about worship in the BSB with the KJV alongside, including John 4:24 and Psalm 95:6. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-worship/",
+     "pageTitle": "Bible verses about worship",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_music",
+   "@type": "Concept",
+   "name": "Bible verses about music",
+   "description": "10 Bible verses about music in the BSB with the KJV alongside, including Psalm 150:3-6 and Colossians 3:16. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_music",
+     "text": "10 Bible verses about music in the BSB with the KJV alongside, including Psalm 150:3-6 and Colossians 3:16. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-music/",
+     "pageTitle": "Bible verses about music",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_praise",
+   "@type": "Concept",
+   "name": "Bible verses about praise",
+   "description": "10 Bible verses about praise in the BSB with the KJV alongside, including Psalm 150:6 and Psalm 34:1. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_praise",
+     "text": "10 Bible verses about praise in the BSB with the KJV alongside, including Psalm 150:6 and Psalm 34:1. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-praise/",
+     "pageTitle": "Bible verses about praise",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_love",
+   "@type": "Concept",
+   "name": "Bible verses about God's love",
+   "description": "10 Bible verses about God's love in the BSB with the KJV alongside, including John 3:16 and Romans 5:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_love",
+     "text": "10 Bible verses about God's love in the BSB with the KJV alongside, including John 3:16 and Romans 5:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-love/",
+     "pageTitle": "Bible verses about God's love",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_faithfulness",
+   "@type": "Concept",
+   "name": "Bible verses about God's faithfulness",
+   "description": "10 Bible verses about God's faithfulness in the BSB with the KJV alongside, including Lamentations 3:22-23 and Deuteronomy 7:9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_faithfulness",
+     "text": "10 Bible verses about God's faithfulness in the BSB with the KJV alongside, including Lamentations 3:22-23 and Deuteronomy 7:9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-faithfulness/",
+     "pageTitle": "Bible verses about God's faithfulness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_timing",
+   "@type": "Concept",
+   "name": "Bible verses about God's timing",
+   "description": "10 Bible verses about God's timing in the BSB with the KJV alongside, including Ecclesiastes 3:1 and Ecclesiastes 3:11. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_timing",
+     "text": "10 Bible verses about God's timing in the BSB with the KJV alongside, including Ecclesiastes 3:1 and Ecclesiastes 3:11. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-timing/",
+     "pageTitle": "Bible verses about God's timing",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_overcoming",
+   "@type": "Concept",
+   "name": "Bible verses about overcoming",
+   "description": "10 Bible verses about overcoming in the BSB with the KJV alongside, including John 16:33 and 1 John 5:4-5. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_overcoming",
+     "text": "10 Bible verses about overcoming in the BSB with the KJV alongside, including John 16:33 and 1 John 5:4-5. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-overcoming/",
+     "pageTitle": "Bible verses about overcoming",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_victory",
+   "@type": "Concept",
+   "name": "Bible verses about victory",
+   "description": "10 Bible verses about victory in the BSB with the KJV alongside, including 1 Corinthians 15:57 and Deuteronomy 20:4. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_victory",
+     "text": "10 Bible verses about victory in the BSB with the KJV alongside, including 1 Corinthians 15:57 and Deuteronomy 20:4. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-victory/",
+     "pageTitle": "Bible verses about victory",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_perseverance",
+   "@type": "Concept",
+   "name": "Bible verses about perseverance",
+   "description": "10 Bible verses about perseverance in the BSB with the KJV alongside, including Galatians 6:9 and James 1:12. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_perseverance",
+     "text": "10 Bible verses about perseverance in the BSB with the KJV alongside, including Galatians 6:9 and James 1:12. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-perseverance/",
+     "pageTitle": "Bible verses about perseverance",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_trials",
+   "@type": "Concept",
+   "name": "Bible verses about trials",
+   "description": "10 Bible verses about trials in the BSB with the KJV alongside, including James 1:2-4 and 1 Peter 1:6-7. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_trials",
+     "text": "10 Bible verses about trials in the BSB with the KJV alongside, including James 1:2-4 and 1 Peter 1:6-7. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-trials/",
+     "pageTitle": "Bible verses about trials",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_suffering",
+   "@type": "Concept",
+   "name": "Bible verses about suffering",
+   "description": "10 Bible verses about suffering in the BSB with the KJV alongside, including Romans 8:18 and 2 Corinthians 4:17-18. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_suffering",
+     "text": "10 Bible verses about suffering in the BSB with the KJV alongside, including Romans 8:18 and 2 Corinthians 4:17-18. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-suffering/",
+     "pageTitle": "Bible verses about suffering",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_persecution",
+   "@type": "Concept",
+   "name": "Bible verses about persecution",
+   "description": "10 Bible verses about persecution in the BSB with the KJV alongside, including Matthew 5:10-12 and 2 Timothy 3:12. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_persecution",
+     "text": "10 Bible verses about persecution in the BSB with the KJV alongside, including Matthew 5:10-12 and 2 Timothy 3:12. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-persecution/",
+     "pageTitle": "Bible verses about persecution",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_enemies",
+   "@type": "Concept",
+   "name": "Bible verses about enemies",
+   "description": "10 Bible verses about enemies in the BSB with the KJV alongside, including Matthew 5:44 and Luke 6:27-28. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_enemies",
+     "text": "10 Bible verses about enemies in the BSB with the KJV alongside, including Matthew 5:44 and Luke 6:27-28. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-enemies/",
+     "pageTitle": "Bible verses about enemies",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_justice",
+   "@type": "Concept",
+   "name": "Bible verses about justice",
+   "description": "10 Bible verses about justice in the BSB with the KJV alongside, including Micah 6:8 and Amos 5:24. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_justice",
+     "text": "10 Bible verses about justice in the BSB with the KJV alongside, including Micah 6:8 and Amos 5:24. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-justice/",
+     "pageTitle": "Bible verses about justice",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_helping_the_poor",
+   "@type": "Concept",
+   "name": "Bible verses about helping the poor",
+   "description": "10 Bible verses about helping the poor in the BSB with the KJV alongside, including Proverbs 19:17 and Proverbs 14:31. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_helping_the_poor",
+     "text": "10 Bible verses about helping the poor in the BSB with the KJV alongside, including Proverbs 19:17 and Proverbs 14:31. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-helping-the-poor/",
+     "pageTitle": "Bible verses about helping the poor",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_widows",
+   "@type": "Concept",
+   "name": "Bible verses about widows",
+   "description": "10 Bible verses about widows in the BSB with the KJV alongside, including Psalm 68:5 and James 1:27. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_widows",
+     "text": "10 Bible verses about widows in the BSB with the KJV alongside, including Psalm 68:5 and James 1:27. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-widows/",
+     "pageTitle": "Bible verses about widows",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_adoption",
+   "@type": "Concept",
+   "name": "Bible verses about adoption",
+   "description": "10 Bible verses about adoption in the BSB with the KJV alongside, including Ephesians 1:5 and Romans 8:15. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_adoption",
+     "text": "10 Bible verses about adoption in the BSB with the KJV alongside, including Ephesians 1:5 and Romans 8:15. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-adoption/",
+     "pageTitle": "Bible verses about adoption",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_immigrants",
+   "@type": "Concept",
+   "name": "Bible verses about immigrants",
+   "description": "10 Bible verses about immigrants in the BSB with the KJV alongside, including Leviticus 19:33-34 and Exodus 22:21. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_immigrants",
+     "text": "10 Bible verses about immigrants in the BSB with the KJV alongside, including Leviticus 19:33-34 and Exodus 22:21. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-immigrants/",
+     "pageTitle": "Bible verses about immigrants",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_government",
+   "@type": "Concept",
+   "name": "Bible verses about government",
+   "description": "10 Bible verses about government in the BSB with the KJV alongside, including Romans 13:1-2 and 1 Peter 2:13-14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_government",
+     "text": "10 Bible verses about government in the BSB with the KJV alongside, including Romans 13:1-2 and 1 Peter 2:13-14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-government/",
+     "pageTitle": "Bible verses about government",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_end_times",
+   "@type": "Concept",
+   "name": "Bible verses about the end times",
+   "description": "10 Bible verses about the end times in the BSB with the KJV alongside, including Matthew 24:36 and Matthew 24:6-7. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_end_times",
+     "text": "10 Bible verses about the end times in the BSB with the KJV alongside, including Matthew 24:36 and Matthew 24:6-7. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-end-times/",
+     "pageTitle": "Bible verses about the end times",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_second_coming",
+   "@type": "Concept",
+   "name": "Bible verses about the second coming",
+   "description": "10 Bible verses about the second coming in the BSB with the KJV alongside, including John 14:2-3 and Acts 1:11. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_second_coming",
+     "text": "10 Bible verses about the second coming in the BSB with the KJV alongside, including John 14:2-3 and Acts 1:11. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-second-coming/",
+     "pageTitle": "Bible verses about the second coming",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_eternal_life",
+   "@type": "Concept",
+   "name": "Bible verses about eternal life",
+   "description": "10 Bible verses about eternal life in the BSB with the KJV alongside, including John 3:16 and John 10:28. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_eternal_life",
+     "text": "10 Bible verses about eternal life in the BSB with the KJV alongside, including John 3:16 and John 10:28. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-eternal-life/",
+     "pageTitle": "Bible verses about eternal life",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_death",
+   "@type": "Concept",
+   "name": "Bible verses about death",
+   "description": "10 Bible verses about death from the King James Version, including Psalm 23:4 and John 11:25-26. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_death",
+     "text": "10 Bible verses about death from the King James Version, including Psalm 23:4 and John 11:25-26. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-death/",
+     "pageTitle": "Bible verses about death",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_communion",
+   "@type": "Concept",
+   "name": "Bible verses about communion",
+   "description": "9 Bible verses about communion in the BSB with the KJV alongside, including 1 Corinthians 11:23-26 and Luke 22:19-20. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_communion",
+     "text": "9 Bible verses about communion in the BSB with the KJV alongside, including 1 Corinthians 11:23-26 and Luke 22:19-20. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-communion/",
+     "pageTitle": "Bible verses about communion",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_obedience",
+   "@type": "Concept",
+   "name": "Bible verses about obedience",
+   "description": "10 Bible verses about obedience in the BSB with the KJV alongside, including John 14:15 and 1 Samuel 15:22. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_obedience",
+     "text": "10 Bible verses about obedience in the BSB with the KJV alongside, including John 14:15 and 1 Samuel 15:22. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-obedience/",
+     "pageTitle": "Bible verses about obedience",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_holiness",
+   "@type": "Concept",
+   "name": "Bible verses about holiness",
+   "description": "10 Bible verses about holiness in the BSB with the KJV alongside, including 1 Peter 1:15-16 and Hebrews 12:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_holiness",
+     "text": "10 Bible verses about holiness in the BSB with the KJV alongside, including 1 Peter 1:15-16 and Hebrews 12:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-holiness/",
+     "pageTitle": "Bible verses about holiness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_light",
+   "@type": "Concept",
+   "name": "Bible verses about light",
+   "description": "10 Bible verses about light in the BSB with the KJV alongside, including John 8:12 and Matthew 5:14-16. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_light",
+     "text": "10 Bible verses about light in the BSB with the KJV alongside, including John 8:12 and Matthew 5:14-16. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-light/",
+     "pageTitle": "Bible verses about light",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_words",
+   "@type": "Concept",
+   "name": "Bible verses about words",
+   "description": "10 Bible verses about words in the BSB with the KJV alongside, including Proverbs 18:21 and Ephesians 4:29. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_words",
+     "text": "10 Bible verses about words in the BSB with the KJV alongside, including Proverbs 18:21 and Ephesians 4:29. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-words/",
+     "pageTitle": "Bible verses about words",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_self_control",
+   "@type": "Concept",
+   "name": "Bible verses about self-control",
+   "description": "10 Bible verses about self-control in the BSB with the KJV alongside, including Proverbs 25:28 and Galatians 5:22-23. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_self_control",
+     "text": "10 Bible verses about self-control in the BSB with the KJV alongside, including Proverbs 25:28 and Galatians 5:22-23. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-self-control/",
+     "pageTitle": "Bible verses about self-control",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_addiction",
+   "@type": "Concept",
+   "name": "Bible verses about addiction",
+   "description": "10 Bible verses about addiction in the BSB with the KJV alongside, including 1 Corinthians 10:13 and John 8:36. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_addiction",
+     "text": "10 Bible verses about addiction in the BSB with the KJV alongside, including 1 Corinthians 10:13 and John 8:36. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-addiction/",
+     "pageTitle": "Bible verses about addiction",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_morning",
+   "@type": "Concept",
+   "name": "Morning Bible verses",
+   "description": "10 morning Bible verses in the BSB with the KJV alongside, including Lamentations 3:22-23 and Psalm 5:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_morning",
+     "text": "10 morning Bible verses in the BSB with the KJV alongside, including Lamentations 3:22-23 and Psalm 5:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-morning/",
+     "pageTitle": "Morning Bible verses",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_depression",
+   "@type": "Concept",
+   "name": "Bible verses about depression",
+   "description": "10 Bible verses about depression in the BSB with the KJV alongside, including Psalm 34:17-18 and Psalm 42:11. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_depression",
+     "text": "10 Bible verses about depression in the BSB with the KJV alongside, including Psalm 34:17-18 and Psalm 42:11. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-depression/",
+     "pageTitle": "Bible verses about depression",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_loneliness",
+   "@type": "Concept",
+   "name": "Bible verses about loneliness",
+   "description": "10 Bible verses about loneliness in the BSB with the KJV alongside, including Deuteronomy 31:6 and Hebrews 13:5. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_loneliness",
+     "text": "10 Bible verses about loneliness in the BSB with the KJV alongside, including Deuteronomy 31:6 and Hebrews 13:5. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-loneliness/",
+     "pageTitle": "Bible verses about loneliness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_children",
+   "@type": "Concept",
+   "name": "Bible verses about children",
+   "description": "10 Bible verses about children in the BSB with the KJV alongside, including Psalm 127:3 and Matthew 19:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_children",
+     "text": "10 Bible verses about children in the BSB with the KJV alongside, including Psalm 127:3 and Matthew 19:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-children/",
+     "pageTitle": "Bible verses about children",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_kindness",
+   "@type": "Concept",
+   "name": "Bible verses about kindness",
+   "description": "10 Bible verses about kindness in the BSB with the KJV alongside, including Ephesians 4:32 and Proverbs 11:17. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_kindness",
+     "text": "10 Bible verses about kindness in the BSB with the KJV alongside, including Ephesians 4:32 and Proverbs 11:17. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-kindness/",
+     "pageTitle": "Bible verses about kindness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_encouragement",
+   "@type": "Concept",
+   "name": "Bible verses for encouragement",
+   "description": "10 Bible verses for encouragement in the BSB with the KJV alongside, including Deuteronomy 31:6 and Joshua 1:9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_encouragement",
+     "text": "10 Bible verses for encouragement in the BSB with the KJV alongside, including Deuteronomy 31:6 and Joshua 1:9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-encouragement/",
+     "pageTitle": "Bible verses for encouragement",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_jesus",
+   "@type": "Concept",
+   "name": "Bible verses about Jesus",
+   "description": "What does the Bible say about Jesus? 10 verses in the BSB with the KJV alongside, from John 1:1 to 1 Timothy 1:15, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_jesus",
+     "text": "What does the Bible say about Jesus? 10 verses in the BSB with the KJV alongside, from John 1:1 to 1 Timothy 1:15, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-jesus/",
+     "pageTitle": "Bible verses about Jesus",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_cross",
+   "@type": "Concept",
+   "name": "Bible verses about the cross",
+   "description": "10 Bible verses about the cross in the BSB with the KJV alongside, including 1 Corinthians 1:18 and Galatians 6:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_cross",
+     "text": "10 Bible verses about the cross in the BSB with the KJV alongside, including 1 Corinthians 1:18 and Galatians 6:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-cross/",
+     "pageTitle": "Bible verses about the cross",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_repentance",
+   "@type": "Concept",
+   "name": "Bible verses about repentance",
+   "description": "10 Bible verses about repentance in the BSB with the KJV alongside, including Acts 3:19 and 2 Chronicles 7:14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_repentance",
+     "text": "10 Bible verses about repentance in the BSB with the KJV alongside, including Acts 3:19 and 2 Chronicles 7:14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-repentance/",
+     "pageTitle": "Bible verses about repentance",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_sin",
+   "@type": "Concept",
+   "name": "Bible verses about sin",
+   "description": "10 Bible verses about sin in the BSB with the KJV alongside, including Romans 3:23 and Romans 6:23. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_sin",
+     "text": "10 Bible verses about sin in the BSB with the KJV alongside, including Romans 3:23 and Romans 6:23. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-sin/",
+     "pageTitle": "Bible verses about sin",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_freedom",
+   "@type": "Concept",
+   "name": "Bible verses about freedom",
+   "description": "10 Bible verses about freedom in the BSB with the KJV alongside, including John 8:36 and Galatians 5:1. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_freedom",
+     "text": "10 Bible verses about freedom in the BSB with the KJV alongside, including John 8:36 and Galatians 5:1. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-freedom/",
+     "pageTitle": "Bible verses about freedom",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_truth",
+   "@type": "Concept",
+   "name": "Bible verses about truth",
+   "description": "10 Bible verses about truth in the BSB with the KJV alongside, including John 8:32 and John 14:6. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_truth",
+     "text": "10 Bible verses about truth in the BSB with the KJV alongside, including John 8:32 and John 14:6. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-truth/",
+     "pageTitle": "Bible verses about truth",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_word_of_god",
+   "@type": "Concept",
+   "name": "Bible verses about the Word of God",
+   "description": "10 Bible verses about the Word of God in the BSB with the KJV alongside, including 2 Timothy 3:16-17 and Hebrews 4:12. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_word_of_god",
+     "text": "10 Bible verses about the Word of God in the BSB with the KJV alongside, including 2 Timothy 3:16-17 and Hebrews 4:12. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-word-of-god/",
+     "pageTitle": "Bible verses about the Word of God",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_promises",
+   "@type": "Concept",
+   "name": "Bible verses about God's promises",
+   "description": "10 Bible verses about God's promises in the BSB with the KJV alongside, including 2 Corinthians 1:20 and Numbers 23:19. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_promises",
+     "text": "10 Bible verses about God's promises in the BSB with the KJV alongside, including 2 Corinthians 1:20 and Numbers 23:19. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-promises/",
+     "pageTitle": "Bible verses about God's promises",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_provision",
+   "@type": "Concept",
+   "name": "Bible verses about God's provision",
+   "description": "10 Bible verses about God's provision in the BSB with the KJV alongside, including Philippians 4:19 and Matthew 6:31-33. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_provision",
+     "text": "10 Bible verses about God's provision in the BSB with the KJV alongside, including Philippians 4:19 and Matthew 6:31-33. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-provision/",
+     "pageTitle": "Bible verses about God's provision",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_guidance",
+   "@type": "Concept",
+   "name": "Bible verses about guidance",
+   "description": "10 Bible verses about guidance in the BSB with the KJV alongside, including Proverbs 3:5-6 and Psalm 32:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_guidance",
+     "text": "10 Bible verses about guidance in the BSB with the KJV alongside, including Proverbs 3:5-6 and Psalm 32:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-guidance/",
+     "pageTitle": "Bible verses about guidance",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_presence",
+   "@type": "Concept",
+   "name": "Bible verses about God's presence",
+   "description": "10 Bible verses about God's presence in the BSB with the KJV alongside, including Psalm 139:7-10 and Matthew 28:20. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_presence",
+     "text": "10 Bible verses about God's presence in the BSB with the KJV alongside, including Psalm 139:7-10 and Matthew 28:20. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-presence/",
+     "pageTitle": "Bible verses about God's presence",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_contentment",
+   "@type": "Concept",
+   "name": "Bible verses about contentment",
+   "description": "10 Bible verses about contentment in the BSB with the KJV alongside, including Philippians 4:11-12 and 1 Timothy 6:6-8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_contentment",
+     "text": "10 Bible verses about contentment in the BSB with the KJV alongside, including Philippians 4:11-12 and 1 Timothy 6:6-8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-contentment/",
+     "pageTitle": "Bible verses about contentment",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_jealousy",
+   "@type": "Concept",
+   "name": "Bible verses about jealousy",
+   "description": "10 Bible verses about jealousy in the BSB with the KJV alongside, including Proverbs 14:30 and James 3:16. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_jealousy",
+     "text": "10 Bible verses about jealousy in the BSB with the KJV alongside, including Proverbs 14:30 and James 3:16. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-jealousy/",
+     "pageTitle": "Bible verses about jealousy",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_relationships",
+   "@type": "Concept",
+   "name": "Bible verses about relationships",
+   "description": "10 Bible verses about relationships in the BSB with the KJV alongside, including 1 Corinthians 13:4-7 and Colossians 3:13-14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_relationships",
+     "text": "10 Bible verses about relationships in the BSB with the KJV alongside, including 1 Corinthians 13:4-7 and Colossians 3:13-14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-relationships/",
+     "pageTitle": "Bible verses about relationships",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_pregnancy",
+   "@type": "Concept",
+   "name": "Bible verses about pregnancy",
+   "description": "10 Bible verses about pregnancy in the BSB with the KJV alongside, including Psalm 139:13-16 and Jeremiah 1:5. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_pregnancy",
+     "text": "10 Bible verses about pregnancy in the BSB with the KJV alongside, including Psalm 139:13-16 and Jeremiah 1:5. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-pregnancy/",
+     "pageTitle": "Bible verses about pregnancy",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_grandparents",
+   "@type": "Concept",
+   "name": "Bible verses about grandparents",
+   "description": "10 Bible verses about grandparents in the BSB with the KJV alongside, including Proverbs 17:6 and 2 Timothy 1:5. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_grandparents",
+     "text": "10 Bible verses about grandparents in the BSB with the KJV alongside, including Proverbs 17:6 and 2 Timothy 1:5. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-grandparents/",
+     "pageTitle": "Bible verses about grandparents",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_aging",
+   "@type": "Concept",
+   "name": "Bible verses about aging",
+   "description": "10 Bible verses about aging in the BSB with the KJV alongside, including Isaiah 46:4 and Psalm 92:12-14. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_aging",
+     "text": "10 Bible verses about aging in the BSB with the KJV alongside, including Isaiah 46:4 and Psalm 92:12-14. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-aging/",
+     "pageTitle": "Bible verses about aging",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_beauty",
+   "@type": "Concept",
+   "name": "Bible verses about beauty",
+   "description": "10 Bible verses about beauty in the BSB with the KJV alongside, including 1 Peter 3:3-4 and Proverbs 31:30. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_beauty",
+     "text": "10 Bible verses about beauty in the BSB with the KJV alongside, including 1 Peter 3:3-4 and Proverbs 31:30. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-beauty/",
+     "pageTitle": "Bible verses about beauty",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_self_worth",
+   "@type": "Concept",
+   "name": "Bible verses about self-worth",
+   "description": "10 Bible verses about self-worth in the BSB with the KJV alongside, including Psalm 139:14 and Ephesians 2:10. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_self_worth",
+     "text": "10 Bible verses about self-worth in the BSB with the KJV alongside, including Psalm 139:14 and Ephesians 2:10. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-self-worth/",
+     "pageTitle": "Bible verses about self-worth",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_confidence",
+   "@type": "Concept",
+   "name": "Bible verses about confidence",
+   "description": "10 Bible verses about confidence in the BSB with the KJV alongside, including Hebrews 10:35 and Proverbs 3:26. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_confidence",
+     "text": "10 Bible verses about confidence in the BSB with the KJV alongside, including Hebrews 10:35 and Proverbs 3:26. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-confidence/",
+     "pageTitle": "Bible verses about confidence",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_blessings",
+   "@type": "Concept",
+   "name": "Bible verses about blessings",
+   "description": "10 Bible verses about blessings in the BSB with the KJV alongside, including Numbers 6:24-26 and Ephesians 1:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_blessings",
+     "text": "10 Bible verses about blessings in the BSB with the KJV alongside, including Numbers 6:24-26 and Ephesians 1:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-blessings/",
+     "pageTitle": "Bible verses about blessings",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_spiritual_warfare",
+   "@type": "Concept",
+   "name": "Bible verses about spiritual warfare",
+   "description": "10 Bible verses about spiritual warfare in the BSB with the KJV alongside, including Ephesians 6:12 and Ephesians 6:11. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_spiritual_warfare",
+     "text": "10 Bible verses about spiritual warfare in the BSB with the KJV alongside, including Ephesians 6:12 and Ephesians 6:11. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-spiritual-warfare/",
+     "pageTitle": "Bible verses about spiritual warfare",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_heart",
+   "@type": "Concept",
+   "name": "Bible verses about the heart",
+   "description": "What does the Bible say about the heart? 10 verses in the BSB with the KJV alongside, from Proverbs 4:23 to Psalm 51:10, each read aloud.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_heart",
+     "text": "What does the Bible say about the heart? 10 verses in the BSB with the KJV alongside, from Proverbs 4:23 to Psalm 51:10, each read aloud.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-heart/",
+     "pageTitle": "Bible verses about the heart",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_mind",
+   "@type": "Concept",
+   "name": "Bible verses about the mind",
+   "description": "10 Bible verses about the mind in the BSB with the KJV alongside, including Romans 12:2 and Philippians 4:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_mind",
+     "text": "10 Bible verses about the mind in the BSB with the KJV alongside, including Romans 12:2 and Philippians 4:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-mind/",
+     "pageTitle": "Bible verses about the mind",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_harvest",
+   "@type": "Concept",
+   "name": "Bible verses about harvest",
+   "description": "10 Bible verses about harvest in the BSB with the KJV alongside, including Genesis 8:22 and Galatians 6:9. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_harvest",
+     "text": "10 Bible verses about harvest in the BSB with the KJV alongside, including Genesis 8:22 and Galatians 6:9. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-harvest/",
+     "pageTitle": "Bible verses about harvest",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_home",
+   "@type": "Concept",
+   "name": "Bible verses about home",
+   "description": "10 Bible verses about home in the BSB with the KJV alongside, including Joshua 24:15 and Proverbs 24:3-4. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_home",
+     "text": "10 Bible verses about home in the BSB with the KJV alongside, including Joshua 24:15 and Proverbs 24:3-4. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-home/",
+     "pageTitle": "Bible verses about home",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_hospitality",
+   "@type": "Concept",
+   "name": "Bible verses about hospitality",
+   "description": "9 Bible verses about hospitality in the BSB with the KJV alongside, including Hebrews 13:2 and Romans 12:13. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_hospitality",
+     "text": "9 Bible verses about hospitality in the BSB with the KJV alongside, including Hebrews 13:2 and Romans 12:13. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-hospitality/",
+     "pageTitle": "Bible verses about hospitality",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_evangelism",
+   "@type": "Concept",
+   "name": "Bible verses about evangelism",
+   "description": "10 Bible verses about evangelism from the King James Version, including Matthew 28:19-20 and Mark 16:15. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_evangelism",
+     "text": "10 Bible verses about evangelism from the King James Version, including Matthew 28:19-20 and Mark 16:15. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-evangelism/",
+     "pageTitle": "Bible verses about evangelism",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_laziness",
+   "@type": "Concept",
+   "name": "Bible verses about laziness",
+   "description": "10 Bible verses about laziness in the BSB with the KJV alongside, including Proverbs 6:6-8 and Proverbs 10:4. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_laziness",
+     "text": "10 Bible verses about laziness in the BSB with the KJV alongside, including Proverbs 6:6-8 and Proverbs 10:4. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-laziness/",
+     "pageTitle": "Bible verses about laziness",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_integrity",
+   "@type": "Concept",
+   "name": "Bible verses about integrity",
+   "description": "10 Bible verses about integrity in the BSB with the KJV alongside, including Proverbs 10:9 and Proverbs 11:3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_integrity",
+     "text": "10 Bible verses about integrity in the BSB with the KJV alongside, including Proverbs 10:9 and Proverbs 11:3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-integrity/",
+     "pageTitle": "Bible verses about integrity",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_honoring_parents",
+   "@type": "Concept",
+   "name": "Bible verses about honoring your parents",
+   "description": "10 Bible verses about honoring your parents in the BSB with the KJV alongside, including Exodus 20:12 and Ephesians 6:1-3. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_honoring_parents",
+     "text": "10 Bible verses about honoring your parents in the BSB with the KJV alongside, including Exodus 20:12 and Ephesians 6:1-3. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-honoring-parents/",
+     "pageTitle": "Bible verses about honoring your parents",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_gods_power",
+   "@type": "Concept",
+   "name": "Bible verses about God's power",
+   "description": "10 Bible verses about God's power in the BSB with the KJV alongside, including Jeremiah 32:17 and Ephesians 3:20. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_gods_power",
+     "text": "10 Bible verses about God's power in the BSB with the KJV alongside, including Jeremiah 32:17 and Ephesians 3:20. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-gods-power/",
+     "pageTitle": "Bible verses about God's power",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_miracles",
+   "@type": "Concept",
+   "name": "Bible verses about miracles",
+   "description": "10 Bible verses about miracles in the BSB with the KJV alongside, including Jeremiah 32:27 and Mark 10:27. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_miracles",
+     "text": "10 Bible verses about miracles in the BSB with the KJV alongside, including Jeremiah 32:27 and Mark 10:27. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-miracles/",
+     "pageTitle": "Bible verses about miracles",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_dreams",
+   "@type": "Concept",
+   "name": "Bible verses about dreams",
+   "description": "10 Bible verses about dreams in the BSB with the KJV alongside, including Joel 2:28 and Acts 2:17. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_dreams",
+     "text": "10 Bible verses about dreams in the BSB with the KJV alongside, including Joel 2:28 and Acts 2:17. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-dreams/",
+     "pageTitle": "Bible verses about dreams",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_the_future",
+   "@type": "Concept",
+   "name": "Bible verses about the future",
+   "description": "10 Bible verses about the future in the BSB with the KJV alongside, including Jeremiah 29:11 and Proverbs 23:18. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_the_future",
+     "text": "10 Bible verses about the future in the BSB with the KJV alongside, including Jeremiah 29:11 and Proverbs 23:18. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-the-future/",
+     "pageTitle": "Bible verses about the future",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "entityId": "e_topic_change",
+   "@type": "Concept",
+   "name": "Bible verses about change",
+   "description": "10 Bible verses about change in the BSB with the KJV alongside, including Malachi 3:6 and Hebrews 13:8. Read them or listen free.",
+   "hasChunks": [
+    {
+     "chunkId": "c_topic_change",
+     "text": "10 Bible verses about change in the BSB with the KJV alongside, including Malachi 3:6 and Hebrews 13:8. Read them or listen free.",
+     "sourceUrl": "https://upversebible.com/verses/bible-verses-about-change/",
+     "pageTitle": "Bible verses about change",
+     "publisher": "UpVerse Bible",
+     "retrieved": "2026-12-18"
+    }
+   ]
+  }
+ ]
+}
