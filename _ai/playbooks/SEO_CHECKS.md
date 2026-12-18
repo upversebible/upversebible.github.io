@@ -65,6 +65,19 @@ Only these still go to TW: anything that costs money, new accounts, or deleting 
 - Don't add FAQPage markup everywhere. Visible Q&A text is enough for AI extraction.
 - Titles are SEO. Agents retitle on their own (see "Agents fix these themselves" above), each change logged as a test in `_ai/EXPERIMENTS.md`. Pages with Search Console impressions and a low click rate come first.
 
+## 3b. Add what only we have, and answer the whole question (TW, Dec 17 2026)
+Applies to every new upversebible.com page (the daily page, verse and topic pages, archaeology news) and to americasbodycam.com (its own version is style guide B9 and B10 in that repo).
+- **Information gain.** For any Bible topic Google already holds thousands of pages that list the same ten verses. A page earns its place by what it adds. Every new page names at least **two** of these, noted in its PR or log entry:
+  1. **Something only UpVerse has:** The Bible, Live (what is being read right now, when this passage comes up next), the Story of Eternity timeline placement, our BSB audio read by Barry Hays, the archaeology pages.
+  2. **The passage in context:** who is speaking, to whom, when, and what comes just before and after, with the reference. Most verse lists skip this.
+  3. **A comparison we checked:** BSB next to KJV wording where they differ in a way readers ask about, quoted exactly from our own text files.
+  4. **A specific, sourced fact:** a date, place, find or measurement with its source (archaeology and timeline pages).
+  5. **A plain answer to a common misreading**, with the verse that settles it. No doctrine disputes between churches; say what the text says.
+  - Does not count: more verses, more words, more headings, a generic devotional paragraph.
+- **Answer the questions behind the search.** Before writing, list the 4 to 6 questions someone searching the topic also asks (Search Console queries for the page or its neighbours first, then Google's "People also ask", then what ChatGPT says it would look up). The page answers each one under a heading in the reader's words, with the answer in the first sentence and the verse reference in it. One page per topic; link the cluster (verse → chapter → topic hub → The Bible, Live) so every page is within 3 clicks of its hub.
+- Visible questions and answers only. Still no FAQPage markup (section 3).
+- Source: Lawrence Hitches' "information gain" and "query fan-out" explainers (sent by TW, Dec 17 2026); Google Search Central, "Creating helpful, reliable, people-first content".
+
 ## 4. Internal links (SEO Skills: internal-linking)
 - Every case page gets at least 2 contextual links from other pages: hubs, same-agency or same-state cases, "Watch next". Links in the nav and footer don't count.
 - Put at least one link in the top 40% of the article body. That's where readers and crawlers find it first.

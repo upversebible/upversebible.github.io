@@ -33,6 +33,9 @@ First version: Dec 10, 2026. Study session Dec 13, 2026: added the December spam
 4. **Seasonal pages, 4–8 weeks early:** Google needs time. Christmas (Dec 25) is too late to start now; next: New Year Bible reading plans (searches peak late Dec – early Jan), Lent/Ash Wednesday (Feb 10, 2027), Easter (Mar 28, 2027). Refresh last year's pages rather than making new ones.
 5. **Hubs and internal links:** every chapter links to its book, people and places; every verse page links to its chapter and The Bible, Live.
 
+6. **Coverage of a topic (TW, Dec 17 2026).** Once a week, for each hub we want to own (audio Bible, Bible reading plans, the life of Jesus, people and places, verses by topic), list the sub-topics a searcher expects and count how many have a live page ("30 sub-topics, 8 live = 27%"). Record it in `_ai/TOPIC_COVERAGE.md` and put the biggest gaps at the top of the daily-page queue.
+7. **Older pages:** when a page has impressions and only lists verses, add the context and the questions block from SEO_CHECKS section 3b, up to 3 pages a run, logged as tests.
+
 ## 4. Never do
 Keyword stuffing; showing God the Father's face in any image; changing Scripture wording; AI labels on site art (TW, Dec 3); doorway or near-duplicate pages; buying links; more than one change per page per test; bulk-deleting pages; publishing social posts or contacting anyone; merging to main without TW where the task says a preview is needed.
 
