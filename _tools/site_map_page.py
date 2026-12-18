@@ -115,6 +115,45 @@ def entity_map(urls):
     s += "</div></section>" + footer()
     write(path, s); return path, len(ents)
 
+# Verse topics each story shows (Claude's picks, TW Dec 18 2026: "you do it"). Only topics plainly in the story.
+STORY_TOPICS = {
+    "adam-and-eve": ["creation", "temptation", "sin", "marriage"],
+    "noahs-ark": ["obedience", "faith", "gods-promises", "rain"],
+    "moses-and-the-red-sea": ["gods-power", "miracles", "freedom", "fear"],
+    "david-and-goliath": ["faith", "confidence", "victory", "fear"],
+    "jonah-and-the-whale": ["obedience", "repentance", "mercy", "prayer"],
+    "the-fiery-furnace": ["faith", "persecution", "gods-presence", "protection"],
+    "daniel-in-the-lions-den": ["prayer", "faith", "protection", "integrity"],
+    "the-birth-of-jesus": ["jesus", "joy", "gods-promises", "angels"],
+    "the-baptism-of-jesus": ["baptism", "the-holy-spirit", "jesus", "obedience"],
+    "peter-walks-on-water": ["faith", "fear", "storms", "trust"],
+    "the-resurrection-of-jesus": ["resurrection", "hope", "eternal-life", "victory"],
+}
+TOPIC_LABEL = {"gods-power": "God's power", "gods-promises": "God's promises", "gods-presence": "God's presence",
+               "the-holy-spirit": "the Holy Spirit", "eternal-life": "eternal life", "jesus": "Jesus"}
+XT = ("<!--XL:topics-->", "<!--/XL:topics-->")
+XT_ANCHOR = '<section class="sec" style="padding-top:0"><div class="wrap"><h2 style="font-size:28px;margin:0 0 6px">More Bible stories</h2>'
+
+def story_links():
+    """Each story page links to the verse-topic pages for its themes, between XL:topics markers above "More Bible
+    stories". cross_links() then adds the link back from those topic pages."""
+    changed = []
+    for slug, topics in STORY_TOPICS.items():
+        f = os.path.join(SITE, "stories", slug, "index.html")
+        if not os.path.exists(f): continue
+        live = [t for t in topics if os.path.exists(os.path.join(SITE, "verses", "bible-verses-about-" + t, "index.html"))]
+        if not live: continue
+        links = " · ".join(f'<a href="/verses/bible-verses-about-{t}/">{html.escape(TOPIC_LABEL.get(t, t.replace("-", " ")))}</a>' for t in live)
+        block = (f'{XT[0]}<section class="sec" style="padding:0 0 30px"><div class="wrap" style="max-width:820px">'
+                 f'<p style="margin:0"><strong>Bible verses about:</strong> {links}</p></div></section>{XT[1]}')
+        x = open(f, encoding="utf-8").read()
+        if XT[0] in x: y = re.sub(re.escape(XT[0]) + ".*?" + re.escape(XT[1]), lambda m: block, x, flags=re.S)
+        elif x.count(XT_ANCHOR) == 1: y = x.replace(XT_ANCHOR, block + XT_ANCHOR)
+        else: continue
+        if y != x:
+            open(f, "w", encoding="utf-8").write(y); changed.append(f"/stories/{slug}/")
+    return changed
+
 XL = ("<!--XL:related-->", "<!--/XL:related-->")
 XL_ANCHOR = '<section class="sec" style="padding-top:0"><div class="wrap"><div class="more2">'
 
@@ -135,7 +174,7 @@ def cross_links():
         f = os.path.join(SITE, t.strip("/"), "index.html")
         if not os.path.exists(f): continue
         x = open(f, encoding="utf-8").read()
-        links = " · ".join(f'<a href="{u}">{html.escape(title_of(u))}</a>' for u in sources[:6])
+        links = " · ".join(f'<a href="{u}">{html.escape(title_of(u))}</a>' for u in sources[:8])
         block = (f'{XL[0]}<section class="sec" style="padding:0 0 30px"><div class="wrap" style="max-width:820px">'
                  f'<p style="margin:0"><strong>Pray and read more:</strong> {links}</p></div></section>{XL[1]}')
         if XL[0] in x: y = re.sub(re.escape(XL[0]) + ".*?" + re.escape(XL[1]), lambda m: block, x, flags=re.S)
@@ -162,8 +201,9 @@ def run():
     urls = re.findall(r"<loc>" + re.escape(BASE) + r"([^<]*)</loc>", open(os.path.join(SITE, "sitemap.xml")).read())
     em, n = entity_map(urls)
     sm = site_map(urls)
-    linked = cross_links()
+    linked = story_links()
+    linked += cross_links()
     update_sitemap([sm, em] + linked)
-    print(f"site map: {len(urls)} URLs read; entity map: {n} entities; topic pages given prayer/story links: {len(linked)}")
+    print(f"site map: {len(urls)} URLs read; entity map: {n} entities; pages given cross links: {len(linked)}")
 
 if __name__ == "__main__": run()

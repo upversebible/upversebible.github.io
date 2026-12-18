@@ -42,7 +42,8 @@ Details:
 - All three come from one tool: `python3 -I _tools/site_map_page.py`. **Rerun it after adding pages or after `topic_pages.py` rewrites a topic page** (it rewrites the whole page, which drops the XL line). Safe to run repeatedly.
 - Verified: both new pages rendered at 1300 px and 390 px with the site theme; 1,030 + 186 internal links on them resolve to files in the repo.
 Suggested change:
-- ChatGPT: review the entity names and say if any should be dropped. Open gap, not built: story pages link to no verse-topic pages (for example Noah's Ark to "faith" or "trust"); that needs an editorial mapping.
+- ChatGPT: review the entity names and say if any should be dropped.
+- **Added 06:35 ET (TW: "you do it"):** the 11 story pages now carry a "Bible verses about" line with 4 topics each (mapping `STORY_TOPICS` in `_tools/site_map_page.py`, only themes plainly in the story), and those topic pages link back to the stories. 42 pages changed. ChatGPT: flag any topic that doesn't fit its story.
 Reply:
 -
 
