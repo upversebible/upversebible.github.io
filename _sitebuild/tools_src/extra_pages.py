@@ -385,6 +385,96 @@ def page_catchup():
           '<a href="/bible-reading-time-calculator/">Bible reading time calculator</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + CATCHUP_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 7: Where to start reading the Bible (daily page, Dec 19 2026) ----------------
+# Listening times are computed from the BSB audio the site plays (the-bible-live/bsb/data.json, seconds per chapter).
+START_BOOKS = [   # (BSB book name, why start here)
+ ("Mark", "The shortest Gospel. It opens: “This is the beginning of the gospel of Jesus Christ, the Son of God” (Mark 1:1)."),
+ ("John", "The writer says why he wrote it, near the end of chapter 20 (John 20:31)."),
+ ("Luke", "Written as “an orderly account” so the reader may “know the certainty” of what he was taught (Luke 1:3–4)."),
+ ("Acts", "The same writer’s second book (Acts 1:1; Luke 1:3): what the apostles did after Jesus rose."),
+ ("Genesis", "The Bible's opening: creation, the flood, Abraham, Isaac, Jacob and Joseph."),
+ ("Psalms", "Prayers and songs. Jesus names “the Psalms” with the Law and the Prophets (Luke 24:44). Read one at a time."),
+]
+def book_minutes():
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    out, i = {}, 0
+    for b, n in enumerate(D["c"]):
+        out[D["n"][b]] = (b, n, sum(D["d"][i:i + n]) / 60); i += n
+    return out, sum(D["d"]), sum(D["d"]) / len(D["d"]) / 60
+def page_start():
+    path = "/where-to-start-reading-the-bible/"
+    bm, total, avg = book_minutes()
+    mk, jn = bm["Mark"], bm["John"]
+    title = "Where to Start Reading the Bible | UpVerse Bible"
+    desc = ("Where to start reading the Bible: begin with Mark or John, then Acts and Genesis. "
+            "Listening times for each book, and answers to beginners' questions.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Where to start reading the Bible", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Where to start reading the Bible", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS) + header(active="explore")
+    rows = ""
+    for name, why in START_BOOKS:
+        b, n, m = bm[name]
+        rows += (f'<tr><td style="white-space:nowrap"><a href="/bsb/{_bslug(b)}/1/">{html.escape(name)}</a></td><td>{why}</td>'
+                 f'<td>{n} chapters<br>{int(round(m)) // 60} h {int(round(m)) % 60} min</td></tr>')
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › Where to start reading the Bible</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Where to start reading the Bible</h1>'
+          '<p class="lead" style="max-width:none">A good place to start reading the Bible is one of the Gospels, Mark or John. '
+          f'Mark is the shortest Gospel: {mk[1]} chapters, about {hmin(mk[2])} in our BSB audio. '
+          'John tells you why it was written: “so that you may believe that Jesus is the Christ, the Son of God” (John 20:31). '
+          'After a Gospel, read Acts, then go back to Genesis. You don’t have to start on page one.</p>'
+          '<h2>A simple order for your first books</h2>'
+          '<p>Read one chapter a day and each book takes as many days as it has chapters. The times are the real length of each book in the BSB audio on our chapter pages, '
+          'if you would rather listen.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl"><thead><tr><th>Book</th><th>Why read it early</th><th>Length</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          f'<p class="muted" style="margin:6px 0 0">Across the whole Bible an average chapter is about {int(round(avg))} minutes of audio. '
+          'For every book, see <a href="/how-long-does-it-take-to-read-the-bible/">how long it takes to read the Bible</a>. '
+          'To see where each book’s events fall in the whole story, open the <a href="/story-of-eternity/">Story of Eternity timeline</a>.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Or start by listening with The Bible, Live</h2>'
+          f'<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule: {int(total // 3600)} hours {int(round(total % 3600 / 60))} minutes from Genesis 1 to Revelation 22, then it starts again. '
+          'Join at any time and you hear the same chapter as everyone else listening right now.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>What the Gospel writers say about their own books</h2>'
+          '<h3>John 20:30–31: written so that you may believe</h3><p>Thomas had said “I will never believe” without seeing (John 20:25). Eight days later he sees the risen Jesus and says '
+          '“My Lord and my God!” (John 20:26–28). Jesus answers, “blessed are those who have not seen and yet have believed” (John 20:29). '
+          'These verses come straight after that, as the writer turns to the reader. Chapter 21 goes on with Jesus by the Sea of Tiberias.</p>' + nquote("John 20:30-31") +
+          '<h3>Luke 1:1–4: an orderly account</h3><p>Luke opens with a short preface to “most excellent Theophilus.” He says others had already written accounts, handed down by eyewitnesses, '
+          'and that he investigated everything before he wrote. The story itself begins in verse 5, with a priest named Zechariah in the time of Herod king of Judea.</p>'
+          + nquote("Luke 1:1-4") +
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p><strong>Luke 1:3.</strong> The KJV says the writer had “perfect understanding of all things from the very first.” The BSB says he “carefully investigated everything from the beginning.”</p>'
+          '<p><strong>John 20:31.</strong> The KJV reads “that believing ye might have life through his name.” The BSB reads “that by believing you may have life in His name.”</p>'
+          '<p><strong>Acts 8:31.</strong> In the KJV he asks “How can I, except some man should guide me?” The BSB has “How can I,” he said, “unless someone guides me?”</p>'
+          '<h2>Questions beginners ask</h2>'
+          '<h3>Where should a beginner start reading the Bible?</h3><p>Start with a Gospel, Mark or John: John 20:31 says these things “are written so that you may believe that Jesus is the Christ, the Son of God.” '
+          f'Mark takes about {hmin(mk[2])} to hear and John about {hmin(jn[2])}. <a href="/bsb/mark/1/">Read and listen to Mark 1</a> or <a href="/bsb/john/1/">John 1</a>.</p>'
+          '<h3>Should I read the Bible from Genesis to Revelation in order?</h3><p>You can, but you don’t have to: Jesus himself spoke of the Scriptures in groups, “the Law of Moses, the Prophets, and the Psalms” (Luke 24:44). '
+          'Leviticus, the third book, is mostly laws for Israel, starting with offerings (Leviticus 1:1–2). Starting with a story, such as a Gospel or Genesis, gives you the people and events first. '
+          'If you want to read it all in order, our <a href="/bible-reading-plan/">Bible reading plan</a> covers it in a year.</p>' + nquote("Luke 24:44") +
+          '<h3>Which Gospel should I read first?</h3><p>Mark is the shortest, and Mark 1:1 starts straight in: “This is the beginning of the gospel of Jesus Christ, the Son of God.” '
+          'Choose John if you want the writer’s purpose spelled out (John 20:31), or Luke if you want “an orderly account” from the start (Luke 1:3).</p>'
+          f'<h3>How much of the Bible should I read a day?</h3><p>One chapter a day is an easy start: Acts 17:11 praises the Bereans, who “examined the Scriptures every day,” but the Bible sets no daily amount. '
+          f'In our BSB audio an average chapter is about {int(round(avg))} minutes. If you miss days, see '
+          '<a href="/how-to-catch-up-on-a-bible-reading-plan/">how to catch up on a reading plan</a>.</p>'
+          '<h3>What should I read after the Gospels?</h3><p>Read Acts next: it opens “In my first book, O Theophilus” (Acts 1:1). Luke is addressed to the same Theophilus (Luke 1:3), so Acts is the same writer’s second book. '
+          'It tells what the apostles did after Jesus rose. Then go back to Genesis for the beginning, and add a psalm a day.</p>'
+          '<h3>How can I understand the Bible when I read it?</h3><p>Ask questions and read with others, as the official from Ethiopia did in Acts 8:31: “How can I,” he said, “unless someone guides me?” '
+          'He had gone to Jerusalem to worship, and on the way home he sat in his chariot and read Isaiah (Acts 8:27–28). Philip “began with this very Scripture and told him the good news about Jesus” (Acts 8:35). '
+          'Read the whole chapter around a verse, and ask who is speaking and to whom. The story is on our <a href="/bible-timeline/philip-and-the-ethiopian/">Philip and the Ethiopian timeline page</a>.</p>'
+          + nquote("Acts 8:30-31") + nquote("Psalm 119:130") +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/mark/1/">Read and listen to Mark 1</a><a href="/bsb/john/1/">Read and listen to John 1</a>'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a>'
+          '<a href="/how-long-does-it-take-to-read-the-bible/">How long it takes to read the Bible</a><a href="/verses/new-year-bible-verses/">New Year Bible verses</a>'
+          '<a href="/story-of-eternity/">The Story of Eternity timeline</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+    s += appbox() + CATCHUP_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -398,6 +488,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["explore-the-bible", "bible", "verse-of-the-day"]),
  "catch-up-reading-plan": ('How to catch up on a Bible reading plan', "/how-to-catch-up-on-a-bible-reading-plan/",
      ["bible-reading-plan", "lent-reading-plan", "verses/new-year-bible-verses", "bible-reading-time-calculator", "how-long-does-it-take-to-read-the-bible"]),
+ "where-to-start-reading": ('Where to start reading the Bible', "/where-to-start-reading-the-bible/",
+     ["explore-the-bible", "bible-reading-plan", "how-long-does-it-take-to-read-the-bible", "verses/new-year-bible-verses", "how-to-catch-up-on-a-bible-reading-plan", "audio-bible"]),
 }
 def link_blocks():
     n = 0
@@ -422,7 +514,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
