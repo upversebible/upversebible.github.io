@@ -42,6 +42,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 19, 2026 (data Dec 11–17; 28-day view: 76 clicks, 21.6K impressions, pos 54.2, data starts Dec 2). Site 7 days: 29 clicks, 8.43K impressions, CTR 0.3%, average position 52.3. Impressions and clicks keep sliding from the Dec 10 peak while average position keeps improving; Verse of the Day still brings half the clicks (15 of 29). Indexing unchanged (2.88K indexed, 531 not: 518 discovered – currently not indexed, 7 crawled – currently not indexed, 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,415 discovered, read Dec 18), news-sitemap.xml Success (1 URL, read Dec 18). No errors. Today's change: /verses/bible-verses-about-spiritual-warfare/ (T-20261219-1).
+
 Read Dec 18, 2026 (data Dec 10–16; 28-day view: 76 clicks, 21.5K impressions, pos 54.1, data starts Dec 2). Site 7 days: 38 clicks, 11.5K impressions, CTR 0.3%, average position 53.3. Impressions keep sliding from the Dec 10 peak (3.8K/day) while position improves slightly; clicks mostly from Verse of the Day queries. Indexing unchanged (report through Dec 13): 2.88K indexed, 531 not. Sitemaps: sitemap.xml Success (3,412 discovered, read Dec 17), news-sitemap.xml Success (1 URL, read Dec 17). No errors. Today's change: /prayers/prayer-for-forgiveness/ (T-20261218-1). Also fixed the audit's one FAIL: /entitymap/ was an orphan; /sitemap/ now lists it.
 
 Read Dec 17, 2026 (data Dec 9–15; 28-day view: 76 clicks, 21.5K impressions, pos 54.1, data starts Dec 2). Site 7 days: 41 clicks, 14.4K impressions, CTR 0.3%, average position 54.5. Daily impressions have fallen since about Dec 10 and Dec 15 is the lowest of the week (the newest day can still be incomplete); average position held. Indexing (report through Dec 13): 2.88K indexed, 531 not (518 discovered – currently not indexed, 7 crawled – currently not indexed, was 1; 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,412 discovered, read Dec 17), news-sitemap.xml Success (1 URL, read Dec 17). Generative AI report: 2 impressions, 0 clicks in 7 days (3 since Dec 2). Google News: first 5 impressions, all Dec 15, one each for /about/, /privacy/, /biblical-archaeology/, /verses/romans-8-28/ and the Noah's Ark news article. No errors.
@@ -62,6 +64,54 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-19 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-19 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-19 | page /the-bible-live/ (T-20261211-2) | 7.1 | 19 | 0 |
+| 2026-12-19 | "bible live" | 8.3 | 3 | 0 |
+| 2026-12-19 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-19 | page /bsb/ (T-20261212-1) | 25.0 | 2 | 0 |
+| 2026-12-19 | 277 /bsb/ chapter pages combined | 23.7 (weighted) | 507 | 2 |
+| 2026-12-19 | page /audio-bible/ (T-20261214-1) | 19.5 | 142 | 2 |
+| 2026-12-19 | "audio bible online free" | 9.8 | 8 | 0 |
+| 2026-12-19 | "free online audio bible" | 9.5 | 10 | 0 |
+| 2026-12-19 | "audio bible online" | 16.8 | 4 | 1 |
+| 2026-12-19 | "free audio bible" | 28.8 | 5 | 0 |
+| 2026-12-19 | "bible audio" | 38.5 | 4 | 0 |
+| 2026-12-19 | "scripture audio" | 28.0 | 5 | 0 |
+| 2026-12-19 | "daily bible verse audio" | 23.2 | 4 | 0 |
+| 2026-12-19 | "galatians 6 audio" | 68.3 | 6 | 0 |
+| 2026-12-19 | page /bible-reading-time-calculator/ | 7.8 | 85 | 1 |
+| 2026-12-19 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 18.2 | 12 | 0 |
+| 2026-12-19 | "how long is the bible audiobook" | 10.3 | 3 | 0 |
+| 2026-12-19 | page /bible-reading-plan/ | 17.4 | 49 | 1 |
+| 2026-12-19 | "bible verse of the day" (broad, tracked) | 103.6 | 41 | 0 |
+| 2026-12-19 | "verse of the day" (broad, tracked) | 83.1 | 40 | 1 |
+| 2026-12-19 | "daily bible verse" (broad, tracked) | 77.8 | 17 | 0 |
+| 2026-12-19 | "bible verse for today" | 88.5 | 10 | 5 |
+| 2026-12-19 | "kjv verse of the day" | 47.6 | 8 | 4 |
+| 2026-12-19 | page /verse-of-the-day/ (T-20261216-3) | 74.5 | 347 | 15 |
+| 2026-12-19 | "bible verses about gossip" (T-20261217-1) | 34.9 | 10 | 0 |
+| 2026-12-19 | page /verses/bible-verses-about-gossip/ | 51.0 | 35 | 0 |
+| 2026-12-19 | "scripture jesus" (T-20261216-1) | 63.9 | 13 | 0 |
+| 2026-12-19 | "jesus bible verses" | 39.4 | 11 | 0 |
+| 2026-12-19 | "jesus verses" | 45.0 | 10 | 0 |
+| 2026-12-19 | page /verses/bible-verses-about-jesus/ | 51.2 | 118 | 0 |
+| 2026-12-19 | "bible verses about the heart" (T-20261215-1) | 54.4 | 7 | 0 |
+| 2026-12-19 | page /verses/bible-verses-about-the-heart/ | 62.9 | 24 | 0 |
+| 2026-12-19 | page /verses/bible-verses-about-marriage/ (T-20261213-1) | 58.2 | 58 | 0 |
+| 2026-12-19 | "bible verses about death" (control) | 72.7 | 18 | 0 |
+| 2026-12-19 | "prayer for forgiveness" (T-20261218-1) | 37.0 | 4 | 0 |
+| 2026-12-19 | "prayer of forgiveness" | 34.0 | 4 | 0 |
+| 2026-12-19 | page /prayers/prayer-for-forgiveness/ | 40.2 | 33 | 0 |
+| 2026-12-19 | "scriptures about spiritual warfare in the bible" (changed today, T-20261219-1) | 45.1 | 10 | 0 |
+| 2026-12-19 | page /verses/bible-verses-about-spiritual-warfare/ | 56.8 | 38 | 0 |
+| 2026-12-19 | "psalm 23" | 39.7 | 14 | 0 |
+| 2026-12-19 | "matthew 6 33" | 55.4 | 9 | 0 |
+| 2026-12-19 | "psalms 46 10" | 39.4 | 8 | 0 |
+| 2026-12-19 | "bible verses about joy" | 67.8 | 8 | 0 |
+| 2026-12-19 | "moses" | 52.3 | 9 | 0 |
+| 2026-12-19 | "jeremiah" | 12.0 | 6 | 0 |
+| 2026-12-19 | "texas tourists archaeology chorazin" | 4.5 | 22 | 0 |
 | 2026-12-18 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-18 | "bible read aloud free" | 10.3 | 3 | 0 |
 | 2026-12-18 | page /the-bible-live/ (T-20261211-2) | 8.9 | 25 | 0 |

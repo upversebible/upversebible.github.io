@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+
+### T-20261219-1 · Spiritual warfare verses: plain "What does the Bible say about spiritual warfare?" intro, description, 3 links in · SEO agent
+- Change: /verses/bible-verses-about-spiritual-warfare/ lead now answers the search in the BSB (it paraphrased the KJV: "wrestle not", "whole armour"): Ephesians 6:12 and 6:11 quoted, the passage's context (end of the letter, Paul "an ambassador in chains", 6:20; armor joined to prayer, 6:18), James 4:7, and a link to the full armor-of-God passage page. Meta/og/Article description now opens "What does the Bible say about spiritual warfare?". New links to it from /verses/bible-verses-about-temptation/ (related topics), /verses/bible-verses-about-protection/ (lead) and /verses/ephesians-6-10-18/ (commentary). Title, H1 and verses unchanged. Edited in the page HTML (as T-20261217-1; `topics_data.py` still holds the old lead).
+- Why: Search Console Dec 11–17: "scriptures about spiritual warfare in the bible" 10 impr @ 45.1, the topic-verse query with the most impressions and position worse than 10 that isn't in a test, a control or a broad term (psalm 23, 14 @ 39.7, lands mostly on chapter pages).
+- Should move: "scriptures about spiritual warfare in the bible" and the page.
+- Pages: /verses/bible-verses-about-spiritual-warfare/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together.
+- Baseline (Dec 11–17): page 38 impr, pos 56.8, 0 clicks; query 10 impr @ 45.1, 0 clicks.
+- Check on: Jan 2 (early), Jan 16 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
 ### T-20261218-1 · Prayer for forgiveness: answer-first intro (BSB), new description, 4 visible questions · SEO agent
 - Change: description now "A short prayer for forgiveness you can pray today, the prayers for mercy the Bible itself records (Psalm 51, Luke 18:13), and BSB verses with the KJV alongside." (was "...with King James verses about God's mercy"). First paragraph says what the page gives, then quotes 1 John 1:9 in the BSB (was the KJV). New visible section "Questions about praying for forgiveness" (no FAQPage markup): Is there a prayer for forgiveness in the Bible? (Psalm 51 with its heading, link to 2 Samuel 12 and the BSB audio), What is the shortest prayer for forgiveness? (Luke 18:13-14), Will God forgive me? (1 John 1:9, Psalm 103:12), Do I have to forgive others to be forgiven? (Matthew 6:14-15 after the Lord's Prayer, link to /prayers/the-lords-prayer/). Every quote checked against the site's own BSB files. Title and H1 unchanged. Builder: `_sitebuild/prayers_data.py` (PRAYER_QUESTIONS) + `prayer_build.py`.
 - Why: "prayer for forgiveness" is the target-type query with the most impressions not already under a test (Dec 10–16: 10 impr, pos 47.3; plus "prayer for forgiveness in the bible" 7 / 32.9, "prayer of forgiveness" 5 / 37.2, "prayers for forgiveness" 5 / 40.0, "forgiveness prayer" 3 / 21.7). SEO_CHECKS 3b: information gain (passage context, BSB audio) and the questions behind the search.
