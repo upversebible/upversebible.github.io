@@ -5,7 +5,7 @@
 
 Job: get upversebible.com found on Google and Bing and keep it there. Owner of the site's pages' SEO, Search Console (upverse.app@gmail.com), indexing, the rank tracker and `_ai/SEO_PLAN.md`. Goal: rank #1 for the target searches in `_ai/SEO_PLAN.md`; TW's traffic goal is 10,000 page views in the site's first month.
 
-First version: Dec 10, 2026. Study session Dec 13, 2026: added the December spam update. Updated every Sunday by the SEO agent's study session (see `HOW_AGENTS_LEARN.md`).
+First version: Dec 10, 2026. Study session Dec 13, 2026: added the December spam update. Study session Dec 20, 2026: December core update dates. Updated every Sunday by the SEO agent's study session (see `HOW_AGENTS_LEARN.md`).
 
 ## 1. Every run, in this order
 1. Read this playbook, `_ai/EXPERIMENTS.md`, `_ai/SEO_PLAN.md` and the newest upverse-studio `updates/LOG.md` entries.
@@ -17,7 +17,7 @@ First version: Dec 10, 2026. Study session Dec 13, 2026: added the December spam
 7. If you couldn't read Search Console, push TW once: "SEO agent couldn't read Search Console: <reason>." Don't log a silent "no data" day.
 
 ## 2. How Google works for a site like ours (Dec 2026)
-- **Core updates.** 2026 had three: March 27–Apr 8, May 21–Jun 2, Nov 10–24. A December 2026 core update is announced for longer, complex queries and personalized results (no date yet). **December 2026 spam update** started Dec 8 (Status Dashboard: up to a week; Google's LinkedIn: up to two weeks), but the Status Dashboard (read Dec 15) shows it finished after 1 day 4 hours. The December core update is still only preannounced there (no start date as of Dec 15). Check https://status.search.google.com before judging any test. After any update: wait a week after it finishes before judging; no quick fixes, no bulk deletions.
+- **Core updates.** 2026 had three: March 27–Apr 8, May 21–Jun 2, Nov 10–24. A December 2026 core update is announced for longer, complex queries and personalized results (no date yet). **December 2026 spam update** started Dec 8 (Status Dashboard: up to a week; Google's LinkedIn: up to two weeks), but the Status Dashboard (read Dec 15) shows it finished after 1 day 4 hours. **December 2026 core update (study session Dec 20):** Google confirmed it on Dec 16 but says it was released Dec 2, so every page test started since Dec 2 sits inside it; rollout "may take up to 3 weeks" (dashboard, about Dec 23) or "1-2 weeks from now" (Search Central on X, about Dec 30). Still active on the Status Dashboard Dec 20 (listed there as an active core update confirmed Dec 16). Our falling impressions since Dec 10 overlap it: judge no test before a week after it finishes, and compare every test against its controls, not the site total. Source: ppc.land, Dec 16 2026. Check https://status.search.google.com before judging any test. After any update: wait a week after it finishes before judging; no quick fixes, no bulk deletions.
 - **Religious content is held to a high accuracy bar.** Quote Scripture exactly (BSB default, KJV alongside: verify against the site's own text files), label interpretations as interpretations, show who wrote the page (the UpVerse Bible editorial team; never invent a named author: Google calls invented author profiles deceptive, Oct 2026 guidance). AI-assisted text must be fact-checked before publishing.
 - **Scaled content abuse.** We have thousands of pages (chapters, verses, people, places). That's fine when each page has real, specific value (the chapter text and its audio, the verse in context). Never mass-produce thin "[topic] verses" pages with the same filler; improve existing hubs before adding new pages.
 - **Big sites own the broad terms.** Bible Gateway, YouVersion, Bible Hub own "Bible online", "verse of the day", "audio Bible". We win where they're weak: The Bible, Live (24/7 shared listening), BSB read by Barry Hays in the browser, real tools (reading-time calculator, reading plans), cinematic history pages.
@@ -49,6 +49,7 @@ Keyword stuffing; showing God the Father's face in any image; changing Scripture
 (Same format.)
 
 ## Sources (checked Dec 10, 2026)
+- December 2026 core update started Dec 2, confirmed Dec 16 (Dec 20 study): https://ppc.land/google-started-its-december-core-update-14-days-before-saying-so/
 - December 2026 spam update dates (Dec 13 study): https://ppc.land/googles-december-spam-update-one-week-on-its-dashboard-two-on-linkedin/
 - Google Search Central documentation updates, Jun–Dec 2026: https://developers.google.com/search/updates
 - Preferred sources / favorites (Dec 4, 2026): https://developers.google.com/search/docs/appearance/preferred-sources
