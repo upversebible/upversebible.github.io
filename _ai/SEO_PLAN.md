@@ -42,6 +42,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+Read Dec 20, 2026 (data Dec 12–18; 28-day view: 76 clicks, 21.6K impressions, pos 54.2, data starts Dec 2). Site 7 days: 23 clicks, 5.68K impressions, CTR 0.4%, average position 53.0. Impressions keep falling from the Dec 10 peak (8.43K → 5.68K week on week) with position steady; Verse of the Day brings 11 of 23 clicks. No target-1 or target-2 query has impressions yet; the audio queries sit just inside the top 10 ("free online audio bible" 9.5, "audio bible online free" 9.7). Indexing unchanged (2.88K indexed, 531 not: 518 discovered – currently not indexed, 7 crawled – currently not indexed, 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,416 discovered, read Dec 19), news-sitemap.xml Success (1 URL, read Dec 18). No errors. (The /u/5 link redirects to /u/0; the upversebible.com property loads there.) Today's change: /verses/psalm-46-10/ (T-20261220-1).
+
 Read Dec 19, 2026 (data Dec 11–17; 28-day view: 76 clicks, 21.6K impressions, pos 54.2, data starts Dec 2). Site 7 days: 29 clicks, 8.43K impressions, CTR 0.3%, average position 52.3. Impressions and clicks keep sliding from the Dec 10 peak while average position keeps improving; Verse of the Day still brings half the clicks (15 of 29). Indexing unchanged (2.88K indexed, 531 not: 518 discovered – currently not indexed, 7 crawled – currently not indexed, 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,415 discovered, read Dec 18), news-sitemap.xml Success (1 URL, read Dec 18). No errors. Today's change: /verses/bible-verses-about-spiritual-warfare/ (T-20261219-1).
 
 Read Dec 18, 2026 (data Dec 10–16; 28-day view: 76 clicks, 21.5K impressions, pos 54.1, data starts Dec 2). Site 7 days: 38 clicks, 11.5K impressions, CTR 0.3%, average position 53.3. Impressions keep sliding from the Dec 10 peak (3.8K/day) while position improves slightly; clicks mostly from Verse of the Day queries. Indexing unchanged (report through Dec 13): 2.88K indexed, 531 not. Sitemaps: sitemap.xml Success (3,412 discovered, read Dec 17), news-sitemap.xml Success (1 URL, read Dec 17). No errors. Today's change: /prayers/prayer-for-forgiveness/ (T-20261218-1). Also fixed the audit's one FAIL: /entitymap/ was an orphan; /sitemap/ now lists it.
@@ -64,6 +66,58 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-20 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-20 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-20 | page /the-bible-live/ (T-20261211-2) | 7.2 | 13 | 0 |
+| 2026-12-20 | "bible live" | 8.3 | 3 | 0 |
+| 2026-12-20 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-20 | page /bsb/ (T-20261212-1) | 25.0 | 2 | 0 |
+| 2026-12-20 | 89 /bsb/ chapter pages in the top 500 pages combined | 21.8 (weighted) | 230 | 2 |
+| 2026-12-20 | page /audio-bible/ (T-20261214-1) | 19.3 | 118 | 2 |
+| 2026-12-20 | "free online audio bible" | 9.5 | 10 | 0 |
+| 2026-12-20 | "audio bible online free" | 9.7 | 6 | 0 |
+| 2026-12-20 | "audio bible online" | 18.7 | 3 | 1 |
+| 2026-12-20 | "free audio bible" | 28.8 | 5 | 0 |
+| 2026-12-20 | "scripture audio" | 28.0 | 4 | 0 |
+| 2026-12-20 | "daily bible verse audio" | 23.2 | 4 | 0 |
+| 2026-12-20 | "luke 17 audio" | 7.0 | 4 | 0 |
+| 2026-12-20 | "luke 12 audio" | 10.5 | 4 | 0 |
+| 2026-12-20 | page /bible-reading-time-calculator/ | 7.7 | 72 | 1 |
+| 2026-12-20 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 20.6 | 9 | 0 |
+| 2026-12-20 | "how long does it take to read the bible" | 61.0 | 2 | 0 |
+| 2026-12-20 | page /bible-reading-plan/ | 17.1 | 37 | 1 |
+| 2026-12-20 | page /fr/bible-reading-plan/ | 7.4 | 7 | 0 |
+| 2026-12-20 | "bible verse of the day" (broad, tracked) | 103.7 | 31 | 0 |
+| 2026-12-20 | "verse of the day" (broad, tracked) | 78.9 | 34 | 0 |
+| 2026-12-20 | "daily bible verse" (broad, tracked) | 75.7 | 15 | 0 |
+| 2026-12-20 | "bible verse for today" | 90.1 | 8 | 4 |
+| 2026-12-20 | "kjv verse of the day" | 45.1 | 7 | 3 |
+| 2026-12-20 | page /verse-of-the-day/ (T-20261216-3) | 73.3 | 287 | 11 |
+| 2026-12-20 | "bible verses about gossip" (T-20261217-1) | 40.4 | 8 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-gossip/ | 53.4 | 31 | 0 |
+| 2026-12-20 | "scripture jesus" (T-20261216-1) | 63.9 | 13 | 0 |
+| 2026-12-20 | "jesus bible verses" | 36.6 | 10 | 0 |
+| 2026-12-20 | "jesus verses" | 45.0 | 10 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-jesus/ | 50.7 | 87 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-the-heart/ (T-20261215-1) | 57.0 | 12 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-marriage/ (T-20261213-1) | 56.5 | 50 | 0 |
+| 2026-12-20 | "bible verses about death" (control) | 73.8 | 13 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-death/ (control) | 65.4 | 54 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-evangelism/ (control) | 65.8 | 50 | 0 |
+| 2026-12-20 | page /prayers/prayer-for-forgiveness/ (T-20261218-1) | 29.4 | 20 | 0 |
+| 2026-12-20 | "scriptures about spiritual warfare in the bible" (T-20261219-1) | 46.0 | 9 | 0 |
+| 2026-12-20 | page /verses/bible-verses-about-spiritual-warfare/ | 58.7 | 28 | 0 |
+| 2026-12-20 | "psalms 46 10" (changed today, T-20261220-1) | 39.4 | 8 | 0 |
+| 2026-12-20 | "psalm 46:10" | 50.9 | 7 | 0 |
+| 2026-12-20 | "psalms 46" | 40.7 | 6 | 0 |
+| 2026-12-20 | page /verses/psalm-46-10/ (28 days) | 50.7 | 39 | 0 |
+| 2026-12-20 | page /bible/psalms/46/ (28 days) | 35.4 | 32 | 1 |
+| 2026-12-20 | "psalm 23" | 40.8 | 10 | 0 |
+| 2026-12-20 | "psalm 41" | 67.8 | 8 | 0 |
+| 2026-12-20 | "verse on humility" | 34.0 | 7 | 0 |
+| 2026-12-20 | "noah's ark found" | 53.4 | 7 | 0 |
+| 2026-12-20 | "peter walked on water scripture" | 41.0 | 6 | 0 |
+| 2026-12-20 | "texas tourists archaeology chorazin" | 4.2 | 12 | 0 |
 | 2026-12-19 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-19 | "bible read aloud free" | 10.3 | 3 | 0 |
 | 2026-12-19 | page /the-bible-live/ (T-20261211-2) | 7.1 | 19 | 0 |
