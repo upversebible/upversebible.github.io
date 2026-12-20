@@ -475,6 +475,111 @@ def page_start():
           '<a href="/story-of-eternity/">The Story of Eternity timeline</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + CATCHUP_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 8: Is Ash Wednesday in the Bible? (daily page, Dec 20 2026) ----------------
+# Listening times come from the BSB audio the site plays (the-bible-live/bsb/data.json). The live box shows when
+# The Bible, Live next reads the chapters quoted here (same shared clock and data as the player).
+ASH_LIVE = [("Joel", 2), ("Jonah", 3), ("Matthew", 6)]
+ASH_JS = """<script>(function(){var box=document.getElementById('cu-live');if(!box||!window.fetch)return;var EP=Date.parse('%EPOCH%'),T=%TARGETS%;
+function hm(s){s=Math.max(0,Math.round(s));var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'}
+function when(dt){return new Date(Date.now()+dt*1000).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+fetch('/the-bible-live/bsb/data.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){var L=0,i,k=0,s=0,st=[];for(i=0;i<D.d.length;i++){st.push(L);L+=D.d[i]}if(!(L>0))throw 0;
+ var now=((Date.now()-EP)/1000)%L;if(now<0)now+=L;for(i=0;i<D.d.length;i++){if(s+D.d[i]>now){k=i;break}s+=D.d[i]}
+ var b=0,c=k;while(c>=D.c[b]){c-=D.c[b];b++}var h='<li><span>Reading now</span><b><a href="/the-bible-live/">'+(D.n[b]==='Psalms'?'Psalm':D.n[b])+' '+(c+1)+'</a></b></li>';
+ T.forEach(function(t){var j=0,q;for(q=0;q<t[0];q++)j+=D.c[q];j+=t[1]-1;var dt=st[j]-now;if(dt<0)dt+=L;
+  h+='<li><span>Next reading of '+D.n[t[0]]+' '+t[1]+'</span><b>'+(dt<D.d[j]&&now>=st[j]?'on now':'in '+hm(dt)+' · '+when(dt))+'</b></li>'});
+ box.innerHTML=h;box.hidden=false}).catch(function(){})})();</script>"""
+def page_ash():
+    path = "/is-ash-wednesday-in-the-bible/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def mins(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1] / 60
+    rcl = [("Joel", 2), ("Psalms", 51), ("2 Corinthians", 5), ("2 Corinthians", 6), ("Matthew", 6)]
+    rcl_min = int(round(sum(mins(n, c) for n, c in rcl)))
+    targets = json.dumps([[D["n"].index(n), c] for n, c in ASH_LIVE])
+    title = "Is Ash Wednesday in the Bible? | UpVerse Bible"
+    desc = ("Ash Wednesday is not named in the Bible, but ashes as a sign of repentance are: Jonah 3:6, Daniel 9:3, Job 42:6. "
+            "The verses in context, BSB and KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Is Ash Wednesday in the Bible?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Lent reading plan", "/lent-reading-plan/"), ("Is Ash Wednesday in the Bible?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    rows = ""
+    for ref, what, link in [
+        ("Genesis 3:19", "“For dust you are, and to dust you shall return.” God speaks to Adam after he ate from the tree.", "/bsb/genesis/3/"),
+        ("Genesis 18:27", "Abraham, pleading for Sodom: “though I am but dust and ashes.”", "/bsb/genesis/18/"),
+        ("Esther 4:1–3", "Mordecai puts on sackcloth and ashes; the Jews fast, weep and lament.", "/bsb/esther/4/"),
+        ("Job 42:6", "Job, after the LORD answers him: “I repent in dust and ashes.”", "/bsb/job/42/"),
+        ("Daniel 9:3", "Daniel seeks God “with fasting, sackcloth, and ashes.”", "/bsb/daniel/9/"),
+        ("Jonah 3:6", "The king of Nineveh “covered himself with sackcloth, and sat in ashes.”", "/bsb/jonah/3/"),
+        ("Matthew 11:21", "Jesus: Tyre and Sidon “would have repented long ago in sackcloth and ashes.”", "/bsb/matthew/11/"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap"><a href="{link}">{ref}</a></td><td>{what}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/lent-reading-plan/">Lent reading plan</a> › Is Ash Wednesday in the Bible?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Is Ash Wednesday in the Bible?</h1>'
+          '<p class="lead" style="max-width:none">No. The Bible never mentions Ash Wednesday or Lent; both come from later church practice. '
+          'Ashes as a sign of repentance and grief are in the Bible, though. The king of Nineveh “sat in ashes” (Jonah 3:6), and Daniel prayed “with fasting, sackcloth, and ashes” (Daniel 9:3). '
+          'The words many churches say with the ashes come from Genesis 3:19: “For dust you are, and to dust you shall return.” '
+          'In 2027 Ash Wednesday falls on February 10, the first day of our <a href="/lent-reading-plan/">40-day Lent reading plan</a>.</p>'
+          '<h2>Where ashes appear in Scripture</h2>'
+          '<p>These are the main passages that pair dust or ashes with sorrow or repentance. Each link opens the chapter in the Berean Standard Bible with its audio.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Passage</th><th>What happens</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<p class="muted" style="margin:6px 0 0">Ashes were also a sign of grief without any sin in view: Mordecai mourns a decree against his people (Esther 3:13; 4:1–3). '
+          'For more verses on turning back to God, see <a href="/verses/bible-verses-about-repentance/">Bible verses about repentance</a> and '
+          '<a href="/verses/bible-verses-about-fasting/">Bible verses about fasting</a>.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule. Here is what it is reading now, and when it next reaches Joel 2, Jonah 3 and Matthew 6, '
+          'three of the chapters this page quotes.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>The key passages in context</h2>'
+          '<h3>Genesis 3:19: dust you are</h3><p>The LORD God speaks to Adam after he has eaten from the tree he was told not to eat from (Genesis 3:17). '
+          'He has just spoken to the serpent and to the woman (Genesis 3:14–16). Right after this verse Adam names his wife Eve (Genesis 3:20). Then the LORD God sends him out of the Garden of Eden '
+          '“to work the ground from which he had been taken” (Genesis 3:23).</p>' + nquote("Genesis 3:19") +
+          '<h3>Joel 2:12–13: return with all your heart</h3><p>Joel speaks to the people of Zion (Joel 2:1) after a plague of locusts has stripped the land (Joel 1:4). Chapter 2 opens with an alarm: '
+          '“Blow the ram’s horn in Zion” (Joel 2:1). Then the LORD calls the people to return to Him. A few verses later the call widens to everyone: the aged, children and even a bride and bridegroom (Joel 2:15–16). '
+          'Verse 18 gives the answer: “the LORD became jealous for His land, and He spared His people.”</p>' + nquote("Joel 2:12-13") +
+          '<h3>Jonah 3:5–6: a city in sackcloth</h3><p>God sends Jonah to Nineveh “a second time” (Jonah 3:1). Jonah proclaims, “Forty more days and Nineveh will be overturned!” (Jonah 3:4). '
+          'The people believe God and fast, and the king leaves his throne to sit in ashes. When God sees that they have turned from their evil ways, He relents (Jonah 3:10). '
+          'In chapter 4 Jonah is angry at that mercy (Jonah 4:1). Our <a href="/bible-timeline/jonah/">Jonah timeline page</a> places the story in the 8th century BC, in the reign of Jeroboam II (2 Kings 14:25).</p>'
+          + nquote("Jonah 3:5-6") +
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p><strong>Joel 2:13.</strong> The BSB says the LORD is “abounding in loving devotion. And He relents from sending disaster.” The KJV reads “of great kindness, and repenteth him of the evil.” '
+          'Both describe the LORD turning back from sending disaster.</p>'
+          '<p><strong>Job 42:6.</strong> The BSB reads “Therefore I despise myself, and I repent in dust and ashes.” The KJV reads “Wherefore I abhor myself, and repent in dust and ashes.”</p>'
+          '<p><strong>Isaiah 61:3.</strong> The KJV promises “beauty for ashes”; the BSB says “a crown of beauty for ashes,” given “to console the mourners in Zion.”</p>'
+          '<h2>Questions people ask about Ash Wednesday</h2>'
+          '<h3>Is Ash Wednesday in the Bible?</h3><p>No: Scripture never names Ash Wednesday or Lent, though it shows people sitting in ashes to repent (Jonah 3:6). '
+          'Daniel also prayed with ashes (Daniel 9:3), and Job repented “in dust and ashes” (Job 42:6). Churches that keep Ash Wednesday draw on those passages. Other churches do not keep the day, and the Bible does not mention it.</p>'
+          '<h3>Where does “dust you are and to dust you shall return” come from?</h3><p>It comes from Genesis 3:19, God’s words to Adam after the first sin: “For dust you are, and to dust you shall return.” '
+          'The KJV has “For dust thou art, and unto dust shalt thou return.” It looks back to Genesis 2:7, where the LORD God formed the man “from the dust of the ground.” '
+          '<a href="/bsb/genesis/3/">Read and listen to Genesis 3</a>.</p>'
+          '<h3>What do ashes mean in the Bible?</h3><p>In the Bible ashes show sorrow and humility, often with repentance: Job says “I repent in dust and ashes” (Job 42:6). Abraham calls himself “but dust and ashes” before the Lord (Genesis 18:27). '
+          'They often go with sackcloth and fasting (Esther 4:3; Daniel 9:3). Joel 2:13 adds a warning about outward signs: “rend your hearts and not your garments.”</p>' + nquote("Job 42:5-6") +
+          '<h3>Why is Lent 40 days?</h3><p>Many churches connect Lent’s forty days with Matthew 4:2, where Jesus fasted “forty days and forty nights” in the wilderness before He was tempted. '
+          'Moses was with the LORD forty days and forty nights without bread or water (Exodus 34:28), and Elijah walked forty days and forty nights to Horeb (1 Kings 19:8). '
+          'The forty-day season itself is a church tradition. See <a href="/bible-timeline/temptation/">the temptation in the wilderness</a> on our timeline.</p>' + nquote("Matthew 4:1-2") +
+          '<h3>What does Matthew 6 say about fasting in public?</h3><p>In Matthew 6:16–18 Jesus tells those who fast to “anoint your head and wash your face, so that your fasting will not be obvious to men.” '
+          'It is part of the Sermon on the Mount. This section opens with “Be careful not to perform your righteous acts before men to be seen by them” (Matthew 6:1). '
+          'The same passage is the Gospel reading many churches use on Ash Wednesday. Christians draw different conclusions from it about ashes.</p>' + nquote("Matthew 6:16-18") +
+          f'<h3>What Bible readings are used on Ash Wednesday?</h3><p>In the Revised Common Lectionary, used by many churches, the Ash Wednesday readings are Joel 2:1–2, 12–17 (or Isaiah 58:1–12), Psalm 51:1–17, 2 Corinthians 5:20b–6:10 and Matthew 6:1–6, 16–21. '
+          f'Heard whole in our BSB audio, those five chapters take about {rcl_min} minutes: '
+          '<a href="/bsb/joel/2/">Joel 2</a>, <a href="/bsb/psalms/51/">Psalm 51</a>, <a href="/bsb/2-corinthians/5/">2 Corinthians 5</a>, <a href="/bsb/2-corinthians/6/">2 Corinthians 6</a> and <a href="/bsb/matthew/6/">Matthew 6</a>. '
+          'Source: <a href="https://pcusa.org/devotion/revised-common-lectionary/2018/2/14/" rel="noopener">Revised Common Lectionary, Ash Wednesday (PC(USA))</a>.</p>' + nquote("Psalm 51:10") +
+          '<h3>When is Ash Wednesday in 2027?</h3><p>Ash Wednesday is February 10, 2027, counted back from Easter Sunday on March 28, the day that remembers the resurrection on “the first day of the week” (Matthew 28:1). Those are Western calendar dates; Scripture gives no date for Ash Wednesday itself. '
+          'Our <a href="/lent-reading-plan/">Lent reading plan</a> starts that day with Psalm 6, one of the penitential psalms, and has a <a href="/lent-reading-plan/print/">printable checklist</a>.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/lent-reading-plan/">Lent reading plan 2027</a><a href="/verses/bible-verses-about-repentance/">Bible verses about repentance</a>'
+          '<a href="/verses/bible-verses-about-fasting/">Bible verses about fasting</a><a href="/prayers/prayer-for-forgiveness/">Prayer for forgiveness</a>'
+          '<a href="/bsb/joel/2/">Read and listen to Joel 2</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a>'
+          '<a href="/verses/easter-bible-verses/">Easter Bible verses</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets) + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -489,7 +594,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
  "catch-up-reading-plan": ('How to catch up on a Bible reading plan', "/how-to-catch-up-on-a-bible-reading-plan/",
      ["bible-reading-plan", "lent-reading-plan", "verses/new-year-bible-verses", "bible-reading-time-calculator", "how-long-does-it-take-to-read-the-bible"]),
  "where-to-start-reading": ('Where to start reading the Bible', "/where-to-start-reading-the-bible/",
-     ["explore-the-bible", "bible-reading-plan", "how-long-does-it-take-to-read-the-bible", "verses/new-year-bible-verses", "how-to-catch-up-on-a-bible-reading-plan", "audio-bible"]),
+     ["explore-the-bible", "bible-reading-plan", "how-long-does-it-take-to-read-the-bible", "verses/new-year-bible-verses", "how-to-catch-up-on-a-bible-reading-plan", "audio-bible"]), "ash-wednesday": ('Is Ash Wednesday in the Bible?', "/is-ash-wednesday-in-the-bible/",
+     ["lent-reading-plan", "verses/bible-verses-about-repentance", "verses/bible-verses-about-fasting", "verses/easter-bible-verses", "bible-timeline/temptation"]),
 }
 def link_blocks():
     n = 0
@@ -514,7 +620,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
