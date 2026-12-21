@@ -27,6 +27,17 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20261221-2 · Pinterest pins: App Store footer instead of upversebible.com · traffic agent (logged late; TW's change of Dec 20)
+- Change: from pack 4 pin 19 (scheduled Dec 22, 10:00 AM ET) every pin's bottom line reads "Free on the App Store · Search “UpVerse Bible”" (was "upversebible.com"). Links, titles and descriptions unchanged. Not a page change.
+- Why: TW's rule, Dec 20. Logged so we know what it does to website visits.
+- Should move: App Store search downloads (up); outbound clicks and pack visits may fall, because the footer no longer names the site.
+- Compare: pack 4 pins 19–36 (new footer, Dec 22–30) with pack 4 pins 1–18 (old footer; same templates), outbound clicks per impression in Pinterest Analytics, each pin at 28 days old. The topics differ and the later pins run over Christmas, so treat a small gap as noise.
+- Baseline: unavailable (no per-pin Pinterest numbers read in this run). Whoever next opens Pinterest Analytics: log impressions, saves and outbound clicks for pins 1–18.
+- Check on: Jan 19, 2027 (early; pin 19 reaches 28 days), Jan 27 (verdict; pin 36 reaches 28 days).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261221-1 · Peter walks on water: answer-first intro, context, 6 questions, new description, 3 links in · SEO agent
 - Change: /stories/peter-walks-on-water/ opens with the reference (Matthew 14:22-33) and a complete short answer, then what came just before and after, quoted from the BSB. "Common questions" goes from 2 to 6 (where the scripture is and what Mark 6 and John 6 leave out; why Peter sank; whether he really walked; what he said; the time of night; BSB vs KJV wording), now BSB-first; the existing FAQPage data matches the visible text. Meta/og description opens "Where does Peter walk on water in the Bible?" (it said "key KJV verses"). New links in from /people-of-the-bible/peter/, /life-of-jesus/miracles/walking-on-water/ and /devotional/matthew-14-27/. Title, H1, verse block and audio unchanged. Every quote checked against /bsb/matthew/14/, /bsb/mark/6/, /bsb/john/6/ and /bible/matthew/14/. Story text also in `_sitebuild/stories_data.py`; the 3 links are in the page HTML only.
 - Why: Search Console Dec 13–19: "peter walked on water scripture" 6 @ 41.0 and "peter walks on water verse" 4 @ 66.2, the biggest cluster worse than 10 with one clear page and not in a test, control or broad term. Story pages are also among the few still shown after the Dec 15–16 drop.
