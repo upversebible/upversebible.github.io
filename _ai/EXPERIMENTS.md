@@ -27,6 +27,17 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20261221-1 · Peter walks on water: answer-first intro, context, 6 questions, new description, 3 links in · SEO agent
+- Change: /stories/peter-walks-on-water/ opens with the reference (Matthew 14:22-33) and a complete short answer, then what came just before and after, quoted from the BSB. "Common questions" goes from 2 to 6 (where the scripture is and what Mark 6 and John 6 leave out; why Peter sank; whether he really walked; what he said; the time of night; BSB vs KJV wording), now BSB-first; the existing FAQPage data matches the visible text. Meta/og description opens "Where does Peter walk on water in the Bible?" (it said "key KJV verses"). New links in from /people-of-the-bible/peter/, /life-of-jesus/miracles/walking-on-water/ and /devotional/matthew-14-27/. Title, H1, verse block and audio unchanged. Every quote checked against /bsb/matthew/14/, /bsb/mark/6/, /bsb/john/6/ and /bible/matthew/14/. Story text also in `_sitebuild/stories_data.py`; the 3 links are in the page HTML only.
+- Why: Search Console Dec 13–19: "peter walked on water scripture" 6 @ 41.0 and "peter walks on water verse" 4 @ 66.2, the biggest cluster worse than 10 with one clear page and not in a test, control or broad term. Story pages are also among the few still shown after the Dec 15–16 drop.
+- Should move: those two queries and the page.
+- Pages: /stories/peter-walks-on-water/. Control: /stories/the-fiery-furnace/ (31 @ 49.4) and /stories/jonah-and-the-whale/ (28 @ 63.1), unchanged. Text and links changed together.
+- Baseline (Dec 13–19): page 23 impr, 0 clicks, pos 48.0. Site 15 clicks, 3.71K impr, pos 53.2, **but only 12–49 impressions a day since Dec 16**, so compare with the controls, not the site.
+- Check on: Jan 4 (early), Jan 18 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261220-1 · Psalm 46:10: answer-first commentary, context and 5 visible questions, new description, 2 links in · SEO agent
 - Change: /verses/psalm-46-10/ commentary (was 2 sentences) now answers "what does Psalm 46:10 mean" first with Psalm 46:9 quoted in the BSB, then visible H3s: Psalm 46:10 in context (heading, 46:1, 46:2–6, 46:8, refrain 46:7/11), Who is speaking, What does "be still" mean (Hebrew rapha; NASB "Cease striving"), What comes after "Be still and know that I am God" (46:10b, 46:11), How does the KJV say it (heathen/nations, in/over the earth). "Hear Psalm 46" button and a new listen line now go to the BSB chapter read by Barry Hays (/bsb/psalms/46/; was the KJV page). Meta/og description: "What does Psalm 46:10 mean? “Be still and know that I am God” in context: who is speaking, what “be still” means, and the BSB beside the KJV, with audio." New links from the Related topics of /verses/bible-verses-about-rest/ and /verses/bible-verses-about-stress/. Title, H1 and verse block unchanged. Edited in the page HTML (`make_verse_pages.py` still holds the old 2-sentence context). Every quote checked against /bsb/psalms/46/ and the page's KJV block. Sitemap lastmod, page hashes and byline dates set to Dec 20 for the 3 pages only.
 - Why: Search Console Dec 12–18: the Psalm 46:10 cluster ("psalms 46 10" 8 @ 39.4, "psalm 46:10" 7 @ 50.9, "psalms 46" 6 @ 40.7) is the biggest verse query group with position worse than 10 not already in a test or control; 28 days: /verses/psalm-46-10/ 39 impr @ 50.7 while the KJV chapter /bible/psalms/46/ outranks it (32 @ 35.4). SEO_CHECKS 3b (context, checked comparison, misreading, questions).
