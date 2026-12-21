@@ -580,6 +580,111 @@ def page_ash():
           '<a href="/verses/easter-bible-verses/">Easter Bible verses</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets) + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 9: How to reflect on a Bible verse (daily page, Dec 21 2026) ----------------
+# The first box shows today's verse from /daily/<n>.json (same day number as /verse-of-the-day/). The live box shows when
+# The Bible, Live next reads three chapters quoted here (ASH_JS, same shared clock and data as the player).
+REFLECT_LIVE = [("Joshua", 1), ("Psalms", 1), ("Philippians", 4)]
+REFLECT_JS = """<script>(function(){var box=document.getElementById('rf-today');if(!box||!window.fetch)return;var d=new Date(),s=new Date(d.getFullYear(),0,0),day=Math.floor((d-s)/864e5),y=d.getFullYear();
+if(((y%4===0&&y%100!==0)||y%400===0)&&day>59)day--;var i=(day-1+365)%365;
+fetch('/daily/'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){
+ box.querySelector('.rf-v').textContent=(v.bsb||v.segs).map(function(x){return x[0]}).join('');
+ if(v.bsb){var k=box.querySelector('.rf-k');k.textContent='KJV: '+v.segs.map(function(x){return x[0]}).join('');k.hidden=false}
+ var a=box.querySelector('.rf-r');a.textContent=v.ref+(v.bsb?' (BSB)':' (KJV)');a.href=v.bsbchap||v.chap;box.querySelector('.rf-c').href=v.bsbchap||v.chap;box.querySelector('.rf-d').href=v.url;
+ box.querySelector('.rf-t').hidden=false}).catch(function(){})})();</script>"""
+def page_reflect():
+    path = "/how-to-reflect-on-a-bible-verse/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    ps1, php4 = int(round(secs("Psalms", 1))), secs("Philippians", 4) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in REFLECT_LIVE])
+    title = "How to Reflect on a Bible Verse | UpVerse Bible"
+    desc = ("How to reflect on a Bible verse in five steps, with Philippians 4:13 as a worked example, today's verse to try, "
+            "and what Joshua 1:8 means by meditate.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "How to reflect on a Bible verse", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Verse of the day", "/verse-of-the-day/"), ("How to reflect on a Bible verse", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.rf-t .rf-v{font:400 21px/1.6 Literata,Georgia,serif;color:#fff}.rf-t{display:grid;gap:10px}.rf-t[hidden]{display:none}</style>') + header(active="explore")
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/verse-of-the-day/">Verse of the day</a> › How to reflect on a Bible verse</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">How to reflect on a Bible verse</h1>'
+          '<p class="lead" style="max-width:none">To reflect on a Bible verse, read it slowly, find out who is speaking and to whom, and read the verses before and after it. '
+          'Then ask what it says, and choose one thing to pray or do. Psalm 1:2 describes a man who meditates on God’s law “day and night.” '
+          'You can start with ten quiet minutes and today’s <a href="/verse-of-the-day/">verse of the day</a>.</p>'
+          '<h2>Five steps for one verse</h2><ol>'
+          '<li><strong>Read it slowly, then read it aloud.</strong> The LORD told Joshua that the Book of the Law “must not depart from your mouth” (Joshua 1:8).</li>'
+          '<li><strong>Ask who is speaking, and to whom.</strong> A promise to Joshua, a prayer of David and a letter to a church each need a different first question.</li>'
+          '<li><strong>Read what comes just before and after.</strong> Open the whole chapter. Most take only a few minutes to read or hear.</li>'
+          '<li><strong>Notice the words.</strong> Look for a repeated word, a “therefore,” a “but” or a command. Compare two translations where they differ.</li>'
+          '<li><strong>Answer it.</strong> Turn the verse into a short prayer, and pick one thing to do today. James 1:22 says, “Be doers of the word, and not hearers only.”</li>'
+          '</ol></div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" id="rf-today" aria-labelledby="rf-h">'
+          '<h2 id="rf-h">Try it with today’s verse</h2>'
+          '<div class="rf-t" hidden><p class="rf-v"></p><p class="rf-k" hidden></p><p><a class="rf-r" href="/verse-of-the-day/">Verse of the day</a></p>'
+          '<p><a class="rf-c" href="/verse-of-the-day/">Open the chapter</a> to see who is speaking and what comes before. Then compare your notes with <a class="rf-d" href="/devotional/">our short devotional on this verse</a>.</p></div>'
+          '<p>A new verse appears here each day.</p>'
+          '<a class="btn" href="/verse-of-the-day/">Open the verse of the day</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>A worked example: Philippians 4:13</h2>' + nquote("Philippians 4:13") +
+          '<p><strong>Who is speaking?</strong> Paul, writing to “all the saints in Christ Jesus at Philippi” (Philippians 1:1). He writes as a prisoner: “I am in chains for Christ” (Philippians 1:13).</p>'
+          '<p><strong>What comes before?</strong> Paul thanks the Philippians for their concern (Philippians 4:10). He says he has “learned to be content regardless of my circumstances” (Philippians 4:11). '
+          'Then he names those circumstances:</p>' + nquote("Philippians 4:12") +
+          '<p><strong>What comes after?</strong> “Nevertheless, you have done well to share in my affliction” (Philippians 4:14). The church at Philippi had sent him gifts with Epaphroditus (Philippians 4:18).</p>'
+          '<p><strong>What do I notice?</strong> Read alone, “all things” can sound like a promise of success at anything. In the chapter it follows being filled and being hungry, having plenty and having need. '
+          'Paul is speaking about staying content in both, with strength that comes from Christ.</p>'
+          '<p><strong>How do I answer?</strong> A prayer might be: “Lord, give me strength to be content today, with much or with little.” One thing to do might be to help someone in need, as the Philippians did. '
+          f'All of <a href="/bsb/philippians/4/">Philippians 4</a> takes about {php4:.1f} minutes to hear in our BSB audio. More on the verse itself is on our <a href="/verses/philippians-4-13/">Philippians 4:13 page</a>.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule. Here is what it is reading now, and when it next reaches three chapters this page quotes.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Three passages about reflecting, in context</h2>'
+          '<h3>Joshua 1:8: day and night</h3><p>Moses has died, and the LORD speaks to Joshua, who must now lead Israel across the Jordan (Joshua 1:1–2). '
+          'The verse before tells him to observe all the law Moses commanded (Joshua 1:7). The verse after is the well-known “Have I not commanded you to be strong and courageous?” (<a href="/verses/joshua-1-9/">Joshua 1:9</a>). '
+          'On our Bible timeline this stands at the start of the era of the Promised Land and the Judges: see <a href="/bible-timeline/joshua-leads-israel/">Joshua becomes Israel’s leader</a>.</p>'
+          + nquote("Joshua 1:8") +
+          '<h3>Psalm 1:1–3: a tree by the water</h3><p>This is how the book of Psalms opens. The man who meditates on the law is compared to a tree with a steady supply of water. '
+          f'The next verse compares the wicked to chaff blown off by the wind (Psalm 1:4). The whole psalm is six verses, about {ps1} seconds in our BSB audio: <a href="/bsb/psalms/1/">read and listen to Psalm 1</a>.</p>'
+          + nquote("Psalm 1:1-3") +
+          '<h3>Luke 2:19: Mary pondered</h3><p>After Jesus is born, <a href="/bible-timeline/shepherds/">shepherds</a> hurry to Bethlehem and repeat what the angel told them about the Child (Luke 2:15–17). '
+          'Everyone who hears is amazed (Luke 2:18). Mary does something quieter. Then the shepherds go back and praise God (Luke 2:20). '
+          'Twelve years later, after finding Jesus in the temple, she again “treasured up all these things in her heart” (Luke 2:51).</p>' + nquote("Luke 2:19") +
+          '<h2>BSB and KJV: wordings that change how you read</h2>'
+          '<p><strong>Psalm 77:12.</strong> The BSB says “I will reflect on all You have done and ponder Your mighty deeds.” The KJV reads “I will meditate also of all thy work, and talk of thy doings.” '
+          'Where one has “ponder,” the other has “talk.”</p>'
+          '<p><strong>Psalm 63:6.</strong> The BSB has “I think of You through the watches of the night.” The KJV has “meditate on thee in the night watches.”</p>'
+          '<p><strong>Psalm 119:148.</strong> The KJV says “Mine eyes prevent the night watches.” The BSB reads “My eyes anticipate the watches of night,” which shows the older sense of “prevent”: to come before.</p>'
+          '<h2>Questions people ask about reflecting on Scripture</h2>'
+          '<h3>What does it mean to meditate on God’s word?</h3><p>In Joshua 1:8 it means keeping God’s words in your mouth and mind “day and night, so that you may be careful to do everything written in it.” '
+          'The Hebrew verb there is <em>hagah</em>, which Strong’s dictionary explains as “to murmur” and “to ponder.” The same verb is used for the peoples who “plot in vain” (Psalm 2:1), a dove’s moan (Isaiah 38:14) and a lion over its prey (Isaiah 31:4). '
+          'It can be a sound as well as a thought, which is a good reason to read a verse aloud. Source: <a href="https://biblehub.com/hebrew/1897.htm" rel="noopener">Strong’s Hebrew 1897 (Bible Hub)</a>.</p>'
+          '<h3>What questions should I ask about a Bible verse?</h3><p>Start with the request in Psalm 119:18, “Open my eyes that I may see wondrous things from Your law,” then ask these five:</p><ul>'
+          '<li>Who is speaking, and to whom?</li><li>What has just happened, and what happens next?</li><li>What does this verse say about God?</li>'
+          '<li>Is there a command, a promise or an example here, and who is it for?</li><li>What will I pray or do because of it?</li></ul>' + nquote("Psalm 119:18") +
+          '<h3>How do I avoid taking a verse out of context?</h3><p>Read the verses around it and compare it with the rest of Scripture, as Jesus did in Matthew 4:7: “It is also written.” '
+          'In <a href="/bible-timeline/temptation/">the temptation in the wilderness</a>, the devil quotes Psalm 91:11–12 to urge Jesus to throw Himself down from the temple (Matthew 4:5–6). '
+          'Psalm 91:11 also says the angels will “guard you in all your ways,” words that the quotation in Matthew 4:6 does not include. Jesus answers from Deuteronomy 6:16.</p>' + nquote("Matthew 4:6-7") +
+          '<h3>How long should I spend reflecting on one verse?</h3><p>The Bible gives no set time: Psalm 119:97 says of God’s law, “All day long it is my meditation.” '
+          'Ten minutes is usually enough to read a verse, its chapter and a translation beside it. Then keep the verse with you and come back to it at a meal or before you sleep. In Psalm 119:148 the writer is awake before the night watches to meditate on God’s word.</p>'
+          '<h3>What if I don’t understand the verse?</h3><p>Keep it and ask for help: Luke 2:50–51 says Mary and Joseph “did not understand” what Jesus told them, yet Mary treasured it in her heart. '
+          'Philip asked an official who was reading Isaiah if he understood it. “How can I,” he said, “unless someone guides me?” (Acts 8:31). In Nehemiah 8:8 the readers explained the Law “so that the people could understand.” '
+          'Read the chapter again, try the other translation, and ask someone who knows the Bible well.</p>' + nquote("Nehemiah 8:8") +
+          '<h3>What should I do after reflecting on a verse?</h3><p>Do what it says: James 1:22 warns those who only hear the word, “you are deceiving yourselves.” '
+          'James compares them to a man who looks in a mirror and at once forgets his own face (James 1:23–24). '
+          'So write down one action small enough for today, such as an apology, a call or a gift.</p>' + nquote("James 1:22-25") +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/verse-of-the-day/">Bible verse of the day</a><a href="/devotional/">Short devotionals, one verse each</a>'
+          '<a href="/verses/bible-verses-about-the-word-of-god/">Bible verses about the Word of God</a><a href="/verses/bible-verses-about-the-mind/">Bible verses about the mind</a>'
+          '<a href="/where-to-start-reading-the-bible/">Where to start reading the Bible</a>'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a>'
+          '<a href="/prayers/morning-prayer/">Morning prayer</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
+    s += appbox() + REFLECT_JS + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("'+D.n[t[0]]+' '", "'+(D.n[t[0]]==='Psalms'?'Psalm':D.n[t[0]])+' '") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -596,6 +701,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
  "where-to-start-reading": ('Where to start reading the Bible', "/where-to-start-reading-the-bible/",
      ["explore-the-bible", "bible-reading-plan", "how-long-does-it-take-to-read-the-bible", "verses/new-year-bible-verses", "how-to-catch-up-on-a-bible-reading-plan", "audio-bible"]), "ash-wednesday": ('Is Ash Wednesday in the Bible?', "/is-ash-wednesday-in-the-bible/",
      ["lent-reading-plan", "verses/bible-verses-about-repentance", "verses/bible-verses-about-fasting", "verses/easter-bible-verses", "bible-timeline/temptation"]),
+ "reflect-on-a-verse": ('How to reflect on a Bible verse', "/how-to-reflect-on-a-bible-verse/",
+     ["verse-of-the-day", "devotional", "verses/philippians-4-13", "verses/joshua-1-9", "verses/bible-verses-about-the-word-of-god", "where-to-start-reading-the-bible"]),
 }
 def link_blocks():
     n = 0
@@ -620,7 +727,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
