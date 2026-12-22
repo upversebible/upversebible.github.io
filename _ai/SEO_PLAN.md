@@ -42,6 +42,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+**Read Dec 22, 2026 (data Dec 14–20).** Days tab: Dec 14 1,480 · Dec 15 258 · Dec 16 26 · Dec 17 12 · Dec 18 49 · Dec 19 43 · **Dec 20 20 / 0 clicks** (still at the post-drop level; nothing new to report, re-check Dec 28 as planned). 7 days: 11 clicks, 1.89K impressions (1,480 of them on Dec 14), CTR 0.6%, position 52.7. 28 days: 76 clicks, 21.7K impressions, 54.2. Indexing unchanged: 2.91K indexed, 513 not (504 discovered, 3 crawled, 4 redirects, 2 noindex). Sitemaps: sitemap.xml Success (3,418 discovered, read Dec 22), news-sitemap.xml Success (1 URL, read Dec 20). No errors. Google News not read today. Today's change: /verses/bible-verses-about-gods-love/ gets a "Bible verses about loving God" section (T-20261222-1): every "loving God" search lands on this page, which only covered God's love for us.
+
 **Read Dec 21, 2026 (data Dec 13–19): Google impressions collapsed on Dec 15–16. It is a sharp drop, not the gradual slide the Dec 15–20 notes below describe (they read 7-day totals, which hid it).** By day (impressions / clicks / position): Dec 10 3,056 / 9 / 56.1 · Dec 11 2,800 / 6 / 51.0 · Dec 12 2,011 / 8 / 52.8 · Dec 13 1,842 / 4 / 53.9 · Dec 14 1,480 / 8 / 51.3 · **Dec 15 258 / 3 / 52.5 · Dec 16 26 / 0 / 69.5 · Dec 17 12 / 0 / 82.4 · Dec 18 49 / 0 / 63.1 · Dec 19 43 / 0 / 65.2**. Dec 16–19 together: 130 impressions, 0 clicks, 20 pages (mostly /stories/, /prophecies-about-jesus/, /verse-of-the-day/); almost all verse, KJV and BSB chapter pages stopped showing.
 - Ruled out: Manual actions "No issues detected"; Security issues "No issues detected"; Indexing 2.91K indexed (was 2.88K), 513 not (504 discovered, 3 crawled, 4 redirects, 2 noindex); sitemap.xml Success (3,417, read Dec 20), news-sitemap.xml Success (1 URL, read Dec 20); robots.txt open; seven sample URLs (home, robots, both sitemaps, VOTD, audio Bible, a verse page) return 200 with no noindex (canonicals correct on the four pages); site: and "upverse bible" searches still show the site. Not a Search Console-wide reporting fault on Dec 17: Americas BodyCam reported normally through that day.
 - Likely cause, unproven: Google's December 2026 core update (released Dec 2, **complete Dec 18** on the Status Dashboard). The new site losing its early test visibility at the same time is also possible. A **January 2027 core update** (freshness, longer questions) is preannounced, no day given.
@@ -72,6 +74,51 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-22 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-22 | page /the-bible-live/ (T-20261211-2) | 6.4 | 5 | 0 |
+| 2026-12-22 | "bible live" | 8.0 | 1 | 0 |
+| 2026-12-22 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-22 | Target 2 (BSB audio): any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-22 | page /bsb/ (T-20261212-1) | 44.0 | 1 | 0 |
+| 2026-12-22 | 100 /bsb/ chapter pages combined | 21.8 (weighted) | 151 | 2 |
+| 2026-12-22 | page /audio-bible/ (T-20261214-1) | 25.1 | 45 | 1 |
+| 2026-12-22 | "free online audio bible" | 9.9 | 7 | 0 |
+| 2026-12-22 | "audio bible online free" | 11.0 | 1 | 0 |
+| 2026-12-22 | "audio bible" (broad, tracked) | 41.0 | 1 | 0 |
+| 2026-12-22 | page /bible-reading-time-calculator/ | 7.6 | 33 | 1 |
+| 2026-12-22 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | no impressions | 0 | 0 |
+| 2026-12-22 | page /bible-reading-plan/ | 27.1 | 13 | 1 |
+| 2026-12-22 | page /fr/bible-reading-plan/ | 6.6 | 5 | 0 |
+| 2026-12-22 | "verse of the day" (broad, tracked) | 83.7 | 14 | 0 |
+| 2026-12-22 | "bible verse of the day" (broad, tracked) | 101.8 | 14 | 0 |
+| 2026-12-22 | "daily bible verse" (broad, tracked) | 83.0 | 7 | 0 |
+| 2026-12-22 | "bible verse for today" | 98.5 | 4 | 2 |
+| 2026-12-22 | "kjv verses of the day" | 47.0 | 3 | 2 |
+| 2026-12-22 | "kjv verse of the day" | 52.0 | 3 | 1 |
+| 2026-12-22 | page /verse-of-the-day/ (T-20261216-3) | 75.4 | 113 | 5 |
+| 2026-12-22 | "scripture jesus" (T-20261216-1) | 60.6 | 5 | 0 |
+| 2026-12-22 | "jesus verses" | 32.0 | 5 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-jesus/ | 48.8 | 26 | 0 |
+| 2026-12-22 | "bible verses about gossip" (T-20261217-1) | 41.5 | 4 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-gossip/ | 63.1 | 16 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-the-heart/ (T-20261215-1) | 62.6 | 8 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-marriage/ (T-20261213-1) | 62.6 | 13 | 0 |
+| 2026-12-22 | page /prayers/prayer-for-forgiveness/ (T-20261218-1) | no impressions | 0 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-spiritual-warfare/ (T-20261219-1) | 41.6 | 5 | 0 |
+| 2026-12-22 | "psalms 46 10" (T-20261220-1) | 44.0 | 2 | 0 |
+| 2026-12-22 | page /verses/psalm-46-10/ | 51.9 | 10 | 0 |
+| 2026-12-22 | page /stories/peter-walks-on-water/ (T-20261221-1) | no impressions | 0 | 0 |
+| 2026-12-22 | page /stories/the-fiery-furnace/ (control) | 50.8 | 30 | 0 |
+| 2026-12-22 | page /stories/jonah-and-the-whale/ (control) | 68.0 | 25 | 0 |
+| 2026-12-22 | "bible verses about death" (control) | 56.0 | 2 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-death/ (control) | 65.5 | 22 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-evangelism/ (control) | 62.7 | 23 | 0 |
+| 2026-12-22 | "bible verses loving god" (changed today, T-20261222-1) | 63.7 | 7 | 0 |
+| 2026-12-22 | page /verses/bible-verses-about-gods-love/ | 75.1 | 35 | 0 |
+| 2026-12-22 | "psalm 41" | 72.9 | 7 | 0 |
+| 2026-12-22 | "scripture for repentance of sin" | 53.0 | 6 | 0 |
+| 2026-12-22 | "uplifting bible verses kjv" | 60.7 | 6 | 0 |
+| 2026-12-22 | page /prophecies-about-jesus/ | 77.8 | 39 | 0 |
 | 2026-12-21 | Target 1 (The Bible, Live): "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-21 | page /the-bible-live/ (T-20261211-2) | 7.3 | 11 | 0 |
 | 2026-12-21 | "bible live" | 8.3 | 3 | 0 |

@@ -27,6 +27,17 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20261222-1 · God's love: "Bible verses about loving God" section, new description, 3 links in · SEO agent
+- Change: /verses/bible-verses-about-gods-love/ gets a section `#loving-god` after the 10 verses: a short answer (1 John 4:19) and Deuteronomy 6:5, Matthew 22:37-38, John 14:15 and 1 John 4:20 in the BSB with the KJV under each, plus links to obedience and love verses. The lead gets one line pointing to the section. Meta/og/Article description: "God's love in 10 Bible verses (BSB, KJV alongside), including John 3:16 and Romans 5:8, plus verses about loving God in return, like Deuteronomy 6:5." New links in to `#loving-god` from /verses/bible-verses-about-love/ (lead), /verses/bible-verses-about-obedience/ and /verses/bible-verses-about-worship/ (Related topics). Title, H1 and the 10 verse cards unchanged. Every quote copied from /bsb/ and /bible/ chapter pages (Deut 6, Matt 22, John 14, 1 John 4). Edited in the page HTML only (`_tools/topics_data.py` still holds the old intro). Byline, sitemap lastmod and page hashes set to Dec 22 for the 4 pages.
+- Why: Search Console Dec 14–20: "bible verses loving god" 7 @ 63.7, the query with the most impressions worse than 10 not already in a test, control or broad term. 28 days: every query containing "loving god" (18 impr @ 74.8) lands on this page, which only covered God's love for us, not our love for God.
+- Should move: "loving god" queries (bible verses loving god, verses about loving god, love god verse) and the page's position.
+- Pages: /verses/bible-verses-about-gods-love/. Control: /verses/bible-verses-about-gods-faithfulness/ (23 @ 71.1) and /verses/bible-verses-about-light/ (20 @ 57.4), unchanged.
+- Baseline (Dec 14–20): page 35 impr, 0 clicks, pos 75.1; "bible verses loving god" 7 @ 63.7. Site 11 clicks, 1.89K impr, pos 52.7, with only 12–49 impressions a day since Dec 16: compare with the controls.
+- Check on: Jan 5 (early), Jan 19 2027 (verdict).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261221-2 · Pinterest pins: App Store footer instead of upversebible.com · traffic agent (logged late; TW's change of Dec 20)
 - Change: from pack 4 pin 19 (scheduled Dec 22, 10:00 AM ET) every pin's bottom line reads "Free on the App Store · Search “UpVerse Bible”" (was "upversebible.com"). Links, titles and descriptions unchanged. Not a page change.
 - Why: TW's rule, Dec 20. Logged so we know what it does to website visits.
