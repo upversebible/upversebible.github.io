@@ -39,6 +39,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 
 11. (Traffic agent, Dec 18) **Holy Week day by day: `/holy-week/` (+ `/holy-week/print/`, noindex).** Spec, 8-day table (Palm Sunday Mar 21 → Easter Mar 28, 2027), computed BSB listening times and verse quotes copied from our own `/bsb/` pages: upverse-studio `promo/seasonal/2027-holy-week-day-by-day/` (`README.md`, `table.md`, `build.py`). Build on a preview branch in mid-January; TW approves before main; live by about Feb 1. Not urgent before New Year. Metric: impressions/clicks for "holy week timeline", "holy week day by day", "holy week reading plan"; log the test when shipped (judge early April).
 
+12. (Traffic agent, Dec 22) **Lent page shares the New Year share image.** /lent-reading-plan/ (and /lent-reading-plan/print/ if it has one) uses `og:image` `/img/home/upverse-reading-plan-share.jpg`, the same card as /bible-reading-plan/. A Facebook link post or a shared link in Lent would show a New Year-style card. Ask: a Lent share image (1200×630, text "Lent Bible reading plan 2027 · 40 days", no face of God the Father) live **before Feb 1, 2027** so Facebook's cache picks it up before the Feb 9 link post (`promo/facebook/2027-02-lent-page-posts.md` in upverse-studio). New image = design, so show TW first. Metric: CTR of the Feb 9 link post (`utm_campaign=lent2027`).
+
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
