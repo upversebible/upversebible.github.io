@@ -820,6 +820,108 @@ def page_reflect():
           '<a href="/prayers/morning-prayer/">Morning prayer</a><a href="/explore-the-bible/">Explore the Bible</a></p></div></section>')
     s += appbox() + REFLECT_JS + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("'+D.n[t[0]]+' '", "'+(D.n[t[0]]==='Psalms'?'Psalm':D.n[t[0]])+' '") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page 6: What happened after David killed Goliath (Dec 22, 2026) ----------------
+DAVID_LIVE = [("1 Samuel", 17), ("1 Samuel", 18), ("1 Samuel", 19)]
+def page_david():
+    path = "/what-happened-after-david-killed-goliath/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def mins(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1] / 60
+    s18 = mins("1 Samuel", 18)
+    s1719 = int(round(mins("1 Samuel", 17) + mins("1 Samuel", 18) + mins("1 Samuel", 19)))
+    targets = json.dumps([[D["n"].index(n), c] for n, c in DAVID_LIVE])
+    title = "What Happened After David Killed Goliath? | UpVerse Bible"
+    desc = ("After David killed Goliath, Israel chased the Philistines, Jonathan made a covenant with him and Saul grew jealous. "
+            "1 Samuel 17:51 to 19:12 in order.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "What happened after David killed Goliath?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible timeline", "/bible-timeline/"), ("What happened after David killed Goliath?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS) + header(active="explore")
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/">Bible timeline</a> › What happened after David killed Goliath?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">What happened after David killed Goliath?</h1>'
+          '<p class="lead" style="max-width:none">After David killed Goliath, he cut off the giant’s head with Goliath’s own sword, and Israel chased the fleeing Philistines to Gath and Ekron (1 Samuel 17:51–52). '
+          'Saul kept David at court, and Jonathan made a covenant with him (1 Samuel 18:1–3). Then the women sang “Saul has slain his thousands, and David his tens of thousands,” and Saul grew jealous (1 Samuel 18:7–9). '
+          'Saul hurled his spear at David more than once, and David finally fled (1 Samuel 18:10–11; 19:9–10).</p>'
+          '<p>Here is the whole sequence from <a href="/bsb/1-samuel/17/#v51">1 Samuel 17:51</a> to 19:12, in the order the Bible tells it. '
+          f'The three chapters take about {s1719} minutes to hear in our BSB audio. For the fight itself, see <a href="/stories/david-and-goliath/">the story of David and Goliath</a>.</p>'
+          '</div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>What happened next, in order</h2>'
+          '<h3>1. The Philistines ran, and Israel chased them</h3>'
+          '<p>David had no sword in his hand (1 Samuel 17:50). He took Goliath’s. When the Philistine army saw their champion dead, they fled.</p>' + nquote("1 Samuel 17:51-52") +
+          '<p>On the way back, Israel plundered the Philistine camps (1 Samuel 17:53). David had told Goliath, “the battle is the LORD’s” (1 Samuel 17:47), and the rout followed at once.</p>'
+          '<h3>2. David took the head to Jerusalem and kept the weapons</h3>' + nquote("1 Samuel 17:54") +
+          '<h3>3. Saul asked, “Whose son are you?”</h3>'
+          '<p>Saul had watched David go out and asked Abner, his army commander, who the young man’s father was. Abner did not know (1 Samuel 17:55–56). '
+          'Abner brought David to Saul with Goliath’s head still in his hand.</p>' + nquote("1 Samuel 17:58") +
+          '<h3>4. Jonathan made a covenant with David</h3>'
+          '<p>Jonathan was Saul’s son. As soon as David finished speaking with Saul, Jonathan “loved him as himself” (1 Samuel 18:1). From that day Saul kept David with him and did not let him go home (1 Samuel 18:2).</p>' + nquote("1 Samuel 18:3-4") +
+          '<h3>5. David was promoted, and the women’s song made Saul jealous</h3>'
+          '<p>Saul set David over the men of war, and the people and Saul’s officers were pleased (1 Samuel 18:5). As the army came home, women from every town met King Saul with tambourines and singing (1 Samuel 18:6).</p>'
+          + nquote("1 Samuel 18:7-9") +
+          '<h3>6. Saul threw a spear at David</h3>'
+          '<p>The next day a spirit of distress came on Saul while David played the harp, as he had done before (1 Samuel 18:10; 16:23).</p>' + nquote("1 Samuel 18:10-12") +
+          '<p>Saul then sent David away to command a thousand men. All Israel and Judah loved David, because he led them out to battle and back (1 Samuel 18:13–16).</p>'
+          '<h3>7. Saul offered his daughters and hoped the Philistines would kill David</h3>'
+          '<p>Saul offered his older daughter Merab if David would fight the LORD’s battles. His real thought was “let the hand of the Philistines be against him” (1 Samuel 18:17). '
+          'Merab was given to Adriel of Meholah instead (1 Samuel 18:19). Saul’s younger daughter Michal loved David, and Saul asked for a hundred Philistine foreskins as the bride price. '
+          'David and his men killed two hundred Philistines, and Saul gave him Michal (1 Samuel 18:25–27).</p>'
+          '<h3>8. Saul became David’s enemy, and David fled</h3>'
+          '<p>“From then on Saul was David’s enemy” (1 Samuel 18:29). Saul told Jonathan and his servants to kill David. Jonathan warned David and spoke up for him: “He took his life in his hands when he struck down the Philistine” (1 Samuel 19:5). '
+          'Saul swore David would not be put to death (1 Samuel 19:6). After David won another battle, Saul threw his spear again.</p>' + nquote("1 Samuel 19:10") +
+          '<p>That night Saul sent men to watch David’s house. Michal let him down through a window, and he escaped (1 Samuel 19:11–12). '
+          'The title of <a href="/bsb/psalms/59/">Psalm 59</a> ties that psalm to this night: “A Miktam of David, when Saul sent men to watch David’s house in order to kill him.”</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule. Here is what it is reading now, and when it next reaches 1 Samuel 17, 18 and 19.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Where this sits on the Bible timeline</h2>'
+          '<p>On our <a href="/bible-timeline/">Bible timeline</a> these chapters belong to the Kings of Israel era. The events run in this order:</p><ol>'
+          '<li><a href="/bible-timeline/saul-becomes-king/">Saul becomes king</a> (1 Samuel 10)</li>'
+          '<li><a href="/bible-timeline/david-anointed/">Samuel anoints David</a> in Bethlehem (1 Samuel 16)</li>'
+          '<li><a href="/bible-timeline/david-and-goliath/">David and Goliath</a>, about 1020 BC (1 Samuel 17)</li>'
+          '<li><a href="/bible-timeline/david-and-jonathan/">David and Jonathan</a>, about 1015 BC (1 Samuel 18–20)</li>'
+          '<li><a href="/bible-timeline/david-becomes-king/">David becomes king</a>, about 1010–1003 BC (2 Samuel 2–5)</li></ol>'
+          '<p>The dates are approximate. Scripture gives no year for the battle in the Valley of Elah.</p>'
+          '<h2>BSB and KJV: “prospered” or “behaved himself wisely”?</h2>'
+          '<p>Four verses in 1 Samuel 18 describe David’s success with the same Hebrew verb, and the two translations bring out different sides of it:</p><ul>'
+          '<li><strong>18:5.</strong> BSB: “David marched out and prospered in everything Saul sent him to do.” KJV: “David went out whithersoever Saul sent him, and behaved himself wisely.”</li>'
+          '<li><strong>18:14.</strong> BSB: “he continued to prosper in all his ways.” KJV: “David behaved himself wisely in all his ways.”</li>'
+          '<li><strong>18:15.</strong> BSB: “When Saul saw that David was very successful.” KJV: “when Saul saw that he behaved himself very wisely.”</li>'
+          '<li><strong>18:30.</strong> BSB: “David was more successful than all of Saul’s officers.” KJV: “David behaved himself more wisely than all the servants of Saul.”</li></ul>'
+          '<p>The verb is <em>sakal</em>, whose meanings in Strong’s dictionary include acting circumspectly or wisely and having success. Source: <a href="https://biblehub.com/hebrew/7919.htm" rel="noopener">Strong’s Hebrew 7919 (Bible Hub)</a>. '
+          'Read together, the two translations show what Saul saw: a young man who acted wisely and kept winning. One more wording to notice is 1 Samuel 18:9. The BSB says Saul “kept a jealous eye on David,” and the KJV simply says “Saul eyed David from that day and forward.”</p>'
+          '<h2>Questions people ask about what happened after Goliath</h2>'
+          '<h3>What did David do with Goliath’s head?</h3><p>David took Goliath’s head to Jerusalem, according to 1 Samuel 17:54, and put Goliath’s weapons in his own tent. '
+          'The Jebusites still held Jerusalem (Joshua 15:63; Judges 1:21). David captured its fortress, “the fortress of Zion,” only after he became king (2 Samuel 5:6–7). The text does not say why he took the head there.</p>'
+          '<h3>What happened to Goliath’s sword?</h3><p>Goliath’s sword ended up with the priests at Nob, and David took it back when he fled from Saul (1 Samuel 21:8–9). '
+          'It was wrapped in a cloth behind the ephod. David had arrived without a weapon.</p>' + nquote("1 Samuel 21:9") +
+          '<p>Saul later learned that the priest Ahimelech had given David “the sword of Goliath the Philistine” (1 Samuel 22:10).</p>'
+          '<h3>Why did Saul ask whose son David was?</h3><p>1 Samuel 17:55–58 does not say why Saul asked, even though David had already served him as harpist and armor-bearer (1 Samuel 16:21–23). '
+          'Saul asked Abner “whose son is this young man?” and then asked David himself. One suggestion readers make is that Saul needed the father’s name because he had promised to exempt the winner’s father’s house from taxation (1 Samuel 17:25). That is an interpretation. '
+          'What the text records is David’s answer: “I am the son of your servant Jesse of Bethlehem.”</p>'
+          '<h3>Did David get the reward Saul promised for killing Goliath?</h3><p>Partly, and late: 1 Samuel 17:25 promised great riches, the king’s daughter and a tax exemption for the winner’s family. '
+          'The first daughter, Merab, was given to another man (1 Samuel 18:19). Saul gave David his daughter Michal only after setting a bride price of a hundred Philistine foreskins. Saul hoped David would die winning it (1 Samuel 18:25–27). '
+          'Scripture does not say whether the riches or the exemption were ever paid.</p>' + nquote("1 Samuel 17:25") +
+          '<h3>Why was Saul jealous of David?</h3><p>Saul was jealous because the women’s song gave David more credit than the king (1 Samuel 18:8). “They have ascribed tens of thousands to David,” he said, “but only thousands to me.” '
+          'He feared the kingdom would go to David. 1 Samuel 18:12 adds why he was afraid: “the LORD was with David but had departed from Saul.” Samuel had already told Saul that the LORD had torn the kingdom from him (1 Samuel 15:28).</p>'
+          '<h3>How long after Goliath did David become king?</h3><p>The Bible gives no exact number of years, but 2 Samuel 5:4 says David “was thirty years old when he became king.” Before the battle Saul called him “just a boy” (1 Samuel 17:33). '
+          'Between the two come years of running from Saul (1 Samuel 19–30) and Saul’s death (1 Samuel 31). Then came seven and a half years as king of Judah in Hebron, and then the kingship over all Israel (2 Samuel 5:3–5). '
+          f'Our timeline places Goliath about 1020 BC and David’s reign from about 1010 BC. Outside the Bible, the 9th-century BC <a href="/biblical-archaeology/tel-dan-stele/">Tel Dan Stele</a>, found in 1993, includes a phrase most scholars read as “House of David,” the name of Judah’s royal line.</p>'
+          + nquote("2 Samuel 5:4-5") +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/stories/david-and-goliath/">The story of David and Goliath</a><a href="/bible-timeline/david-and-jonathan/">David and Jonathan on the timeline</a>'
+          '<a href="/people-of-the-bible/david/">David in the Bible</a><a href="/people-of-the-bible/saul/">Saul, the first king of Israel</a>'
+          f'<a href="/bsb/1-samuel/18/">Read and listen to 1 Samuel 18 ({s18:.0f} min)</a><a href="/verses/bible-verses-about-friendship/">Bible verses about friendship</a>'
+          '<a href="/verses/bible-verses-about-jealousy/">Bible verses about jealousy</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a>'
+          '<a href="/bible-timeline/">The Bible timeline</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets) + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -841,6 +943,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["lent-reading-plan", "verses/bible-verses-about-repentance", "verses/bible-verses-about-fasting", "verses/easter-bible-verses", "bible-timeline/temptation"]),
  "reflect-on-a-verse": ('How to reflect on a Bible verse', "/how-to-reflect-on-a-bible-verse/",
      ["verse-of-the-day", "devotional", "verses/philippians-4-13", "verses/joshua-1-9", "verses/bible-verses-about-the-word-of-god", "where-to-start-reading-the-bible"]),
+ "after-goliath": ('What happened after David killed Goliath?', "/what-happened-after-david-killed-goliath/",
+     ["stories/david-and-goliath", "bible-timeline/david-and-goliath", "bible-timeline/david-and-jonathan", "people-of-the-bible/david", "people-of-the-bible/saul", "verses/bible-verses-about-jealousy"]),
 }
 def link_blocks(keys=None):
     n = 0
@@ -866,7 +970,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
