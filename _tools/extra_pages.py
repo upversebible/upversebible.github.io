@@ -922,6 +922,107 @@ def page_david():
           '<a href="/bible-timeline/">The Bible timeline</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets) + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page 7: Psalm 4 evening devotional (Dec 23, 2026) ----------------
+# Listening times come from the BSB audio the site plays (the-bible-live/bsb/data.json). The live box shows when
+# The Bible, Live next reads Psalms 3, 4 and 5 (ASH_JS, same shared clock and data as the player).
+PSALM4_LIVE = [("Psalms", 3), ("Psalms", 4), ("Psalms", 5)]
+def page_psalm4():
+    path = "/psalm-4-evening-devotional/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    p4 = int(round(secs("Psalms", 4)))
+    p35 = secs("Psalms", 3) + secs("Psalms", 4) + secs("Psalms", 5)
+    targets = json.dumps([[D["n"].index(n), c] for n, c in PSALM4_LIVE])
+    title = "Psalm 4 Evening Devotional and Prayer | UpVerse Bible"
+    desc = ("An evening devotional on Psalm 4 in the BSB with the KJV: what Psalm 4:8 means, “be angry and sin not” in 4:4, "
+            "and a short prayer before sleep.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Psalm 4: an evening devotional", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Devotionals", "/devotional/"), ("Psalm 4 evening devotional", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.p4-pr{border-left:4px solid var(--tint);padding:4px 0 4px 16px;font:400 20px/1.6 Literata,Georgia,serif}</style>') + header(active="explore")
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/devotional/">Devotionals</a> › Psalm 4 evening devotional</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Psalm 4: an evening devotional</h1>'
+          '<p class="lead" style="max-width:none">Psalm 4 is a short prayer of David that ends at bedtime: “I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety” (Psalm 4:8). '
+          'In eight verses David moves from distress to a calm heart. He tells the people who shame him to search their hearts “on your bed” and to trust the LORD (Psalm 4:2–5). '
+          f'Many readers pray it at the end of the day. The whole psalm takes about {p4} seconds to hear in our BSB audio.</p>'
+          '<p>Below: the psalm itself, a five-part devotional for tonight, a short prayer, the psalm in context, '
+          'the BSB and KJV wordings readers ask about, and answers to common questions. You can also <a href="/bsb/psalms/4/">read and listen to Psalm 4</a> in the BSB reader.</p>'
+          '<h2>Read Psalm 4</h2>' + nquote("Psalm 4:1-8") +
+          '</div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Five steps for tonight</h2>'
+          '<h3>1. Call, and remember (verse 1)</h3>'
+          '<p>David starts with a request, “Answer me when I call,” and a memory: “You have relieved my distress.” He asks for help tonight because God has helped before. '
+          'Before you sleep, name one time God carried you through a hard day.</p>'
+          '<h3>2. Turn from what is empty (verses 2–3)</h3>'
+          '<p>David speaks to people who shame him: “How long will you love vanity and seek after lies?” Then he answers them: “the LORD hears when I call to Him” (Psalm 4:3). '
+          'Ask what words from today are still loud in your head, and set them beside that verse.</p>'
+          '<h3>3. Search your heart on your bed (verses 4–5)</h3>' + nquote("Psalm 4:4-5") +
+          '<p>The bed is where David sends his listeners: think it through, say nothing rash, “be still.” Then “trust in the LORD.” '
+          'If anger or worry from the day is still with you, bring it to God by name, and leave it with Him.</p>'
+          '<h3>4. Ask for the light of His face (verses 6–7)</h3>'
+          '<p>“Many ask, ‘Who can show us the good?’” David turns that question into a prayer: “Shine the light of Your face upon us, O LORD” (Psalm 4:6). '
+          'The picture is the same as in the priestly blessing: “may the LORD cause His face to shine upon you” (Numbers 6:25). '
+          'Verse 7 says this gladness is greater than a full harvest of grain and new wine. Thank God for one good thing from today.</p>'
+          '<h3>5. Lie down in peace (verse 8)</h3>' + nquote("Psalm 4:8") +
+          '<p>David does not say the trouble is gone. He says who keeps him safe: “You alone, O LORD.” That is the last line to say before you close your eyes.</p>'
+          '<h2>A prayer from Psalm 4</h2>'
+          '<p class="p4-pr">LORD, You hear me when I call. You have helped me before; help me tonight. Quiet my heart on my bed, and keep me from sin in my anger. '
+          'Let the light of Your face shine on us. Fill my heart with Your joy. I will lie down and sleep in peace, for You alone make me dwell in safety. Amen.</p>'
+          '<p class="muted">This prayer uses the words of Psalm 4:1, 3, 4, 6, 7 and 8. For more prayers like it, see our <a href="/prayers/night-prayer/">night prayer</a>.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear Psalm 4 on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule. Here is what it is reading now, and when it next reaches Psalms 3, 4 and 5. '
+          f'The three psalms together take about {p35 / 60:.0f} minutes.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Psalm 4 in context</h2>'
+          '<p><strong>Who is speaking, and to whom?</strong> The title says “A Psalm of David,” written “for the choirmaster” and “with stringed instruments” (Psalm 4:1). '
+          'David speaks to God in verses 1, 6, 7 and 8, and to people in verses 2 to 5. Verse 2 names them “O men,” and most readers take verses 4 and 5 as still spoken to them.</p>'
+          '<p><strong>What comes before?</strong> Psalm 3 is titled “A Psalm of David, when he fled from his son Absalom” (Psalm 3:1). It also has a night in it:</p>' + nquote("Psalm 3:5") +
+          '<p>Psalm 4 gives no occasion in its title. Some readers place it in the same days as Psalm 3; the text does not say so.</p>'
+          '<p><strong>What comes after?</strong> Psalm 5 turns to the morning: “In the morning, O LORD, You hear my voice” (Psalm 5:3). So in Psalm 3 David lies down and wakes, Psalm 4 ends as he lies down, and in Psalm 5 he rises to pray.</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our <a href="/bible-timeline/psalms-of-david/">David and the Psalms</a> page places David’s psalms about 1000 BC, in the era of the kings of Israel. '
+          'Read more about him on <a href="/people-of-the-bible/david/">David in the Bible</a>.</p>'
+          '<h2>BSB and KJV: wordings readers ask about</h2>'
+          '<p><strong>4:1.</strong> BSB: “You have relieved my distress.” KJV: “Thou hast enlarged me when I was in distress.” The KJV keeps the picture of being given room; the BSB gives the sense.</p>'
+          '<p><strong>4:2.</strong> BSB: “seek after lies.” KJV: “seek after leasing.” <em>Leasing</em> is an old English word for lying. The KJV uses it twice, here and in Psalm 5:6, where the BSB has “those who tell lies.”</p>'
+          '<p><strong>4:4.</strong> BSB: “Be angry, yet do not sin; on your bed, search your heart and be still.” KJV: “Stand in awe, and sin not: Commune with your own heart upon your bed, and be still.” '
+          'The Hebrew verb is <em>ragaz</em>, which Strong’s dictionary defines as “to quiver (with any violent emotion, especially anger or fear).” The KJV reads it as fear and awe; the BSB reads it as anger. '
+          'Source: <a href="https://biblehub.com/hebrew/7264.htm" rel="noopener">Strong’s Hebrew 7264 (Bible Hub)</a>.</p>'
+          '<p><strong>4:8.</strong> BSB: “I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.” KJV: “I will both lay me down in peace, and sleep: For thou, Lord, only makest me dwell in safety.” '
+          'The KJV’s “both … and” links the two actions, lying down and falling asleep.</p>'
+          '<h2>Questions people ask about Psalm 4</h2>'
+          '<h3>What is Psalm 4 about?</h3><p>Psalm 4 is David’s prayer for help when others shame him, and it ends in trust: “I will lie down and sleep in peace” (Psalm 4:8). '
+          'He asks God to answer (4:1), warns his accusers (4:2–5), asks for the light of God’s face (4:6) and says God has given him more joy than a rich harvest (4:7).</p>'
+          '<h3>What does Psalm 4:8 mean?</h3><p>In Psalm 4:8 David says he can sleep in peace because the LORD alone keeps him safe. '
+          'The psalm does not say his troubles are over, and verse 2 shows people still shaming him. Psalm 3:5 has the same trust: “I lie down and sleep; I wake again, for the LORD sustains me.” Proverbs 3:24 adds, “when you rest, your sleep will be sweet.” '
+          'More verses like it are on <a href="/verses/bible-verses-about-sleep/">Bible verses about sleep</a>.</p>'
+          '<h3>Does Ephesians 4:26 quote Psalm 4:4?</h3><p>Yes, most likely: Ephesians 4:26 begins “Be angry, yet do not sin,” the same words as the BSB’s Psalm 4:4. '
+          'A translators’ commentary from the United Bible Societies says the first part of Ephesians 4:26 seems to quote Psalm 4:4 in the Greek Septuagint, word for word. '
+          'Paul then adds, “Do not let the sun set upon your anger.” Source: <a href="https://tips.translation.bible/story/translation-commentary-on-ephesians-426/" rel="noopener">Translation commentary on Ephesians 4:26 (Translation Insights and Perspectives)</a>.</p>'
+          + nquote("Ephesians 4:26") +
+          '<p>For more on this, see <a href="/verses/bible-verses-about-anger/">Bible verses about anger</a>.</p>'
+          '<h3>What does “commune with your own heart upon your bed” mean?</h3><p>In Psalm 4:4 (KJV) it means to think things over quietly at night instead of acting on anger or fear. The BSB puts it as “on your bed, search your heart and be still.” '
+          'The KJV uses a similar phrase in Psalm 77:6, from a night when the writer could not sleep (Psalm 77:4): “I commune with mine own heart.” Psalm 63:6 says, “When I remember You on my bed, I think of You through the watches of the night.”</p>'
+          '<h3>What does Selah mean in Psalm 4?</h3><p>The Bible does not explain the word Selah, which comes twice in Psalm 4, at the end of Psalm 4:2 and 4:4. '
+          'In our text it appears in 71 verses of the Psalms and three times in Habakkuk 3. Many readers take it as a pause or a direction for the musicians. That is a suggestion; no verse defines it.</p>'
+          '<h3>Who wrote Psalm 4, and when?</h3><p>David wrote it, says Psalm 4:1 (“A Psalm of David”), and the title gives no date or event. It is set for the choirmaster with stringed instruments; the KJV has “on Neginoth,” the Hebrew word the BSB translates as “stringed instruments.” '
+          'Psalm 3, just before it, is tied to David’s flight from Absalom, which is why some link the two.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/psalms/4/">Read and listen to Psalm 4</a><a href="/bsb/psalms/3/">Psalm 3</a><a href="/bsb/psalms/5/">Psalm 5</a>'
+          '<a href="/verses/bible-verses-for-night/">Bible verses for night</a><a href="/verses/bible-verses-about-sleep/">Bible verses about sleep</a>'
+          '<a href="/verses/bible-verses-about-peace/">Bible verses about peace</a><a href="/prayers/night-prayer/">Night prayer</a>'
+          '<a href="/prayers/morning-prayer/">Morning prayer</a><a href="/how-to-reflect-on-a-bible-verse/">How to reflect on a Bible verse</a>'
+          '<a href="/devotional/">Short devotionals, one verse each</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("'+D.n[t[0]]+' '", "'+(D.n[t[0]]==='Psalms'?'Psalm':D.n[t[0]])+' '").replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -945,6 +1046,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["verse-of-the-day", "devotional", "verses/philippians-4-13", "verses/joshua-1-9", "verses/bible-verses-about-the-word-of-god", "where-to-start-reading-the-bible"]),
  "after-goliath": ('What happened after David killed Goliath?', "/what-happened-after-david-killed-goliath/",
      ["stories/david-and-goliath", "bible-timeline/david-and-goliath", "bible-timeline/david-and-jonathan", "people-of-the-bible/david", "people-of-the-bible/saul", "verses/bible-verses-about-jealousy"]),
+ "psalm-4": ('Psalm 4: an evening devotional', "/psalm-4-evening-devotional/",
+     ["verses/bible-verses-for-night", "verses/bible-verses-about-sleep", "prayers/night-prayer", "bible-timeline/psalms-of-david", "verses/bible-verses-about-anger", "verses/bible-verses-about-peace"]),
 }
 def link_blocks(keys=None):
     n = 0
@@ -970,7 +1073,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
