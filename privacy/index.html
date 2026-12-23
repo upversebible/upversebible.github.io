@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UpVerse Privacy Policy | UpVerse Bible</title>
-<meta name="description" content="How the UpVerse Bible app handles your information.">
+<meta name="description" content="How UpVerse handles Stories playback, purchases, prayer requests, app features and website visits, and how to ask us to remove your data.">
 <link rel="canonical" href="https://upversebible.com/privacy/">
 <meta name="apple-itunes-app" content="app-id=6839408539">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="UpVerse Bible"><meta name="application-name" content="UpVerse Bible"><meta name="apple-mobile-web-app-title" content="UpVerse Bible">
-<meta property="og:title" content="UpVerse Privacy Policy | UpVerse Bible"><meta property="og:description" content="How the UpVerse Bible app handles your information.">
+<meta property="og:title" content="UpVerse Privacy Policy | UpVerse Bible"><meta property="og:description" content="How UpVerse handles Stories playback, purchases, prayer requests, app features and website visits, and how to ask us to remove your data.">
 <meta property="og:url" content="https://upversebible.com/privacy/"><meta property="og:image" content="https://upversebible.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://upversebible.com/og.png">
@@ -238,37 +238,69 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <main id="main">
 <section class="sec"><div class="wrap narrow"><section class="info" id="privacy">
 <h1 class="h1">Privacy policy</h1>
-<p class="muted">Effective November 26, 2026 · Updated December 6, 2026</p>
-<p>The UpVerse app has no accounts, no sign-up, no ads, no analytics SDKs and no tracking. We don't sell or share data with anyone. The website, upversebible.com, uses analytics to count visits; see <a href="#website">This website</a> below.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">What stays on your iPhone</h2>
-<p>Your progress (XP, levels, quests, streaks, bookmarks, saved verses, language and settings) is stored only on your device. We never see it, and it's deleted if you delete the app.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Prayer Wall</h2>
-<p>The Prayer Wall is optional. If you post a prayer request, we store:</p>
+<p class="muted">Effective November 26, 2026 · Revised December 22, 2026</p>
+<p>You can use UpVerse without creating an UpVerse account. A nickname is enough for the welcome screen. The iPhone app has no ads. We don’t sell personal information.</p>
+<p><a href="#stories">Stories and purchases</a> · <a href="#wall">Prayer Wall</a> · <a href="#choices">Your choices</a> · <a href="#website">Website analytics</a></p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">What stays on your iPhone</h2>
+<p>UpVerse saves your nickname, preferences, bookmarks, saved verses, reading progress, streaks and Stories playback position on your device. A nickname can leave your phone if you include it in a prayer request. When you share a verse, Apple’s share sheet sends it to the app or person you choose.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="stories">Stories and purchases</h2>
+<p>Apple handles billing for Stories subscriptions and supporter gifts. UpVerse does not receive your payment card details. The app checks purchase records signed by Apple to restore purchases and determine which features you can use. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a> and our <a href="/terms/#stories">subscription terms</a>.</p>
+<p>To play a Story, the app sends the episode number and proof signed by Apple to our playback service on Supabase. For episodes 1–5, the proof confirms the app installation. For subscriber episodes, it includes the subscription product, transaction identifiers and dates. Our service asks Apple to confirm current subscription status for paid access in the App Store version. It then issues a video link that expires after ten minutes.</p>
+<p>The playback service processes the proof for that request. Its code does not save the proof or a viewing history in the app database. Depending on your app version, Supabase or Cloudflare Stream delivers the video. The video provider receives your IP address, the requested video and its temporary access token. UpVerse does not send Apple purchase records to Cloudflare. Technical logs may record video requests.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="wall">Prayer Wall</h2>
+<p>The Prayer Wall is optional. Supabase stores a request’s text, topic, language, posting time and any nickname you include. Other readers can see published requests. The form starts with your welcome nickname. Change it or choose <strong>Post anonymously</strong> to leave your name off the post. Avoid full names, contact information, medical details and other private information about yourself or anyone else.</p>
+<p>A random identifier from your phone connects your posts, prayer taps and reports, even when you hide your name. It lets you manage requests and helps us count prayers, review reports and enforce <a href="/terms/#wall">community rules</a>. The wall provides a coded author identifier so readers can block another author. Reports include the reason selected.</p>
+<p>Requests that pass automatic checks can appear on the wall without waiting for a moderator. Supabase is configured to send an alert through Discord for each new request and each report. Alerts can include the request text, any nickname shown on the post, the language, the post identifier and the reason for a report.</p>
+<p>Only the UpVerse owner has access to reports for moderation. The owner reviews them within 24 hours. The owner manually deletes moderation copies when the issue is resolved. Deleting those copies does not remove posts or reports from the wall database.</p>
+<p>To request deletion, open <strong>Prayer Wall</strong>, choose <strong>My requests</strong> and tap <strong>Delete</strong> on your post. The app hides it from your list immediately. Once the server deletes the post, it also removes the related prayer taps and reports from the wall database.</p>
+<p><strong>My requests</strong> shows up to 30 of your most recent requests that haven’t been hidden. Hiding a post during moderation leaves it in the database. Ban records and backups may remain after a post is deleted. Deleting the app does not remove your posts. If a request is missing from your list or reappears after you refresh, <a href="#choices">contact us</a> for help.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">Daily Amen and prayer counts</h2>
+<p>When you tap Amen on the daily verse or finish the Lord’s Prayer, the app sends Supabase the day, the action and a code that changes by day and action. We use these records to avoid duplicate counts, show totals and understand participation. You can tap Amen again to take it back. This adjusts the count and may leave an inactive record.</p>
+<p>We keep daily totals. Individual records become eligible for deletion when their date is more than two calendar days old in UTC. Cleanup runs on some later taps, so deletion can take longer.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">Lock Screen cards</h2>
+<p>To start a morning or evening card, UpVerse uses Apple’s Live Activities. Once a push token is available, the app can send it to Supabase together with an installation identifier, time zone, language, card choices and times. Supabase stores active schedules and sends delivery requests to Apple.</p>
+<p>To remove your schedule, turn off both cards under <strong>You</strong> while connected to the internet. The server removes the registration after a successful sync. You can also turn off Live Activities in iPhone settings. If you no longer have the app, contact us for help.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">Audio and live listening</h2>
+<p>When you stream Scripture, UpVerse requests audio and reading information from GitHub and our website. To count listeners for <strong>The Bible, Live</strong>, the app sends a daily random identifier, a session identifier and playback updates to a service hosted by Cloudflare. Other listeners see the combined count. Pausing playback stops the recurring listening updates.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">Service providers and records</h2>
+<p>We use the providers described here to operate these features. Each provider handles requests under its own security and data protection terms. Services that deliver content and operate the app may retain technical records such as IP addresses, requested files, timestamps and error details for delivery, troubleshooting and security. How long those records remain depends on the service and its settings.</p>
+<p>Apple may share combined download and usage statistics with us, depending on your settings. If you contact support, we use your email address and message to respond and follow up. The owner deletes support emails when your issue is resolved.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="choices">Your choices and deletion requests</h2>
+<p>To ask about information we hold, withdraw permission or request deletion, email <a href="mailto:upverse.app@gmail.com">upverse.app@gmail.com</a>. Tell us which feature you used and roughly when. Please don’t send passwords, payment details or private prayer text. We may need more information to locate a record, especially when there is no account. We cannot identify your contribution to a combined total from your email address.</p>
+<p>We don’t knowingly collect personal information from children under 13. Please contact us if you believe a child has shared personal information so we can investigate and remove it.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="website">This website</h2>
+<p>When you visit upversebible.com, your browser requests pages from GitHub Pages and fonts from Google. These services receive technical details such as your IP address. The native iPhone app does not run the website’s analytics scripts.</p>
 <ul>
-<li>the text you write, the nickname you choose (if any), a topic and your language;</li>
-<li>a random anonymous ID created on your phone, so you can see and delete your own posts, and so we can block someone who breaks the rules.</li>
+<li><strong>GoatCounter</strong> counts visits and App Store clicks without cookies. Reports include pages, referring sites, country, browser and screen size.</li>
+<li><strong>Google Analytics</strong> uses cookies to measure visits, approximate location, device types and page use. The site uses your browser’s time zone and any saved choice to decide whether to ask first. If you see a prompt, Google Analytics starts only after you choose OK. Otherwise it may start automatically. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</li>
+<li>We may keep campaign labels in your browser for this session and pass them to Apple when you follow an App Store link. This helps us understand which pages and campaigns bring people to the app.</li>
 </ul>
-<p>Posts are public to other UpVerse users. Don't include your full name, address, phone number or other private details (links, emails and phone numbers are blocked). We also keep the "pray" taps and reports linked to that anonymous ID. This information is not linked to your name, Apple ID or email, and is stored with our database provider, Supabase. You can delete your posts at any time from My requests, or email us to have them removed.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Purchases</h2>
-<p>Gifts are processed entirely by Apple. We never receive your name, email or payment details. Apple's privacy policy applies to those transactions: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">App Store statistics</h2>
-<p>Apple may share anonymous, combined statistics with us (like number of downloads) if you've allowed sharing with app developers in your iPhone settings.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Sharing</h2>
-<p>When you share a verse, it goes through Apple's share sheet to the app you choose. UpVerse doesn't send it anywhere else.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Children</h2>
-<p>UpVerse is suitable for all ages. We don't knowingly collect personal information from children under 13. The Prayer Wall asks people not to post personal details, and we remove any we find.</p>
-<h2 id="website" style="font-size:18px;margin:18px 0 4px">This website</h2>
-<p>To see which pages help people, upversebible.com counts visits in two ways:</p>
-<ul>
-<li><strong>GoatCounter</strong>, a privacy-friendly counter. It uses no cookies and doesn't give you an identifier or follow you across sites. We see totals only: pages viewed, the site you came from, country, browser, screen size and taps on the App Store button.</li>
-<li><strong>Google Analytics</strong>, which sets cookies to count returning visits and shows us approximate location (country, region, city), device type and how pages are used. Outside Europe, the UK and Switzerland it runs when you visit. In those regions it runs only if you tap <strong>OK</strong> on the small notice. Google processes this data under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
-</ul>
-<p>Don't want to be counted by Google Analytics? <a href="/#no-analytics" onclick="try{localStorage.setItem('upv_consent','no')}catch(e){};this.textContent='Done: Google Analytics is off in this browser.';return false">Turn off Google Analytics in this browser</a>. <a href="#" onclick="try{localStorage.removeItem('upv_consent')}catch(e){};location.reload();return false">Reset my choice</a>. We don't sell this data or use it for ads, and the UpVerse app doesn't use either service.</p>
-<h2 id="email" style="font-size:18px;margin:18px 0 4px">Daily verse email</h2><p>If you sign up for the daily verse email, your email address is stored by <strong>Kit</strong> (kit.com), the service that sends it. We use it only to send the daily verse; you confirm your address first and can unsubscribe from any email. Kit processes it under its own <a href="https://kit.com/privacy">privacy policy</a>. We never sell your email address.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Changes</h2>
-<p>If this policy changes, we'll update this page and the date above.</p>
-<h2 style="font-size:18px;margin:18px 0 4px">Contact</h2>
-<p>Privacy questions: <a href="mailto:upverse.app@gmail.com">upverse.app@gmail.com</a></p>
+<p><a href="#website" id="disable-google">Turn off Google Analytics in this browser</a> · <a href="#website" id="reset-google">Reset this choice</a></p>
+<p id="analytics-result" role="status" aria-live="polite"></p>
+<script>
+(function(){
+  var status = document.getElementById('analytics-result');
+  function change(disable) {
+    try {
+      if (disable) localStorage.setItem('upv_consent','no');
+      else localStorage.removeItem('upv_consent');
+      location.reload();
+    } catch (error) {
+      status.textContent='This browser could not save the setting. Check your site storage permissions.';
+    }
+  }
+  document.getElementById('disable-google').onclick=function(event){event.preventDefault();change(true);};
+  document.getElementById('reset-google').onclick=function(event){event.preventDefault();change(false);};
+  try {
+    if (localStorage.getItem('upv_consent')==='no') status.textContent='Google Analytics is off in this browser.';
+  } catch (error) {}
+})();
+</script>
+<p>Your choice applies to future page loads in this browser. Resetting it restores the default for your browser’s time zone. You can clear existing cookies in browser settings. These controls apply only to Google Analytics.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="email">Daily verse email</h2>
+<p>If you sign up, Kit stores your email address and sends the daily verse. You can unsubscribe from any message or <a href="mailto:upverse.app@gmail.com">ask us to delete your email record</a>. See <a href="https://kit.com/privacy">Kit’s privacy policy</a>.</p>
+<h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">Policy updates</h2>
+<p>We’ll post revisions here and update the date above. For privacy questions, email <a href="mailto:upverse.app@gmail.com">upverse.app@gmail.com</a>.</p>
 </section></div></section></main>
 <footer class="foot"><div class="wrap">
 <div class="fcols"><div><strong>Read</strong><a href="/bsb/">Read the Bible</a><a href="/audio-bible/">Audio Bible</a><a href="/verse-of-the-day/">Verse of the Day</a><a href="/prayers/">Prayers</a><a href="/saved/">Saved verses</a></div>
