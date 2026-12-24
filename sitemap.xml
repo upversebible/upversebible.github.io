@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://upversebible.com/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-3-16/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/psalm-23/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/verses/psalm-91/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/verses/psalm-91/</loc><lastmod>2026-12-24</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/verses/psalm-91/under-his-wings.jpg</video:thumbnail_loc><video:title>Psalm 91:4 — Under His Wings</video:title><video:description>In this short animation, a wing shelters a seedling from a storm as Barry Hays reads Psalm 91:4 from the Berean Standard Bible.</video:description><video:content_loc>https://upversebible.com/verses/psalm-91/under-his-wings.mp4</video:content_loc><video:duration>10</video:duration></video:video></url>
   <url><loc>https://upversebible.com/verses/jeremiah-29-11/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/proverbs-3-5-6/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/philippians-4-13/</loc><lastmod>2026-12-08</lastmod></url>
