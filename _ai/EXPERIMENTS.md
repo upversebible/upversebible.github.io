@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261224-1 · Moses and the Red Sea: answer-first BSB intro, context, 6 questions, new description, 2 links in · SEO agent
+- Change: /stories/moses-and-the-red-sea/ opens with a complete short answer (Exodus 14), then what came before (Exodus 13:18, the pillar, Moses' words in 14:13-14) and after (14:19-27, the song in 15:1), quoted from the BSB. Fixes two errors in the old intro: a KJV phrase in the BSB text ("The Lord shall fight for you") and "the rescue Israel remembers at every Passover" (Passover recalls the night of the tenth plague, not the crossing). "Common questions" goes from 2 to 6 (where; did Moses part it himself; how long; what Moses said; Red Sea or Sea of Reeds; BSB vs KJV wording); FAQPage data matches. Meta/og description opens "Where does Moses part the Red Sea in the Bible?" (it said "key KJV verses"). Closing line links /bsb/exodus/14/ and /bsb/exodus/15/. New links in from /people-of-the-bible/moses/ and /places-of-the-bible/red-sea/. Title, H1, key verses and audio unchanged. Quotes checked against /bsb/exodus/13–15/ and /bible/exodus/14–15/. Text also in `_sitebuild/stories_data.py`.
+- Why: Search Console Dec 16–22: the page has 44 of the site's 244 impressions (pos 57.6) and "moses and the red sea" (6 @ 59.3) leads a cluster of about 30 Red Sea queries; 28 days: 9 Red Sea queries, 44 impr @ 57.1. Biggest cluster worse than 10 with one clear page not in a test, control or broad term. Same treatment as T-20261221-1.
+- Should move: Red Sea queries (moses and the red sea, moses parts the red sea, israel crosses the red sea, bible verse where moses parted the red sea) and the page's position.
+- Pages: /stories/moses-and-the-red-sea/. Controls: /stories/jonah-and-the-whale/ (7d 52 @ 69.5) and /stories/the-fiery-furnace/ (7d 20 @ 61.1), unchanged. Text and links changed together.
+- Baseline (Dec 16–22): page 44 impr, 0 clicks, pos 57.6; site 244 impr, 0 clicks, pos 64.7.
+- Check on: Jan 7 (early), Jan 21 2027 (verdict). Judge against controls.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261223-1 · Repentance verses: plain "What does the Bible say about repentance of sin?" lead, 5 visible questions, description, 2 links in · SEO agent
 - Change: /verses/bible-verses-about-repentance/ lead now answers the search in the BSB (Acts 3:19 with its setting, 1 John 1:9). New "Questions about repentance" section (visible H3s, answer and verse in the first sentence): What is repentance in the Bible? (Acts 26:20, Matthew 3:8 with who was addressed); Is feeling sorry the same as repenting? (2 Corinthians 7:9–10 in context); What is a prayer of repentance? (Psalm 51 heading and 51:10, 2 Samuel 12:13, link to /bsb/psalms/51/ read by Barry Hays); Will God forgive me if I repent? (1 John 1:9, Proverbs 28:13, Luke 15:20, link to /bsb/luke/15/); How does the KJV say it? (2 Corinthians 7:10 and Proverbs 28:13, checked against /bible/). Meta/og/Article description now opens "What does the Bible say about repentance of sin?". New Related-topics links from /verses/bible-verses-about-grace/ and /verses/bible-verses-about-mercy/. Title, H1 and the 10 verses unchanged. Edited in the page HTML (`topics_data.py` still holds the old lead). Every quote copied from the site's /bsb/ and /bible/ pages.
 - Why: Search Console could not be read today (Chrome not connected), so this uses the Dec 22 read (data Dec 14–20): "scripture for repentance of sin" 6 impr @ 53.0, the topic query with the most impressions and position worse than 10 that is not in a test, a control or a broad term. Every target-search page (/the-bible-live/, /bsb/, BSB chapters, /audio-bible/, /bible-reading-plan/) is in an open test or a control. SEO_CHECKS 3b (context, checked comparison, BSB audio, questions).
@@ -240,7 +251,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: changed /stories/noahs-ark/ (link source) and target /biblical-archaeology/noahs-ark-discovery/ (unchanged itself); control /biblical-archaeology/dead-sea-scrolls/ (12 impr, pos 40.8), unchanged
 - Baseline: investigation page 98 impr, 1 click, pos 10.4 (28 days to Dec 10 read, data from Dec 2)
 - Check on: Dec 24 (early look) and Jan 7, 2027 (verdict)
-- Result:
+- Result: early look Dec 24 (28 days to Dec 22): investigation page 122 impr, 1 click, pos 10.1 (baseline 98 / 1 / 10.4); "noah's ark found 2026" 13 @ 15.7 (was 11 @ 9.5), "noah's ark found" 15 @ 56.5 (was 5 @ 60.8). Control /biblical-archaeology/dead-sea-scrolls/ 16 @ 41.7 (was 12 @ 40.8). Flat, inside the core update and the Dec 15–16 drop; /stories/noahs-ark/ 7d 6 @ 57.7. Too early.
 - Verdict:
 - Lesson:
 
