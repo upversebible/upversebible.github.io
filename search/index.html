@@ -253,14 +253,18 @@ function go(){var v=q.value.trim();history.replaceState(null,'','?q='+encodeURIC
 var out=[],m=v.match(/^(.+?)\s*(\d+)(?:\s*[:.]\s*(\d+))?\s*$/);
 if(m){var b=findBook(m[1]);if(b){var c=+m[2];if(c>=1&&c<=b[1][2]){var u='/bible/'+b[1][1]+'/'+c+'/'+(m[3]?'#v'+m[3]:'');out.push('<a class="card hit" href="'+u+'"><strong>'+e(b[1][0]+' '+c+(m[3]?':'+m[3]:''))+'</strong><p>Open in the Bible reader</p></a>')}}}
 var b2=findBook(v);if(b2&&!m)out.push('<a class="card hit" href="/bible/'+b2[1][1]+'/"><strong>'+e(b2[1][0])+'</strong><p>'+b2[1][2]+' chapters</p></a>');
-var n=norm(v);IDX.pages.forEach(function(p){if(norm(p[0]).indexOf(n)>=0)out.push('<a class="card hit" href="'+p[1]+'"><strong>'+e(p[0])+'</strong><p>'+e(p[2])+'</p></a>')});
+var n=norm(v);IDX.pages.forEach(function(p){if(n && (norm(p[0]).includes(n) || (p[3] && norm(p[3]).includes(n))))out.push('<a class="card hit" href="'+p[1]+'"><strong>'+e(p[0])+'</strong><p>'+e(p[2])+'</p></a>')});
 res.innerHTML=(out.length?'<h2 class="rh">Pages <span>'+Math.min(out.length,30)+(out.length>30?' of '+out.length:'')+'</span></h2>':'')+out.slice(0,30).join('')+'<div id="kw"></div>';
 if(m||n.length<3)res.style.minHeight='';if(!m&&n.length>=3){var kw=document.getElementById('kw');kw.innerHTML='<p class="muted">Searching the whole Bible…</p>';
-(KJV?Promise.resolve(KJV):fetch('/search/kjv.json').then(function(r){return r.json()})).then(function(K){KJV=K;var hits=[],re=new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+(KJV?Promise.resolve(KJV):verseIndex()).then(function(K){KJV=K;var hits=[],re=new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
 for(var bi=0;bi<K.length&&hits.length<50;bi++)for(var ci=0;ci<K[bi].length&&hits.length<50;ci++)for(var vi=0;vi<K[bi][ci].length&&hits.length<50;vi++){if(re.test(K[bi][ci][vi]))hits.push([bi,ci,vi])}
-res.style.minHeight='';kw.innerHTML=hits.length?'<h2 class="rh">Verses containing “'+e(v)+'” <span>'+(hits.length>=50?'first 50':hits.length)+'</span></h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit kvh" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]]).replace(new RegExp('('+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'})}}
-var P0=new URLSearchParams(location.search).get('q');if(P0&&P0.trim().length>=3)fetch('/search/kjv.json').then(function(r){return r.json()}).then(function(K){KJV=KJV||K}).catch(function(){});
-fetch('/search/index.json').then(function(r){return r.json()}).then(function(d){IDX=d;var p=P0;if(p){q.value=p;go()}else{res.style.minHeight=''}});
+res.style.minHeight='';kw.innerHTML=hits.length?'<h2 class="rh">Verses containing “'+e(v)+'” <span>'+(hits.length>=50?'first 50':hits.length)+'</span></h2>'+hits.map(function(h){var bk=IDX.books[h[0]],r=bk[0]+' '+(h[1]+1)+':'+(h[2]+1);return '<a class="card hit kvh" href="/bible/'+bk[1]+'/'+(h[1]+1)+'/#v'+(h[2]+1)+'"><strong>'+e(r)+'</strong><p>'+e(K[h[0]][h[1]][h[2]]).replace(new RegExp('('+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')+'</p></a>'}).join('')+(hits.length>=50?'<p class="muted">Showing the first 50 verses.</p>':''):'<p class="muted">No verses found with that word.</p>'}).catch(function(){if(kw.isConnected){res.style.minHeight='';kw.innerHTML='<p class="muted">Verse text could not load. Check your connection and try searching again.</p>'}})}}
+var P0=new URLSearchParams(location.search).get('q');var verseRequest;
+function verseIndex(){
+ if(!verseRequest)verseRequest=fetch('/search/kjv.json').then(function(r){if(!r.ok)throw Error('Verse index unavailable');return r.json()}).catch(function(err){verseRequest=null;throw err});
+ return verseRequest;
+}
+fetch('/search/index.json?v=20261224').then(function(r){return r.json()}).then(function(d){IDX=d;var p=P0;if(p){q.value=p;go()}else{res.style.minHeight=''}}).catch(function(){res.style.minHeight='';res.textContent='Search is unavailable. Please refresh to try again.'});
 var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){if(IDX)go()},350)});q.form.addEventListener('submit',function(){if(IDX)go()});q.focus();})();</script></main>
 <footer class="foot"><div class="wrap">
 <div class="fcols"><div><strong>Read</strong><a href="/bsb/">Read the Bible</a><a href="/audio-bible/">Audio Bible</a><a href="/verse-of-the-day/">Verse of the Day</a><a href="/prayers/">Prayers</a><a href="/saved/">Saved verses</a></div>
