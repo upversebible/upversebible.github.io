@@ -888,6 +888,108 @@ def page_psalm4():
           '<a href="/devotional/">Short devotionals, one verse each</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("'+D.n[t[0]]+' '", "'+(D.n[t[0]]==='Psalms'?'Psalm':D.n[t[0]])+' '").replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page 8: What is Epiphany in the Bible? (Dec 24, 2026) ----------------
+# Listening times come from the BSB audio the site plays (the-bible-live/bsb/data.json). The live box shows when
+# The Bible, Live next reads Matthew 2, Isaiah 60 and Matthew 3 (ASH_JS, same shared clock and data as the player).
+# Word counts for epiphaneia (Strong's 2015) and magos (Strong's 3097) are from Bible Hub, linked on the page.
+EPIPHANY_LIVE = [("Matthew", 2), ("Isaiah", 60), ("Matthew", 3)]
+def page_epiphany():
+    path = "/what-is-epiphany-in-the-bible/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    m2 = secs("Matthew", 2) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in EPIPHANY_LIVE])
+    title = "What Is Epiphany in the Bible? | UpVerse Bible"
+    desc = ("Many churches keep Epiphany on January 6 for the Magi’s visit in Matthew 2:1–12. The word is not in English Bibles, "
+            "but its Greek original is. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "What is Epiphany in the Bible?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("The visit of the wise men", "/bible-timeline/wise-men/"), ("What is Epiphany in the Bible?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Matthew 2:1", "“Magi from the east”", "“wise men from the east”"),
+        ("Matthew 2:9", "“where the Child was”", "“where the young child was”"),
+        ("Matthew 2:10", "“they rejoiced with great delight”", "“they rejoiced with exceeding great joy”"),
+        ("Matthew 2:12", "“having been warned in a dream”", "“being warned of God in a dream”"),
+        ("Isaiah 60:6", "“bearing gold and frankincense”", "“bring gold and incense”"),
+        ("Titus 2:13", "“glorious appearance”", "“glorious appearing”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/wise-men/">The visit of the wise men</a> › What is Epiphany?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">What is Epiphany in the Bible?</h1>'
+          '<p class="lead" style="max-width:none">Epiphany is a feast many Western churches keep on January 6 to remember the Magi, the wise men from the east, coming to worship the child Jesus (Matthew 2:1–12). '
+          'The word “Epiphany” is not in English Bibles, and Scripture gives no date for the feast. The event is in the Bible, though, and so is the Greek word behind the name, '
+          '<em>epiphaneia</em>, “appearing.” Paul uses it for Christ’s coming: “the appearing of our Savior, Christ Jesus” (2 Timothy 1:10). '
+          'In 2027 Epiphany falls on Wednesday, January 6.</p>'
+          '<p>Below: the Magi’s visit in Matthew 2, the passage in context, the BSB and KJV wordings readers notice, and answers to common questions. '
+          f'You can also <a href="/bsb/matthew/2/">read and listen to Matthew 2</a>; the whole chapter takes about {m2:.0f} minutes in our BSB audio.</p>'
+          '<h2>The visit of the Magi: Matthew 2:1–12</h2>'
+          '<p>Matthew is the only Gospel that tells this story. The Magi follow a star to Jerusalem, Herod sends them on to Bethlehem, and they find the child and worship him.</p>'
+          + nquote("Matthew 2:1-2") +
+          '<p>Herod is disturbed (Matthew 2:3). He asks the chief priests and scribes where the Christ was to be born. They answer with the prophecy of Micah 5:2: “out of you will come a ruler” (Matthew 2:6). '
+          'Herod sends the Magi on to Bethlehem and asks them to report back “so that I too may go and worship Him” (Matthew 2:8).</p>'
+          + nquote("Matthew 2:9-11") + nquote("Matthew 2:12") +
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear Matthew 2 on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule. Here is what it is reading now. It also shows when it next reaches Matthew 2 (the Magi), '
+          'Isaiah 60 (“Nations will come to your light”) and Matthew 3 (the baptism).</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Matthew 2 in context</h2>'
+          '<p><strong>Who speaks, and to whom?</strong> The Magi speak first, asking in Jerusalem: “Where is the One who has been born King of the Jews?” (Matthew 2:2). '
+          'Herod then questions the chief priests and scribes (2:4), meets the Magi in secret to learn “the exact time the star had appeared” (2:7) and sends them to Bethlehem (2:8). '
+          'Matthew records no more words from the Magi. They are warned in a dream and go home “by another route” (2:12).</p>'
+          '<p><strong>What comes before?</strong> Matthew 1:18–25 tells of Joseph’s dream and the birth: “he gave Him the name Jesus” (Matthew 1:25). '
+          'Matthew 2:1 picks up “after Jesus was born in Bethlehem in Judea, during the time of King Herod.” Luke tells the shepherds’ visit, the presentation in the temple and the return to Nazareth (Luke 2:8–39); '
+          'Matthew does not mention them. The Bible does not say how the two accounts fit in time.</p>'
+          '<p><strong>What comes after?</strong> An angel tells Joseph in a dream to flee to Egypt with the child and his mother (Matthew 2:13–15). Herod, “outwitted by the Magi,” has the boys of Bethlehem two years old and under killed (2:16). '
+          'After Herod dies the family settles in Nazareth (2:19–23).</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our Bible timeline places <a href="/bible-timeline/wise-men/">the visit of the wise men</a> in the life of Jesus, within about two years of the birth. '
+          'It sits between <a href="/bible-timeline/presentation-at-temple/">Jesus presented at the temple</a> and <a href="/bible-timeline/flight-into-egypt/">the flight into Egypt</a>. The timing is an estimate; Matthew gives no date.</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>The BSB keeps the Greek word <em>magoi</em> as “Magi”; the KJV translates it “wise men.” The other differences are small. Each row is quoted from our own BSB and KJV text.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about Epiphany</h2>'
+          '<h3>Is Epiphany in the Bible?</h3><p>The feast is not: no verse names Epiphany or January 6, but the event it remembers is Matthew 2:1–12. '
+          'The Greek noun <em>epiphaneia</em> does appear, six times in Paul’s letters, for example “the glorious appearance of our great God and Savior Jesus Christ” (Titus 2:13). '
+          'The BSB translates it “appearing” or “appearance” (and “majesty” in 2 Thessalonians 2:8, where the KJV has “brightness”). '
+          'Source: <a href="https://biblehub.com/greek/2015.htm" rel="noopener">Strong’s Greek 2015, epiphaneia (Bible Hub)</a>, which lists 2 Thessalonians 2:8, 1 Timothy 6:14, 2 Timothy 1:10, 4:1, 4:8 and Titus 2:13.</p>'
+          + nquote("Titus 2:13") +
+          '<h3>What does the word Epiphany mean?</h3><p>Epiphany means “appearing” or “manifestation,” from the Greek word Paul uses in 2 Timothy 1:10: God’s grace was revealed “through the appearing of our Savior, Christ Jesus.” '
+          'Strong’s dictionary defines <em>epiphaneia</em> as “a manifestation, i.e. (specially) the advent of Christ (past or future).” A related verb is in Titus 2:11: “the grace of God has appeared, bringing salvation to everyone.” '
+          'Western churches link the name to Matthew 2, where the child is shown to Magi “from the east.”</p>'
+          '<h3>When is Epiphany in 2027?</h3><p>Many churches keep Epiphany on Wednesday, January 6, 2027, the twelfth day after Christmas Day, though Matthew 2:1 gives no date. It says only that the Magi came “during the time of King Herod.” '
+          'Churches that follow the older Julian calendar keep January 6 on what is January 19 on our calendar. Some churches move the celebration to the nearest Sunday, January 3 in 2027.</p>'
+          '<h3>Who were the Magi?</h3><p>Matthew 2:1 calls them “Magi from the east” and says no more about where they came from. '
+          'Strong’s dictionary defines <em>magos</em> as “a Magian, i.e. Oriental scientist,” and by implication “a magician.” The same Greek word appears in only one other New Testament passage, '
+          'for the sorcerer Bar-Jesus, also called Elymas (Acts 13:6, 8). Matthew does not give their names or their number. '
+          'Source: <a href="https://biblehub.com/greek/3097.htm" rel="noopener">Strong’s Greek 3097, magos (Bible Hub)</a>. Read more on <a href="/bible-timeline/wise-men/">the visit of the wise men</a>, which also covers how many came and what the star was.</p>'
+          '<h3>Were the wise men kings?</h3><p>Matthew never calls them kings; he calls them Magi (Matthew 2:1). The only king on a throne in the story is Herod, and the Magi call the child “King of the Jews” (Matthew 2:2). '
+          'The idea of kings comes from Old Testament verses Christians have long read alongside Matthew 2. One is “Nations will come to your light, and kings to the brightness of your dawn” (Isaiah 60:3). '
+          'Another is “may the kings of Sheba and Seba offer gifts” (Psalm 72:10). Matthew does not quote either verse, so the link is an interpretation.</p>'
+          + nquote("Isaiah 60:3") + nquote("Isaiah 60:6") +
+          '<h3>What do gold, frankincense and myrrh mean?</h3><p>Matthew 2:11 names the three gifts but does not explain them. Isaiah 60:6 pictures people from Sheba “bearing gold and frankincense and proclaiming the praises of the LORD.” '
+          'Myrrh comes back at the end of the Gospels. At the crucifixion Jesus is offered “wine mixed with myrrh” (Mark 15:23). For His burial Nicodemus brings “a mixture of myrrh and aloes” (John 19:39). '
+          'A traditional reading sees gold for a king, frankincense for worship and myrrh for His death. Matthew 2:11 itself gives the gifts no meaning.</p>'
+          '<h3>Why do some churches connect Epiphany with the baptism of Jesus?</h3><p>Because at the baptism a voice from heaven names Jesus: “This is My beloved Son, in whom I am well pleased!” (Matthew 3:17). '
+          'Many Eastern churches keep January 6 mainly as the feast of the baptism, which they call Theophany. Other churches remember the baptism on the Sunday after Epiphany. '
+          'Some also read John 2:11, the first sign at Cana, where Jesus “revealed His glory.” See <a href="/bible-timeline/baptism-of-jesus/">the baptism of Jesus</a> and <a href="/bible-timeline/wedding-at-cana/">the wedding at Cana</a> on our timeline.</p>'
+          + nquote("Matthew 3:16-17") +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/matthew/2/">Read and listen to Matthew 2</a><a href="/bible-timeline/wise-men/">The visit of the wise men</a>'
+          '<a href="/christmas/">The Christmas story</a><a href="/verses/christmas-bible-verses/">Christmas Bible verses</a>'
+          '<a href="/bible-prophecies/born-in-bethlehem/">Born in Bethlehem (prophecy)</a><a href="/bible-prophecies/birth-of-jesus/">Prophecies about the birth of Jesus</a>'
+          '<a href="/bsb/isaiah/60/">Isaiah 60</a><a href="/stories/the-baptism-of-jesus/">The baptism of Jesus (story)</a>'
+          '<a href="/bible-reading-plan/">Bible reading plan</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -910,6 +1012,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["stories/david-and-goliath", "bible-timeline/david-and-goliath", "bible-timeline/david-and-jonathan", "people-of-the-bible/david", "people-of-the-bible/saul", "verses/bible-verses-about-jealousy"]),
  "psalm-4": ('Psalm 4: an evening devotional', "/psalm-4-evening-devotional/",
      ["verses/bible-verses-for-night", "verses/bible-verses-about-sleep", "prayers/night-prayer", "bible-timeline/psalms-of-david", "verses/bible-verses-about-anger", "verses/bible-verses-about-peace"]),
+ "epiphany": ('What is Epiphany in the Bible?', "/what-is-epiphany-in-the-bible/",
+     ["bible-timeline/wise-men", "verses/christmas-bible-verses", "bible-timeline/baptism-of-jesus", "bible-timeline/wedding-at-cana", "bible-prophecies/born-in-bethlehem", "stories/the-baptism-of-jesus"]),
 }
 def link_blocks():
     n = 0
@@ -934,7 +1038,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:

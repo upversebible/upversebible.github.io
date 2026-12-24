@@ -1,6 +1,13 @@
 # SEO audit: https://upversebible.com
 
-Pages checked: 3427 (3420 indexable). FAIL 0 · WARN 0 · INFO 0. Score 100/100 (rough; trend matters more than the number).
+Pages checked: 3443 (3436 indexable). FAIL 0 · WARN 2 · INFO 0. Score 99/100 (rough; trend matters more than the number).
 
 Rules and sources: `_ai/playbooks/SEO_CHECKS.md`. Fix FAILs first; WARNs by impact (case pages with search impressions first).
+
+## WARN
+### Title length (1)
+- /archaeology-news/jerusalem-drainage-channel/ title (before the brand) is 73 chars; Google cuts it. Keep the query in the first ~55: Beneath Jerusalem, Archaeologists Trace a 2,800-Year-Old Drainage Channel
+
+### Meta description (1)
+- /upverse-stories/ description is 162 chars (>160 gets cut)
 
