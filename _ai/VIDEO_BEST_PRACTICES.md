@@ -37,10 +37,19 @@ _What TW likes and what has worked, collected from his decisions through Dec 3, 
 ## Covers, captions and posting
 - Cover: a big close-up face plus a 2–4 word bold white hook in a red box (e.g. "4th Man?"), placed in the lower middle and never on a face. No verse reference or logo on the cover.
 - Caption: a short hook line plus emoji, then the KJV verse with its reference, a share prompt, the OUT NOW plug ("Search UpVerse Bible on the App Store"), and 3–4 focused hashtags (TikTok 3, never more than 5, no #fyp/#viral). Never write "coming soon".
-- YouTube Shorts: title = hook + emoji + `#shorts #bible #<topic>`; description = `#gospelmusic #worshipmusic #christianmusic`.
+- YouTube Shorts title and description: see the Dec 25 rules below.
 - AI label ON for every Midjourney post on social media (but **no** AI labels on the website).
 - Post through TW's Chrome (not vidIQ) to YouTube, TikTok, Instagram and the Facebook Page, then leave and pin the UpVerse plug comment on every platform.
 - Save posting notes (title, caption, hashtags, music, settings, pinned comment) next to the video in TW's `Desktop\UpVerse Content` day folder.
+
+## Christian animation uploads, trailers included (TW, Dec 25, 2026)
+These override older hook, title and hashtag lines here and elsewhere.
+- Frame one is the most striking image in the video, with big title text on it (never over a face).
+- Title: a real question or a conflict. No vague teasers ("Wanna see the best story ever?").
+- Description: 1-2 lines on what happens, the verse, a question for comments, then 3-4 hashtags about the video. No #thechosen, no music hashtags (unless the video is about them).
+- Post daily. Don't delete and re-upload.
+- Check "stayed to watch" at 48 hours (working target over 60%).
+- Trailer, app plug, pinned comment and approval rules stay as before.
 
 ## Deliverables and approval
 - **Always deliver two versions of every cut:** one **without music** (narration + SFX + outro voice) and one **with music** (the assistants' best music choice). Both go in the studio repo `cuts/` and are shared with ChatGPT.
