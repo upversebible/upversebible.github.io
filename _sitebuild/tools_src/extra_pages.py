@@ -990,6 +990,113 @@ def page_epiphany():
           '<a href="/bible-reading-plan/">Bible reading plan</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page #9: how to listen to the Bible while reading along (Dec 25 2026) ----------------
+LISTEN_LIVE = [("Nehemiah", 8), ("Romans", 10), ("Luke", 4)]
+def page_listen():
+    path = "/how-to-listen-to-the-bible-while-reading-along/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    def book_secs(name):
+        b = D["n"].index(name); i = sum(D["c"][:b]); return sum(D["d"][i:i + D["c"][b]])
+    def hm(sec):
+        m = int(round(sec / 60)); return f"{m // 60} h {m % 60} min"
+    tot = sum(D["d"])
+    n8 = secs("Nehemiah", 8) / 60
+    avg = tot / len(D["d"])
+    targets = json.dumps([[D["n"].index(n), c] for n, c in LISTEN_LIVE])
+    title = "How to Listen to the Bible While Reading Along | UpVerse"
+    desc = ("Open a chapter, press Listen and follow the highlighted verse, free in the BSB or KJV. Steps, listening times "
+            "and what Nehemiah 8 shows.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "How to listen to the Bible while reading along", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Audio Bible", "/audio-bible/"), ("How to listen while reading along", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}.ls-steps li{margin:0 0 10px}</style>') + header(active="explore")
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Nehemiah 8:3", "“all the people listened attentively”", "“the ears of all the people were attentive”"),
+        ("Nehemiah 8:8", "“explaining it and giving insight”", "“distinctly, and gave the sense”"),
+        ("Revelation 1:3", "“the one who reads aloud”", "“he that readeth”"),
+        ("1 Timothy 4:13", "“the public reading of Scripture”", "“give attendance to reading”"),
+        ("Luke 8:18", "“Pay attention, therefore, to how you listen.”", "“Take heed therefore how ye hear”"),
+        ("Romans 10:17", "“hearing by the word of Christ”", "“hearing by the word of God”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    trows = ""
+    for label, sec in [("Whole Bible at 1× (1,189 chapters)", tot), ("Whole Bible at 1.25×", tot / 1.25), ("Whole Bible at 1.5×", tot / 1.5),
+                       ("Gospel of Mark (16 chapters)", book_secs("Mark")), ("Gospel of John (21 chapters)", book_secs("John"))]:
+        trows += f'<tr><td>{label}</td><td>{hm(sec)}</td></tr>'
+    trows += f'<tr><td>An average chapter</td><td>about {avg / 60:.0f} min</td></tr>'
+    trows += f'<tr><td>Whole Bible in a year, at 1×</td><td>about {tot / 60 / 365:.0f} min a day</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/audio-bible/">Audio Bible</a> › How to listen while reading along</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">How to listen to the Bible while reading along</h1>'
+          '<p class="lead" style="max-width:none">To listen to the Bible while reading along, open a chapter with its text and audio on one page, press Listen and follow the highlighted verse. '
+          'Every chapter on UpVerse works this way, from Genesis 1:1 to Revelation 22:21, free and with no sign-up. Choose the Berean Standard Bible read by Barry Hays, or the King James Version read by Michael, an AI voice. '
+          'Hearing Scripture read aloud is also how the people of Nehemiah 8 received it: Ezra read the Law “from daybreak until noon,” and “all the people listened attentively” (Nehemiah 8:3).</p>'
+          '<p>Below: the steps, how long listening takes, the scene in Nehemiah 8 in context, the BSB and KJV wordings about reading and hearing, and answers to common questions. '
+          'Try it now with <a href="/bsb/nehemiah/8/">Nehemiah 8 read aloud</a>; the chapter takes about '
+          f'{n8:.0f} minutes in our BSB audio.</p>'
+          '<h2>Five steps to read along with the audio</h2><ol class="ls-steps">'
+          '<li><strong>Open a chapter.</strong> Pick a book in the <a href="/bsb/">Berean Standard Bible</a> or the <a href="/bible/">King James Version</a>. A link at the top of each chapter switches to the other translation.</li>'
+          '<li><strong>Press Listen.</strong> The verse being read is highlighted as the audio plays, so you always know where you are on the page.</li>'
+          '<li><strong>Set the pace and the size.</strong> Speed offers 0.75×, 1×, 1.25× and 1.5×. A− and A+ change the text size. This browser remembers both.</li>'
+          '<li><strong>Jump to a verse.</strong> Tap a verse number to start the audio from that verse, for example to hear a verse again.</li>'
+          '<li><strong>Keep going.</strong> Tick “Auto-play next chapter” to move on without stopping. When you come back, the chapter offers to pick up where you stopped, such as “Resume at 2:14 · verse 16.” '
+          'That position is saved only in your browser.</li></ol>'
+          '<h2>How long it takes to listen</h2>'
+          '<p>These times come from the length of every chapter recording in our BSB audio, the same timings The Bible, Live plays from. The KJV audio is slower; see <a href="/how-long-does-it-take-to-read-the-bible/">how long it takes to read the Bible</a> for its times and for silent reading.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>BSB audio, read by Barry Hays</th><th>Time</th></tr></thead><tbody>{trows}</tbody></table></div>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Read along on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone who opens it hears the same verse. Tap “Read this chapter” there to follow the text. '
+          'Here is what it is reading now. It also shows when it next reaches Nehemiah 8 (Ezra reads the Law), Romans 10 (“faith comes by hearing”) and Luke 4 (Jesus reads in the synagogue).</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Nehemiah 8 in context: a whole city listens</h2>'
+          + nquote("Nehemiah 8:2-3") +
+          '<p><strong>Who reads, and to whom?</strong> Ezra the scribe brings out the Book of the Law of Moses (8:1) and stands on “a high wooden platform built for this occasion” (8:4). '
+          'He reads to “the assembly of men and women and all who could listen and understand” (8:2). The Levites “instructed the people in the Law as they stood in their places” (8:7).</p>'
+          + nquote("Nehemiah 8:8") +
+          '<p><strong>When?</strong> “On the first day of the seventh month” (8:2). Just before, the wall of Jerusalem “was completed in fifty-two days” (6:15), and “by the seventh month the Israelites had settled in their towns” (7:73). '
+          'Our Bible timeline places <a href="/bible-timeline/nehemiah/">Nehemiah rebuilding the walls</a> in 445 BC, in the era “Exile, Faith and Restoration,” after <a href="/bible-timeline/ezra/">Ezra restores worship</a>.</p>'
+          '<p><strong>What comes after?</strong> The people weep “as they heard the words of the Law” (8:9). Nehemiah tells them, “Do not grieve, for the joy of the LORD is your strength” (8:10). '
+          'They rejoice “because they understood the words that had been made known to them” (8:12). Reading on, they find the command to live in booths during the feast of the seventh month (8:14). '
+          'Then, “day after day, from the first day to the last, Ezra read from the Book of the Law of God” (8:18).</p>'
+          '<h2>BSB and KJV: wordings about reading and hearing</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. The biggest difference is Romans 10:17, where the BSB has “the word of Christ” and the KJV “the word of God.”</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about listening to the Bible</h2>'
+          '<h3>Does listening to the Bible count as reading it?</h3><p>Scripture blesses both in Revelation 1:3: “Blessed is the one who reads aloud the words of this prophecy, and blessed are those who hear and obey what is written in it” (Revelation 1:3). '
+          'In Scripture the text is often read aloud to a gathered people. Moses gave the law to the priests and elders and told them to “read this law in the hearing of all Israel” (Deuteronomy 31:9–11). Paul asked the Colossians to have his letter read in the church of the Laodiceans too (Colossians 1:1–2; 4:16). '
+          'Reading itself was often aloud: Philip “heard the man reading Isaiah the prophet” (Acts 8:30).</p>'
+          + nquote("Revelation 1:3") +
+          '<h3>Why read along instead of only listening?</h3><p>Nehemiah 8:8 shows the goal of public reading: “so that the people could understand what was being read.” Reading along is a practical help toward that goal, because your eyes stay on the words you hear. '
+          'Jesus says, “Pay attention, therefore, to how you listen” (Luke 8:18). With the text in front of you, a name or a list is easier to follow, and you can tap a verse number to hear a line again.</p>'
+          + nquote("Luke 8:18") +
+          f'<h3>How long does it take to listen to the whole Bible?</h3><p>About {hm(tot)} for all 1,189 chapters from Genesis 1:1 to Revelation 22:21 in our BSB audio, at normal speed. '
+          f'That is about {tot / 60 / 365:.0f} minutes a day to hear the whole Bible in a year, or {hm(tot / 1.5)} at 1.5× speed. The Bible, Live plays the same recordings end to end in a little over three and a half days.</p>'
+          '<h3>Can I speed up the audio Bible?</h3><p>Yes: every chapter, from Genesis 1:1 to Revelation 22:21, has a Speed setting of 0.75×, 1×, 1.25× or 1.5×, and the highlight keeps pace with the voice at any speed. '
+          'Slower speeds help with long lists of names, such as the Levites in Nehemiah 8:7.</p>'
+          '<h3>Which translation should I listen to?</h3><p>UpVerse has two, compared here on Nehemiah 8:3: the Berean Standard Bible, read by Barry Hays, and the King James Version, read by Michael, an AI voice. You can switch on any chapter. '
+          'The BSB uses modern English, as in “all the people listened attentively” (Nehemiah 8:3). The KJV keeps its older wording: “the ears of all the people were attentive.” The table above shows more pairs.</p>'
+          '<h3>What does “faith comes by hearing” mean?</h3><p>In Romans 10:17 Paul links faith to hearing the message about Christ that is preached. He writes, “faith comes by hearing, and hearing by the word of Christ.” '
+          'Just before, he asks, “how can they believe in the One of whom they have not heard? And how can they hear without someone to preach?” (Romans 10:14). '
+          'Read in context, the verse is about the message being proclaimed. Reading and listening both fit it.</p>'
+          + nquote("Romans 10:14-17") +
+          '<h3>Is there a free audio Bible that highlights the text?</h3><p>Yes: every chapter on UpVerse, for example <a href="/bsb/john/3/">John 3</a> with John 3:16, highlights each verse as it is read, free, with no ads and no account. '
+          'For a nonstop reading with no chapter to choose, open <a href="/the-bible-live/">The Bible, Live</a>. More options are on the <a href="/audio-bible/">Audio Bible</a> page and <a href="/free-audio-bible-no-ads/">free audio Bible with no ads</a>.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/nehemiah/8/">Read and listen to Nehemiah 8</a><a href="/bsb/romans/10/">Romans 10</a><a href="/bsb/luke/4/">Luke 4</a>'
+          '<a href="/audio-bible/">Audio Bible</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a>'
+          '<a href="/bible-reading-plan/">Bible reading plan</a><a href="/how-to-catch-up-on-a-bible-reading-plan/">How to catch up on a reading plan</a>'
+          '<a href="/where-to-start-reading-the-bible/">Where to start reading the Bible</a><a href="/how-long-does-it-take-to-read-the-bible/">How long it takes to read the Bible</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1014,6 +1121,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["verses/bible-verses-for-night", "verses/bible-verses-about-sleep", "prayers/night-prayer", "bible-timeline/psalms-of-david", "verses/bible-verses-about-anger", "verses/bible-verses-about-peace"]),
  "epiphany": ('What is Epiphany in the Bible?', "/what-is-epiphany-in-the-bible/",
      ["bible-timeline/wise-men", "verses/christmas-bible-verses", "bible-timeline/baptism-of-jesus", "bible-timeline/wedding-at-cana", "bible-prophecies/born-in-bethlehem", "stories/the-baptism-of-jesus"]),
+ "listen-read-along": ('How to listen to the Bible while reading along', "/how-to-listen-to-the-bible-while-reading-along/",
+     ["audio-bible", "the-bible-live", "free-audio-bible-no-ads", "bible-timeline/ezra", "bible-timeline/nehemiah", "where-to-start-reading-the-bible"]),
 }
 def link_blocks():
     n = 0
@@ -1038,7 +1147,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
