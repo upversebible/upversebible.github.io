@@ -238,7 +238,7 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <main id="main">
 <section class="sec"><div class="wrap narrow"><section class="info" id="privacy">
 <h1 class="h1">Privacy policy</h1>
-<p class="muted">Effective November 26, 2026 · Revised December 22, 2026</p>
+<p class="muted">Effective November 26, 2026 · Revised December 25, 2026</p>
 <p>You can use UpVerse without creating an UpVerse account. A nickname is enough for the welcome screen. The iPhone app has no ads. We don’t sell personal information.</p>
 <p><a href="#stories">Stories and purchases</a> · <a href="#wall">Prayer Wall</a> · <a href="#choices">Your choices</a> · <a href="#website">Website analytics</a></p>
 <h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px">What stays on your iPhone</h2>
@@ -250,6 +250,7 @@ mark{background:var(--tint);color:inherit;padding:0 2px;border-radius:3px}.rh{fo
 <h2 style="font-size:21px;line-height:1.3;margin:26px 0 6px" id="wall">Prayer Wall</h2>
 <p>The Prayer Wall is optional. Supabase stores a request’s text, topic, language, posting time and any nickname you include. Other readers can see published requests. The form starts with your welcome nickname. Change it or choose <strong>Post anonymously</strong> to leave your name off the post. Avoid full names, contact information, medical details and other private information about yourself or anyone else.</p>
 <p>A random identifier from your phone connects your posts, prayer taps and reports, even when you hide your name. It lets you manage requests and helps us count prayers, review reports and enforce <a href="/terms/#wall">community rules</a>. The wall provides a coded author identifier so readers can block another author. Reports include the reason selected.</p>
+<p>To limit abuse, the wall also keeps a scrambled (salted hash) form of the internet address used to post, pray or report. The wall database does not store the address itself. Prayer taps and reports keep this value until their post is deleted. Entries in the separate activity log are cleared after about 30 days, and a ban can block posting from a connection for 7 days. Anonymous requests show a different author code from your named ones.</p>
 <p>Requests that pass automatic checks can appear on the wall without waiting for a moderator. Supabase is configured to send an alert through Discord for each new request and each report. Alerts can include the request text, any nickname shown on the post, the language, the post identifier and the reason for a report.</p>
 <p>Only the UpVerse owner has access to reports for moderation. The owner reviews them within 24 hours. The owner manually deletes moderation copies when the issue is resolved. Deleting those copies does not remove posts or reports from the wall database.</p>
 <p>To request deletion, open <strong>Prayer Wall</strong>, choose <strong>My requests</strong> and tap <strong>Delete</strong> on your post. The app hides it from your list immediately. Once the server deletes the post, it also removes the related prayer taps and reports from the wall database.</p>
