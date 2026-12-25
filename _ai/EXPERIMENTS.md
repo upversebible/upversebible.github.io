@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261225-1 · Luke 10:20: KJV-and-BSB title, "What does Luke 10:20 mean?" in context, 4 visible questions, new description, 2 links in · SEO agent
+- Change: /devotional/luke-10-20/ title "Luke 10:20 KJV and BSB: Meaning and Prayer" (was "Luke 10:20 Devotional & Prayer (BSB)"); H1 "Luke 10:20: meaning, devotional and prayer"; new description quoting the verse; a "What does Luke 10:20 mean?" section in context (Luke 10:1, 17–19, 21, BSB quotes) labelled as a common reading; 4 questions (who He spoke to; seventy vs seventy-two; "names written in heaven" with Philippians 4:3 and Revelation 21:27; the KJV wording); FAQPage data for all 5. Existing reflection, prayer and verse box unchanged. Links in: "More on this chapter" on /bsb/luke/10/ (KJV /bible/luke/10/ already linked) and a "Luke 10:20 →" button on /devotional/luke-10-16/. Quotes checked against /bsb/luke/10/, /bible/luke/10/, /bsb/philippians/4/, /bsb/revelation-of-john/21/. HTML edit (the devotional generator in `_sitebuild/phase1_build.py` would overwrite it on a full rebuild).
+- Why: Search Console 28 days to Dec 22 (read Dec 24): "luke 10:20 kjv" 17 impressions, 0 clicks, pos 10.1, the striking-distance query with the most impressions not already in a test. The page said "(BSB)" in its title while the search asks for the KJV, and had two sentences of text.
+- Should move: "luke 10:20 kjv" and other Luke 10:20 queries (position into the top 10, first clicks).
+- Pages: /devotional/luke-10-20/. Control: /devotional/luke-10-16/ (only a link button added; read its impressions too) and the whole site.
+- Baseline (28 days to Dec 22): "luke 10:20 kjv" 17 impr, 0 clicks, pos 10.1. Page-level numbers not read (Search Console unavailable Dec 25).
+- Check on: Jan 8 (early), Jan 22 2027 (verdict). Judge against the site total (post-drop level).
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261224-1 · Moses and the Red Sea: answer-first BSB intro, context, 6 questions, new description, 2 links in · SEO agent
 - Change: /stories/moses-and-the-red-sea/ opens with a complete short answer (Exodus 14), then what came before (Exodus 13:18, the pillar, Moses' words in 14:13-14) and after (14:19-27, the song in 15:1), quoted from the BSB. Fixes two errors in the old intro: a KJV phrase in the BSB text ("The Lord shall fight for you") and "the rescue Israel remembers at every Passover" (Passover recalls the night of the tenth plague, not the crossing). "Common questions" goes from 2 to 6 (where; did Moses part it himself; how long; what Moses said; Red Sea or Sea of Reeds; BSB vs KJV wording); FAQPage data matches. Meta/og description opens "Where does Moses part the Red Sea in the Bible?" (it said "key KJV verses"). Closing line links /bsb/exodus/14/ and /bsb/exodus/15/. New links in from /people-of-the-bible/moses/ and /places-of-the-bible/red-sea/. Title, H1, key verses and audio unchanged. Quotes checked against /bsb/exodus/13–15/ and /bible/exodus/14–15/. Text also in `_sitebuild/stories_data.py`.
 - Why: Search Console Dec 16–22: the page has 44 of the site's 244 impressions (pos 57.6) and "moses and the red sea" (6 @ 59.3) leads a cluster of about 30 Red Sea queries; 28 days: 9 Red Sea queries, 44 impr @ 57.1. Biggest cluster worse than 10 with one clear page not in a test, control or broad term. Same treatment as T-20261221-1.
@@ -229,7 +240,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /the-bible-live/ (+3 linking pages). Control: /audio-bible/ (unchanged).
 - Baseline: /the-bible-live/ pos 10.1, 13 impressions, 0 clicks (Search Console Dec 3–9); target queries 0 impressions.
 - Check on: Dec 25 (early), Jan 8 2027 (verdict)
-- Result:
+- Result: early look Dec 25 not possible (Search Console unavailable, Chrome not connected). Last read Dec 24 (28 days to Dec 22): page pos 9.3, 38 impr, 0 clicks; target queries still 0 impressions; control /audio-bible/ 23.5, 220 impr, 4 clicks. Read again next run.
 - Verdict:
 - Lesson:
 
@@ -240,7 +251,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: changed /how-long-does-it-take-to-read-the-bible/; control /bible-reading-time-calculator/ (168 impr, pos 7.4), unchanged
 - Baseline: page 49 impr, 0 clicks, pos 35.6 (Dec 3–9, all data)
 - Check on: Dec 25 (early look) and Jan 8, 2027 (verdict). Seasonal: "read the Bible in a year" searches rise late Dec, so compare against the control page and the whole site.
-- Result:
+- Result: early look Dec 25 not possible (Search Console unavailable). Last read Dec 24 (28 days to Dec 22): page 70 impr, 0 clicks, pos 34.1 (baseline 49 / 0 / 35.6); "how long does it take to listen to the bible" 4 @ 50.8 (unchanged), "how long is the bible audiobook" 5 @ 10.6 (was 2 @ 11.0); control calculator 267 @ 7.8 (was 168 @ 7.4). Flat against the control. Read again next run.
 - Verdict:
 - Lesson:
 
