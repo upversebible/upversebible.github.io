@@ -1232,6 +1232,117 @@ def page_listen():
           '<a href="/where-to-start-reading-the-bible/">Where to start reading the Bible</a><a href="/how-long-does-it-take-to-read-the-bible/">How long it takes to read the Bible</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page #10: why was Jesus baptized? (Dec 26 2026) ----------------
+BAPTIZED_LIVE = [("Matthew", 3), ("Mark", 1), ("Luke", 3), ("John", 1)]
+def page_baptized():
+    path = "/why-was-jesus-baptized/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    m3 = secs("Matthew", 3) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in BAPTIZED_LIVE])
+    title = "Why Was Jesus Baptized? What Matthew 3:15 Says | UpVerse"
+    desc = ("Jesus told John it was “to fulfill all righteousness” (Matthew 3:15). What all four Gospels say about His baptism, "
+            "in context. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Why was Jesus baptized?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("The baptism of Jesus", "/bible-timeline/baptism-of-jesus/"), ("Why was Jesus baptized?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}.bz-list li{margin:0 0 10px}</style>') + header(active="explore")
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Matthew 3:14", "“John tried to prevent Him”", "“John forbad him”"),
+        ("Matthew 3:15", "“It is fitting for us to fulfill all righteousness in this way.”", "“thus it becometh us to fulfil all righteousness”"),
+        ("Mark 1:4", "“for the forgiveness of sins”", "“for the remission of sins”"),
+        ("Mark 1:10", "“the heavens breaking open”", "“the heavens opened”"),
+        ("Luke 3:22", "“in a bodily form like a dove”", "“in a bodily shape like a dove”"),
+        ("John 1:28", "“Bethany beyond the Jordan”", "“Bethabara beyond Jordan”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    grows = ""
+    for g, ref, voice, detail in [
+        ("Matthew", "3:13–17", "“This is My beloved Son”", "John objects and Jesus answers him (3:14–15)."),
+        ("Mark", "1:9–11", "“You are My beloved Son”", "Jesus sees “the heavens breaking open” (1:10)."),
+        ("Luke", "3:21–22", "“You are My beloved Son”", "Jesus is praying when heaven opens; the Spirit comes “in a bodily form like a dove” (3:21–22)."),
+        ("John", "1:29–34", "Not recorded", "John the Baptist tells what he saw: “I saw the Spirit descending from heaven like a dove and resting on Him” (1:32)."),
+    ]:
+        grows += f'<tr><td style="white-space:nowrap">{g} {ref}</td><td>{voice}</td><td>{detail}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/baptism-of-jesus/">The baptism of Jesus</a> › Why was Jesus baptized?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Why was Jesus baptized?</h1>'
+          '<p class="lead" style="max-width:none">Jesus gave the reason Himself when John the Baptist tried to stop Him: “It is fitting for us to fulfill all righteousness in this way” (Matthew 3:15). '
+          'The Gospels add three more. John says he came baptizing so “that He might be revealed to Israel” (John 1:31). At the baptism the Spirit came down on Jesus and a voice from heaven said, '
+          '“This is My beloved Son, in whom I am well pleased!” (Matthew 3:17). And right after it Luke says Jesus was about thirty “when He began His ministry” (Luke 3:23).</p>'
+          '<p>Below: the baptism in Matthew 3, what each Gospel adds, the passage in context, the BSB and KJV wordings readers notice, and answers to common questions. '
+          f'You can also <a href="/bsb/matthew/3/">read and listen to Matthew 3</a>; the whole chapter takes about {m3:.0f} minutes in our BSB audio.</p>'
+          '<h2>The baptism of Jesus: Matthew 3:13–17</h2>'
+          + nquote("Matthew 3:13-17") +
+          '<h2>Four reasons the Bible gives</h2><ol class="bz-list">'
+          '<li><strong>“To fulfill all righteousness.”</strong> These are Jesus’ own words to John, and they are the only reason Jesus states (Matthew 3:15). Matthew does not explain the phrase further. Then “John permitted Him.”</li>'
+          '<li><strong>So He would be revealed to Israel.</strong> John the Baptist says, “the reason I came baptizing with water was that He might be revealed to Israel” (John 1:31). '
+          'He was told the sign to look for: “The man on whom you see the Spirit descend and rest is He who will baptize with the Holy Spirit” (John 1:33).</li>'
+          '<li><strong>The Spirit came on Him and a voice from heaven named Him.</strong> “He saw the Spirit of God descending like a dove and resting on Him” (Matthew 3:16). '
+          'Speaking at the house of Cornelius, Peter says that after “the baptism that John proclaimed,” “God anointed Jesus of Nazareth with the Holy Spirit and with power” (Acts 10:37–38).</li>'
+          '<li><strong>It came at the start of His public ministry.</strong> Luke says Jesus “was about thirty years old when He began His ministry” (Luke 3:23), straight after the baptism. '
+          'When Peter tells the believers that someone must replace Judas, he counts the time with Jesus “beginning from John’s baptism” (Acts 1:21–22).</li></ol>'
+          + nquote("John 1:31-34") +
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear the baptism on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. Here is what it is reading now. '
+          'It also shows when it next reaches the four chapters that tell of the baptism: Matthew 3, Mark 1, Luke 3 and John 1.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Matthew 3 in context</h2>'
+          '<p><strong>Who speaks, and to whom?</strong> John speaks first, to Jesus: “I need to be baptized by You, and do You come to me?” (Matthew 3:14). '
+          'Jesus answers him (3:15). After the baptism “a voice from heaven said, ‘This is My beloved Son, in whom I am well pleased!’” (3:17). '
+          'In Mark and Luke the voice speaks to Jesus: “You are My beloved Son; in You I am well pleased” (Mark 1:11; Luke 3:22).</p>'
+          '<p><strong>What comes before?</strong> John has been preaching in the wilderness of Judea, “Repent, for the kingdom of heaven is near” (Matthew 3:2). '
+          'Crowds come from Jerusalem and Judea, and “confessing their sins, they were baptized by him in the Jordan River” (3:6). '
+          'John tells them that One “more powerful than I” is coming, who “will baptize you with the Holy Spirit and with fire” (3:11). Then “Jesus came from Galilee to the Jordan to be baptized by John” (3:13).</p>'
+          '<p><strong>What comes after?</strong> “Then Jesus was led by the Spirit into the wilderness to be tempted by the devil” (Matthew 4:1). '
+          'Mark says it happened “at once” (Mark 1:12) and that He was there “for forty days” (1:13). The Spirit who came down at the Jordan leads Him there.</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our Bible timeline places <a href="/bible-timeline/baptism-of-jesus/">the baptism of Jesus</a> in the era “The Life of Jesus Christ,” about AD 26–29. '
+          'That date is an estimate; the Gospels give none. It comes after <a href="/bible-timeline/john-the-baptist-announced/">John the Baptist prepares the way</a> and before <a href="/bible-timeline/temptation/">the temptation in the wilderness</a>.</p>'
+          '<h2>What each Gospel adds</h2>'
+          '<p>All four Gospels tell of the Spirit coming down like a dove. Only Matthew records John’s objection and Jesus’ answer. John’s Gospel does not describe the baptism itself; it gives John the Baptist’s testimony about it.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Gospel</th><th>The voice from heaven</th><th>What it adds</th></tr></thead><tbody>{grows}</tbody></table></div>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. The one row where the underlying Greek differs is John 1:28: the BSB reads “Bethany,” the KJV “Bethabara.” Greek manuscripts differ here, and translations follow different ones.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about the baptism of Jesus</h2>'
+          '<h3>Why was Jesus baptized if He had no sin?</h3><p>Jesus gave the reason as “to fulfill all righteousness” (Matthew 3:15), and the Bible never says He was baptized for His own sins. John himself objects: “I need to be baptized by You” (Matthew 3:14). '
+          'Hebrews says Jesus “was tempted in every way that we are, yet was without sin” (Hebrews 4:15). Paul calls Him the One “who knew no sin” (2 Corinthians 5:21). '
+          'Christians explain the baptism in three main ways. He obeyed what God asked of His people. He stood with the sinners He came to save. And the baptism showed Israel who He was. '
+          'Those are interpretations; the text gives His words without comment.</p>'
+          + nquote("Hebrews 4:15") +
+          '<h3>What does “fulfill all righteousness” mean?</h3><p>Matthew 3:15 does not define it, but one common reading is that Jesus means doing what God requires, here by being baptized. '
+          'That reading draws on how Matthew uses “righteousness” elsewhere, as in “Blessed are those who hunger and thirst for righteousness” (Matthew 5:6). '
+          'On that reading, Jesus is saying the baptism is right for Him and John to do; other readings exist, and Matthew gives no comment. The KJV puts it, “thus it becometh us to fulfil all righteousness.”</p>'
+          '<h3>Who baptized Jesus, and where?</h3><p>John the Baptist baptized Jesus in the Jordan River: “Jesus came from Nazareth in Galilee and was baptized by John in the Jordan” (Mark 1:9). '
+          'John 1:28 places John’s baptizing at “Bethany beyond the Jordan,” on the east side of the river. See <a href="/people-of-the-bible/john-the-baptist/">John the Baptist</a> and <a href="/places-of-the-bible/jordan-river/">the Jordan River</a>.</p>'
+          '<h3>How old was Jesus when He was baptized?</h3><p>About thirty: Luke 3:23 says “Jesus Himself was about thirty years old when He began His ministry,” right after telling of the baptism. '
+          'The KJV reads, “Jesus himself began to be about thirty years of age.” Luke’s “about” marks the age as approximate.</p>'
+          '<h3>Did the Holy Spirit appear as a real dove?</h3><p>Luke 3:22 says the Spirit “descended on Him in a bodily form like a dove,” so something visible appeared, and all four Gospels describe it as “like” a dove. '
+          'Matthew, Mark and John use the words “like a dove.” John the Baptist says, “I saw the Spirit descending from heaven like a dove” (John 1:32).</p>'
+          + nquote("Luke 3:21-22") +
+          '<h3>Who heard the voice from heaven?</h3><p>Mark 1:11 and Luke 3:22 say the voice spoke to Jesus, “You are My beloved Son,” and the Gospels do not say whether the crowd heard it. In Matthew 3:17 it speaks of Him: “This is My beloved Son.” '
+          'Matthew 3:16 says Jesus “saw the Spirit of God descending,” and John the Baptist saw it too (John 1:32–34).</p>'
+          '<h3>What happened after Jesus was baptized?</h3><p>The Spirit led Him into the wilderness, where He fasted forty days: “Then Jesus was led by the Spirit into the wilderness to be tempted by the devil” (Matthew 4:1–2). '
+          'Luke adds that He went “full of the Holy Spirit” (Luke 4:1). Afterward He “returned to Galilee in the power of the Spirit” (Luke 4:14). In John’s Gospel, John the Baptist calls Him “the Lamb of God” (John 1:29), and the next day two of his disciples hear him say it again and follow Jesus (John 1:35–37).</p>'
+          + nquote("Matthew 4:1") +
+          '<h3>When do churches remember the baptism of Jesus?</h3><p>The Bible gives no date (Matthew 3:13 says only “at that time”), and many Western churches remember it on the Sunday after Epiphany, January 10 in 2027. '
+          'Many Eastern churches remember the baptism on January 6, which they call Theophany (January 19 on the civil calendar in churches that follow the Julian calendar). See <a href="/what-is-epiphany-in-the-bible/">what is Epiphany in the Bible?</a></p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/matthew/3/">Read and listen to Matthew 3</a><a href="/bsb/mark/1/">Mark 1</a><a href="/bsb/luke/3/">Luke 3</a><a href="/bsb/john/1/">John 1</a>'
+          '<a href="/stories/the-baptism-of-jesus/">The baptism of Jesus (story)</a><a href="/bible-timeline/baptism-of-jesus/">The baptism of Jesus (timeline)</a>'
+          '<a href="/verses/bible-verses-about-baptism/">Bible verses about baptism</a><a href="/people-of-the-bible/john-the-baptist/">John the Baptist</a>'
+          '<a href="/bible-timeline/temptation/">The temptation in the wilderness</a><a href="/what-is-epiphany-in-the-bible/">What is Epiphany?</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1261,6 +1372,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["bible-timeline/wise-men", "verses/christmas-bible-verses", "bible-timeline/baptism-of-jesus", "bible-timeline/wedding-at-cana", "bible-prophecies/born-in-bethlehem", "stories/the-baptism-of-jesus"]),
  "listen-read-along": ('How to listen to the Bible while reading along', "/how-to-listen-to-the-bible-while-reading-along/",
      ["audio-bible", "the-bible-live", "free-audio-bible-no-ads", "bible-timeline/ezra", "bible-timeline/nehemiah", "where-to-start-reading-the-bible"]),
+ "why-baptized": ('Why was Jesus baptized?', "/why-was-jesus-baptized/",
+     ["stories/the-baptism-of-jesus", "bible-timeline/baptism-of-jesus", "people-of-the-bible/john-the-baptist", "places-of-the-bible/jordan-river", "verses/bible-verses-about-baptism", "what-is-epiphany-in-the-bible"]),
 }
 def link_blocks(keys=None):
     n = 0
@@ -1286,7 +1399,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
