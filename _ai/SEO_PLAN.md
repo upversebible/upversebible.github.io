@@ -44,6 +44,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+**Read Dec 26, 2026 (data through Dec 24; /u/5 → authuser=upverse.app@gmail.com opened /u/2).** Days tab: Dec 18 49 · Dec 19 43 · Dec 20 20 · Dec 21 35 · Dec 22 59 · Dec 23 42 · Dec 24 47 (0 clicks every day since Dec 15; no day under half the one before except Dec 20; still the post-drop level, re-check Dec 28). 7 days: 0 clicks, 295 impressions, position 63.6; stories still carry it (Moses/Red Sea, Jonah, fiery furnace, Adam and Eve). 28 days: 76 clicks, 21.9K impressions, CTR 0.3%, position 54.3. Indexing unchanged: 2.91K indexed, 514 not (504 discovered, 3 crawled, 4 redirects, 2 noindex, 1 404 = /the-bible-live/bsb/w/ data folder). Sitemaps: sitemap.xml Success (3,437 discovered, read Dec 26), news-sitemap.xml Success (1 URL, read Dec 23). Google News (28 days): still the same 5 impressions from Dec 15; the three Dec 24 archaeology articles not picked up yet. No errors. Generative AI report not read. Today's change: /devotional/mark-12-30/ for "mark 12:30 kjv" (T-20261226-1). Other "[verse] kjv" queries sitting at 10–11 for the next runs: "mark 8:36 kjv" 8 @ 10.0, "mark 11:25 kjv" 5 @ 10.4, "matthew 5 45 kjv" 5 @ 10.6 (all have /devotional/ pages). Table rows below: 28-day numbers unless marked "7d".
+
 **Dec 25, 2026: Search Console unavailable.** TW's Chrome (Claude in Chrome) was not connected, twice; per the task the built-in browser is not used. No Performance, Pages, Sitemaps or Google News numbers read; no table rows added. The two Dec 25 early looks (T-20261211-1, T-20261211-2) are written from the Dec 24 read. Today's change from that read: /devotional/luke-10-20/ for "luke 10:20 kjv" (T-20261225-1). Recrawl not requested (needs Search Console). Next run: Days tab first, then request indexing for /devotional/luke-10-20/ and check the Dec 24 archaeology news (3 articles now in news-sitemap.xml) for Google News pickup.
 
 **Read Dec 24, 2026 (data Dec 16–22; /u/5 showed another account, `authuser=upverse.app@gmail.com` opened it at /u/2).** Days tab: Dec 16 26 · Dec 17 12 · Dec 18 49 · Dec 19 43 · Dec 20 20 · Dec 21 35 · **Dec 22 59** (0 clicks every day; no day under half the one before except Dec 20, so still the post-drop level, slightly up; re-check Dec 28). 7 days: 0 clicks, 244 impressions, position 64.7; story pages carry most of it (Jonah 52 @ 69.5, Moses and the Red Sea 44 @ 57.6, prophecies 24 @ 79.5, Verse of the Day 22 @ 79.9, fiery furnace 20 @ 61.1, /audio-bible/ 17 @ 49.2). 28 days: 76 clicks, 21.8K impressions, 54.2. Indexing: 2.91K indexed, 514 not (504 discovered, 3 crawled, 4 redirects, 2 noindex, **1 new 404: /the-bible-live/bsb/w/**, crawled Dec 22; it is the JSON data folder the live player's script fetches from, not a page, so nothing to fix). Sitemaps: sitemap.xml Success (3,421 discovered, read Dec 24), news-sitemap.xml Success (1 URL, read Dec 23). No errors. Google News not read. Today's change: /stories/moses-and-the-red-sea/ (T-20261224-1; already indexed, recrawl requested in URL Inspection after the deploy). Table rows below: 28-day numbers unless marked "7d".
@@ -83,6 +85,43 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-26 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-26 | page /the-bible-live/ (T-20261211-2) | 10.0 | 40 | 0 |
+| 2026-12-26 | "bible live" | 7.8 | 4 | 0 |
+| 2026-12-26 | "the whole bible live" (7d) | 8.0 | 1 | 0 |
+| 2026-12-26 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-26 | "scriptures read aloud" | 26.7 | 6 | 0 |
+| 2026-12-26 | Target 2: any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-26 | page /bsb/ (T-20261212-1) | 25.0 | 2 | 0 |
+| 2026-12-26 | page /audio-bible/ (T-20261214-1) | 25.6 | 239 | 4 |
+| 2026-12-26 | "audio bible online free" | 13.8 | 12 | 1 |
+| 2026-12-26 | "free online audio bible" | 12.9 | 11 | 0 |
+| 2026-12-26 | "free audio bible online" | 7.8 | 4 | 0 |
+| 2026-12-26 | "audio bible online" | 21.8 | 5 | 1 |
+| 2026-12-26 | "audio bible" (broad, tracked) | 48.4 | 8 | 0 |
+| 2026-12-26 | page /bible-reading-time-calculator/ | 7.8 | 267 | 1 |
+| 2026-12-26 | "how long is the bible audiobook" | 10.6 | 5 | 0 |
+| 2026-12-26 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 34.1 | 70 | 0 |
+| 2026-12-26 | "how long does it take to read the bible" | 61.8 | 4 | 0 |
+| 2026-12-26 | "how long does it take to listen to the bible" | 50.8 | 4 | 0 |
+| 2026-12-26 | page /bible-reading-plan/ | 23.6 | 63 | 3 |
+| 2026-12-26 | page /verse-of-the-day/ (T-20261216-3) | 76.5 | 950 | 38 |
+| 2026-12-26 | page /prayers/the-lords-prayer/ | 67.3 | 268 | 0 |
+| 2026-12-26 | page /bible/psalms/23/ ("psalm 23" 28 @ 47.4) | 48.0 | 184 | 0 |
+| 2026-12-26 | page /verses/bible-verses-about-gods-love/ (T-20261222-1) | 79.8 | 187 | 0 |
+| 2026-12-26 | page /verses/bible-verses-about-repentance/ (T-20261223-1) | 71.5 | 130 | 0 |
+| 2026-12-26 | page /stories/peter-walks-on-water/ (T-20261221-1) | 51.9 | 142 | 0 |
+| 2026-12-26 | page /stories/moses-and-the-red-sea/ (T-20261224-1) | 54.5 | 113 | 0 |
+| 2026-12-26 | page /verses/psalm-46-10/ (T-20261220-1) | 55.0 | 66 | 0 |
+| 2026-12-26 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 10.1 | 122 | 1 |
+| 2026-12-26 | "noah's ark found 2026" | 15.7 | 13 | 0 |
+| 2026-12-26 | page /devotional/luke-10-20/ (T-20261225-1) | 13.8 | 28 | 0 |
+| 2026-12-26 | "luke 10:20 kjv" | 10.1 | 17 | 0 |
+| 2026-12-26 | page /devotional/mark-12-30/ (T-20261226-1) | 13.4 | 17 | 0 |
+| 2026-12-26 | "mark 12:30 kjv" (T-20261226-1) | 10.8 | 11 | 0 |
+| 2026-12-26 | "mark 8:36 kjv" (next) | 10.0 | 8 | 0 |
+| 2026-12-26 | "apostolic letters in the bible" | 11.4 | 7 | 0 |
+| 2026-12-26 | "psalm 46 audio" | 13.0 | 5 | 0 |
 | 2026-12-24 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-24 | page /the-bible-live/ (T-20261211-2) | 9.3 | 38 | 0 |
 | 2026-12-24 | "bible live" | 7.8 | 4 | 0 |

@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261226-1 · Mark 12:30: KJV-and-BSB title, "What does Mark 12:30 mean?" in context, 4 visible questions, new description, 2 links in · SEO agent
+- Change: /devotional/mark-12-30/ title "Mark 12:30 KJV and BSB: Meaning and Prayer" (was "Mark 12:30 BSB — Verse, Meaning & Prayer", while the description said King James Version); H1 "Mark 12:30: meaning, devotional and prayer"; new description quoting the KJV words; a "What does Mark 12:30 mean?" section in context (Mark 12:28–31, BSB quotes) with the whole-person reading labelled as "many readers"; 4 questions (Deuteronomy 6:4–5 source; the second command and Leviticus 19:18; the scribe's reply 12:33–34; the KJV wording); FAQPage data for all 5. Reflection, prayer and verse box unchanged. Links in: "More on this chapter" on /bsb/mark/12/ (KJV /bible/mark/12/ already linked) and a "Mark 12:30 →" button on /devotional/mark-12-31/. Quotes checked against /bsb/mark/12/, /bible/mark/12/, /bsb/deuteronomy/6/, /bsb/leviticus/19/. HTML edit (the devotional generator in `_sitebuild/phase1_build.py` would overwrite it on a full rebuild).
+- Why: Search Console 28 days to Dec 24 (read Dec 26): "mark 12:30 kjv" 11 impressions, 0 clicks, pos 10.8: the striking-distance query with the most impressions not already in a test (luke 10:20 kjv is T-20261225-1, noah's ark T-20261210-1, the audio queries T-20261214-1). Same pattern as T-20261225-1, so the two can be judged together.
+- Should move: "mark 12:30 kjv" and other Mark 12:30 queries (position into the top 10, first clicks).
+- Pages: /devotional/mark-12-30/. Control: /devotional/mark-12-31/ (only a link button added; 0 impressions in 28 days), /devotional/luke-10-16/ and the whole site.
+- Baseline (28 days to Dec 24): page 17 impr, 0 clicks, pos 13.4; "mark 12:30 kjv" 11 impr, 0 clicks, pos 10.8. Site: 76 clicks, 21.9K impr, pos 54.3 (post-drop level: 7 days 295 impr, 0 clicks).
+- Check on: Jan 9 (early), Jan 23 2027 (verdict). Judge with T-20261225-1 against the site total.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261225-1 · Luke 10:20: KJV-and-BSB title, "What does Luke 10:20 mean?" in context, 4 visible questions, new description, 2 links in · SEO agent
 - Change: /devotional/luke-10-20/ title "Luke 10:20 KJV and BSB: Meaning and Prayer" (was "Luke 10:20 Devotional & Prayer (BSB)"); H1 "Luke 10:20: meaning, devotional and prayer"; new description quoting the verse; a "What does Luke 10:20 mean?" section in context (Luke 10:1, 17–19, 21, BSB quotes) labelled as a common reading; 4 questions (who He spoke to; seventy vs seventy-two; "names written in heaven" with Philippians 4:3 and Revelation 21:27; the KJV wording); FAQPage data for all 5. Existing reflection, prayer and verse box unchanged. Links in: "More on this chapter" on /bsb/luke/10/ (KJV /bible/luke/10/ already linked) and a "Luke 10:20 →" button on /devotional/luke-10-16/. Quotes checked against /bsb/luke/10/, /bible/luke/10/, /bsb/philippians/4/, /bsb/revelation-of-john/21/. HTML edit (the devotional generator in `_sitebuild/phase1_build.py` would overwrite it on a full rebuild).
 - Why: Search Console 28 days to Dec 22 (read Dec 24): "luke 10:20 kjv" 17 impressions, 0 clicks, pos 10.1, the striking-distance query with the most impressions not already in a test. The page said "(BSB)" in its title while the search asks for the KJV, and had two sentences of text.
