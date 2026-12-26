@@ -62,7 +62,14 @@
       render(v);
       current=index;
       status.textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-      const days=get('.reading-days');
+    }catch{
+      status.textContent='Today’s update is unavailable. Showing a sample reading.';
+      clearTimeout(timer);timer=setTimeout(refresh,60000);
+      return;
+    }
+    const days=document.querySelector('.reading-days');
+    if (!days) return;
+    {
       const readings=await Promise.allSettled(Array.from({length:7},async (_,k)=>{
         const date=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k-1);
         const item=await read(date);
@@ -73,11 +80,9 @@
         return li;
       }));
       const items=readings.filter(v=>v.status==='fulfilled').map(v=>v.value);
+      if (index !== current) return;
       days.replaceChildren(...items);
       days.parentElement.hidden=!items.length;
-    }catch{
-      status.textContent='Today’s update is unavailable. Showing a sample reading.';
-      clearTimeout(timer);timer=setTimeout(refresh,60000);
     }
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
