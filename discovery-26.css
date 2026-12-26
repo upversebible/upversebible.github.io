@@ -1,0 +1,23 @@
+.discovery{padding-block:clamp(20px,4vw,52px);font-size:calc(var(--fs,18px) * 1.03);line-height:1.72;overflow-wrap:anywhere}
+.discovery nav{font:600 15px/1.6 Inter,sans-serif}
+.discovery h1{font-size:clamp(30px,5vw,48px);line-height:1.11;margin:16px 0;letter-spacing:-.025em}
+.discovery h2{margin:1.5em 0 .45em;font-size:clamp(23px,3vw,29px);line-height:1.25}
+.discovery p{max-width:68ch;margin:0 0 1em}
+.discovery .note{margin:22px 0;padding:20px;border-left:4px solid var(--accent)}
+.discovery .note p:last-child{margin-bottom:0}
+.discovery a:not(.btn):not(.btn2){text-decoration:underline;text-underline-offset:.2em}
+.discovery video{width:100%;max-width:min(430px,39vh);height:auto;aspect-ratio:9/16;display:block;margin:0 auto;background:#10141b;border-radius:14px}
+.discovery .screen{background:#10141b;border-radius:20px;padding:6px;margin:14px 0 22px}
+.discovery .rail{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.discovery .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;padding:0;list-style:none}
+.discovery .shelf a{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none!important;line-height:1.35;color:var(--text)}
+.discovery .shelf img{object-fit:cover;flex:none;width:70px;height:96px;border-radius:10px}
+.discovery .shelf small{display:block;margin-top:6px;color:var(--muted)}
+.discovery details{border-bottom:1px solid var(--line);padding:12px 0;scroll-margin-top:130px}
+.discovery summary{font-weight:650;cursor:pointer;padding:6px 0}
+.discovery .chapters{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.discovery .chapters a{min-width:44px;padding:6px;text-align:center;border:1px solid var(--line);border-radius:10px}
+.discovery :is(a,summary):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.discovery .shelf a:hover,.discovery .chapters a:hover{border-color:currentColor}
+.discovery audio{width:100%;display:block;margin:12px 0}
+.discovery figure{margin:24px 0}.discovery figure img{display:block;width:100%;border-radius:16px}.discovery figcaption{font:400 15px/1.5 Inter,sans-serif;margin:.65em 0;color:var(--muted)}

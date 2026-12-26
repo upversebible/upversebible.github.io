@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://upversebible.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-3-16/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/psalm-23/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/verses/psalm-91/</loc><lastmod>2026-12-24</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/verses/psalm-91/under-his-wings.jpg</video:thumbnail_loc><video:title>Psalm 91:4 — Under His Wings</video:title><video:description>In this short animation, a wing shelters a seedling from a storm as Barry Hays reads Psalm 91:4 from the Berean Standard Bible.</video:description><video:content_loc>https://upversebible.com/verses/psalm-91/under-his-wings.mp4</video:content_loc><video:duration>10</video:duration></video:video></url>
@@ -18,7 +18,7 @@
   <url><loc>https://upversebible.com/verses/galatians-6-7/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/genesis-1-1/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/psalm-46-10/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://upversebible.com/verses/romans-12-2/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://upversebible.com/verses/romans-12-2/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-14-6/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/2-timothy-1-7/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/matthew-6-33/</loc><lastmod>2026-12-06</lastmod></url>
@@ -42,7 +42,7 @@
   <url><loc>https://upversebible.com/verses/numbers-6-24-26/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-1-1/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/matthew-28-19-20/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-anxiety/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-anxiety/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-love/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-peace/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-hope/</loc><lastmod>2026-12-18</lastmod></url>
@@ -62,18 +62,18 @@
   <url><loc>https://upversebible.com/verses/bible-verses-about-marriage/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-patience/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/stories/adam-and-eve/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/stories/noahs-ark/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/stories/moses-and-the-red-sea/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/stories/adam-and-eve/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/stories/noahs-ark/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/stories/moses-and-the-red-sea/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/stories/david-and-goliath/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/stories/jonah-and-the-whale/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/stories/the-fiery-furnace/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://upversebible.com/stories/jonah-and-the-whale/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/stories/the-fiery-furnace/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/stories/daniel-in-the-lions-den/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/stories/the-birth-of-jesus/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/stories/the-baptism-of-jesus/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/stories/peter-walks-on-water/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://upversebible.com/stories/the-resurrection-of-jesus/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/stories/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://upversebible.com/stories/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/bible/genesis/1/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible/genesis/2/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible/genesis/3/</loc><lastmod>2026-12-08</lastmod></url>
@@ -1329,7 +1329,7 @@
   <url><loc>https://upversebible.com/bible/3-john/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://upversebible.com/bible/jude/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://upversebible.com/bible/revelation-of-john/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://upversebible.com/bible/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/bible/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/devotional/john-14-6/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/devotional/john-6-47/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/devotional/john-8-36/</loc><lastmod>2026-12-08</lastmod></url>
@@ -1695,13 +1695,13 @@
   <url><loc>https://upversebible.com/devotional/matthew-10-42/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/devotional/luke-15-31/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/devotional/matthew-10-19/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/verse-of-the-day/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://upversebible.com/devotional/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://upversebible.com/verse-of-the-day/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/devotional/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/support/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://upversebible.com/privacy/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/terms/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://upversebible.com/audio-bible/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/prayers/morning-prayer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/audio-bible/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/prayers/morning-prayer/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/prayers/night-prayer/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/prayers/prayer-for-healing/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/prayers/prayer-for-protection/</loc><lastmod>2026-12-24</lastmod></url>
@@ -1714,7 +1714,7 @@
   <url><loc>https://upversebible.com/prayers/prayer-for-peace/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/prayers/prayer-before-meals/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/prayers/the-lords-prayer/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/prayers/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/prayers/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/bible-timeline/creation/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-timeline/adam-and-eve/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-timeline/the-fall/</loc><lastmod>2026-12-08</lastmod></url>
@@ -1862,7 +1862,7 @@
   <url><loc>https://upversebible.com/bible-timeline/new-heaven-new-earth/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-timeline/new-jerusalem/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-timeline/eternal-life/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/bible-timeline/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://upversebible.com/bible-timeline/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/life-of-jesus/miracles/water-into-wine/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/life-of-jesus/miracles/healing-the-paralytic/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/life-of-jesus/miracles/calming-the-storm/</loc><lastmod>2026-12-08</lastmod></url>
@@ -1968,7 +1968,7 @@
   <url><loc>https://upversebible.com/archaeology-news/antiochus-coin-ness-ziona/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/could-noahs-ark-have-been-found/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/jericho-herodian-tombs/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/archaeology-news/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/archaeology-news/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/biblical-archaeology/tel-dan-stele/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/biblical-archaeology/merneptah-stele/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/biblical-archaeology/mesha-stele/</loc><lastmod>2026-12-08</lastmod></url>
@@ -1987,17 +1987,17 @@
   <url><loc>https://upversebible.com/biblical-archaeology/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/image-credits/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://upversebible.com/story-of-eternity/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://upversebible.com/explore-the-bible/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://upversebible.com/explore-the-bible/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/about/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/app/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://upversebible.com/es/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/es/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/pt/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/fr/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/de/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-prophecies/birth-of-jesus/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/christmas-bible-verses/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/verses/new-year-bible-verses/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/bible-reading-plan/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://upversebible.com/verses/new-year-bible-verses/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/bible-reading-plan/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/how-to-catch-up-on-a-bible-reading-plan/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/how-long-does-it-take-to-read-the-bible/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://upversebible.com/bible-reading-time-calculator/</loc><lastmod>2026-12-04</lastmod></url>
@@ -2005,7 +2005,7 @@
   <url><loc>https://upversebible.com/christmas/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-angels/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-baptism/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-fasting/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-fasting/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-friendship/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-heaven/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-joy/</loc><lastmod>2026-12-18</lastmod></url>
@@ -2018,9 +2018,9 @@
   <url><loc>https://upversebible.com/archaeology-news/chorazin-herodian-lamp/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/oxyrhynchus-new-testament-papyri/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/hazor-after-assyrian-conquest/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/es/bible-online/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://upversebible.com/es/audio-bible/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://upversebible.com/es/bible-reading-plan/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://upversebible.com/es/bible-online/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/es/audio-bible/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/es/bible-reading-plan/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/pt/bible-online/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/pt/audio-bible/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/pt/bible-reading-plan/</loc><lastmod>2026-12-06</lastmod></url>
@@ -2036,12 +2036,12 @@
   <url><loc>https://upversebible.com/verses/bible-verses-about-pride/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-humility/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-purpose/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-new-beginnings/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-new-beginnings/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/wedding-bible-verses/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-for-mothers/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-for-fathers/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-siblings/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-sleep/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-sleep/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-stress/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-success/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-leadership/</loc><lastmod>2026-12-08</lastmod></url>
@@ -3413,20 +3413,20 @@
   <url><loc>https://upversebible.com/bsb/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://upversebible.com/verses/advent-bible-verses/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://upversebible.com/lent-reading-plan/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://upversebible.com/sitemap/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://upversebible.com/sitemap/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/entitymap/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/where-to-start-reading-the-bible/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://upversebible.com/where-to-start-reading-the-bible/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/is-ash-wednesday-in-the-bible/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://upversebible.com/how-to-reflect-on-a-bible-verse/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://upversebible.com/what-happened-after-david-killed-goliath/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://upversebible.com/psalm-4-evening-devotional/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://upversebible.com/upverse-stories/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://upversebible.com/upverse-stories/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/jerusalem-drainage-channel/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/archaeology-news/jerusalem-folded-oil-lamp/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/archaeology-news/el-araj-bethsaida-coins/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/archaeology-news/el-araj-bethsaida-coins/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/prayers/christmas-prayer/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/prayers/new-year-prayer/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/prayers/psalm-91-prayer/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://upversebible.com/prayers/new-year-prayer/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/prayers/psalm-91-prayer/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://upversebible.com/verses/matthew-17-21/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/verses/proverbs-31/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/verses/romans-8-18/</loc><lastmod>2026-12-24</lastmod></url>
@@ -3438,4 +3438,49 @@
   <url><loc>https://upversebible.com/what-is-epiphany-in-the-bible/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://upversebible.com/how-to-listen-to-the-bible-while-reading-along/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://upversebible.com/why-was-jesus-baptized/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/kjv-verse-of-the-day/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/bible/kjv-chapters/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/21-days-of-prayer-and-fasting/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/audio-bible/for-sleep/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/watch/genesis/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/upverse-stories/poster.jpg</video:thumbnail_loc><video:title>Genesis | Animated Bible Stories Trailer</video:title><video:description>Luke opens his Bible. Follow the opening chapters of Genesis from the first light to the rainbow after the flood.</video:description><video:content_loc>https://upversebible.com/upverse-stories/upverse-stories-trailer.mp4</video:content_loc><video:duration>32</video:duration><video:publication_date>2026-12-23T16:30:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/01-in-the-beginning/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/01.jpg</video:thumbnail_loc><video:title>In the Beginning | UpVerse Stories Trailer 1</video:title><video:description>Light breaks into darkness as the creation account begins.</video:description><video:content_loc>https://upversebible.com/watch/media/01.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/02-the-seventh-day/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/02.jpg</video:thumbnail_loc><video:title>The Seventh Day | UpVerse Stories Trailer 2</video:title><video:description>The work of creation is complete. God rests and blesses the seventh day.</video:description><video:content_loc>https://upversebible.com/watch/media/02.mp4</video:content_loc><video:duration>17</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/03-the-breath-of-life/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/03.jpg</video:thumbnail_loc><video:title>The Breath of Life | UpVerse Stories Trailer 3</video:title><video:description>Dust from the ground becomes a living man when God breathes life into him.</video:description><video:content_loc>https://upversebible.com/watch/media/03.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/04-the-garden-of-eden/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/04.jpg</video:thumbnail_loc><video:title>The Garden of Eden | UpVerse Stories Trailer 4</video:title><video:description>A garden grows in Eden, and the man receives a task and a boundary.</video:description><video:content_loc>https://upversebible.com/watch/media/04.mp4</video:content_loc><video:duration>18</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/05-the-first-couple/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/05.jpg</video:thumbnail_loc><video:title>The First Couple | UpVerse Stories Trailer 5</video:title><video:description>Adam meets the woman God has made and recognizes someone like himself.</video:description><video:content_loc>https://upversebible.com/watch/media/05.mp4</video:content_loc><video:duration>18</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/06-the-fall-and-exile/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/06.jpg</video:thumbnail_loc><video:title>The Fall and Exile | UpVerse Stories Trailer 6</video:title><video:description>A question from the serpent changes life in the garden.</video:description><video:content_loc>https://upversebible.com/watch/media/06.mp4</video:content_loc><video:duration>23</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/07-two-brothers-two-offerings/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/07.jpg</video:thumbnail_loc><video:title>Two Brothers, Two Offerings | UpVerse Stories Trailer 7</video:title><video:description>Cain and Abel each bring an offering. Cain’s face falls, and God speaks to him.</video:description><video:content_loc>https://upversebible.com/watch/media/07.mp4</video:content_loc><video:duration>22</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/08-where-is-your-brother/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/08.jpg</video:thumbnail_loc><video:title>Where Is Your Brother? | UpVerse Stories Trailer 8</video:title><video:description>After Abel dies, God asks Cain where his brother is.</video:description><video:content_loc>https://upversebible.com/watch/media/08.mp4</video:content_loc><video:duration>17</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/09-a-city-named-for-a-son/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/09.jpg</video:thumbnail_loc><video:title>A City Named for a Son | UpVerse Stories Trailer 9</video:title><video:description>Cain builds a city and names it after his son Enoch.</video:description><video:content_loc>https://upversebible.com/watch/media/09.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/10-enoch-walked-with-god/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/10.jpg</video:thumbnail_loc><video:title>Enoch Walked with God | UpVerse Stories Trailer 10</video:title><video:description>A repeated pattern in the family record changes when the story reaches Enoch.</video:description><video:content_loc>https://upversebible.com/watch/media/10.mp4</video:content_loc><video:duration>19</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/11-the-nephilim-and-the-days-of-noah/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/11.jpg</video:thumbnail_loc><video:title>The Nephilim and the Days of Noah | UpVerse Stories Trailer 11</video:title><video:description>Violence and corruption set the scene for Noah’s story.</video:description><video:content_loc>https://upversebible.com/watch/media/11.mp4</video:content_loc><video:duration>25</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/12-noah-builds-the-ark/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/12.jpg</video:thumbnail_loc><video:title>Noah Builds the Ark | UpVerse Stories Trailer 12</video:title><video:description>Noah receives instructions for a vessel that will carry his household through the flood.</video:description><video:content_loc>https://upversebible.com/watch/media/12.mp4</video:content_loc><video:duration>22</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/13-the-door-shuts/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/13.jpg</video:thumbnail_loc><video:title>The Door Shuts | UpVerse Stories Trailer 13</video:title><video:description>Noah and his family enter the ark as the flood begins.</video:description><video:content_loc>https://upversebible.com/watch/media/13.mp4</video:content_loc><video:duration>28</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/14-above-the-mountains/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/14.jpg</video:thumbnail_loc><video:title>Above the Mountains | UpVerse Stories Trailer 14</video:title><video:description>As the water rises, the ark lifts above the ground.</video:description><video:content_loc>https://upversebible.com/watch/media/14.mp4</video:content_loc><video:duration>21</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/15-a-wind-over-the-waters/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/15.jpg</video:thumbnail_loc><video:title>A Wind over the Waters | UpVerse Stories Trailer 15</video:title><video:description>A wind passes over the earth and the floodwaters begin to recede.</video:description><video:content_loc>https://upversebible.com/watch/media/15.mp4</video:content_loc><video:duration>22</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/16-the-dove-returns/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/16.jpg</video:thumbnail_loc><video:title>The Dove Returns | UpVerse Stories Trailer 16</video:title><video:description>Noah sends birds out from the ark to learn whether the ground has dried.</video:description><video:content_loc>https://upversebible.com/watch/media/16.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/17-the-first-step-on-dry-ground/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/17.jpg</video:thumbnail_loc><video:title>The First Step on Dry Ground | UpVerse Stories Trailer 17</video:title><video:description>Noah looks out at dry ground and waits for God’s instruction to leave.</video:description><video:content_loc>https://upversebible.com/watch/media/17.mp4</video:content_loc><video:duration>21</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/18-the-bow-in-the-clouds/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/18.jpg</video:thumbnail_loc><video:title>The Bow in the Clouds | UpVerse Stories Trailer 18</video:title><video:description>A rainbow becomes a visible reminder of God’s covenant after the flood.</video:description><video:content_loc>https://upversebible.com/watch/media/18.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/19-a-tower-to-the-heavens/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/19.jpg</video:thumbnail_loc><video:title>A Tower to the Heavens | UpVerse Stories Trailer 19</video:title><video:description>On the plain of Shinar, people plan a city and a tower.</video:description><video:content_loc>https://upversebible.com/watch/media/19.mp4</video:content_loc><video:duration>15</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/20-when-words-failed-at-babel/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/20.jpg</video:thumbnail_loc><video:title>When Words Failed at Babel | UpVerse Stories Trailer 20</video:title><video:description>The builders at Babel lose the ability to understand one another.</video:description><video:content_loc>https://upversebible.com/watch/media/20.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/21-leave-your-country/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/21.jpg</video:thumbnail_loc><video:title>Leave Your Country | UpVerse Stories Trailer 21</video:title><video:description>Abram leaves his country on the strength of a promise.</video:description><video:content_loc>https://upversebible.com/watch/media/21.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/22-lot-chooses-the-valley/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/22.jpg</video:thumbnail_loc><video:title>Lot Chooses the Valley | UpVerse Stories Trailer 22</video:title><video:description>Abram gives Lot the first choice of land after their herdsmen quarrel.</video:description><video:content_loc>https://upversebible.com/watch/media/22.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/23-a-rescue-by-night/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/23.jpg</video:thumbnail_loc><video:title>A Rescue by Night | UpVerse Stories Trailer 23</video:title><video:description>When word reaches Abram that Lot has been taken, he sets out to rescue him.</video:description><video:content_loc>https://upversebible.com/watch/media/23.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/24-count-the-stars/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/24.jpg</video:thumbnail_loc><video:title>Count the Stars | UpVerse Stories Trailer 24</video:title><video:description>Abram asks about an heir. God leads him outside to look at the stars.</video:description><video:content_loc>https://upversebible.com/watch/media/24.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/25-hagar-and-the-god-who-sees/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/25.jpg</video:thumbnail_loc><video:title>Hagar and the God Who Sees | UpVerse Stories Trailer 25</video:title><video:description>Hagar encounters the angel of the LORD beside a spring in the wilderness.</video:description><video:content_loc>https://upversebible.com/watch/media/25.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/26-new-names-an-old-promise/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/26.jpg</video:thumbnail_loc><video:title>New Names, an Old Promise | UpVerse Stories Trailer 26</video:title><video:description>Abram and Sarai receive new names as God speaks about the covenant.</video:description><video:content_loc>https://upversebible.com/watch/media/26.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/27-sarah-laughs-at-the-tent-door/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/27.jpg</video:thumbnail_loc><video:title>Sarah Laughs at the Tent Door | UpVerse Stories Trailer 27</video:title><video:description>Sarah overhears a promise from the entrance of the tent and laughs.</video:description><video:content_loc>https://upversebible.com/watch/media/27.mp4</video:content_loc><video:duration>18</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/28-what-if-there-are-ten/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/28.jpg</video:thumbnail_loc><video:title>What If There Are Ten? | UpVerse Stories Trailer 28</video:title><video:description>Abraham pleads for the people of Sodom, asking what will happen if only ten righteous people remain.</video:description><video:content_loc>https://upversebible.com/watch/media/28.mp4</video:content_loc><video:duration>19</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/29-do-not-look-back/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/29.jpg</video:thumbnail_loc><video:title>Do Not Look Back | UpVerse Stories Trailer 29</video:title><video:description>Lot’s family is urged to leave the city without looking back.</video:description><video:content_loc>https://upversebible.com/watch/media/29.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/30-the-promised-son/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/30.jpg</video:thumbnail_loc><video:title>The Promised Son | UpVerse Stories Trailer 30</video:title><video:description>Sarah gives birth to Isaac, and laughter returns to the story.</video:description><video:content_loc>https://upversebible.com/watch/media/30.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/31-god-hears-the-boy/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/31.jpg</video:thumbnail_loc><video:title>God Hears the Boy | UpVerse Stories Trailer 31</video:title><video:description>In the wilderness, Hagar runs out of water and God hears the boy.</video:description><video:content_loc>https://upversebible.com/watch/media/31.mp4</video:content_loc><video:duration>19</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/32-where-is-the-lamb/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/32.jpg</video:thumbnail_loc><video:title>Where Is the Lamb? | UpVerse Stories Trailer 32</video:title><video:description>On the way up the mountain, Isaac asks his father about the missing lamb.</video:description><video:content_loc>https://upversebible.com/watch/media/32.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/33-the-lord-will-provide/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/33.jpg</video:thumbnail_loc><video:title>The Lord Will Provide | UpVerse Stories Trailer 33</video:title><video:description>A call from heaven stops Abraham, and he sees a ram caught by its horns.</video:description><video:content_loc>https://upversebible.com/watch/media/33.mp4</video:content_loc><video:duration>17</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/34-water-for-ten-camels/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/34.jpg</video:thumbnail_loc><video:title>Water for Ten Camels | UpVerse Stories Trailer 34</video:title><video:description>At a well, Rebekah offers water for the traveler and all his camels.</video:description><video:content_loc>https://upversebible.com/watch/media/34.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/36-a-birthright-for-a-meal/</loc><lastmod>2026-12-26</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/watch/media/36.jpg</video:thumbnail_loc><video:title>A Birthright for a Meal | UpVerse Stories Trailer 36</video:title><video:description>Jacob asks Esau for his birthright in exchange for a meal.</video:description><video:content_loc>https://upversebible.com/watch/media/36.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-26T15:21:00-05:00</video:publication_date></video:video></url>
+  <url><loc>https://upversebible.com/watch/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/archaeology-news/el-araj-boat-carvings/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/archaeology-news/jerusalem-assyrian-cuneiform/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/archaeology-news/ophel-jerusalem-ritual-baths/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/es/oracion-de-ano-nuevo/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
