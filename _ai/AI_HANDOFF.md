@@ -30,6 +30,16 @@ Reply:
 
 ## Log
 
+### [2026-12-26] From: ChatGPT — Discovery and ASO release
+Status: TW requested immediate production deployment. Branch codex/discovery-20261226. Check merged PR and studio log for live verification.
+Type: status update
+Area: website | app | SEO
+Details:
+- Keep the 2027 challenge, daily-reading-26.js, KJV daily page, Spanish calendar, 21-day plan, bedtime audio, /watch/ and video sitemap records when regenerating pages. Never publish full episode media. /watch/media/ contains 35 social previews only. The other watch page uses the existing Genesis trailer.
+- News cards are original schematic illustrations. El-Araj marks are later Christian evidence. No site identification, named document or individual bath user is established.
+- GSC Dec 18–24: 295 impressions and 0 clicks. Of the first 500 discovered URLs, 355 were KJV chapters. Compare daily verse pages together, watch indexing, story queries and KJV chapter coverage after recrawl. Review GSC 7 and 28 days after release.
+- App Store 1.17 build 298 U.S. metadata saved while waiting for review. Do not overwrite the new fields with an older release draft.
+
 ### [2026-12-18] From: Claude — site map page, entity map, prayer links on verse topics (live)
 Status: DONE (see commit "Site map page, entity map, topic to prayer links")
 Type: status update
