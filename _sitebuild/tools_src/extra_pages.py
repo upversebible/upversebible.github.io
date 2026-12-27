@@ -1208,6 +1208,115 @@ def page_baptized():
           '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+TEMPTED_LIVE = [("Matthew", 4), ("Mark", 1), ("Luke", 4), ("Deuteronomy", 8)]
+def page_tempted():
+    path = "/why-was-jesus-tempted/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    m4 = secs("Matthew", 4) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in TEMPTED_LIVE])
+    title = "Why Was Jesus Tempted? The Three Temptations | UpVerse"
+    desc = ("Jesus was “led by the Spirit into the wilderness to be tempted” (Matthew 4:1). The three temptations and the verses He quoted, "
+            "in context. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Why was Jesus tempted?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("The temptation in the wilderness", "/bible-timeline/temptation/"), ("Why was Jesus tempted?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}.bz-list li{margin:0 0 10px}</style>') + header(active="explore")
+    trows = ""
+    for n, test, ref, answer, src in [
+        ("1", "“Tell these stones to become bread.”", "Matthew 4:3–4", "“Man shall not live on bread alone, but on every word that comes from the mouth of God.”",
+         "Deuteronomy 8:3: Moses reminds Israel that God fed them with manna in the wilderness."),
+        ("2", "“Throw Yourself down” from the pinnacle of the temple, quoting Psalm 91:11–12.", "Matthew 4:5–7", "“Do not put the Lord your God to the test.”",
+         "Deuteronomy 6:16: “as you tested Him at Massah,” where Israel asked, “Is the LORD among us or not?” (Exodus 17:7)."),
+        ("3", "“All this I will give You … if You will fall down and worship me.”", "Matthew 4:8–10", "“Worship the Lord your God and serve Him only.”",
+         "Deuteronomy 6:13: “Fear the LORD your God, serve Him only.”"),
+    ]:
+        trows += f'<tr><td>{n}</td><td>{test} <span class="muted">({ref})</span></td><td>{answer}</td><td>{src}</td></tr>'
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Matthew 4:7", "“Do not put the Lord your God to the test.”", "“Thou shalt not tempt the Lord thy God.”"),
+        ("Matthew 4:10", "“Away from Me, Satan!”", "“Get thee hence, Satan”"),
+        ("Luke 4:4", "“Man shall not live on bread alone.”", "“That man shall not live by bread alone, but by every word of God.”"),
+        ("Luke 4:8", "“But Jesus answered, ‘It is written: …’”", "“Get thee behind me, Satan: for it is written …”"),
+        ("Luke 4:13", "“he left Him until an opportune time”", "“he departed from him for a season”"),
+        ("Hebrews 4:15", "“tempted in every way that we are, yet was without sin”", "“in all points tempted like as we are, yet without sin”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/temptation/">The temptation in the wilderness</a> › Why was Jesus tempted?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Why was Jesus tempted?</h1>'
+          '<p class="lead" style="max-width:none">Matthew says it plainly: “Jesus was led by the Spirit into the wilderness to be tempted by the devil” (Matthew 4:1). '
+          'The Spirit who had just come down on Him at His baptism led Him there. The New Testament gives the result too. Jesus “was tempted in every way that we are, yet was without sin” (Hebrews 4:15). '
+          'And “because He Himself suffered when He was tempted, He is able to help those who are being tempted” (Hebrews 2:18).</p>'
+          '<p>Below: the three temptations and Jesus’ answers, the passage in context, the Gospel accounts compared, BSB and KJV wordings, and common questions. '
+          f'You can also <a href="/bsb/matthew/4/">read and listen to Matthew 4</a>; the whole chapter takes about {m4:.0f} minutes in our BSB audio.</p>'
+          '<h2>The temptation of Jesus: Matthew 4:1–11</h2>'
+          + nquote("Matthew 4:1-11") +
+          '<h2>The three temptations and how Jesus answered</h2>'
+          '<p>Each time, Jesus answers with “It is written” (“It is also written” in 4:7) and a verse from Deuteronomy 6–8. In those chapters Moses is speaking to Israel about their forty years in the wilderness.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>#</th><th>The devil’s offer</th><th>Jesus’ answer</th><th>Where it comes from</th></tr></thead><tbody>{trows}</tbody></table></div>'
+          '<p>In the second temptation the devil quotes Scripture too: Psalm 91:11–12, “He will command His angels concerning you.” Jesus answers that verse with another one.</p>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear the temptation on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. Here is what it is reading now. '
+          'It also shows when it next reaches Matthew 4, Mark 1 and Luke 4, and Deuteronomy 8, where Jesus’ first answer comes from.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Matthew 4 in context</h2>'
+          '<p><strong>What comes before?</strong> Jesus has just been baptized by John in the Jordan. The Spirit came down on Him, and a voice from heaven said, “This is My beloved Son, in whom I am well pleased!” (Matthew 3:17). '
+          'The next verse begins with “Then” (Matthew 4:1). Luke says Jesus went “full of the Holy Spirit” and “returned from the Jordan” (Luke 4:1). See <a href="/why-was-jesus-baptized/">why Jesus was baptized</a>.</p>'
+          '<p><strong>Who speaks, and to whom?</strong> Only two speak: “the tempter” (Matthew 4:3), whom Jesus calls “Satan” (4:10), and Jesus. Twice the devil begins, “If You are the Son of God” (4:3, 4:6), the title the voice from heaven had just used. '
+          'Jesus never answers with His own words alone. Each reply quotes Scripture with “It is written” (4:4, 4:10) or “It is also written” (4:7).</p>'
+          '<p><strong>What comes after?</strong> “Then the devil left Him, and angels came and ministered to Him” (Matthew 4:11). Luke adds that the devil “left Him until an opportune time” (Luke 4:13). '
+          'Jesus then “returned to Galilee in the power of the Spirit” (Luke 4:14). “From that time on Jesus began to preach, ‘Repent, for the kingdom of heaven is near’” (Matthew 4:17).</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our Bible timeline places <a href="/bible-timeline/temptation/">the temptation in the wilderness</a> in the era “The Life of Jesus Christ,” about AD 27–29. '
+          'That date is an estimate; the Gospels give none. It comes after <a href="/bible-timeline/baptism-of-jesus/">the baptism of Jesus</a> and before <a href="/bible-timeline/calling-the-disciples/">Jesus calls His disciples</a>.</p>'
+          '<h2>What Matthew, Mark and Luke each tell</h2>'
+          '<p>John’s Gospel does not tell of the temptation. Matthew and Luke give the same three temptations in a different order. Mark gives two verses.</p>'
+          '<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Gospel</th><th>Order of the temptations</th><th>What it adds</th></tr></thead><tbody>'
+          '<tr><td style="white-space:nowrap">Matthew 4:1–11</td><td>Bread, the temple, the mountain</td><td>The devil comes after the forty days of fasting (4:2–3); Jesus says “Away from Me, Satan!” (4:10); angels minister to Him (4:11).</td></tr>'
+          '<tr><td style="white-space:nowrap">Mark 1:12–13</td><td>Not listed</td><td>“At once the Spirit drove Jesus into the wilderness”; “He was with the wild animals, and the angels ministered to Him.”</td></tr>'
+          '<tr><td style="white-space:nowrap">Luke 4:1–13</td><td>Bread, the kingdoms, the temple</td><td>He was tempted “for forty days” (4:2); the devil says the kingdoms’ authority “has been relinquished to me” (4:6); he leaves “until an opportune time” (4:13).</td></tr>'
+          '</tbody></table></div>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. In Luke 4:4 and 4:8 the KJV has words the BSB does not: “but by every word of God” and “Get thee behind me, Satan.” '
+          'Greek manuscripts differ in these two verses, and the two translations follow different ones. The same words of Jesus, “Get behind Me, Satan!”, are in both translations at Matthew 16:23, spoken to Peter.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about the temptation of Jesus</h2>'
+          '<h3>Why did the Spirit lead Jesus into the wilderness to be tempted?</h3><p>Matthew 4:1 says the Spirit led Him there “to be tempted by the devil,” but no Gospel explains why. The New Testament letters give two results. '
+          'Jesus can sympathize with our weaknesses because He “was tempted in every way that we are” (Hebrews 4:15). And He “is able to help those who are being tempted” (Hebrews 2:18). '
+          'Many Christians also see a link with Israel. Israel was tested in the wilderness for forty years (Deuteronomy 8:2), and Jesus answers from the chapters about those years. That link is an interpretation; the Gospels do not state it.</p>'
+          + nquote("Hebrews 2:18") +
+          '<h3>What were the three temptations of Jesus?</h3><p>In Matthew 4:3–10 the devil tells Jesus to turn stones into bread and to throw Himself down from the pinnacle of the temple. Then he offers “all the kingdoms of the world and their glory” if Jesus will fall down and worship him. '
+          'Jesus refuses each one with a verse from Deuteronomy: 8:3, 6:16 and 6:13.</p>'
+          '<h3>How long was Jesus in the wilderness?</h3><p>Forty days: Matthew 4:2 says He fasted “forty days and forty nights,” and Mark 1:13 and Luke 4:2 also say forty days. '
+          'Luke says He “ate nothing during those days” and was tempted through them (Luke 4:2). Matthew tells of the tempter coming at the end, when Jesus was hungry (Matthew 4:2–3).</p>'
+          '<h3>Was Jesus really tempted if He never sinned?</h3><p>Yes: Hebrews 4:15 says He “was tempted in every way that we are, yet was without sin,” and Hebrews 2:18 says “He Himself suffered when He was tempted.” '
+          'James 1:13 adds that “God cannot be tempted by evil.” Christians have long discussed how those verses fit together and whether Jesus could have sinned. The texts state that He was tempted and did not sin.</p>'
+          + nquote("Hebrews 4:15") +
+          '<h3>Where did the temptation happen?</h3><p>Matthew names three places: “the wilderness” (Matthew 4:1), “the pinnacle of the temple” in “the holy city” (4:5), and “a very high mountain” (4:8). '
+          'Luke names the city as Jerusalem (Luke 4:9) and says Jesus came “from the Jordan” (4:1). No Gospel names the wilderness or the mountain. See <a href="/places-of-the-bible/jerusalem/">Jerusalem</a>.</p>'
+          '<h3>Why is the order different in Matthew and Luke?</h3><p>Neither Gospel explains it: Matthew 4:5–8 has the temple second and the mountain third, and Luke 4:5–12 has the kingdoms second and the temple last. '
+          'Matthew’s account ends with Jesus sending Satan away (4:10). Luke’s ends at the temple in Jerusalem (4:9–12), the city where his Gospel ends. Why each writer chose his order is not stated, so any reason is a reading of the text.</p>'
+          '<h3>Is Lent forty days because of the temptation?</h3><p>Many churches connect Lent’s forty days with Jesus’ forty days of fasting in Matthew 4:2, but the Bible does not mention Lent. '
+          'The forty-day season is a church tradition. In 2027 it begins on Ash Wednesday, February 10. See <a href="/is-ash-wednesday-in-the-bible/">is Ash Wednesday in the Bible?</a> and our <a href="/lent-reading-plan/">Lent reading plan</a>.</p>'
+          '<h3>What can we learn from how Jesus answered?</h3><p>Jesus answered every temptation with Scripture, quoting Deuteronomy each time (Matthew 4:4, 4:7, 4:10). The Bible also gives a promise and a prayer for people who are tempted. '
+          'The promise: “God is faithful; He will not let you be tempted beyond what you can bear” (1 Corinthians 10:13). And Jesus taught His disciples to pray, “lead us not into temptation, but deliver us from the evil one” (Matthew 6:13). '
+          'For more, see <a href="/verses/bible-verses-about-temptation/">Bible verses about temptation</a>.</p>'
+          + nquote("1 Corinthians 10:13") +
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/matthew/4/">Read and listen to Matthew 4</a><a href="/bsb/mark/1/">Mark 1</a><a href="/bsb/luke/4/">Luke 4</a><a href="/bsb/deuteronomy/8/">Deuteronomy 8</a>'
+          '<a href="/bible-timeline/temptation/">The temptation in the wilderness (timeline)</a><a href="/why-was-jesus-baptized/">Why was Jesus baptized?</a>'
+          '<a href="/verses/bible-verses-about-temptation/">Bible verses about temptation</a><a href="/verses/bible-verses-about-fasting/">Bible verses about fasting</a>'
+          '<a href="/is-ash-wednesday-in-the-bible/">Is Ash Wednesday in the Bible?</a><a href="/lent-reading-plan/">Lent reading plan</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1236,6 +1345,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["audio-bible", "the-bible-live", "free-audio-bible-no-ads", "bible-timeline/ezra", "bible-timeline/nehemiah", "where-to-start-reading-the-bible"]),
  "why-baptized": ('Why was Jesus baptized?', "/why-was-jesus-baptized/",
      ["stories/the-baptism-of-jesus", "bible-timeline/baptism-of-jesus", "people-of-the-bible/john-the-baptist", "places-of-the-bible/jordan-river", "verses/bible-verses-about-baptism", "what-is-epiphany-in-the-bible"]),
+ "why-tempted": ('Why was Jesus tempted?', "/why-was-jesus-tempted/",
+     ["bible-timeline/temptation", "verses/bible-verses-about-temptation", "verses/bible-verses-about-fasting", "is-ash-wednesday-in-the-bible", "why-was-jesus-baptized", "lent-reading-plan"]),
 }
 def link_blocks():
     n = 0
@@ -1260,7 +1371,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
