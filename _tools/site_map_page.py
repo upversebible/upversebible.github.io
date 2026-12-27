@@ -91,7 +91,7 @@ def entity_map(urls):
                      "hasChunks": [{"chunkId": "c_" + eid[2:], "text": chunk_text(d), "sourceUrl": BASE + u, "pageTitle": title_of(u),
                                     "publisher": NAME, "retrieved": TODAY}]})
     add("e_publisher", "Organization", NAME, "/about/")
-    add("e_app", "SoftwareProduct", "UpVerse: Daily Bible Verse (iPhone app)", "/app/")
+    add("e_app", "SoftwareProduct", "UpVerse Bible for iPhone", "/app/")
     add("e_bible_live", "Service", "The Bible, Live", "/the-bible-live/")
     add("e_audio_bible", "Service", "UpVerse Audio Bible", "/audio-bible/")
     add("e_story_of_eternity", "Concept", "The Story of Eternity (Bible timeline)", "/story-of-eternity/")

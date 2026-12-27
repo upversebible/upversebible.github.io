@@ -21,7 +21,7 @@ for slug, title, where, (b,c,vs), paras, faqs, anchor in STORIES:
 path = "/stories/"
 s = head("Bible Stories (KJV): Summaries, Key Verses & Audio | UpVerse Bible",
          "The best-known Bible stories told simply: Adam and Eve, Noah's Ark, Moses and the Red Sea, David and Goliath, Jonah, Daniel, the birth, baptism and resurrection of Jesus.", path) + header(active="explore")
-s += '<section class="sec"><div class="wrap"><span class="pill">King James Version</span><h1 class="h1">Bible stories</h1><p class="lead">The best-known stories of the Bible in plain words, with the key King James verses read aloud.</p><div class="sgrid">'
+s += '<section class="sec"><div class="wrap"><span class="pill">BSB and KJV</span><h1 class="h1">Bible stories</h1><p class="lead">The best-known stories of the Bible in plain words, with links to read and hear the passages in BSB and KJV.</p><div class="sgrid">'
 s += "".join((f'<a class="scard" href="/stories/{x[0]}/"><img src="/img/home/story-{x[0]}-v2-480.webp" srcset="/img/home/story-{x[0]}-v2-480.webp 480w, /img/home/story-{x[0]}-v2-900.webp 900w" sizes="(max-width:600px) 50vw, 280px" alt="" width="480" height="600" loading="lazy"><span><b>{html.escape(x[1])}</b><small>{x[2]}</small></span></a>' if x[0] in STORY_ART else
               f'<a class="scard txt" href="/stories/{x[0]}/"><span><b>{html.escape(x[1])}</b><small>{x[2]}</small></span></a>') for x in STORIES)
 s += '</div><p style="margin-top:30px"><a class="btn2" href="/bible-timeline/">See them on the Bible timeline &rarr;</a></p></div></section>' + appbox() + footer()
