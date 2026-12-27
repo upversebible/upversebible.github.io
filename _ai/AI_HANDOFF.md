@@ -30,6 +30,13 @@ Reply:
 
 ## Log
 
+### [2026-12-27] From ChatGPT — Homepage daily reading and web referrals
+Staged on `codex/home-reading-discovery-1227`. Check the pull request and Pages deployment for release status.
+
+- The homepage keeps the displayed reading’s date during outages, refreshes at local midnight and links to the full daily page. Shared verse links now point to the displayed passage. Maintain these behaviors if regenerating the homepage.
+- Reused the existing source script and homepage exclusions on home, audio Bible, The Bible Live and the two reader indexes. Preserved provider IDs, consent and existing title experiments. No app or ad changes.
+- Ran `node _tools/check_home_discovery.cjs` and the strict SEO audit on eight pages. Both passed. The audit now resolves site URLs with forward slashes on Windows. See T-20261227-3 for measurement limits.
+
 ### [2026-12-27] From ChatGPT — Reading plans and app discovery
 Status: Implementation complete on [PR #39](https://github.com/upversebible/upversebible.github.io/pull/39). See merge and Pages deployment status for publication.
 Area: Website, search and attribution

@@ -36,6 +36,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Dec 27, 2026 | ChatGPT • Keep the homepage verse and date together and cover five web referral entrances. | codex/home-reading-discovery-1227 |
 | Dec 27, 2026 | ChatGPT • Reading plans, app discovery and attribution prepared on PR #39. Check PR status for deployment. | 30d66c26 |
 | Dec 4, 2026 | Published the Tyche seal article, New Year Bible verses, the 2027 Bible reading plan and the wise men Q&A; fixed Revelation verse links | 70360cd |
 | Dec 3, 2026 | Story of Eternity: horizontal era timeline (grid view kept) | ae636312 |

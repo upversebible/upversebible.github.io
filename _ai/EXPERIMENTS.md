@@ -26,6 +26,10 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261227-3 · Homepage daily reading and web referral coverage · ChatGPT
+- Change on codex/home-reading-discovery-1227. Link directly from the verse card to the full daily reading and retain the date of the displayed verse on network failure. Normalize verified ChatGPT web sources on home, audio, live, BSB and KJV reader entrances. Keep paid and ordinary tags separate.
+- Baseline through Dec. 26. Compare daily page visits from home and App Store link clicks by entrance after 7 and 28 complete days. These five entrances previously missed normalized source labels, so any increase in labeled clicks may reflect coverage alone.
+- Check for missing or double-counted clicks, preserve internal exclusions, and compare unrelated referral labels. Direct app-to-store referrals remain separate. These website labels cannot establish ad purchases or downloads.
 ### T-20261227-2 · Reading plans and iPhone discovery · ChatGPT
 - Change in PR #39. Keep the established annual URL. Add useful alternate schedules, situation-based reading guides, app information and contextual links. Preserve the existing Mark 8:36 experiment.
 - Compare daily verse and KJV daily as a pair, plus the calculator, plan and app entrances. Use an unchanged set of other devotional pages as a directional reference. Avoid causal claims during ranking volatility.
