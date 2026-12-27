@@ -26,16 +26,16 @@
   {
    "entityId": "e_app",
    "@type": "SoftwareProduct",
-   "name": "UpVerse: Daily Bible Verse (iPhone app)",
-   "description": "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.",
+   "name": "UpVerse Bible for iPhone",
+   "description": "Read and listen to the BSB and KJV free on iPhone. Get daily verses, prayer and widgets with no ads. Watch five Genesis episodes free in UpVerse Stories.",
    "hasChunks": [
     {
      "chunkId": "c_app",
-     "text": "Download the free UpVerse Bible app for iPhone: a daily Bible verse, Home and Lock Screen verse widgets, the KJV read aloud, prayer and quizzes. No ads.",
+     "text": "Read and listen to the BSB and KJV free on iPhone. Get daily verses, prayer and widgets with no ads. Watch five Genesis episodes free in UpVerse Stories.",
      "sourceUrl": "https://upversebible.com/app/",
-     "pageTitle": "The UpVerse Bible app: free, with no ads",
+     "pageTitle": "UpVerse Bible for iPhone",
      "publisher": "UpVerse Bible",
-     "retrieved": "2026-12-18"
+     "retrieved": "2026-12-27"
     }
    ]
   },
