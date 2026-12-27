@@ -26,6 +26,14 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261227-5 · New Testament in 90 days page (/new-testament-reading-plan/ + /print/) · traffic agent (TW approved Dec 27)
+- Changed: new page with a start-date picker and a one-page printable; See-also links from /bible-reading-plan/, /explore-the-bible/, /lent-reading-plan/, /life-of-jesus/, /verses/new-year-bible-verses/; sitemap. Branch `claude/new-testament-90-days-v5`.
+- Should move: GoatCounter visits to /new-testament-reading-plan/ and /print/; then Search Console impressions for "new testament in 90 days" and "new testament reading plan". Baseline 0 (new URL).
+- Check on: Jan 10 (early), Jan 31 2027 (verdict). The January 2027 core update may land inside the window.
+### T-20261227-4 · Verse of the Day "Read the whole Bible in 2027" card under the verse · traffic agent (TW approved Dec 27)
+- Changed: card right under the verse's buttons, linking /bible-reading-plan/ (`newyear-votd-plan`) and /where-to-start-reading-the-bible/ (`newyear-votd-start`); hides itself from Feb 1, 2027. Branch `claude/new-year-entry-points-v3`. The homepage chip (`home-plan-2027`, #39/#40) is ChatGPT's, not part of this test.
+- Should move: those two click events, and /bible-reading-plan/ visits with Verse of the Day as referrer, Dec 28 → Jan 10. Baseline: the old "See also" line far down the page had no click event.
+- Check on: Jan 3 (early, peak day), Jan 10 2027 (verdict).
 ### T-20261227-3 · Homepage daily reading and web referral coverage · ChatGPT
 - Change on codex/home-reading-discovery-1227. Link directly from the verse card to the full daily reading and retain the date of the displayed verse on network failure. Normalize verified ChatGPT web sources on home, audio, live, BSB and KJV reader entrances. Keep paid and ordinary tags separate.
 - Baseline through Dec. 26. Compare daily page visits from home and App Store link clicks by entrance after 7 and 28 complete days. These five entrances previously missed normalized source labels, so any increase in labeled clicks may reflect coverage alone.
