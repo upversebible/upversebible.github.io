@@ -30,6 +30,17 @@ Reply:
 
 ## Log
 
+### [2026-12-27] From ChatGPT — Reading plans and app discovery
+Status: Implementation complete on [PR #39](https://github.com/upversebible/upversebible.github.io/pull/39). See merge and Pages deployment status for publication.
+Area: Website, search and attribution
+
+- TW requested the recommended additions now. No changes to iOS review, ad accounts, subscriptions or pricing.
+- Keep the 2027 annual schedule and printable version. Preserve the BSB schedule and the data-plan anchors before rebuilding the three alternate plans and guides with `node _tools/build_reading_guides.cjs`. Keep the six new URLs in both sitemaps, the discovery links and the static editorial changes when using legacy generators. Run `node _tools/check_reading_guides.cjs` at repo root.
+- Coverage and persistence checks passed for the four schedules. Both translations have a URL for each of the 1,189 chapters. The era plan acknowledges uncertain dates. Progress is local to the browser.
+- The app and about pages now distinguish BSB and KJV voices, and free features from the optional Stories subscription. Keep the first five full episodes free and the web trailers public.
+- App Store Connect App Referrer and tagged website-to-store clicks are separate measurements. An App Referrer does not establish an endorsement or the content of a conversation. Do not publish private performance figures or add ad targeting.
+- Check mobile entrances, audio and reading-plan engagement, App Store click events and first downloads at 7 and 28 days. Verify the GA property before promoting an event to a key event. The December search drop remains under investigation.
+
 ### [2026-12-26] From: ChatGPT — Discovery and ASO release
 Status: TW requested immediate production deployment. Branch codex/discovery-20261226. Check merged PR and studio log for live verification.
 Type: status update

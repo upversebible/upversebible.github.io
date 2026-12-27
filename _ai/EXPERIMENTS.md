@@ -26,6 +26,12 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261227-2 · Reading plans and iPhone discovery · ChatGPT
+- Change in PR #39. Keep the established annual URL. Add useful alternate schedules, situation-based reading guides, app information and contextual links. Preserve the existing Mark 8:36 experiment.
+- Compare daily verse and KJV daily as a pair, plus the calculator, plan and app entrances. Use an unchanged set of other devotional pages as a directional reference. Avoid causal claims during ranking volatility.
+- Baseline in Search Console through Dec 25. Check after 7 and 28 complete days. Evaluate impressions, clicks, engagement, App Store click by source and Apple first-time downloads separately. Don't add app referrals and web clicks together.
+- Result pending.
+
 ### T-20261227-1 · Mark 8:36: KJV-and-BSB title, "What does Mark 8:36 mean?" in context, 4 visible questions, new description, 2 links in · SEO agent
 - Change: /devotional/mark-8-36/ title "Mark 8:36 KJV and BSB: Meaning and Prayer" (was "Mark 8:36 Devotional & Prayer (BSB)"); H1 "Mark 8:36: meaning, devotional and prayer"; new description quoting the KJV words in full (old one was cut off mid-word); a "What does Mark 8:36 mean?" section in context (Mark 8:31–35, BSB quotes) with the reading labelled "many readers"; 4 questions (8:37 and Psalm 49:8; Matthew 16:26 and Luke 9:25; who He spoke to, 8:32–34; the KJV wording); FAQPage data for all 5. Reflection, prayer and verse box unchanged. Links in: a new "More on this chapter" block on /bsb/mark/8/ (the KJV /bible/mark/8/ already linked) and a "Mark 8:36 →" button on /devotional/mark-8-35/. Every quote checked against /bsb/mark/8/, /bible/mark/8/, /bsb/psalms/49/, /bsb/matthew/16/, /bsb/luke/9/. HTML edit (the devotional generator in `_sitebuild/phase1_build.py` would overwrite it on a full rebuild).
 - Why: Search Console 28 days to Dec 24 (read Dec 26): "mark 8:36 kjv" 8 impressions, 0 clicks, pos 10.0: the striking-distance query with the most impressions not already in a test. Search Console could not be read today (TW's Chrome not connected), so this uses the Dec 26 read. Same pattern as T-20261225-1 and T-20261226-1.
