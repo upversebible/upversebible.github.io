@@ -9,7 +9,7 @@ Full rules and the why behind each check: _ai/playbooks/SEO_CHECKS.md. Claude (c
 Usage:  python3 tools/build.py && python3 tools/seo_audit.py [--dist dist] [--out _ai/data/SEO_AUDIT.md]
 Exit code is 0 even with findings; the report is the output. Use --strict to exit 1 on any FAIL (for CI).
 """
-import argparse, collections, html, json, os, re, sys
+import argparse, collections, html, json, os, posixpath, re, sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
@@ -127,7 +127,7 @@ def main():
             u = urlparse(href)
             if u.scheme in ("http", "https") and not href.startswith(base): continue
             if href.startswith(("mailto:", "tel:", "#", "javascript:")): continue
-            tgt = os.path.normpath(os.path.join("/" + path, u.path if not href.startswith(base) else urlparse(href).path)).strip("/")
+            tgt = posixpath.normpath(posixpath.join("/" + path, u.path if not href.startswith(base) else urlparse(href).path)).strip("/")
             tgt = "" if tgt == "." else tgt
             if tgt != path:
                 inbound[tgt] += 1
