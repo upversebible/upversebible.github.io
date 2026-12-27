@@ -18,7 +18,7 @@ def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 def appbox():
     return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p></div>
+<p style="margin:8px 0 0;max-width:560px">Get free daily verses and Lock Screen widgets on iPhone. Listen to the BSB with Barry Hays or the KJV with Michael, an AI voice. No ads.</p></div>
 <a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 exec(open(os.path.join(T, "news_build.py")).read())   # nref, nquote, _bslug, BOOKNAMES
 

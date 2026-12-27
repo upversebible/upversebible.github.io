@@ -29,7 +29,7 @@ def hm(minutes):
 def bdir(b): return "revelation-of-john" if b == 65 else _bslug(b)
 def appbox():
     return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Listen to the whole Bible, free</h2>
-<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone with every chapter read aloud and each verse highlighted as it plays, plus a daily verse on your Lock Screen. No ads.</p></div>
+<p style="margin:8px 0 0;max-width:560px">Listen to the BSB or KJV on iPhone with each verse highlighted. Add a free daily verse to your Lock Screen. No ads.</p></div>
 <a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
 W = sum(r[2] for r in D); OTW = sum(r[2] for r in D[:39]); NTW = W - OTW

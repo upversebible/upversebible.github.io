@@ -144,7 +144,7 @@ TOPICS = TOPICS + MORE_TOPICS
 
 def appbox():
     return f"""<section class="sec after"><div class="wrap"><div class="dark"><div><h2>Hear the whole Bible read aloud</h2>
-<p style="margin:8px 0 0;max-width:560px">UpVerse is a free KJV Bible app for iPhone: a daily verse, Lock Screen widgets, and every chapter read aloud by Michael, with each verse highlighted. No ads.</p></div>
+<p style="margin:8px 0 0;max-width:560px">Get free daily verses and Lock Screen widgets on iPhone. Listen to the BSB with Barry Hays or the KJV with Michael, an AI voice. No ads.</p></div>
 <a class="btn" href="{APP}">Get UpVerse on the App Store</a></div></div></section>"""
 
 def morelinks(cur):
@@ -237,7 +237,7 @@ HOME = {
    see="See features", feat="Everything in one free app",
    cards=[("cal","Daily verse & devotional","A new verse each day with a short reflection and prayer."),
           ("phone","Lock Screen widgets","Home and Lock Screen widgets that change with the day."),
-          ("head","Audio Bible","All 66 books read by Michael, with each verse highlighted."),
+          ("head","Audio Bible","Barry Hays reads the BSB. Michael, an AI voice, reads the KJV. Follow the highlighted verses."),
           ("star","Quizzes & streaks","Bible trivia, memory games, levels and daily streaks."),
           ("heart","Prayer Wall","Share a request and pray for others, kept family-friendly."),
           ("chat","Jesus' words in red","Jesus&#x27; words in red on daily and featured verses, easy to read on any photo.")],
@@ -328,7 +328,7 @@ exec(open(f"{SB}/page404.py").read())
 for l, p, _ in LANGS:
     if l == "en": continue
     h = HOME[l]; u = UI[l]
-    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse: Bible Verse Widget","alternateName":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
+    ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse Bible","alternateName":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
         "inLanguage":l,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":APP,"url":BASE+p,"description":h["desc"]}, ensure_ascii=False)
     s = head(h["title"], h["desc"], p, lang=l, alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(l, p, active="home")
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
