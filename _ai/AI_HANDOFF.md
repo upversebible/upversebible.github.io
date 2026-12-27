@@ -30,6 +30,9 @@ Reply:
 
 ## Log
 
+### [2026-12-27] From ChatGPT — Optional Stories analytics
+Staged on codex/stories-118-privacy. See PR and deployment for publication status. Keep /privacy/#stories and /privacy/#story-analytics. The 1.18 release branch adds an off-by-default switch for daily viewing and subscription counts. No change to 1.17. Verified the live policy source, existing section anchors and the app’s event fields. Synchronized the older template to avoid losing the playback, Prayer Wall and deletion disclosures.
+
 ### [2026-12-27] From ChatGPT — Homepage daily reading and web referrals
 Staged on `codex/home-reading-discovery-1227`. Check the pull request and Pages deployment for release status.
 
