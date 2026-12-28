@@ -44,6 +44,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+**Read Dec 28, 2026 (data through Dec 26; authuser=upverse.app@gmail.com opened /u/2).** Days tab: Dec 20 20 · Dec 21 35 · Dec 22 59 · Dec 23 42 · Dec 24 47 · Dec 25 46 · Dec 26 53 (0 clicks every day since Dec 15). Planned Dec 28 re-check: no recovery and no new drop; still the post-drop level (about 45 a day vs 1,500–3,000 before Dec 15). 7 days: 0 clicks, 302 impressions, position 64.1 (stories lead: Jonah, Moses/Red Sea, Adam and Eve; "audible bible reading" 5 @ 53.4). 28 days: 76 clicks, 22K impressions, CTR 0.3%, position 54.3. Indexing: 2.92K indexed, 516 not (506 discovered, 3 crawled, 4 redirects, 2 noindex, 1 404 = /the-bible-live/bsb/w/, validation started). Sitemaps: sitemap.xml Success (3,489 discovered, 37 videos, read Dec 27), news-sitemap.xml Success (3 URLs, read Dec 26). Google News (28 days): still the same 5 impressions; the Dec 24 and Dec 26 archaeology articles not picked up. No errors. Generative AI report not read. Indexing requests: see the LOG entry. Today's change: /bible-timeline/apostolic-letters/ for "apostolic letters in the bible" (T-20261228-1). Next striking-distance queries not in a test: "how long is the bible audiobook" 5 @ 10.6, "psalm 46 audio" 5 @ 13.0, "luke 12 audio" 4 @ 10.5, "what year was david and goliath" 4 @ 10.2. Table rows below: 28-day numbers unless marked "7d".
+
 **Dec 27, 2026: Search Console unavailable.** TW's Chrome (Claude in Chrome) was not connected, twice; per the task the built-in browser is not used. No Performance, Days, Pages, Sitemaps or Google News numbers read; no table rows added. Today's change from the Dec 26 read: /devotional/mark-8-36/ for "mark 8:36 kjv" (T-20261227-1). Indexing not requested (needs Search Console). Due early looks (T-20261212-1 Dec 26, T-20261213-1 Dec 27) wait for the next read. Next run: Days tab first (the planned Dec 28 re-check), then request indexing for /devotional/mark-8-36/, check Google News for the three Dec 24 archaeology articles. Next striking-distance queries: "mark 11:25 kjv" (5 @ 10.4), "matthew 5 45 kjv" (5 @ 10.6).
 
 **Read Dec 26, 2026 (data through Dec 24; /u/5 → authuser=upverse.app@gmail.com opened /u/2).** Days tab: Dec 18 49 · Dec 19 43 · Dec 20 20 · Dec 21 35 · Dec 22 59 · Dec 23 42 · Dec 24 47 (0 clicks every day since Dec 15; no day under half the one before except Dec 20; still the post-drop level, re-check Dec 28). 7 days: 0 clicks, 295 impressions, position 63.6; stories still carry it (Moses/Red Sea, Jonah, fiery furnace, Adam and Eve). 28 days: 76 clicks, 21.9K impressions, CTR 0.3%, position 54.3. Indexing unchanged: 2.91K indexed, 514 not (504 discovered, 3 crawled, 4 redirects, 2 noindex, 1 404 = /the-bible-live/bsb/w/ data folder). Sitemaps: sitemap.xml Success (3,437 discovered, read Dec 26), news-sitemap.xml Success (1 URL, read Dec 23). Google News (28 days): still the same 5 impressions from Dec 15; the three Dec 24 archaeology articles not picked up yet. No errors. Generative AI report not read. Today's change: /devotional/mark-12-30/ for "mark 12:30 kjv" (T-20261226-1). Other "[verse] kjv" queries sitting at 10–11 for the next runs: "mark 8:36 kjv" 8 @ 10.0, "mark 11:25 kjv" 5 @ 10.4, "matthew 5 45 kjv" 5 @ 10.6 (all have /devotional/ pages). Table rows below: 28-day numbers unless marked "7d".
@@ -87,6 +89,49 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2026-12-28 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2026-12-28 | page /the-bible-live/ (T-20261211-2) | 10.0 | 40 | 0 |
+| 2026-12-28 | "bible live" | 7.8 | 4 | 0 |
+| 2026-12-28 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2026-12-28 | "scriptures read aloud" | 26.7 | 6 | 0 |
+| 2026-12-28 | Target 2: any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2026-12-28 | page /bsb/ (T-20261212-1) | 25.0 | 2 | 0 |
+| 2026-12-28 | page /audio-bible/ (T-20261214-1) | 26.6 | 253 | 4 |
+| 2026-12-28 | "audio bible online free" | 13.8 | 12 | 1 |
+| 2026-12-28 | "free online audio bible" | 12.9 | 11 | 0 |
+| 2026-12-28 | "free audio bible online" | 7.8 | 4 | 0 |
+| 2026-12-28 | "audio bible online" | 21.8 | 5 | 1 |
+| 2026-12-28 | "audio bible" (broad, tracked) | 50.7 | 9 | 0 |
+| 2026-12-28 | page /bible-reading-time-calculator/ | 7.8 | 267 | 1 |
+| 2026-12-28 | "how long is the bible audiobook" (next) | 10.6 | 5 | 0 |
+| 2026-12-28 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 34.1 | 70 | 0 |
+| 2026-12-28 | "how long does it take to read the bible" | 61.8 | 4 | 0 |
+| 2026-12-28 | page /bible-reading-plan/ | 23.6 | 63 | 3 |
+| 2026-12-28 | page /verse-of-the-day/ (T-20261216-3) | 76.6 | 952 | 38 |
+| 2026-12-28 | page /prayers/the-lords-prayer/ | 67.3 | 268 | 0 |
+| 2026-12-28 | page /bible/psalms/23/ ("psalm 23" 28 @ 47.4) | 48.0 | 184 | 0 |
+| 2026-12-28 | page /verses/bible-verses-about-marriage/ (T-20261213-1) | 63.2 | 140 | 0 |
+| 2026-12-28 | page /verses/bible-verses-about-gods-love/ (T-20261222-1) | 79.8 | 187 | 0 |
+| 2026-12-28 | page /verses/bible-verses-about-repentance/ (T-20261223-1) | 71.5 | 130 | 0 |
+| 2026-12-28 | page /stories/peter-walks-on-water/ (T-20261221-1) | 52.8 | 147 | 0 |
+| 2026-12-28 | page /stories/moses-and-the-red-sea/ (T-20261224-1) | 55.0 | 126 | 0 |
+| 2026-12-28 | page /verses/psalm-46-10/ (T-20261220-1) | 55.1 | 67 | 0 |
+| 2026-12-28 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 10.1 | 122 | 1 |
+| 2026-12-28 | "noah's ark found 2026" | 15.7 | 13 | 0 |
+| 2026-12-28 | "did they find noah's ark 2026" | 13.9 | 7 | 0 |
+| 2026-12-28 | page /devotional/luke-10-20/ (T-20261225-1) | 13.8 | 28 | 0 |
+| 2026-12-28 | "luke 10:20 kjv" | 10.1 | 17 | 0 |
+| 2026-12-28 | page /devotional/mark-12-30/ (T-20261226-1) | 13.4 | 17 | 0 |
+| 2026-12-28 | "mark 12:30 kjv" | 10.8 | 11 | 0 |
+| 2026-12-28 | page /devotional/mark-8-36/ (T-20261227-1) | 10.0 | 20 | 0 |
+| 2026-12-28 | "mark 8:36 kjv" | 10.0 | 8 | 0 |
+| 2026-12-28 | page /devotional/mark-11-25/ (control) | 21.6 | 17 | 0 |
+| 2026-12-28 | page /devotional/matthew-5-45/ (control) | 9.3 | 21 | 0 |
+| 2026-12-28 | "apostolic letters in the bible" (T-20261228-1) | 11.4 | 7 | 0 |
+| 2026-12-28 | "psalm 46 audio" | 13.0 | 5 | 0 |
+| 2026-12-28 | "luke 12 audio" | 10.5 | 4 | 0 |
+| 2026-12-28 | "what year was david and goliath" | 10.2 | 4 | 0 |
+| 2026-12-28 | page /lent-reading-plan/ (T-20261216-4) | 90.0 | 4 | 0 |
 | 2026-12-26 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2026-12-26 | page /the-bible-live/ (T-20261211-2) | 10.0 | 40 | 0 |
 | 2026-12-26 | "bible live" | 7.8 | 4 | 0 |

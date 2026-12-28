@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261228-1 · Apostolic letters: "in the Bible" title, answer-first lead, all 21 letters listed and linked, 4 visible questions, 2 links in · SEO agent
+- Change: /bible-timeline/apostolic-letters/ title "Apostolic Letters in the Bible: All 21 Epistles Listed" (was "The apostolic letters (2 Timothy 3): Bible Timeline"); H1 "The apostolic letters in the Bible"; lead now answers the search ("…also called the epistles, are the 21 letters of the New Testament, from Romans to Jude…"); new description (146 chars) naming the groups; new "All 21 apostolic letters" section (13 bearing Paul's name, Hebrews, 7 general letters, each linked to /bsb/<book>/1/); 4 visible questions (how many, with Revelation 1:4 explained; which Paul wrote, Galatians 6:11 BSB+KJV and Romans 16:22; the general letters, labelled church tradition; read aloud, Colossians 4:16 BSB+KJV and 2 Peter 3:15–16). No FAQPage markup (SEO_CHECKS). Byline and dateModified Dec 28. Links in: "More on this chapter" blocks on /bsb/romans/1/ and /bsb/2-timothy/3/. Quotes copied from the site's /bsb/ and /bible/ pages. HTML edit (the timeline generator `_sitebuild/tl_data_c.py` would overwrite it on a full rebuild).
+- Why: Search Console 28 days to Dec 26 (read Dec 28): "apostolic letters in the bible" 7 impr, 0 clicks, pos 11.4: the striking-distance query with the most impressions not already in a test or used as a control (mark 11:25 and matthew 5:45 are controls for T-20261227-1). The page said "Twenty-one letters" but never listed them.
+- Should move: "apostolic letters in the bible" into the top 10, first clicks; new impressions for "epistles in the bible", "how many letters in the new testament".
+- Pages: /bible-timeline/apostolic-letters/. Control: /bible-timeline/jerusalem-council/ and /bible-timeline/paul-to-rome/ (unchanged) and the whole site.
+- Baseline (28 days to Dec 26): query 7 impr, 0 clicks, pos 11.4. Site: 76 clicks, 22K impr, pos 54.3 (post-drop level, 0 clicks Dec 15–26).
+- Check on: Jan 11 (early), Jan 25 2027 (verdict). Check the Status Dashboard for the January 2027 core update first.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261227-5 · New Testament in 90 days page (/new-testament-reading-plan/ + /print/) · traffic agent (TW approved Dec 27)
 - Changed: new page with a start-date picker and a one-page printable; See-also links from /bible-reading-plan/, /explore-the-bible/, /lent-reading-plan/, /life-of-jesus/, /verses/new-year-bible-verses/; sitemap. Branch `claude/new-testament-90-days-v5`.
 - Should move: GoatCounter visits to /new-testament-reading-plan/ and /print/; then Search Console impressions for "new testament in 90 days" and "new testament reading plan". Baseline 0 (new URL).
@@ -259,6 +270,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Baseline: query 17 impr, pos 84.6, 0 clicks (Dec 5–11).
 - Check on: Dec 27 (early), Jan 10 2027 (verdict). December spam update rolling out since Dec 8 and a December core update is preannounced: check the Status Dashboard before judging.
 - Result:
+  - Early look Dec 28 (28 days to Dec 26): page 140 impr, 0 clicks, pos 63.2; "bible verses about marriage" 21 impr, 0 clicks. Whole window sits inside the December core update and the Dec 15 site-wide drop; too little data, judge Jan 10 against the controls.
 - Verdict:
 - Lesson:
 
@@ -270,6 +282,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Baseline: /bsb/ 0 impressions; BSB/Berean queries 0 impressions; /bsb/ chapter pages 118 impr, 0 clicks, pos 31.7 (Search Console Dec 4–10).
 - Check on: Dec 26 (early), Jan 9 2027 (verdict)
 - Result:
+  - Early look Dec 28 (28 days to Dec 26): /bsb/ 2 impr, pos 25.0, 0 clicks; still no BSB or Berean query with impressions. Too little data (post-drop); judge Jan 9; if still nothing, consider the title (SEO_PLAN Next #2).
 - Verdict:
 - Lesson:
 
