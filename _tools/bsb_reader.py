@@ -55,6 +55,8 @@ def verse_html(b, c, v, txt, red):
     return " ".join(out)
 
 urls = []
+import runpy
+_reading_guides = runpy.run_path(os.path.join(SITE, "_sitebuild", "audio_guides.py"))
 flat = [(b, c + 1) for b in range(66) for c in range(D["c"][b])]
 for i, (b, c) in enumerate(flat):
     J = BOOK[b]; verses = J["v"][c - 1]; ts = J["t"][c - 1]; notes = (J.get("note") or {}).get(str(c), {})
@@ -107,7 +109,7 @@ for i, (b, c) in enumerate(flat):
     s += ('<div id="vbar" hidden role="toolbar" aria-label="Verse actions"><span id="vref"></span><button id="vplay" type="button">Play</button><button id="vcopy" type="button">Copy</button>'
           '<button id="vshare" type="button">Share</button><button id="vsave" type="button">Save</button><span id="vmsg" aria-live="polite"></span></div>')
     s += f"<script>var BOOKS={BOOKS_JS};</script>" + CH_JS + WORD_JS + footer()
-    write(path, s); urls.append(path)
+    write(path, _reading_guides["audio_guide"](path, s)); urls.append(path)
 
 for b in range(66):
     path = f"/bsb/{bslug(b)}/"; nc = D["c"][b]
@@ -119,7 +121,7 @@ for b in range(66):
     s += f'<p class="lead">{nc} chapter{"s" if nc > 1 else ""}. Choose one to read it and hear it read aloud. <a href="/bible/{bslug(b)}/">King James Version</a></p><div class="chgrid">'
     s += "".join(f'<a href="/bsb/{bslug(b)}/{c}/" aria-label="{bname(b)} {c}">{c}</a>' for c in range(1, nc + 1))
     s += '</div></div></section>' + footer()
-    write(path, s); urls.append(path)
+    write(path, _reading_guides["book_guide"](path, s)); urls.append(path)
 
 GROUPS = [("Old Testament", [("The Law", range(0, 5)), ("History", range(5, 17)), ("Poetry and Wisdom", range(17, 22)), ("Major Prophets", range(22, 27)), ("Minor Prophets", range(27, 39))]),
           ("New Testament", [("The Gospels", range(39, 43)), ("History", range(43, 44)), ("Letters of Paul", range(44, 57)), ("General Letters", range(57, 65)), ("Prophecy", range(65, 66))])]

@@ -98,6 +98,8 @@ CH_CSS = """<style>:root{--fs:21px}
 #vbar[hidden]{display:none}@media(max-width:640px){#vbar{left:10px;right:10px;transform:none;max-width:none;justify-content:center;border-radius:18px}.player .prow{flex-direction:column;align-items:stretch;gap:6px}.player audio{flex:none;width:100%;height:44px}}#vbar button{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}#vref{font-weight:700;margin:0 6px}#vmsg{font-size:15px;color:var(--muted)}</style>"""
 
 TOTAL = sum(len(KJV[b]) for b in range(66))
+import runpy
+_reading_guides = runpy.run_path(os.path.join(SB, "audio_guides.py"))
 flat = [(b, c + 1) for b in range(66) for c in range(len(KJV[b]))]
 for i, (b, c) in enumerate(flat):
     verses = KJV[b][c - 1]; n = len(verses)
@@ -152,7 +154,7 @@ for i, (b, c) in enumerate(flat):
     s += f'<a class="btn2" href="/bible/{bslug(prev_[0])}/{prev_[1]}/">← {bname(prev_[0])} {prev_[1]}</a>' if prev_ else '<span></span>'
     s += f'<a class="btn2" id="nextch" href="/bible/{bslug(next_[0])}/{next_[1]}/">{bname(next_[0])} {next_[1]} →</a>' if next_ else '<span></span>'
     s += '</div><p class="appmini"><img src="/icon-192.png" alt="" width="44" height="44"><span><b>UpVerse for iPhone:</b> a daily verse on your Home Screen, the full King James Bible and prayers. No ads.</span><a href="' + APP + '">Get the free app</a></p></div></section>' + '<div id="vbar" hidden role="toolbar" aria-label="Verse actions"><span id="vref"></span><button id="vplay" type="button">▶ Play</button><button id="vcopy" type="button">Copy</button><button id="vshare" type="button">Share</button><button id="vsave" type="button">Save</button><span id="vmsg" aria-live="polite"></span></div>' + f'<script>var BOOKS={BOOKS_JS};</script>' + CH_JS + footer()
-    write(path, s); urls.append(path)
+    write(path, _reading_guides["audio_guide"](path, s)); urls.append(path)
 
 # book pages
 for b in range(66):
@@ -165,7 +167,7 @@ for b in range(66):
     s += f'<p class="lead">{nc} chapter{"s" if nc > 1 else ""}. Choose one to read it and hear it read aloud.</p><div class="chgrid">'
     s += "".join(f'<a href="/bible/{bslug(b)}/{c}/" aria-label="{bname(b)} {c}">{c}</a>' for c in range(1, nc + 1))
     s += '</div></div></section>' + appbox() + footer()
-    write(path, s); urls.append(path)
+    write(path, _reading_guides["book_guide"](path, s)); urls.append(path)
 
 # index: grouped, searchable book chooser (all 66 book links kept)
 path = "/bible/"

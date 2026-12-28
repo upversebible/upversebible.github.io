@@ -30,6 +30,13 @@ Reply:
 
 ## Log
 
+### [2026-12-28] From ChatGPT — Audio chapters, David timeline and video sitemap
+TW requested the SEO release. See the pull request for `codex/reader-discovery-1228` and the Pages deployment.
+
+- Keep `_sitebuild/audio_guides.py` with the KJV and BSB builders. It reuses the reader's verse links and adds topic links on the Luke and Psalms book pages. Recheck durations if the chapter recordings change.
+- The timeline entry explains why the existing date is an estimate. Preserve the event copy in `_sitebuild/timeline2_build.py`.
+- Keep both copies of `sitemap_dates.py` together. The sitemap writer retains video data by URL. The main build includes existing trailer pages, and targeted updates can restrict hashing to the pages being edited. Use `python3 -m unittest _tools.test_reader_discovery` to check video metadata, chapter audio and repeat generation.
+
 ### [2026-12-27] From ChatGPT — Optional Stories analytics
 Staged on codex/stories-118-privacy. See PR and deployment for publication status. Keep /privacy/#stories and /privacy/#story-analytics. The 1.18 release branch adds an off-by-default switch for daily viewing and subscription counts. No change to 1.17. Verified the live policy source, existing section anchors and the app’s event fields. Synchronized the older template to avoid losing the playback, Prayer Wall and deletion disclosures.
 

@@ -24,23 +24,61 @@ def tl_css():
 def ev_refs(e):
     return ", ".join(e["refs"][:2]) + (f" · read {e['read']}" if e["read"] not in e["refs"] else "")
 
+def timeline_event_copy(e):
+    """Keep the event page's expanded answers separate from the timeline's short card."""
+    if e["slug"] == "david-and-goliath":
+        return {
+            "headline": "What year did David fight Goliath?",
+            "title": "What Year Did David Fight Goliath? 1 Samuel 17 | UpVerse Bible",
+            "description": "The Bible gives no exact year for David’s fight with Goliath. See where the battle in the Valley of Elah fits between David’s anointing and his reign.",
+            "lead": ('<a href="/bsb/1-samuel/17/">1 Samuel 17</a> gives no exact year for the fight. '
+                     'UpVerse places it around <strong>1020 BC</strong> as an estimate. '
+                     'Saul was still king when David faced Goliath in the Valley of Elah and defeated him with a sling and a stone.'),
+            "answers": (
+                '<h2>Where does the battle fit in David’s life?</h2>'
+                '<p>Samuel had already <a href="/bsb/1-samuel/16/#v13">anointed David in Bethlehem</a> '
+                '(1 Samuel 16:13). David still went home to tend his father’s sheep '
+                '(<a href="/bsb/1-samuel/17/#v15">1 Samuel 17:15</a>). '
+                'Only later did <a href="/bsb/2-samuel/5/#v3">Israel’s elders anoint him king</a> at Hebron (2 Samuel 5:3).</p>'
+                '<h2>How old was David when he fought Goliath?</h2>'
+                '<p>Saul calls David a boy in <a href="/bsb/1-samuel/17/#v33">1 Samuel 17:33</a>. '
+                'The passage gives no age in years. The age of thirty in <a href="/bsb/2-samuel/5/#v4">2 Samuel 5:4</a> '
+                'refers to the beginning of David’s reign.</p>'
+                '<h2>How long did Goliath challenge Israel?</h2>'
+                '<p>For forty days, Goliath came forward every morning and evening '
+                '(<a href="/bsb/1-samuel/17/#v16">1 Samuel 17:16</a>). '
+                'David heard the challenge when he went to the camp to bring food to his brothers '
+                '(<a href="/bsb/1-samuel/17/#v17">1 Samuel 17:17–23</a>).</p>'
+                '<h2>How did David defeat Goliath?</h2>'
+                '<p>David chose <a href="/bsb/1-samuel/17/#v40">five smooth stones from the brook</a> (1 Samuel 17:40). '
+                'He slung one stone, struck Goliath in the forehead and brought him down '
+                '(<a href="/bsb/1-samuel/17/#v49">1 Samuel 17:49–50</a>).</p>'),
+            "why": "David remembers how the Lord rescued him from a lion and a bear (1 Samuel 17:37). That memory gives him courage to face Goliath."
+        }
+    return {
+        "headline": e["title"], "description": e["summary"], "lead": html.escape(e["summary"]),
+        "answers": '<h2>What happened</h2>' + "".join(f'<p>{html.escape(p)}</p>' for p in e["detail"]),
+        "why": e["why"],
+    }
+
 # ---------- event pages ----------
 for i, (er, e) in enumerate(ALL_EV):
     path = f"/bible-timeline/{e['slug']}/"
+    event_copy = timeline_event_copy(e)
     kb, kc, kv = pr_one(e["refs"][0]); rb, rc, _ = pr_one(e["read"])
     key_ref = ref(kb, kc, kv)
     a = clip(f"tl-{slugify(key_ref)}", kb, kc, kv)
     prev_ = ALL_EV[i - 1][1] if i else None; next_ = ALL_EV[i + 1][1] if i + 1 < len(ALL_EV) else None
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": e["title"], "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse"},
+        {"@type": "Article", "headline": event_copy["headline"], "inLanguage": "en", "author": {"@type": "Organization", "name": "UpVerse"},
          "about": e["refs"][0], "isPartOf": {"@type": "WebSite", "name": "UpVerse", "url": BASE + "/"}},
         crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Bible timeline", "/bible-timeline/"), (e["title"], path)])]})
     title = f"{e['title']} ({e['refs'][0].rsplit(':',1)[0]}): Bible Timeline | UpVerse Bible"
     if len(title) > 70: title = f"{e['title']}: Bible Timeline | UpVerse Bible"
-    s = head(title, f"{e['summary']}", path, extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n') + header(active="explore")
+    s = head(event_copy.get("title", title), event_copy["description"], path, extra=f'<script type="application/ld+json">{ld}</script>\n{tl_css()}\n') + header(active="explore")
     s += f'<section class="sec"><div class="wrap narrow"><p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/">Bible timeline</a> › <a href="/bible-timeline/#{er["key"]}">{html.escape(er["title"])}</a></p>'
-    s += f'<span class="pill">Era {er["n"]} · {html.escape(er["title"])}</span><h1 class="h1">{html.escape(e["title"])}</h1>'
-    s += f'<p class="lead" style="max-width:none">{html.escape(e["summary"])}</p>'
+    s += f'<span class="pill">Era {er["n"]} · {html.escape(er["title"])}</span><h1 class="h1">{html.escape(event_copy["headline"])}</h1>'
+    s += f'<p class="lead" style="max-width:none">{event_copy["lead"]}</p>'
     s += '<div class="meta">'
     s += f'<div><b>When</b>{html.escape(e["date"])}<br><span class="muted">{CERT[e["cert"]]}</span></div>'
     if e["place"]: s += f'<div><b>Where</b>{html.escape(e["place"])}</div>'
@@ -49,10 +87,10 @@ for i, (er, e) in enumerate(ALL_EV):
     s += f'<h2>Key verse</h2>{scripture(kb, kc, kv)}<div class="player"><strong>Listen to {key_ref}</strong><div class="muted">Read aloud by Michael (AI voice)</div><audio controls preload="none" src="{a}"></audio></div>'
     s += f'<p class="actions"><a class="btn" href="/bible/{bslug(rb)}/{rc}/">{svg("book")} Read the full Scripture: {bname(rb)} {rc}</a>'
     if e.get("story"): s += f'<a class="btn2" href="/stories/{e["story"]}/">Read the full story →</a>'
-    s += '</p><h2>What happened</h2>' + "".join(f'<p>{html.escape(p)}</p>' for p in e["detail"])
+    s += '</p>' + event_copy["answers"]
     if len(e["refs"]) > 1:
         s += '<h2>More Scripture</h2>' + "".join(scripture(*pr_one(r)) for r in e["refs"][1:])
-    s += f'<h2>Why this story matters</h2><div class="interp"><p style="font-size:19px">{html.escape(e["why"])}</p><p class="lbl">Reflection by the UpVerse team, not Scripture</p></div>'
+    s += f'<h2>Why this story matters</h2><div class="interp"><p style="font-size:19px">{html.escape(event_copy["why"])}</p><p class="lbl">Reflection by the UpVerse team, not Scripture</p></div>'
     def _score(j_x):
         j, (er2, x) = j_x
         if x["slug"] == e["slug"] or x is prev_ or x is next_: return None
