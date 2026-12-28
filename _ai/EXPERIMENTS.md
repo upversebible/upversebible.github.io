@@ -26,6 +26,15 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261228-2 · Find passages by topic and listen from a verse · ChatGPT
+- Use edition-specific audio titles, descriptions, measured lengths and three timed links per chapter on Psalm 46 and Luke 12 in both readers. Both book indexes offer topic links and a route to the other edition. Keep the existing player, recording, canonical and chapter text.
+- Compare search queries “psalm 46 audio” and “luke 12 audio” on the two chapter pairs, separately by edition. Compare with unchanged Psalm 45 and Luke 11, then the whole site. Check clicks, impressions, position and which edition appeared. Do not interpret a change of edition as a net gain.
+- Use the Dec 28 SEO_PLAN snapshot through Dec 26 as baseline. Samples are very small. Review Jan 11 and Jan 25, 2027. Results pending.
+
+### T-20261228-3 · The date of David’s fight with Goliath · ChatGPT
+- The event page answers the year question, distinguishes the existing timeline estimate from the text in 1 Samuel and links directly to the evidence. The story page remains a separate narrative.
+- Compare “what year was david and goliath” and related date queries on the timeline and story URLs together. Compare impressions, clicks and average position against the Dec 28 SEO_PLAN baseline and other timeline entries. Check Jan 11 and Jan 25, 2027. Results pending.
+
 ### T-20261228-1 · Apostolic letters: "in the Bible" title, answer-first lead, all 21 letters listed and linked, 4 visible questions, 2 links in · SEO agent
 - Change: /bible-timeline/apostolic-letters/ title "Apostolic Letters in the Bible: All 21 Epistles Listed" (was "The apostolic letters (2 Timothy 3): Bible Timeline"); H1 "The apostolic letters in the Bible"; lead now answers the search ("…also called the epistles, are the 21 letters of the New Testament, from Romans to Jude…"); new description (146 chars) naming the groups; new "All 21 apostolic letters" section (13 bearing Paul's name, Hebrews, 7 general letters, each linked to /bsb/<book>/1/); 4 visible questions (how many, with Revelation 1:4 explained; which Paul wrote, Galatians 6:11 BSB+KJV and Romans 16:22; the general letters, labelled church tradition; read aloud, Colossians 4:16 BSB+KJV and 2 Peter 3:15–16). No FAQPage markup (SEO_CHECKS). Byline and dateModified Dec 28. Links in: "More on this chapter" blocks on /bsb/romans/1/ and /bsb/2-timothy/3/. Quotes copied from the site's /bsb/ and /bible/ pages. HTML edit (the timeline generator `_sitebuild/tl_data_c.py` would overwrite it on a full rebuild).
 - Why: Search Console 28 days to Dec 26 (read Dec 28): "apostolic letters in the bible" 7 impr, 0 clicks, pos 11.4: the striking-distance query with the most impressions not already in a test or used as a control (mark 11:25 and matthew 5:45 are controls for T-20261227-1). The page said "Twenty-one letters" but never listed them.

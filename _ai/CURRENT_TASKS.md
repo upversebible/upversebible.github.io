@@ -36,6 +36,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Dec 28, 2026 | ChatGPT • Add Psalm 46 and Luke 12 listening shortcuts, clarify David’s timeline and retain video entries during sitemap updates. | codex/reader-discovery-1228 |
 | Dec 27, 2026 | ChatGPT • Disclose optional Stories analytics for iOS 1.18. | codex/stories-118-privacy |
 | Dec 27, 2026 | ChatGPT • Keep the homepage verse and date together and cover five web referral entrances. | codex/home-reading-discovery-1227 |
 | Dec 27, 2026 | ChatGPT • Reading plans, app discovery and attribution prepared on PR #39. Check PR status for deployment. | 30d66c26 |

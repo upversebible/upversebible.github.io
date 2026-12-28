@@ -366,7 +366,7 @@ import subprocess as _sp
 _sp.run(f"rm -rf {SITE}/_sitebuild && mkdir -p {SITE}/_sitebuild && cd {SB} && tar cf - --exclude='*.png' --exclude='__pycache__' --exclude='theme_backup.py' . | tar xf - -C {SITE}/_sitebuild", shell=True, check=True)
 open(f"{SITE}/_news/README.md", "w").write(open(f"{SB}/tools_src/NEWS_README.md").read())
 exec(open(f"{SB}/tools_src/sitemap_dates.py").read())
-write_sitemap(SITE, BASE, urls)  # lastmod changes only when a page's main content changes
+write_sitemap(SITE, BASE, urls, include_video_pages=True)  # keep separately published trailers
 _sh.copy(f"{SB}/tools_src/ld_enrich.py", f"{SITE}/_tools/ld_enrich.py")
 _sh.copy(f"{SB}/tools_src/extra_pages.py", f"{SITE}/_tools/extra_pages.py")
 _sp.run(["python3", "-I", f"{SITE}/_tools/extra_pages.py"], check=True)  # editor-approved seasonal pages + their links
