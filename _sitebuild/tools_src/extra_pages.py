@@ -1317,6 +1317,110 @@ def page_tempted():
           '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page #12: Why did Herod kill the babies? (Dec 28, 2026) ----------------
+HEROD_LIVE = [("Matthew", 2), ("Jeremiah", 31), ("Hosea", 11)]
+def page_herod():
+    path = "/why-did-herod-kill-the-babies/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    m2 = secs("Matthew", 2) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in HEROD_LIVE])
+    title = "Why Did Herod Kill the Babies in Bethlehem? | UpVerse"
+    desc = ("Herod “put to death all the boys in Bethlehem” after the Magi outwitted him (Matthew 2:16). Why he did it, how Jesus escaped. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Why did Herod kill the babies in Bethlehem?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("The flight into Egypt", "/bible-timeline/flight-into-egypt/"), ("Why did Herod kill the babies?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    trows = ""
+    for ref, what in [
+        ("Matthew 2:2–3", "The Magi arrive in Jerusalem asking for “the One who has been born King of the Jews.” Herod “was disturbed, and all Jerusalem with him.”"),
+        ("Matthew 2:4–6", "Herod asks the chief priests and scribes where the Christ was to be born. They answer “In Bethlehem in Judea” and quote Micah 5:2."),
+        ("Matthew 2:7–8", "Herod calls the Magi “secretly,” learns “the exact time the star had appeared,” and tells them to report back “so that I too may go and worship Him.”"),
+        ("Matthew 2:12", "The Magi are “warned in a dream not to return to Herod” and go home “by another route.”"),
+        ("Matthew 2:13–15", "An angel tells Joseph in a dream to flee to Egypt, “for Herod is going to search for the Child to kill Him.” Joseph leaves by night."),
+        ("Matthew 2:16", "Herod sees he “had been outwitted by the Magi” and orders the death of “all the boys in Bethlehem and its vicinity who were two years old and under.”"),
+        ("Matthew 2:19–23", "After Herod dies, Joseph brings the family back. He avoids Judea, where Herod’s son Archelaus reigns, and settles in Nazareth."),
+    ]:
+        trows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{what}</td></tr>'
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Matthew 2:1", "“Magi from the east”", "“wise men from the east”"),
+        ("Matthew 2:13", "“Herod is going to search for the Child to kill Him”", "“Herod will seek the young child to destroy him”"),
+        ("Matthew 2:16", "“he had been outwitted by the Magi”", "“he was mocked of the wise men”"),
+        ("Matthew 2:16", "“all the boys in Bethlehem and its vicinity”", "“all the children that were in Bethlehem, and in all the coasts thereof”"),
+        ("Matthew 2:18", "“refusing to be comforted, because they are no more”", "“would not be comforted, because they are not”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/flight-into-egypt/">The flight into Egypt</a> › Why did Herod kill the babies?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Why did Herod kill the babies in Bethlehem?</h1>'
+          '<p class="lead" style="max-width:none">Matthew gives the reason in one verse: “When Herod saw that he had been outwitted by the Magi, he was filled with rage” (Matthew 2:16). '
+          'He had learned from the Magi that a child had been “born King of the Jews” (Matthew 2:2), and he meant to kill that child (Matthew 2:13). '
+          'When the Magi did not come back to tell him where the child was, he “put to death all the boys in Bethlehem and its vicinity who were two years old and under.” '
+          'Jesus was not among them. An angel had already sent Joseph to Egypt with the child and His mother.</p>'
+          '<p>Below: the events in order, the passage in context and on the timeline, the BSB and KJV wordings, and the questions people ask. '
+          f'You can also <a href="/bsb/matthew/2/">read and listen to Matthew 2</a>; the whole chapter takes about {m2:.0f} minutes in our BSB audio.</p>'
+          '<h2>Herod and the children of Bethlehem: Matthew 2:13–18</h2>'
+          + nquote("Matthew 2:13-18") +
+          '<h2>What happened, step by step</h2>'
+          '<p>Matthew tells the whole story in one chapter. Each row is a short summary with the words quoted from the BSB.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verses</th><th>What happens</th></tr></thead><tbody>{trows}</tbody></table></div>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear Matthew 2 on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. Here is what it is reading now. '
+          'It also shows when it next reaches Matthew 2, Jeremiah 31, where “Rachel weeping for her children” comes from, and Hosea 11, the source of “Out of Egypt I called My son.”</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Matthew 2 in context</h2>'
+          '<p><strong>What comes before?</strong> Jesus has been born in Bethlehem “during the time of King Herod” (Matthew 2:1). Magi from the east have seen His star (2:2), found the Child in a house with His mother Mary and worshiped Him (2:11). '
+          'Herod had told them he wanted to worship the Child too (2:8), but verse 13 shows what he really meant to do. See <a href="/bible-timeline/wise-men/">the visit of the wise men</a> and <a href="/what-is-epiphany-in-the-bible/">what Epiphany is</a>.</p>'
+          '<p><strong>Who speaks, and to whom?</strong> The Magi ask where the new King is (2:2), the chief priests and scribes answer Herod (2:5–6), and Herod speaks to the Magi (2:8). An angel of the Lord speaks to Joseph in dreams twice, saying “Get up!” in 2:13 and 2:20, and a third dream warns him in 2:22. '
+          'In Matthew 2 Joseph never says a word. Each time he simply “got up” and went (2:14, 2:21). Matthew himself adds the Scripture notes: “This fulfilled what the Lord had spoken through the prophet” (2:15) and “what was spoken through the prophet Jeremiah was fulfilled” (2:17).</p>'
+          '<p><strong>What comes after?</strong> “After Herod died, an angel of the Lord appeared in a dream to Joseph in Egypt” (Matthew 2:19). Joseph heard that Archelaus was reigning in Judea “in place of his father Herod,” so he settled in Nazareth in Galilee (2:22–23). '
+          'Luke does not tell of Egypt or of Herod’s order. He says that after the presentation at the temple the family “returned to Galilee, to their own town of Nazareth” (Luke 2:39).</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our Bible timeline places <a href="/bible-timeline/flight-into-egypt/">the flight into Egypt</a> in the era “The Life of Jesus Christ,” about 5–4 BC. That date is an estimate. '
+          'It comes after <a href="/bible-timeline/wise-men/">the visit of the wise men</a> and before <a href="/bible-timeline/jesus-at-twelve/">Jesus at twelve in the Temple</a>. '
+          'Herod died in 4 BC according to most historians (see <a href="/bible-timeline/roman-rule-and-herod/">Roman rule and Herod the Great</a>). To see the whole story in order, open the <a href="/story-of-eternity/">Story of Eternity timeline</a>.</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. The BSB says “boys” where the KJV says “children.” Matthew’s Greek uses a masculine plural here (<em>tous paidas</em>), so many modern translations read “boys.” '
+          'In the KJV, “coasts” means the borders or the district around a town, not a seashore. “Mocked” in the KJV means Herod had been tricked, which the BSB puts as “outwitted.”</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about Herod and the children</h2>'
+          '<h3>Why did Herod kill the babies?</h3><p>Matthew 2:16 says Herod acted because “he had been outwitted by the Magi” and “was filled with rage.” '
+          'The Magi had come looking for “the One who has been born King of the Jews” (2:2), and Herod “was disturbed” (2:3). The angel tells Joseph plainly what Herod wanted: “Herod is going to search for the Child to kill Him” (2:13). '
+          'The text implies that once the Magi went home another way, Herod no longer knew which child it was, so he ordered the death of every boy of that age in the area.</p>'
+          '<h3>How many children did Herod kill?</h3><p>Matthew 2:16 gives no number. It says only “all the boys in Bethlehem and its vicinity who were two years old and under.” '
+          'Bethlehem was a small town: Micah calls it “small among the clans of Judah” (Micah 5:2). Any number you may read is an estimate or a later tradition, not something the Bible states.</p>'
+          + nquote("Micah 5:2") +
+          '<h3>Why did Herod kill boys two years old and under?</h3><p>Matthew 2:16 says the age was “according to the time he had learned from the Magi.” '
+          'Herod had asked them “the exact time the star had appeared” (2:7). The text does not say how long ago that was. It only shows that Herod set the age limit from their answer. '
+          'Many readers connect this with the Magi finding Jesus in “the house” (2:11), some time after the birth.</p>'
+          '<h3>How did Jesus escape Herod?</h3><p>Matthew 2:13–14 says an angel of the Lord warned Joseph in a dream, and Joseph “took the Child and His mother by night, and withdrew to Egypt.” '
+          'They stayed there “until the death of Herod” (2:15). Matthew sees Hosea 11:1 fulfilled here: “Out of Egypt I called My Son” (2:15). See <a href="/bible-prophecies/out-of-egypt/">Out of Egypt I called My Son</a> and <a href="/places-of-the-bible/egypt/">Egypt in the Bible</a>.</p>'
+          '<h3>What does “Rachel weeping for her children” mean?</h3><p>Matthew 2:17–18 applies Jeremiah 31:15 to Bethlehem: “A voice is heard in Ramah, weeping and great mourning, Rachel weeping for her children” (Matthew 2:18). '
+          'Rachel was Jacob’s wife, and she “was buried on the way to Ephrath (that is, Bethlehem)” (Genesis 35:19). In Jeremiah the verse mourns Israel’s children taken into exile. At Ramah, Jeremiah was found in chains among the captives being taken to Babylon (Jeremiah 40:1). '
+          'Matthew hears the same mother weeping again at Bethlehem. The next verses in Jeremiah add hope: “your children will return to their own land” (Jeremiah 31:17).</p>'
+          + nquote("Jeremiah 31:15") +
+          '<h3>Is the killing of the children recorded outside the Bible?</h3><p>Not in any record from the time: Matthew 2:16 is the only first-century account of it, and no other Gospel tells it. '
+          'The Jewish historian Josephus wrote at length about Herod’s reign in his <em>Antiquities of the Jews</em> but does not mention it. Later writers mention it, but all of them wrote long after Matthew. Historians weigh that silence differently. '
+          'Matthew places it in a small town, near the end of the reign of a king whom Josephus shows putting even his own wife and sons to death. For this event the Bible’s account rests on Matthew alone.</p>'
+          '<h3>What is the Feast of the Holy Innocents?</h3><p>It is a church tradition remembering the children of Matthew 2:16, not a day named in the Bible. '
+          'Many Western churches keep it on December 28 and many Eastern churches on December 29. The name “Holy Innocents” comes from that tradition; Matthew does not use it.</p>'
+          '<h3>What happened to Herod?</h3><p>He died while Jesus was in Egypt: Matthew 2:19 says, “After Herod died, an angel of the Lord appeared in a dream to Joseph in Egypt,” and told him “those seeking the Child’s life are now dead” (2:20). '
+          'Herod’s son Archelaus then reigned in Judea (2:22). Most historians date Herod’s death to 4 BC, so Jesus was born a little before that.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/matthew/2/">Read and listen to Matthew 2</a><a href="/bsb/jeremiah/31/">Jeremiah 31</a><a href="/bsb/hosea/11/">Hosea 11</a>'
+          '<a href="/bible-timeline/flight-into-egypt/">The flight into Egypt (timeline)</a><a href="/bible-timeline/wise-men/">The visit of the wise men</a>'
+          '<a href="/places-of-the-bible/bethlehem/">Bethlehem</a><a href="/places-of-the-bible/nazareth/">Nazareth</a>'
+          '<a href="/stories/the-birth-of-jesus/">The birth of Jesus</a><a href="/what-is-epiphany-in-the-bible/">What is Epiphany?</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1347,6 +1451,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["stories/the-baptism-of-jesus", "bible-timeline/baptism-of-jesus", "people-of-the-bible/john-the-baptist", "places-of-the-bible/jordan-river", "verses/bible-verses-about-baptism", "what-is-epiphany-in-the-bible"]),
  "why-tempted": ('Why was Jesus tempted?', "/why-was-jesus-tempted/",
      ["bible-timeline/temptation", "verses/bible-verses-about-temptation", "verses/bible-verses-about-fasting", "is-ash-wednesday-in-the-bible", "why-was-jesus-baptized", "lent-reading-plan"]),
+ "why-herod": ('Why did Herod kill the babies in Bethlehem?', "/why-did-herod-kill-the-babies/",
+     ["bible-timeline/flight-into-egypt", "bible-timeline/wise-men", "bible-prophecies/out-of-egypt", "bible-timeline/roman-rule-and-herod", "places-of-the-bible/bethlehem", "what-is-epiphany-in-the-bible"]),
 }
 def link_blocks():
     n = 0
@@ -1371,7 +1477,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:

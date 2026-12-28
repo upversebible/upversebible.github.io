@@ -1,6 +1,6 @@
 # SEO audit: https://upversebible.com
 
-Pages checked: 3500 (3491 indexable). FAIL 0 · WARN 3 · INFO 0. Score 98/100 (rough; trend matters more than the number).
+Pages checked: 3501 (3492 indexable). FAIL 0 · WARN 3 · INFO 0. Score 98/100 (rough; trend matters more than the number).
 
 Rules and sources: `_ai/playbooks/SEO_CHECKS.md`. Fix FAILs first; WARNs by impact (case pages with search impressions first).
 
