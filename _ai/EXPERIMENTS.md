@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261229-1 · Self-worth verses: plain "What does the Bible say about self-worth?" lead, 5 visible questions, description, 2 links in · SEO agent
+- Change: /verses/bible-verses-about-self-worth/ lead now answers the search in the BSB (Genesis 1:27, Luke 12:7 with who Jesus was speaking to). New "Questions about self-worth" section (visible H3s, answer and verse in the first sentence): What does the Bible say about my worth? (Luke 12:6–7 with 12:1 and 12:4, Matthew 6:26, link to /bsb/luke/12/); What does "fearfully and wonderfully made" mean? (Psalm 139:13–14, "fearfully" as awe labelled "many readers take", links to /verses/psalm-139-14/ and /bsb/psalms/139/); Is self-worth the same as pride? (Romans 12:3, 1 Samuel 16:7 with its setting, link to pride verses); What if I feel worthless? (Psalm 34:18, Romans 5:8, a line to talk to someone they trust); How does the KJV say it? (Luke 12:7, Matthew 6:26, Psalm 139:14). Meta/og/Article description now opens "What does the Bible say about self-worth?" (152 chars). Byline and dateModified Dec 29. Links in: "Bible verses about self-worth →" buttons on /verses/psalm-139-14/ and /devotional/luke-12-7/ (neither linked to it before). Title, H1 and the 10 verses unchanged. No FAQPage markup. Every quote copied from the site's /bsb/ and /bible/ pages. Edited in the page HTML.
+- Why: Search Console 28 days to Dec 27 (read Dec 29): the page has 33 impressions, 0 clicks, position 47.1; "scripture for self worth" 4 @ 8.0, "scriptures on self worth" 4 @ 53.5, "bible verses about self worth" 3 @ 13.7. Target-4 (verse topic) page with the most striking-distance impressions not in a test or a control. Higher-impression queries were skipped because their pages are in open tests: "noah's ark found 2026" 13 @ 15.7 (T-20261210-1, verdict Jan 7), "audio bible online free" 12 @ 13.8 and "free online audio bible" 11 @ 12.9 (/audio-bible/, T-20261214-1), "how long is the bible audiobook" 5 @ 10.6 (/how-long-does-it-take-to-read-the-bible/, T-20261211-1), the KJV devotional queries (T-20261225-1, -26-1, -27-1 or controls), "apostolic letters" (T-20261228-1), "psalm 46 audio", "luke 12 audio" and "what year was david and goliath" (ChatGPT, T-20261228-2/3).
+- Should move: "bible verses about self worth", "scriptures on self worth", "scripture for self worth" and the page's position; first clicks.
+- Pages: /verses/bible-verses-about-self-worth/. Control: /verses/bible-verses-about-death/ (139 @ 65.5) and /verses/bible-verses-about-evangelism/ (115 @ 67.2), unchanged. Text and links changed together.
+- Baseline (28 days to Dec 27): page 33 impr, 0 clicks, pos 47.1; queries above. Site: 76 clicks, 22K impr, pos 54.4 (post-drop level, 0 clicks Dec 15–27).
+- Check on: Jan 12 (early), Jan 26 2027 (verdict). Check the Status Dashboard for the January 2027 core update first.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261228-2 · Find passages by topic and listen from a verse · ChatGPT
 - Use edition-specific audio titles, descriptions, measured lengths and three timed links per chapter on Psalm 46 and Luke 12 in both readers. Both book indexes offer topic links and a route to the other edition. Keep the existing player, recording, canonical and chapter text.
 - Compare search queries “psalm 46 audio” and “luke 12 audio” on the two chapter pairs, separately by edition. Compare with unchanged Psalm 45 and Luke 11, then the whole site. Check clicks, impressions, position and which edition appeared. Do not interpret a change of edition as a net gain.
@@ -256,7 +267,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /verses/bible-verses-about-the-heart/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two.
 - Baseline (Dec 7–13): query 14 impr, pos 53.6, 0 clicks; page 39 impr, pos 58.5, 0 clicks.
 - Check on: Dec 29 (early), Jan 12 2027 (verdict).
-- Result:
+- Result: Early look Dec 29 (28 days to Dec 27): page 47 impr, 0 clicks, pos 59.2 (baseline Dec 7–13: 39 / 0 / 58.5); "bible verses about the heart" 15 @ 53.0 (was 14 @ 53.6). Controls: death 139 @ 65.5, evangelism 115 @ 67.2. Flat; inside the core update and the Dec 15–16 drop. Too early.
 - Verdict:
 - Lesson:
 
@@ -267,7 +278,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /audio-bible/. Control: /bible-reading-plan/ (33 impr, pos 26.6, unchanged) and the whole site.
 - Baseline (Dec 6–12): query "audio bible online free" 8 impr, pos 15.5, 1 click; page /audio-bible/ 140 impr, pos 23.6, 2 clicks. Site 16.7K impr, pos 54.5.
 - Check on: Dec 28 (early), Jan 11 2027 (verdict). December spam update window (Dec 8–22): check the Status Dashboard before judging.
-- Result:
+- Result: Early look Dec 29 (due Dec 28; 28 days to Dec 27): /audio-bible/ 259 impr, 4 clicks, pos 27.3 (baseline Dec 6–12: 140 / 2 / 23.6); "audio bible online free" 12 @ 13.8, 1 click (was 8 @ 15.5, 1); "free online audio bible" 11 @ 12.9 (was 4 @ 18.2); "free audio bible online" 4 @ 7.8; "free audio bible" 6 @ 32.0. Control /bible-reading-plan/ 63 @ 23.6, 3 clicks (was 33 @ 26.6). Query positions a little better, page position a little worse, all inside the drop. Too early.
 - Verdict:
 - Lesson:
 
@@ -278,7 +289,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /verses/bible-verses-about-marriage/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/ (13 impr each, pos ~73, unchanged).
 - Baseline: query 17 impr, pos 84.6, 0 clicks (Dec 5–11).
 - Check on: Dec 27 (early), Jan 10 2027 (verdict). December spam update rolling out since Dec 8 and a December core update is preannounced: check the Status Dashboard before judging.
-- Result:
+- Result: Early look Dec 29 (due Dec 27; 28 days to Dec 27): page 140 impr, 0 clicks, pos 63.2; "bible verses about marriage" 21 @ 84.9 (baseline 17 @ 84.6). Controls death 139 @ 65.5, evangelism 115 @ 67.2. Flat. Too early.
   - Early look Dec 28 (28 days to Dec 26): page 140 impr, 0 clicks, pos 63.2; "bible verses about marriage" 21 impr, 0 clicks. Whole window sits inside the December core update and the Dec 15 site-wide drop; too little data, judge Jan 10 against the controls.
 - Verdict:
 - Lesson:
