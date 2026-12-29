@@ -1421,6 +1421,109 @@ def page_herod():
           '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+TEMPLE12_LIVE = [("Luke", 2), ("Luke", 3), ("Deuteronomy", 16)]
+def page_temple12():
+    path = "/jesus-in-the-temple-at-12/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    l2 = secs("Luke", 2) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in TEMPLE12_LIVE])
+    title = "Jesus in the Temple at 12: Why Did He Stay Behind? | UpVerse"
+    desc = ("At twelve, Jesus stayed in the temple after Passover: “I had to be in My Father’s house” (Luke 2:49). Why He stayed and how He was found. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "Jesus in the temple at twelve: why did He stay behind?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Jesus at twelve in the Temple", "/bible-timeline/jesus-at-twelve/"), ("Why did Jesus stay behind?", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    trows = ""
+    for ref, what in [
+        ("Luke 2:41–42", "“Every year His parents went to Jerusalem for the Feast of the Passover.” When Jesus was twelve, they went up “according to the custom of the Feast.”"),
+        ("Luke 2:43", "When the days of the Feast were over, “the boy Jesus remained behind in Jerusalem, but His parents were unaware He had stayed.”"),
+        ("Luke 2:44", "“Assuming He was in their company,” they traveled a day, then looked for Him “among their relatives and friends.”"),
+        ("Luke 2:45–46", "They went back to Jerusalem. “After three days” they found Him in the temple courts, “sitting among the teachers, listening to them and asking them questions.”"),
+        ("Luke 2:47–48", "All who heard Him “were astounded at His understanding and His answers.” His mother asked, “Child, why have You done this to us?”"),
+        ("Luke 2:49–50", "Jesus answered, “Did you not know that I had to be in My Father’s house?” His parents “did not understand the statement He was making to them.”"),
+        ("Luke 2:51–52", "He went down to Nazareth “and was obedient to them.” Mary “treasured up all these things in her heart,” and Jesus “grew in wisdom and stature.”"),
+    ]:
+        trows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{what}</td></tr>'
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Luke 2:43", "“the boy Jesus remained behind”", "“the child Jesus tarried behind”"),
+        ("Luke 2:46", "“sitting among the teachers”", "“sitting in the midst of the doctors”"),
+        ("Luke 2:48", "“Child, why have You done this to us?”", "“Son, why hast thou thus dealt with us?”"),
+        ("Luke 2:48", "“Your father and I have been anxiously searching for You”", "“thy father and I have sought thee sorrowing”"),
+        ("Luke 2:49", "“I had to be in My Father’s house”", "“I must be about my Father’s business”"),
+        ("Luke 2:51", "“was obedient to them”", "“was subject unto them”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/explore-the-bible/">Explore the Bible</a> › <a href="/bible-timeline/jesus-at-twelve/">Jesus at twelve in the Temple</a> › Why did Jesus stay behind?</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">Jesus in the temple at twelve: why did He stay behind?</h1>'
+          '<p class="lead" style="max-width:none">Jesus gives the reason Himself: “Did you not know that I had to be in My Father’s house?” (Luke 2:49). '
+          'He was twelve, and His family had gone up to Jerusalem for the Passover, as they did every year (Luke 2:41–42). '
+          'When they left for home, He stayed behind without their knowing. After three days they found Him in the temple courts, listening to the teachers and asking them questions (Luke 2:46). '
+          'Then He went home to Nazareth and “was obedient to them” (Luke 2:51).</p>'
+          '<p>Below: the passage, the events in order, the story in context and on the timeline, the BSB and KJV wordings, and the questions people ask. '
+          f'You can also <a href="/bsb/luke/2/">read and listen to Luke 2</a>; the whole chapter takes about {l2:.0f} minutes in our BSB audio.</p>'
+          '<h2>The boy Jesus at the temple: Luke 2:41–52</h2>'
+          + nquote("Luke 2:41-52") +
+          '<h2>What happened, step by step</h2>'
+          '<p>Luke tells the story in twelve verses. Each row is a short summary with the words quoted from the BSB.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verses</th><th>What happens</th></tr></thead><tbody>{trows}</tbody></table></div>'
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear Luke 2 on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. Here is what it is reading now. '
+          'It also shows when it next reaches Luke 2, Luke 3, where Jesus begins His ministry at about thirty, and Deuteronomy 16, the law of the three yearly pilgrim feasts.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>Luke 2:41–52 in context</h2>'
+          '<p><strong>What comes before?</strong> When the time of purification was complete, Jesus’ parents brought Him to Jerusalem “to present Him to the Lord” (Luke 2:22), where Simeon and Anna spoke about Him. '
+          'Then “they returned to Galilee, to their own town of Nazareth” (Luke 2:39). Luke sums up the years that follow in one verse: “the Child grew and became strong. He was filled with wisdom, and the grace of God was upon Him” (Luke 2:40). '
+          'The story of the temple ends with a similar summary in Luke 2:52. See <a href="/bible-timeline/presentation-at-temple/">Jesus presented at the Temple</a>.</p>'
+          '<p><strong>Who speaks, and to whom?</strong> Only two people speak in the whole passage. Mary speaks to Jesus: “Your father and I have been anxiously searching for You” (2:48). '
+          'Jesus answers both parents: “Why were you looking for Me?” (2:49). These are the first words of Jesus that Luke records. Joseph says nothing, and Luke does not quote the teachers. '
+          'Mary says “your father,” meaning Joseph, and Jesus answers with “My Father’s house.” Many readers take this as Jesus naming God as His Father. Years later, in John 2:16, He calls the temple “My Father’s house” again.</p>'
+          '<p><strong>What comes after?</strong> Luke goes straight from this scene to the adult ministry. “In the fifteenth year of the reign of Tiberius Caesar … the word of God came to John son of Zechariah in the wilderness” (Luke 3:1–2). '
+          'After His baptism, “Jesus Himself was about thirty years old when He began His ministry” (Luke 3:23). See <a href="/why-was-jesus-baptized/">why Jesus was baptized</a>.</p>'
+          '<p><strong>Where it sits on the timeline.</strong> Our Bible timeline places <a href="/bible-timeline/jesus-at-twelve/">Jesus at twelve in the Temple</a> in the era “The Life of Jesus Christ,” about AD 8. That date is an estimate, since Luke gives the age but not the year. '
+          'It comes after <a href="/bible-timeline/flight-into-egypt/">the flight into Egypt</a> and before <a href="/bible-timeline/john-prepares-the-way/">John the Baptist prepares the way</a>. To see the whole story in order, open the <a href="/story-of-eternity/">Story of Eternity timeline</a>.</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. The best-known difference is in verse 49. The BSB reads “in My Father’s house” and the KJV “about my Father’s business.” '
+          'Luke’s Greek is short and open (<em>en tois tou patros mou</em>, literally “in the things of My Father”), so both readings are possible. The BSB follows the setting, since Jesus is in the temple. '
+          'In the KJV, “doctors” means teachers, not physicians, and “tarried” means stayed.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about Jesus in the temple</h2>'
+          '<h3>Why did Jesus stay behind in the temple?</h3><p>Luke 2:49 gives His own answer: “Did you not know that I had to be in My Father’s house?” '
+          'Luke does not say He stayed to defy His parents. In the BSB wording, His answer is that the temple, His Father’s house, was where He had to be. His parents “did not understand the statement He was making to them” (2:50). '
+          'He then went home with them “and was obedient to them” (2:51).</p>'
+          '<h3>How old was Jesus when He was found in the temple?</h3><p>He was twelve: Luke 2:42 says, “when He was twelve years old, they went up according to the custom of the Feast.” '
+          'Luke does not explain why he gives the age. A later Jewish custom, the bar mitzvah, marks a boy taking on the commandments at thirteen. A saying in the Mishnah (tractate Avot, chapter 5), written down about AD 200, also names thirteen. Luke does not mention any ceremony.</p>'
+          '<h3>How did Mary and Joseph lose Jesus?</h3><p>Luke 2:44 says they were “assuming He was in their company” and traveled a whole day before they missed Him. '
+          'They then searched “among their relatives and friends,” which shows they were traveling home in a larger group. Nazareth is roughly 65 miles (105 km) from Jerusalem in a straight line, and farther by road, so the trip took several days on foot. '
+          'The Law called the men of Israel to appear “in the place He will choose” for three feasts each year:</p>'
+          + nquote("Deuteronomy 16:16") +
+          '<h3>Why did it take three days to find Jesus?</h3><p>Luke 2:46 says only, “after three days they found Him in the temple courts.” '
+          'Luke does not say how the days were counted. One common reading is a day’s journey out (2:44), a day back (2:45), and a day of searching in the city. Where He spent the nights, the text does not say.</p>'
+          '<h3>What does “My Father’s business” mean?</h3><p>In Luke 2:49 the KJV has Jesus say He “must be about my Father’s business,” meaning the things of God, His Father. The BSB reads, “Did you not know that I had to be in My Father’s house?” '
+          'The Greek can mean either the place of His Father or the things of His Father. Either way, most readers take Jesus to mean God as His Father, and His parents “did not understand the statement” (Luke 2:50). '
+          'Mary did not forget it: she “treasured up all these things in her heart” (2:51), as she had after the shepherds came (Luke 2:19).</p>'
+          '<h3>What did Jesus do between age 12 and 30?</h3><p>The Bible says very little: “Jesus grew in wisdom and stature, and in favor with God and man” (Luke 2:52), living in Nazareth and obedient to His parents (2:51). '
+          'In Mark 6:3 the people of His hometown call Him “the carpenter, the son of Mary.” Matthew 13:55 has “the carpenter’s son.” Luke 3:23 says He was “about thirty years old when He began His ministry.” '
+          'Nothing else about those years is recorded in Scripture.</p>'
+          '<h3>Is this the only story of Jesus as a child in the Bible?</h3><p>Luke 2:41–52 is the only story the Bible tells from Jesus’ boyhood, after the infancy accounts of Luke 2:22–39 and Matthew 2. It is the only event recorded between the return to Nazareth (Luke 2:39, Matthew 2:23) and the ministry of John the Baptist (Luke 3). '
+          'Stories of Jesus’ boyhood in later writings outside the Bible are not part of Scripture. Luke frames this one with two short summaries of His growth, Luke 2:40 and 2:52.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/luke/2/">Read and listen to Luke 2</a><a href="/bsb/luke/3/">Luke 3</a><a href="/bsb/deuteronomy/16/">Deuteronomy 16</a>'
+          '<a href="/bible-timeline/jesus-at-twelve/">Jesus at twelve (timeline)</a><a href="/bible-timeline/presentation-at-temple/">Jesus presented at the Temple</a>'
+          '<a href="/bible-timeline/cleansing-the-temple/">Jesus cleanses the Temple</a><a href="/people-of-the-bible/mary-mother-of-jesus/">Mary, the mother of Jesus</a>'
+          '<a href="/people-of-the-bible/joseph-of-nazareth/">Joseph of Nazareth</a><a href="/places-of-the-bible/nazareth/">Nazareth</a><a href="/places-of-the-bible/jerusalem/">Jerusalem</a>'
+          '<a href="/why-did-herod-kill-the-babies/">Why did Herod kill the babies?</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1453,6 +1556,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["bible-timeline/temptation", "verses/bible-verses-about-temptation", "verses/bible-verses-about-fasting", "is-ash-wednesday-in-the-bible", "why-was-jesus-baptized", "lent-reading-plan"]),
  "why-herod": ('Why did Herod kill the babies in Bethlehem?', "/why-did-herod-kill-the-babies/",
      ["bible-timeline/flight-into-egypt", "bible-timeline/wise-men", "bible-prophecies/out-of-egypt", "bible-timeline/roman-rule-and-herod", "places-of-the-bible/bethlehem", "what-is-epiphany-in-the-bible"]),
+ "temple-at-12": ('Jesus in the temple at twelve: why did He stay behind?', "/jesus-in-the-temple-at-12/",
+     ["bible-timeline/jesus-at-twelve", "bible-timeline/presentation-at-temple", "bible-timeline/cleansing-the-temple", "people-of-the-bible/mary-mother-of-jesus", "places-of-the-bible/nazareth", "why-did-herod-kill-the-babies"]),
 }
 def link_blocks():
     n = 0
@@ -1477,7 +1582,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
