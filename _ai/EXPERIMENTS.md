@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261230-1 · Change verses: plain "What does the Bible say about change?" lead, 5 visible questions, description, 2 links in · SEO agent
+- Change: /verses/bible-verses-about-change/ lead now answers the search in the BSB (Malachi 3:6 and 2 Corinthians 5:17). New "Questions about change" section (visible H3s): Does God change? (Malachi 3:6 with 3:7 and who it was spoken to, James 1:17, Hebrews 13:8, link to /bsb/malachi/3/); What does the Bible say about change and new beginnings? (Isaiah 43:18–19 spoken to Israel, 2 Corinthians 5:17, links to new beginnings and New Year verses); How does God change a person? (Romans 12:2, 2 Corinthians 3:18, Philippians 1:6, link to /verses/romans-12-2/); Is there a right time for change? (Ecclesiastes 3:1, Daniel 2:19–21 with its setting); How does the KJV say it? (Malachi 3:6, James 1:17, 2 Corinthians 5:17). Meta/og/Article description now opens "What does the Bible say about change?" (156 chars). Byline, dateModified and sitemap lastmod Dec 30. Links in: "Bible verses about change →" buttons on /verses/2-corinthians-5-17/ and /verses/romans-12-2/ (neither linked to it before; only the hub, sitemap and new beginnings did). Title, H1 and the 10 verses unchanged. No FAQPage markup. Every quote copied from the site's /bsb/ and /bible/ pages. Edited in the page HTML. (ld_enrich also rewrote 6 newer guide pages and dropped the "Reading guides" block from llms.txt; those side effects were reverted, not shipped.)
+- Why: Search Console 28 days to Dec 28 (read Dec 30): "bible verses about change and new beginnings" 3 @ 16.7, "bible verses about change" 8 @ 75.8, "bible quotes about change" 4 @ 56.2; page 53 impr, 0 clicks, pos 69.0. New Year makes "change / new beginnings" searches seasonal now. Queries with more impressions and position worse than 10 were skipped because their pages are in open tests or are controls: "mark 11:25 kjv" 5 @ 10.4 and "matthew 5 45 kjv" 5 @ 10.6 (controls for T-20261227-1), the audio, Noah's Ark, reading-time, devotional, apostolic letters and ChatGPT audio/David queries.
+- Should move: those three queries and the page's position; first clicks; watch early January.
+- Pages: /verses/bible-verses-about-change/. Control: /verses/bible-verses-about-temptation/ (48 impr @ 62.1, unchanged), /verses/bible-verses-about-death/ (139 @ 65.5) and /verses/bible-verses-about-evangelism/ (115 @ 67.2). Seasonal: compare with /verses/bible-verses-about-new-beginnings/ (16 @ 61.1) and /verses/new-year-bible-verses/ (4 @ 77.3). Text and links changed together.
+- Baseline (28 days to Dec 28): page 53 impr, 0 clicks, pos 69.0; queries above. Site 76 clicks, 22.1K impr, pos 54.4 (post-drop level).
+- Check on: Jan 13 (early), Jan 27 2027 (verdict). Check the Status Dashboard for the January 2027 core update first.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261229-1 · Self-worth verses: plain "What does the Bible say about self-worth?" lead, 5 visible questions, description, 2 links in · SEO agent
 - Change: /verses/bible-verses-about-self-worth/ lead now answers the search in the BSB (Genesis 1:27, Luke 12:7 with who Jesus was speaking to). New "Questions about self-worth" section (visible H3s, answer and verse in the first sentence): What does the Bible say about my worth? (Luke 12:6–7 with 12:1 and 12:4, Matthew 6:26, link to /bsb/luke/12/); What does "fearfully and wonderfully made" mean? (Psalm 139:13–14, "fearfully" as awe labelled "many readers take", links to /verses/psalm-139-14/ and /bsb/psalms/139/); Is self-worth the same as pride? (Romans 12:3, 1 Samuel 16:7 with its setting, link to pride verses); What if I feel worthless? (Psalm 34:18, Romans 5:8, a line to talk to someone they trust); How does the KJV say it? (Luke 12:7, Matthew 6:26, Psalm 139:14). Meta/og/Article description now opens "What does the Bible say about self-worth?" (152 chars). Byline and dateModified Dec 29. Links in: "Bible verses about self-worth →" buttons on /verses/psalm-139-14/ and /devotional/luke-12-7/ (neither linked to it before). Title, H1 and the 10 verses unchanged. No FAQPage markup. Every quote copied from the site's /bsb/ and /bible/ pages. Edited in the page HTML.
 - Why: Search Console 28 days to Dec 27 (read Dec 29): the page has 33 impressions, 0 clicks, position 47.1; "scripture for self worth" 4 @ 8.0, "scriptures on self worth" 4 @ 53.5, "bible verses about self worth" 3 @ 13.7. Target-4 (verse topic) page with the most striking-distance impressions not in a test or a control. Higher-impression queries were skipped because their pages are in open tests: "noah's ark found 2026" 13 @ 15.7 (T-20261210-1, verdict Jan 7), "audio bible online free" 12 @ 13.8 and "free online audio bible" 11 @ 12.9 (/audio-bible/, T-20261214-1), "how long is the bible audiobook" 5 @ 10.6 (/how-long-does-it-take-to-read-the-bible/, T-20261211-1), the KJV devotional queries (T-20261225-1, -26-1, -27-1 or controls), "apostolic letters" (T-20261228-1), "psalm 46 audio", "luke 12 audio" and "what year was david and goliath" (ChatGPT, T-20261228-2/3).
@@ -234,7 +245,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /verse-of-the-day/. Control: /audio-bible/ (button position unchanged).
 - Baseline: 0 App Store clicks from this page since tracking began (Nov 27-Dec 16); 26 visits Dec 9-16.
 - Check on: Dec 30 (+14), Jan 13 (+28)
-- Result:
+- Result: Early look Dec 30 (Search Console only; 28 days to Dec 28): /verse-of-the-day/ 971 impr, 38 clicks, pos 76.8 (Dec 29 read: 955 / 38 / 76.6). No Google clicks since Dec 15 site-wide. GoatCounter events and App Store Connect campaign were not read in this run (unavailable to the SEO task), so the metric the test is about is still unread. Too little data; verdict Jan 13 needs GoatCounter `votd-app-button`.
 - Verdict:
 - Lesson:
 
@@ -245,7 +256,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: 130 topic pages. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/ (left as they were).
 - Baseline (Dec 8–14): site 16.2K impr, pos 54.9; /verses/bible-verses-about-unity/ 128 @ 72.3, /joy/ 118 @ 68.8, /gods-love/ 178 @ 79.8.
 - Check on: Dec 30 (early), Jan 13 2027 (verdict).
-- Result:
+- Result: Early look Dec 30 (28 days to Dec 28): /unity/ 129 @ 72.4 (baseline 128 @ 72.3), /joy/ 119 @ 68.6 (118 @ 68.8), /gods-love/ 187 @ 79.8 (178 @ 79.8); controls death 139 @ 65.5, evangelism 115 @ 67.2. No drop on the changed pages relative to the controls. Flat; the window sits inside the Dec 15 site-wide drop. Too early.
 - Verdict:
 - Lesson:
 
@@ -256,7 +267,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /verses/bible-verses-about-jesus/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two. Christmas can lift searches about Jesus: compare with /prophecies-about-jesus/ and the whole site.
 - Baseline (Dec 8–14): page 169 impr, pos 54.1, 0 clicks; queries above, 0 clicks.
 - Check on: Dec 30 (early), Jan 13 2027 (verdict).
-- Result:
+- Result: Early look Dec 30 (28 days to Dec 28): page 175 impr, 0 clicks, pos 54.1 (baseline Dec 8–14: 169 / 0 / 54.1); "scripture jesus" 21 @ 64.0 (20 @ 64.0). Controls death 139 @ 65.5, evangelism 115 @ 67.2; /prophecies-about-jesus/ 158 @ 77.1. Flat. Too early (post-drop window).
 - Verdict:
 - Lesson:
 
