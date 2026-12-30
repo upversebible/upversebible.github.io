@@ -635,10 +635,10 @@ def page_ash():
     desc = ("Ash Wednesday is not named in the Bible, but ashes as a sign of repentance are: Jonah 3:6, Daniel 9:3, Job 42:6. "
             "The verses in context, BSB and KJV.")
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": "Is Ash Wednesday in the Bible?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        {"@type": "Article", "headline": "Is Ash Wednesday in the Bible?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path, "image": [BASE + "/img/home/ash-wednesday-share.jpg"]},
         crumbs_ld([("Explore the Bible", "/explore-the-bible/"), ("Lent reading plan", "/lent-reading-plan/"), ("Is Ash Wednesday in the Bible?", path)])]},
         ensure_ascii=False).replace("<", "\\u003c")
-    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+    s = head(title, desc, path, image=f"{BASE}/img/home/ash-wednesday-share.jpg", extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
              + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
     rows = ""
     for ref, what, link in [

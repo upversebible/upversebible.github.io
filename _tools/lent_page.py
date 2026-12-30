@@ -9,6 +9,9 @@ The URL has no year on purpose: for 2028, add a new CSV and change YEAR/ASH/EAST
 import csv, datetime as dt, html, json, os, re, sys
 YEAR, ASH, EASTER = 2027, dt.date(2027, 2, 10), dt.date(2027, 3, 28)
 B = "https://upversebible.com"; PATH = "/lent-reading-plan/"; E = html.escape
+SHARE = "/img/home/lent-reading-plan-share.jpg"  # own share card (Dec 30, 2026), not the New Year one
+SHARE_ALT = "UpVerse Bible: Lent Bible reading plan 2027, 40 days from Ash Wednesday, February 10. One reading a day, every reading can be heard, printable checklist."
+def own_share(s): return s.replace("/img/home/upverse-reading-plan-share.jpg", SHARE).replace("UpVerse Bible: A daily rhythm with Scripture. Daily Bible verse, audio Bible, and reading plans.", SHARE_ALT)
 TITLE = f"Lent Bible Reading Plan {YEAR}: 40 Days, Printable | UpVerse"
 DESC = f"A free 40-day Lent Bible reading plan for {YEAR}, from Ash Wednesday, February 10. The penitential psalms, Matthew and Holy Week, to read, hear or print."
 PTITLE = f"Printable Lent Reading Plan {YEAR}: 40-Day Checklist | UpVerse"
@@ -78,7 +81,7 @@ def page():
     org = {"@type": "Organization", "name": "UpVerse Bible Editorial Team", "url": B + "/about/"}
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": f"Lent Bible Reading Plan {YEAR}", "description": DESC, "inLanguage": "en", "mainEntityOfPage": B + PATH, "publisher": {"@id": B + "/#organization"}, "author": org,
-         "datePublished": pub.get("datePublished", today.isoformat()), "dateModified": today.isoformat(), "image": [B + "/img/home/upverse-reading-plan-share.jpg"]},
+         "datePublished": pub.get("datePublished", today.isoformat()), "dateModified": today.isoformat(), "image": [B + SHARE]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Explore the Bible", "item": B + "/explore-the-bible/"}, {"@type": "ListItem", "position": 2, "name": "Lent reading plan", "item": B + PATH}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
     joel = (f'<blockquote class="kjv bsb"><sup>12</sup><span>{E(v("joel", 2, 12))}</span> <sup>13</sup><span>{E(v("joel", 2, 13))}</span><cite><a href="/bsb/joel/2/#v12">Joel 2:12–13 (BSB)</a></cite></blockquote>'
@@ -126,6 +129,7 @@ def main():
     os.makedirs("lent-reading-plan/print", exist_ok=True)
     a, p = page(), printable()      # both frames are read before the "See also" link is added
     strip = lambda s: re.sub(r"<!--XP:lent-reading-plan-->.*?<!--/XP:lent-reading-plan-->", "", s, flags=re.S)
+    a, p = own_share(a), own_share(p)
     open("lent-reading-plan/index.html", "w", encoding="utf-8").write(a); open("lent-reading-plan/print/index.html", "w", encoding="utf-8").write(p)
     blk = (f'<!--XP:lent-reading-plan--><section style="padding:6px 0 18px"><div class="wrap" style="max-width:820px"><p style="margin:0"><strong>See also:</strong> <a href="{PATH}">Lent Bible reading plan {YEAR}</a></p></div></section><!--/XP:lent-reading-plan-->')
     for q in SEE:
