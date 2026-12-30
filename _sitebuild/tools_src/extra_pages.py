@@ -1524,6 +1524,106 @@ def page_temple12():
           '<a href="/why-did-herod-kill-the-babies/">Why did Herod kill the babies?</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Daily page #14: New Year's resolutions in the Bible (Dec 30 2026) ----------------
+RESOLVE_LIVE = [("James", 4), ("Ecclesiastes", 5), ("Lamentations", 3)]
+def page_resolutions():
+    path = "/new-years-resolutions-in-the-bible/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    j4 = secs("James", 4) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in RESOLVE_LIVE])
+    title = "New Year’s Resolutions: What Does the Bible Say? | UpVerse"
+    desc = ("The Bible never names January 1, but James 4:15 says to plan with “If the Lord is willing.” What Scripture says about resolutions and vows. BSB and KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "What does the Bible say about New Year’s resolutions?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Bible verses", "/verses/"), ("New Year Bible verses", "/verses/new-year-bible-verses/"), ("New Year’s resolutions in the Bible", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="verses")
+    rows = ""
+    for ref, bsb, kjv in [
+        ("James 4:14", "“You are a mist”", "“It is even a vapour”"),
+        ("James 4:15", "“If the Lord is willing”", "“If the Lord will”"),
+        ("Ecclesiastes 5:4", "“do not delay in fulfilling it”", "“defer not to pay it”"),
+        ("Ecclesiastes 5:5", "“than to make a vow and not fulfill it”", "“than that thou shouldest vow and not pay”"),
+        ("Proverbs 16:9", "“the LORD determines his steps”", "“the Lord directeth his steps”"),
+        ("Lamentations 3:22", "“Because of the loving devotion of the LORD we are not consumed”", "“It is of the Lord’s mercies that we are not consumed”"),
+        ("Philippians 3:14", "“I press on toward the goal”", "“I press toward the mark”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/verses/">Bible verses</a> › <a href="/verses/new-year-bible-verses/">New Year Bible verses</a> › New Year’s resolutions in the Bible</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">What does the Bible say about New Year’s resolutions?</h1>'
+          '<p class="lead" style="max-width:none">The Bible never mentions New Year’s resolutions or January 1, but it does speak to making plans for a year. '
+          'James 4:15 says how to hold them, with the words “If the Lord is willing, we will live and do this or that.” '
+          'The fault James names is boasting about tomorrow (James 4:16). '
+          'And for promises made to God, Ecclesiastes 5:5 says, “It is better not to vow than to make a vow and not fulfill it.”</p>'
+          '<p>Below: the key passage, each passage in context, when the year begins in the Bible, the BSB and KJV wordings, and the questions people ask. '
+          f'You can also <a href="/bsb/james/4/">read and listen to James 4</a>; the whole chapter takes about {j4:.0f} minutes in our BSB audio.</p>'
+          '<h2>The key passage: James 4:13–17</h2>'
+          + nquote("James 4:13-17") +
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. When the schedule loads, it shows what it is reading now '
+          'and when it next reaches three chapters: James 4, Ecclesiastes 5 on vows, and Lamentations 3. In Lamentations 3, God’s mercies are “new every morning.”</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>James 4:13–17 in context</h2>'
+          '<p><strong>Who is speaking, and to whom?</strong> The letter opens, “James, a servant of God and of the Lord Jesus Christ, To the twelve tribes of the Dispersion” (James 1:1). '
+          'In chapter 4 he turns to people with a plan. They say, “Today or tomorrow we will go to this or that city, spend a year there, carry on business, and make a profit” (James 4:13). '
+          'That is a plan for a whole year, made as if the year were already theirs.</p>'
+          '<p><strong>What comes before?</strong> Just before, James warns, “Brothers, do not slander one another” (James 4:11), and asks, “But who are you to judge your neighbor?” (4:12). '
+          'One way to read the link: both warnings are about speaking as if we held the place that belongs to God.</p>'
+          '<p><strong>What James says.</strong> He tells them what they do not know: “You do not even know what will happen tomorrow! What is your life? You are a mist that appears for a little while and then vanishes” (4:14). '
+          'Then he gives the words to use instead (4:15). Verse 17 adds a warning: “Anyone, then, who knows the right thing to do, yet fails to do it, is guilty of sin.”</p>'
+          '<p><strong>What comes after?</strong> Chapter 5 opens with the same call, this time to the rich: “Come now, you who are rich, weep and wail over the misery to come upon you” (James 5:1).</p>'
+          '<h2>Ecclesiastes 5:1–7 in context</h2>'
+          '<p>Ecclesiastes is presented as “the words of the Teacher, the son of David, king in Jerusalem” (Ecclesiastes 1:1). Chapter 5 is about coming to worship: “Guard your steps when you go to the house of God” (5:1) and “let your words be few” (5:2). '
+          'The verses on vows follow from that. A vow here is a promise made to God, and the Teacher says to keep it without delay (5:4). '
+          'He also says not to tell the messenger “that your vow was a mistake” (5:6), and he ends, “Therefore, fear God” (5:7). The Law says the same in Deuteronomy 23:21–23.</p>'
+          '<h2>When does the year begin in the Bible?</h2>'
+          '<p>In the Bible the year begins in spring. In Egypt, before the first Passover, “the LORD said to Moses and Aaron” (Exodus 12:1):</p>'
+          + nquote("Exodus 12:2") +
+          '<p>That month is called Abib, “Today, in the month of Abib, you are leaving” (Exodus 13:4), and later Nisan, “the first month, the month of Nisan” (Esther 3:7). '
+          'The Law also set “the first day of the seventh month” as “a sacred assembly announced by trumpet blasts” (Leviticus 23:24). Jewish tradition keeps that day as Rosh Hashanah, the Jewish New Year. '
+          'January 1 comes from the Roman calendar, which Julius Caesar reformed; his Julian calendar, in use from 45 BC, began each year on January 1 (HISTORY.com, “New Year’s Day”).</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. In James 4:15 the KJV “If the Lord will” means “if the Lord wills it,” which the BSB spells out as “If the Lord is willing.” '
+          'In Ecclesiastes 5 the KJV says to “pay” a vow, the old way of saying fulfill it. In Philippians 3:14 the KJV “mark” is the finish line the BSB calls “the goal.”</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about New Year’s resolutions and the Bible</h2>'
+          '<h3>Does the Bible talk about New Year’s resolutions?</h3><p>No verse mentions New Year’s resolutions, but James 4:15 and Proverbs 16:9 speak directly to plans for the year ahead. '
+          'Proverbs puts it this way: “A man’s heart plans his course, but the LORD determines his steps” (Proverbs 16:9). The custom itself is not in the Bible, but planning and holding plans humbly are.</p>'
+          '<h3>Is it wrong for a Christian to make New Year’s resolutions?</h3><p>James 4:13–16 does not forbid plans; it warns against boasting about them. The warning is in James 4:16: “As it is, you boast in your proud intentions. All such boasting is evil.” '
+          'Jesus uses a builder’s planning as a picture of counting the cost of following Him (Luke 14:28). He asks, “Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?” '
+          'And Proverbs 16:3 says, “Commit your works to the LORD and your plans will be achieved.”</p>'
+          '<h3>Is a New Year’s resolution a vow to God?</h3><p>Ecclesiastes 5:4–5 is about vows made to God, and it says, “It is better not to vow than to make a vow and not fulfill it.” '
+          'A resolution you make for yourself is usually a plan. If you do promise God something, the Law says to keep it. It also says no one has to vow: “But if you refrain from making a vow, you will not be guilty of sin” (Deuteronomy 23:22). '
+          'Jesus said, “Simply let your ‘Yes’ be ‘Yes,’ and your ‘No,’ ‘No’” (Matthew 5:37).</p>'
+          '<h3>When does the new year start in the Bible?</h3><p>Exodus 12:2 sets the first month in spring, at the first Passover: “This month is the beginning of months for you; it shall be the first month of your year.” '
+          'That month is Abib (Exodus 13:4), later called Nisan (Esther 3:7). See the section above for the trumpet day of Leviticus 23:24 and where January 1 comes from.</p>'
+          '<h3>What is a good Bible verse for the new year?</h3><p>Lamentations 3:22–23 is often read for a new start: God’s mercies “are new every morning; great is Your faithfulness!” '
+          'Two verses speak of the whole year. Deuteronomy 11:12 says of the land, “the eyes of the LORD your God are always on it, from the beginning to the end of the year.” Psalm 65:11 says, “You crown the year with Your bounty.” '
+          'Psalm 90:12 is a prayer for the year ahead: “So teach us to number our days, that we may present a heart of wisdom.” '
+          'More are on our page of <a href="/verses/new-year-bible-verses/">New Year Bible verses</a> and <a href="/verses/lamentations-3-22-23/">Lamentations 3:22–23</a>.</p>'
+          '<h3>What does the Bible say about starting over after you fail?</h3><p>Proverbs 24:16 says, “For though a righteous man may fall seven times, he still gets up.” '
+          'Paul says he has not arrived yet: “But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal” (Philippians 3:13–14). '
+          'If your resolution is to read the Bible this year, a missed week is not the end of it. See <a href="/how-to-catch-up-on-a-bible-reading-plan/">how to catch up on a Bible reading plan</a>.</p>'
+          '<h2>A resolution to read the Bible</h2>'
+          f'<p>Our <a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a> takes you from Genesis to Revelation in 365 days, about three or four chapters a day. '
+          'If you would rather listen, <a href="/the-bible-live/">The Bible, Live</a> reads the BSB aloud all day, and every chapter page has its own audio. '
+          'For the first day of the year, there is also a <a href="/prayers/new-year-prayer/">New Year prayer</a>.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/james/4/">Read and listen to James 4</a><a href="/bsb/ecclesiastes/5/">Ecclesiastes 5</a><a href="/bsb/exodus/12/">Exodus 12</a><a href="/bsb/lamentations/3/">Lamentations 3</a>'
+          '<a href="/verses/new-year-bible-verses/">New Year Bible verses</a><a href="/verses/bible-verses-about-new-beginnings/">Bible verses about new beginnings</a>'
+          '<a href="/verses/bible-verses-about-the-future/">Bible verses about the future</a><a href="/prayers/new-year-prayer/">New Year prayer</a>'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/how-to-catch-up-on-a-bible-reading-plan/">Catch up on a reading plan</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1558,6 +1658,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["bible-timeline/flight-into-egypt", "bible-timeline/wise-men", "bible-prophecies/out-of-egypt", "bible-timeline/roman-rule-and-herod", "places-of-the-bible/bethlehem", "what-is-epiphany-in-the-bible"]),
  "temple-at-12": ('Jesus in the temple at twelve: why did He stay behind?', "/jesus-in-the-temple-at-12/",
      ["bible-timeline/jesus-at-twelve", "bible-timeline/presentation-at-temple", "bible-timeline/cleansing-the-temple", "people-of-the-bible/mary-mother-of-jesus", "places-of-the-bible/nazareth", "why-did-herod-kill-the-babies"]),
+ "new-year-resolutions": ('What does the Bible say about New Year’s resolutions?', "/new-years-resolutions-in-the-bible/",
+     ["verses/new-year-bible-verses", "prayers/new-year-prayer", "verses/bible-verses-about-new-beginnings", "verses/bible-verses-about-the-future", "how-to-catch-up-on-a-bible-reading-plan", "verses/lamentations-3-22-23"]),
 }
 def link_blocks():
     n = 0
@@ -1582,7 +1684,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); page_resolutions(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
