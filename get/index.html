@@ -104,7 +104,7 @@ if(tt){
   },true);
 }else if(ios&&!ig&&!fb&&!q.get('stay')){
   /* Safari (e.g. after TikTok's "Open in browser", which drops our query string): go straight to the App Store; the button stays as a fallback. */
-  if(!src){ct=/tiktok/i.test(document.referrer||'')?'tt-bio':'get-auto';url='https://apps.apple.com/app/apple-store/id'+ID+'?pt='+PT+'&ct='+ct+'&mt=8';a.href=url}
+  if(!src){ct='tt-bio';url='https://apps.apple.com/app/apple-store/id'+ID+'?pt='+PT+'&ct='+ct+'&mt=8';a.href=url}
   later('get-auto-'+ct,'Get page auto open');
   setTimeout(function(){try{location.href=url}catch(e){}},250);
 }
