@@ -103,10 +103,11 @@ if(tt){
     try{location.href='itms-apps://apps.apple.com/app/apple-store/id'+ID+'?pt='+PT+'&ct='+encodeURIComponent(ct)+'&mt=8'}catch(x){}
     setTimeout(function(){document.removeEventListener('visibilitychange',gone);if(left||document.hidden){count('get-opened-tiktok','App Store opened from TikTok');return}count('get-blocked-tap-tiktok','App Store tap blocked inside TikTok');nudge()},1400);
   },true);
-}else if(ios&&src&&!ig&&!fb&&!q.get('stay')){
-  /* Safari after "Open in browser": go straight to the App Store; the button stays as a fallback. */
+}else if(ios&&!ig&&!fb&&!q.get('stay')){
+  /* Safari (e.g. after TikTok's "Open in browser", which drops our query string): go straight to the App Store; the button stays as a fallback. */
+  if(!src){ct=/tiktok/i.test(document.referrer||'')?'tt-bio':'get-auto';url='https://apps.apple.com/app/apple-store/id'+ID+'?pt='+PT+'&ct='+ct+'&mt=8';a.href=url}
   later('get-auto-'+ct,'Get page auto open');
-  setTimeout(function(){try{location.href=url}catch(e){}},650);
+  setTimeout(function(){try{location.href=url}catch(e){}},250);
 }
 document.getElementById('copy').addEventListener('click',function(){
   var b=this,link='https://upversebible.com/get/?utm_source='+(src||'tiktok')+'&utm_campaign='+camp;
