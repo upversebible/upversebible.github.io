@@ -85,7 +85,22 @@ nav.addEventListener('click',function(e){
     return page.replace(target, block + target, 1)
 
 
+BOOK_INTROS = {
+    "genesis": "Genesis opens with the creation of the world. From chapter 12, follow one family through Abraham’s journey, Jacob’s return home and Joseph’s reunion with his brothers in Egypt.",
+    "job": "Job’s friends sit with him in silence for seven days. When they begin to speak, they disagree about why he suffers. Read Job’s own words in chapter 3 before turning to the Lord’s reply in chapter 38.",
+    "exodus": "Moses first hears God call his name at a burning bush. Later he returns to the mountain with a people who have walked out of Egypt. Follow their journey from slavery to Sinai.",
+    "leviticus": "What did worship at the tabernacle involve? Start with the offerings in the opening chapters. Chapter 16 describes the Day of Atonement, and chapter 19 connects holiness with the way neighbors treat one another.",
+    "isaiah": "Isaiah sees the Lord in the temple in chapter 6. Listen for how the prophet’s message changes from a warning to Jerusalem to words of comfort for a weary people in chapter 40.",
+    "ezekiel": "Ezekiel’s first vision comes beside a river in exile. Later he watches a valley of dry bones come to life. The book closes with a vision of water flowing from the temple and a city with a new name.",
+}
+
 BOOK_LINKS = {
+    "genesis": ("Genesis", [(1, "Creation"), (6, "Noah and the ark"), (12, "Abram’s call"), (32, "Jacob wrestles"), (45, "Joseph reveals his identity")]),
+    "job": ("Job", [(1, "Job loses his children and possessions"), (3, "Job breaks the silence"), (19, "My redeemer lives"), (38, "The Lord answers"), (42, "Job prays for his friends")]),
+    "exodus": ("Exodus", [(3, "The burning bush"), (12, "The first Passover"), (14, "Crossing the sea"), (20, "The Ten Commandments"), (40, "The tabernacle")]),
+    "leviticus": ("Leviticus", [(1, "Burnt offerings"), (16, "The Day of Atonement"), (19, "Love your neighbor"), (23, "The appointed feasts"), (25, "The year of Jubilee")]),
+    "isaiah": ("Isaiah", [(6, "Isaiah’s call"), (9, "A child is born"), (40, "Comfort for God’s people"), (53, "The suffering servant"), (65, "New heavens and a new earth")]),
+    "ezekiel": ("Ezekiel", [(1, "The vision by the river"), (34, "Shepherds of Israel"), (36, "A new heart"), (37, "The valley of dry bones"), (47, "Water from the temple")]),
     "psalms": ("Psalm", [(23, "The Lord as shepherd"), (46, "Be still and know"), (91, "Shelter and protection")]),
     "luke": ("Luke", [(10, "The good Samaritan"), (12, "Jesus on worry"), (15, "The lost son")]),
 }
@@ -104,7 +119,10 @@ def book_guide(path, page):
     page = re.sub(r'<!--book-guide-->.*?<!--/book-guide-->', '', page, flags=re.S)
     items = "".join(f'<a href="{path}{ch}/" style="display:inline-flex;align-items:center;min-height:44px">'
                     f'{label} {ch} · {caption}</a>' for ch, caption in chapters)
-    nav = ('<!--book-guide--><nav aria-label="Find a passage by topic" '
+    intro = ''
+    if book in BOOK_INTROS:
+        intro = f'<p>{html.escape(BOOK_INTROS[book])}</p><h2>Where to start in {label}</h2>'
+    nav = ('<!--book-guide-->' + intro + '<nav aria-label="Find a passage by topic" '
            'style="display:flex;flex-wrap:wrap;gap:0 20px;margin:10px 0 14px">'
            + items + '</nav><!--/book-guide-->')
     if '<div class="chgrid">' not in page:

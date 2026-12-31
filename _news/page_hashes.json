@@ -2232,8 +2232,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/exodus/": {
-"hash": "57db178bf5bb964be63d9e98076b5446c723c0dd",
-"lastmod": "2026-12-04"
+"hash": "f0d41751716e9f208c37f07abc27bef5638c0b10",
+"lastmod": "2026-12-31"
 },
 "/bible/exodus/1/": {
 "hash": "d5edcd807cf149a3fa2b17f630bb04187793034d",
@@ -2396,8 +2396,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/ezekiel/": {
-"hash": "f6729add7e06118ed0ec02d5d6d9bf87305faa7b",
-"lastmod": "2026-12-04"
+"hash": "70c06b47b933b70cae1ca35a86ae443242c440b4",
+"lastmod": "2026-12-31"
 },
 "/bible/ezekiel/1/": {
 "hash": "9b019e0bcacc6d995e5692e1dd55acbb14188387",
@@ -2664,8 +2664,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/genesis/": {
-"hash": "95ee0d7d1ea3d05f714717bd23822bb1817d1229",
-"lastmod": "2026-12-04"
+"hash": "6f56b3108fc1d9d00a154d7f0d7ec635515716de",
+"lastmod": "2026-12-31"
 },
 "/bible/genesis/1/": {
 "hash": "2a6f964ef725b7dec0cb3c21b5bb50dfb8bc1541",
@@ -3012,8 +3012,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/isaiah/": {
-"hash": "13d8e0ad75819dde769ea481fc8b72af595b1b03",
-"lastmod": "2026-12-04"
+"hash": "18fa2b7ccfc29eaa63dd7f03cb71786425c9fc46",
+"lastmod": "2026-12-31"
 },
 "/bible/isaiah/1/": {
 "hash": "ceaceed09c9d84273d595bba90435a42984857a6",
@@ -3516,8 +3516,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/job/": {
-"hash": "55c154db215e92a5a5c78515284510ebb0b29d75",
-"lastmod": "2026-12-04"
+"hash": "e6860a89083afd24e150a3a32b6074066f795384",
+"lastmod": "2026-12-31"
 },
 "/bible/job/1/": {
 "hash": "c17688511a0c124315a584819375b26ac5282fe5",
@@ -4007,6 +4007,10 @@
 "hash": "27d0169643bb3950c0147817bd5c6c435355a5a7",
 "lastmod": "2026-12-08"
 },
+"/bible/kjv-chapters/": {
+"hash": "7e782843dab6def0a50fd557ab905cfc06f7d19d",
+"lastmod": "2026-12-31"
+},
 "/bible/lamentations/": {
 "hash": "5b7e7396c8b369a53b01a237ff22c57c70444e2c",
 "lastmod": "2026-12-04"
@@ -4032,8 +4036,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible/leviticus/": {
-"hash": "919f29335bbbe7365c26196f7984abcd785ae9cf",
-"lastmod": "2026-12-04"
+"hash": "461188a2a8b97b5d5a3bee6f1a4d293c6a8fc83a",
+"lastmod": "2026-12-31"
 },
 "/bible/leviticus/1/": {
 "hash": "c9d933ccdb9de1f78e1a47d9ab4c57080b10cd22",
@@ -7320,8 +7324,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/exodus/": {
-"hash": "cc6c7b5e6ca0e07669009561bdb85b4915e3f41e",
-"lastmod": "2026-12-07"
+"hash": "bb5ea96c1bb91cf70eb9bf88c9aa8f01e54c89ed",
+"lastmod": "2026-12-31"
 },
 "/bsb/exodus/1/": {
 "hash": "3894503af645e1799926d28b9c11653c519c869f",
@@ -7484,8 +7488,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/ezekiel/": {
-"hash": "8c4af3c7b938ee060eb78a3acee1b51431acc5f7",
-"lastmod": "2026-12-07"
+"hash": "d25f81c90daf0c067cbeef1c58cd78750ef54a88",
+"lastmod": "2026-12-31"
 },
 "/bsb/ezekiel/1/": {
 "hash": "475d5457cfd1d44b645eb5f92e4a72a31387d3ef",
@@ -7752,8 +7756,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/genesis/": {
-"hash": "ddd38f098cab60556d3abbd6860d7f2fb2ffd240",
-"lastmod": "2026-12-07"
+"hash": "965221b8c1498e699dd1f108793a58569a557530",
+"lastmod": "2026-12-31"
 },
 "/bsb/genesis/1/": {
 "hash": "9cb817fa44c0098a796e189194403e7b81cb3701",
@@ -8100,8 +8104,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/isaiah/": {
-"hash": "cee8cf009b70f4f97ebf1e2437d55e6f8e1e502b",
-"lastmod": "2026-12-07"
+"hash": "b6367e1220e0b89451852699fdee53b1b0df4aac",
+"lastmod": "2026-12-31"
 },
 "/bsb/isaiah/1/": {
 "hash": "a21aa5a165f9faa89d22905cdc6a04562373531f",
@@ -8604,8 +8608,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/job/": {
-"hash": "2c8134bce960339855c8baf2000fafb2a8342aaf",
-"lastmod": "2026-12-07"
+"hash": "d3033dfd36c0c8000c1335e1ae5757a923986591",
+"lastmod": "2026-12-31"
 },
 "/bsb/job/1/": {
 "hash": "4e9fc031ad791689d6e02b83877e8b4a5fb82cfd",
@@ -9120,8 +9124,8 @@
 "lastmod": "2026-12-07"
 },
 "/bsb/leviticus/": {
-"hash": "e98c011290ffc2c8d0a0537d4b6c4e5e6084c2b0",
-"lastmod": "2026-12-07"
+"hash": "c99d7c974bc0c18a9d9331216d5df498197d1fe5",
+"lastmod": "2026-12-31"
 },
 "/bsb/leviticus/1/": {
 "hash": "f58b2020b66dac39c528b97214989ed5b1a5fbe6",
