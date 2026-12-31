@@ -26,6 +26,17 @@ Copy this block to the top of "Open tests" (newest first):
 - Only one kind of change per page at a time, or you can't tell what worked.
 
 ## Open tests
+### T-20261231-1 · Burning bush: "in the Bible" title, answer-first lead naming Exodus 3:1–6, the Exodus 3:2 verse, 6 visible questions, 1 link in · SEO agent
+- Change: /bible-timeline/burning-bush/ title "Moses and the Burning Bush in the Bible (Exodus 3:1–14)" (was "Moses and the burning bush (Exodus 3): Bible Timeline"); lead now answers "where is the burning bush in the Bible" (Exodus 3:1–6, linked); meta/og description "The burning bush is in Exodus 3:1–6…" (151 chars). New "The burning bush in Scripture" section: Exodus 2:15 setting, Exodus 3:2 in the BSB with the KJV, 3:3–4. "Questions people ask" (visible H3s, no FAQPage markup): Where is the burning bush in the Bible? (Exodus 3:1–6 to 4:17, Acts 7:30–34, Mark 12:26, Luke 20:37); Who spoke to Moses from the bush? (3:2, 3:4, 3:6, Acts 7:31; the angel-of-the-LORD question labelled as readers' discussion); Why did Moses take off his sandals? (3:5–6); What did God tell Moses? (3:7–8, 3:10–12, 3:14); Where was the burning bush? (3:1, Acts 7:30, location debated, link to Mount Sinai); How does the KJV say it? (Exodus 3:5, Mark 12:26). Byline, Article dateModified and sitemap lastmod Dec 31. Link in: new "More on this chapter" block on /bsb/exodus/3/ (no chapter page linked to it before). H1, key verse and "What happened" unchanged. Every quote copied from the site's /bsb/ and /bible/ pages. HTML edit (the timeline generator would overwrite it on a full rebuild). ld_enrich side effects on 6 guide pages, llms.txt, news-sitemap.xml and page_dates.json reverted again, not shipped.
+- Why: Search Console 28 days to Dec 29 (read Dec 31): the page has 25 impressions, 0 clicks, pos 38.8; "burning bush bible verse" 3 @ 19.0, plus single impressions at 6–10 for "moses and (the) burning bush bible verse", "the burning bush bible verse", "moses and the burning bush scripture". Every striking-distance query with more impressions sits on a page in an open test or a control (see T-20261229-1's list; "bible verses on temptation" is a control). The page never said which verse the bush is in, nor quoted 3:2.
+- Should move: "burning bush bible verse" and the "moses and the burning bush (bible verse / scripture)" family into the top 10; the page's position; first clicks.
+- Pages: /bible-timeline/burning-bush/. Control: /bible-timeline/birth-of-moses/ and /bible-timeline/ten-plagues/ (same generator, unchanged). Text, title and link changed together.
+- Baseline (28 days to Dec 29): page 25 impr, 0 clicks, pos 38.8. Site: 76 clicks, 22.2K impr, pos 54.5 (post-drop level, 0 clicks since Dec 15).
+- Check on: Jan 14 (early), Jan 28 2027 (verdict). Check the Status Dashboard for the January 2027 core update first.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261230-1 · Change verses: plain "What does the Bible say about change?" lead, 5 visible questions, description, 2 links in · SEO agent
 - Change: /verses/bible-verses-about-change/ lead now answers the search in the BSB (Malachi 3:6 and 2 Corinthians 5:17). New "Questions about change" section (visible H3s): Does God change? (Malachi 3:6 with 3:7 and who it was spoken to, James 1:17, Hebrews 13:8, link to /bsb/malachi/3/); What does the Bible say about change and new beginnings? (Isaiah 43:18–19 spoken to Israel, 2 Corinthians 5:17, links to new beginnings and New Year verses); How does God change a person? (Romans 12:2, 2 Corinthians 3:18, Philippians 1:6, link to /verses/romans-12-2/); Is there a right time for change? (Ecclesiastes 3:1, Daniel 2:19–21 with its setting); How does the KJV say it? (Malachi 3:6, James 1:17, 2 Corinthians 5:17). Meta/og/Article description now opens "What does the Bible say about change?" (156 chars). Byline, dateModified and sitemap lastmod Dec 30. Links in: "Bible verses about change →" buttons on /verses/2-corinthians-5-17/ and /verses/romans-12-2/ (neither linked to it before; only the hub, sitemap and new beginnings did). Title, H1 and the 10 verses unchanged. No FAQPage markup. Every quote copied from the site's /bsb/ and /bible/ pages. Edited in the page HTML. (ld_enrich also rewrote 6 newer guide pages and dropped the "Reading guides" block from llms.txt; those side effects were reverted, not shipped.)
 - Why: Search Console 28 days to Dec 28 (read Dec 30): "bible verses about change and new beginnings" 3 @ 16.7, "bible verses about change" 8 @ 75.8, "bible quotes about change" 4 @ 56.2; page 53 impr, 0 clicks, pos 69.0. New Year makes "change / new beginnings" searches seasonal now. Queries with more impressions and position worse than 10 were skipped because their pages are in open tests or are controls: "mark 11:25 kjv" 5 @ 10.4 and "matthew 5 45 kjv" 5 @ 10.6 (controls for T-20261227-1), the audio, Noah's Ark, reading-time, devotional, apostolic letters and ChatGPT audio/David queries.
@@ -212,7 +223,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: 25 verse, 11 topic, 4 comparison, /the-bible-live/ (layout only, so T-20261211-2 stays valid). Control: the two topic controls.
 - Baseline (Dec 9–15): site 14.4K impr, pos 54.5.
 - Check on: Dec 31 (early), Jan 14 2027 (verdict).
-- Result:
+- Result: early look Dec 31 (28 days to Dec 29): no measurable effect, as expected for an accuracy change. Site 76 clicks, 22.2K impr, pos 54.5, at the post-drop level since Dec 15. KJV-worded queries on these pages not checked one by one today. Verdict at Jan 14.
 - Verdict:
 - Lesson:
 
@@ -223,7 +234,7 @@ Copy this block to the top of "Open tests" (newest first):
 - Pages: /verses/bible-verses-about-gossip/. Control: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/. Text and links changed together, so a win can't be split between the two.
 - Baseline (Dec 9–15): page 49 impr, pos 52.8, 0 clicks; queries above, 0 clicks.
 - Check on: Dec 31 (early), Jan 14 2027 (verdict).
-- Result:
+- Result: early look Dec 31 (28 days to Dec 29): page 54 impr, 0 clicks, pos 54.5 (baseline 49 / 0 / 52.8). Controls: /verses/bible-verses-about-death/ and /verses/bible-verses-about-evangelism/ not re-read today. Flat, inside the Dec 15 site-wide drop: too early. Verdict at Jan 14.
 - Verdict:
 - Lesson:
 
