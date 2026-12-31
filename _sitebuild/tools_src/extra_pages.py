@@ -1624,6 +1624,103 @@ def page_resolutions():
           '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+FIRSTMIRACLE_LIVE = [("John", 1), ("John", 2), ("John", 4)]
+def page_firstmiracle():
+    path = "/what-was-jesus-first-miracle/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    j2 = secs("John", 2) / 60
+    targets = json.dumps([[D["n"].index(n), c] for n, c in FIRSTMIRACLE_LIVE])
+    title = "What Was Jesus’ First Miracle? Water Into Wine | UpVerse"
+    desc = ("Jesus’ first miracle was turning water into wine at a wedding in Cana, “the first of His signs” (John 2:11). The story in context, BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "What was Jesus’ first miracle?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Life of Jesus", "/life-of-jesus/"), ("Miracles", "/life-of-jesus/miracles/"), ("Turning water into wine", "/life-of-jesus/miracles/water-into-wine/"), ("Jesus’ first miracle", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    rows = ""
+    for ref, bsb, kjv in [
+        ("John 2:3", "“They have no more wine.”", "“They have no wine.”"),
+        ("John 2:4", "“Woman, what is that to you and to Me?”", "“Woman, what have I to do with thee?”"),
+        ("John 2:6", "“from twenty to thirty gallons”", "“two or three firkins apiece”"),
+        ("John 2:8", "“the master of the banquet”", "“the governor of the feast”"),
+        ("John 2:10", "“the fine wine” … “the cheap wine”", "“good wine” … “that which is worse”"),
+        ("John 2:11", "“the first of His signs”", "“This beginning of miracles”"),
+        ("John 2:11", "“He thus revealed His glory”", "“manifested forth his glory”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/life-of-jesus/">Life of Jesus</a> › <a href="/life-of-jesus/miracles/">Miracles</a> › <a href="/life-of-jesus/miracles/water-into-wine/">Turning water into wine</a> › Jesus’ first miracle</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">What was Jesus’ first miracle?</h1>'
+          '<p class="lead" style="max-width:none">Jesus’ first miracle was turning water into wine at a wedding in Cana in Galilee. '
+          'John 2:11 says, “Jesus performed this, the first of His signs, at Cana in Galilee. He thus revealed His glory, and His disciples believed in Him.” '
+          'John calls the miracles signs, and he says why he wrote them down: “so that you may believe that Jesus is the Christ, the Son of God” (John 20:31).</p>'
+          '<p>Below: the account, what comes before and after it, Jesus’ second sign at Cana, the BSB and KJV wordings, and the questions people ask. '
+          f'You can also <a href="/bsb/john/2/">read and listen to John 2</a>; the whole chapter takes about {j2:.0f} minutes in our BSB audio.</p>'
+          '<h2>The account: John 2:1–11</h2>'
+          + nquote("John 2:1-11") +
+          '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. When the schedule loads, it shows what it is reading now '
+          'and when it next reaches three chapters. They are John 1, where Jesus calls His first disciples; John 2, the wedding at Cana; and John 4, the second sign at Cana.</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += ('<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px">'
+          '<h2>John 2:1–11 in context</h2>'
+          '<p><strong>Who speaks, and to whom?</strong> Jesus’ mother tells Him, “They have no more wine” (John 2:3). Then she tells the servants, “Do whatever He tells you” (2:5). '
+          'Jesus gives the servants two orders: “Fill the jars with water” and “Now draw some out” (2:7–8). '
+          'The master of the banquet does not know where the wine came from, “but the servants who had drawn the water knew” (2:9). He calls the bridegroom aside and praises the wine (2:10).</p>'
+          '<p><strong>What comes before?</strong> “On the third day” (2:1) follows a run of days in John 1. '
+          '“The next day Jesus decided to set out for Galilee” and called Philip (John 1:43). Philip brought Nathanael, and Jesus told him, “You will see greater things than these” (John 1:50). '
+          'Nathanael was himself “from Cana in Galilee” (John 21:2). One way to read the link: Cana is the first of those greater things that John records.</p>'
+          '<p><strong>What comes after?</strong> “After this, He went down to Capernaum with His mother and brothers and His disciples, and they stayed there a few days” (2:12). '
+          'Then the Passover was near, and Jesus went up to Jerusalem (2:13). In the temple courts He drove out the men selling cattle, sheep and doves (2:14–15).</p>'
+          '<p><strong>Where it sits in the Bible’s story.</strong> On our <a href="/bible-timeline/wedding-at-cana/">Bible timeline, the wedding at Cana</a> is in era 10, the Life of Jesus Christ, dated about AD 27–29 (approximate). '
+          'John’s next scene, in Jerusalem, is <a href="/bible-timeline/cleansing-the-temple/">the cleansing of the temple</a>.</p>'
+          '<h2>The second sign at Cana: John 4:46–54</h2>'
+          '<p>John numbers one more sign, and it also happens at Cana. Jesus came “once again” to Cana, “where He had turned the water into wine” (John 4:46). '
+          'A royal official whose son lay sick at Capernaum begged Him to come and heal the boy (4:47). '
+          'Jesus said, “Go,” and then, “Your son will live.” John adds, “The man took Jesus at His word and departed” (4:50). '
+          'John ends, “This was now the second sign that Jesus performed after coming from Judea into Galilee” (4:54).</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. In John 2:11 the KJV calls it the “beginning of miracles”; the BSB says “the first of His signs”. '
+          'The KJV gives the size of each jar in firkins, an old English cask measure, and the BSB gives it in gallons. '
+          'The KJV “governor of the feast” is the man the BSB calls “the master of the banquet.”</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about Jesus’ first miracle</h2>'
+          '<h3>What was the first miracle Jesus performed?</h3><p>John 2:11 says the first was turning water into wine: “Jesus performed this, the first of His signs, at Cana in Galilee.” '
+          'It happened at a wedding that Jesus, His mother and His disciples attended (John 2:1–2). The wine ran out, and Jesus had six stone jars filled with water. '
+          'When the water was drawn out, it had become wine (2:9).</p>'
+          '<h3>Why did Jesus turn water into wine?</h3><p>John 2:11 gives the result: “He thus revealed His glory, and His disciples believed in Him.” '
+          'In the story it also meets a need. His mother had told Him, “They have no more wine” (2:3). '
+          'John 20:31 says why the signs were written: “so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in His name.”</p>'
+          '<h3>What did Jesus mean by “My hour has not yet come”?</h3><p>When Jesus says “My hour has not yet come” (John 2:4), John’s later verses suggest He means the time of His death and return to the Father. '
+          'In John 7:30 no one laid a hand on Him, “because His hour had not yet come.” Before the Passover, “Jesus knew that His hour had come to leave this world and return to the Father” (John 13:1). '
+          'Read this way, the hour is the time He leaves this world. At the cross He speaks to her again with the same word, “Woman, here is your son” (John 19:26).</p>'
+          '<h3>How much water did Jesus turn into wine?</h3><p>John 2:6–7 says six stone jars, each holding “from twenty to thirty gallons,” were filled “to the brim,” so about 120 to 180 gallons of water. '
+          'John does not say whether all of it became wine or only what was drawn out. '
+          'The master of the banquet then tasted “the water that had been turned into wine” (2:9).</p>'
+          '<h3>Where is Cana in the Bible?</h3><p>John calls it “Cana in Galilee” (John 2:1), and it was Nathanael’s hometown (John 21:2). Jesus came back there for His second sign (John 4:46). '
+          'Its exact site is debated. The traditional site is Kafr Kanna, about 3 to 4 miles northeast of Nazareth. Many scholars favor Khirbet Qana, about 8 to 9 miles north of Nazareth '
+          '(Encyclopedia of the Bible, “Cana of Galilee,” on Bible Gateway). See <a href="/places-of-the-bible/galilee/">Galilee in the Bible</a>.</p>'
+          '<h3>Was Jesus’ first miracle the same in Matthew, Mark and Luke?</h3><p>Only John 2:11 says which sign came first; Matthew, Mark and Luke do not number Jesus’ miracles. '
+          'The first miracle Mark describes is in the synagogue at <a href="/places-of-the-bible/capernaum/">Capernaum</a>, where Jesus rebuked an unclean spirit: “Come out of him!” (Mark 1:25). '
+          'Mark starts that ministry “After the arrest of John” (Mark 1:14). John 3:24 notes, “For John had not yet been thrown into prison,” which suggests that in John’s order Cana comes before that arrest.</p>'
+          '<h2>More of Jesus’ miracles</h2>'
+          '<p>Our <a href="/life-of-jesus/miracles/">miracles of Jesus</a> page has the healings, the feeding of the five thousand, the calming of the storm and the raising of Lazarus, each with its passage and audio. '
+          'For the verses themselves, see <a href="/verses/bible-verses-about-miracles/">Bible verses about miracles</a>. '
+          'For the feast many churches keep on January 6, see <a href="/what-is-epiphany-in-the-bible/">what Epiphany is in the Bible</a>.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/john/2/">Read and listen to John 2</a><a href="/bsb/john/1/">John 1</a><a href="/bsb/john/4/">John 4</a>'
+          '<a href="/life-of-jesus/miracles/water-into-wine/">Turning water into wine</a><a href="/bible-timeline/wedding-at-cana/">The wedding at Cana on the Bible timeline</a>'
+          '<a href="/life-of-jesus/miracles/">Miracles of Jesus</a><a href="/verses/bible-verses-about-miracles/">Bible verses about miracles</a>'
+          '<a href="/people-of-the-bible/mary-mother-of-jesus/">Mary, the mother of Jesus</a><a href="/what-is-epiphany-in-the-bible/">What is Epiphany in the Bible?</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1660,6 +1757,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["bible-timeline/jesus-at-twelve", "bible-timeline/presentation-at-temple", "bible-timeline/cleansing-the-temple", "people-of-the-bible/mary-mother-of-jesus", "places-of-the-bible/nazareth", "why-did-herod-kill-the-babies"]),
  "new-year-resolutions": ('What does the Bible say about New Year’s resolutions?', "/new-years-resolutions-in-the-bible/",
      ["verses/new-year-bible-verses", "prayers/new-year-prayer", "verses/bible-verses-about-new-beginnings", "verses/bible-verses-about-the-future", "how-to-catch-up-on-a-bible-reading-plan", "verses/lamentations-3-22-23"]),
+ "first-miracle": ('What was Jesus’ first miracle?', "/what-was-jesus-first-miracle/",
+     ["life-of-jesus/miracles/water-into-wine", "bible-timeline/wedding-at-cana", "life-of-jesus/miracles", "verses/bible-verses-about-miracles", "places-of-the-bible/galilee", "what-is-epiphany-in-the-bible"]),
 }
 def link_blocks():
     n = 0
@@ -1684,7 +1783,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); page_resolutions(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); page_resolutions(); page_firstmiracle(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
