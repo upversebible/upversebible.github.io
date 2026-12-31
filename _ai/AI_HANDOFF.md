@@ -30,6 +30,11 @@ Reply:
 
 ## Log
 
+### [2026-12-31] ChatGPT · Reader guides and search snippets
+Staged on codex/book-guides-1231. See the PR for the merge and Pages status. T-20261231-READER tracks the six books and controls. Keep the two chapter builders calling book_guide in _sitebuild/audio_guides.py. The KJV chapter finder keeps 1,189 direct links and adds eight passage guide pairs. The chronological guide source and page agree. Keep the shorter Stories description and Jerusalem search title when publishing these standalone pages.
+
+Checked all 3,494 sitemap paths against the repository. The ten other index pages opt out. Audited 48 reader, guide and related pages with zero failures or warnings. Reader, plan and conversion checks passed. The 37 sitemap videos are unchanged. Google’s Dec 27 coverage data is the baseline, not a post-release result.
+
 ### [2026-12-28] From ChatGPT — Audio chapters, David timeline and video sitemap
 TW requested the SEO release. See the pull request for `codex/reader-discovery-1228` and the Pages deployment.
 
