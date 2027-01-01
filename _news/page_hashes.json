@@ -1,7 +1,7 @@
 {
 "/": {
-"hash": "2867ca304ff2d503038bccfb7d9a31d8ee50a3ad",
-"lastmod": "2026-12-08"
+"hash": "d32bdaf8d2772d0a8f3b1389c648da3af875c2e5",
+"lastmod": "2027-01-01"
 },
 "/about/": {
 "hash": "34ba71a1b812f2844cb29fb308c8031ab6cb7ab0",
@@ -152,8 +152,8 @@
 "lastmod": "2026-12-08"
 },
 "/bible-reading-plan/": {
-"hash": "04c6d67aa8b5957e04620ad29e8b545a9aa0a9ae",
-"lastmod": "2026-12-16"
+"hash": "9c867b1fd58acf1c975e17735934fbc0bcb4389c",
+"lastmod": "2027-01-01"
 },
 "/bible-reading-time-calculator/": {
 "hash": "87efd11d8276022f70be0b7d176d4171380d9bc7",
@@ -12379,6 +12379,10 @@
 "hash": "4d687cc9a069b6935a17f5a7195ae59b0b6d3784",
 "lastmod": "2026-12-04"
 },
+"/five-nights-in-genesis/": {
+"hash": "b4064b186ca4a4f00be4acd744751769306a4bd2",
+"lastmod": "2027-01-01"
+},
 "/fr/": {
 "hash": "597f2c113c3d11a47899a26b8af090be4f696acb",
 "lastmod": "2026-12-08"
@@ -12936,8 +12940,8 @@
 "lastmod": "2026-12-08"
 },
 "/verses/bible-verses-about-anxiety/": {
-"hash": "d1f91bb365224102ff4d41c3add022512b29f26e",
-"lastmod": "2026-12-18"
+"hash": "4afb81d845281ad8e33d62cc59a3798a3e8a0cb5",
+"lastmod": "2027-01-01"
 },
 "/verses/bible-verses-about-baptism/": {
 "hash": "b7097a95175697295dc997ad9a6b6a6c0afb06f5",
@@ -13108,8 +13112,8 @@
 "lastmod": "2026-12-08"
 },
 "/verses/bible-verses-about-healing/": {
-"hash": "be26a5907f30c6b41ee09e1db58a16270c37fcb6",
-"lastmod": "2026-12-18"
+"hash": "b0e1b3039ebdd9169e8447075af3ac25591044df",
+"lastmod": "2027-01-01"
 },
 "/verses/bible-verses-about-heaven/": {
 "hash": "0d3e2bac553459f7bb45ee1ad35caf6eec25959f",
@@ -13136,8 +13140,8 @@
 "lastmod": "2026-12-08"
 },
 "/verses/bible-verses-about-hope/": {
-"hash": "ea92677ab63b41ec6c4b2377cec59bf67e339a50",
-"lastmod": "2026-12-18"
+"hash": "69f7ce88a0af00167f247189a11e0fb71c9d478f",
+"lastmod": "2027-01-01"
 },
 "/verses/bible-verses-about-hospitality/": {
 "hash": "f53d634311122d4aa802a400ae4b9f182ac833bb",
@@ -13604,8 +13608,8 @@
 "lastmod": "2026-12-06"
 },
 "/verses/new-year-bible-verses/": {
-"hash": "c8da7733b987a9bee8a7e2374135dc2b4532a300",
-"lastmod": "2026-12-08"
+"hash": "8abb2db22b03876fa35f76a8b638d8540ad89413",
+"lastmod": "2027-01-01"
 },
 "/verses/numbers-6-24-26/": {
 "hash": "1354b7e43ff591f97ecf5f958b22e0f5b0b8bcfb",
@@ -13648,8 +13652,8 @@
 "lastmod": "2026-12-20"
 },
 "/verses/psalm-91/": {
-"hash": "c3862a65e337593b2c0bc8f617160b2d88ea6718",
-"lastmod": "2026-12-08"
+"hash": "171b604d8ead1df675aa5c8d7f6da65325b280d8",
+"lastmod": "2027-01-01"
 },
 "/verses/romans-10-9/": {
 "hash": "c48e2ad4a03aee7d36f2c91954df320f50e882f0",
@@ -13674,6 +13678,10 @@
 "/verses/wedding-bible-verses/": {
 "hash": "da74b7495d1e75495835a155649bfc9e0686142a",
 "lastmod": "2026-12-08"
+},
+"/watch/": {
+"hash": "f105f39201514c3f145dd4a71cd0dd24211ea691",
+"lastmod": "2026-12-27"
 },
 "/what-happened-after-david-killed-goliath/": {
 "hash": "2eb75a0c2856d18417eecc29d1d943cea0c6ccb8",

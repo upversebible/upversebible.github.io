@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://upversebible.com/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://upversebible.com/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-3-16/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/psalm-23/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/verses/psalm-91/</loc><lastmod>2026-12-24</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/verses/psalm-91/under-his-wings.jpg</video:thumbnail_loc><video:title>Psalm 91:4 — Under His Wings</video:title><video:description>In this short animation, a wing shelters a seedling from a storm as Barry Hays reads Psalm 91:4 from the Berean Standard Bible.</video:description><video:content_loc>https://upversebible.com/verses/psalm-91/under-his-wings.mp4</video:content_loc><video:duration>10</video:duration></video:video></url>
+  <url><loc>https://upversebible.com/verses/psalm-91/</loc><lastmod>2027-01-01</lastmod><video:video><video:thumbnail_loc>https://upversebible.com/verses/psalm-91/under-his-wings.jpg</video:thumbnail_loc><video:title>Psalm 91:4 — Under His Wings</video:title><video:description>In this short animation, a wing shelters a seedling from a storm as Barry Hays reads Psalm 91:4 from the Berean Standard Bible.</video:description><video:content_loc>https://upversebible.com/verses/psalm-91/under-his-wings.mp4</video:content_loc><video:duration>10</video:duration></video:video></url>
   <url><loc>https://upversebible.com/verses/jeremiah-29-11/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/proverbs-3-5-6/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/philippians-4-13/</loc><lastmod>2026-12-08</lastmod></url>
@@ -42,12 +42,12 @@
   <url><loc>https://upversebible.com/verses/numbers-6-24-26/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/john-1-1/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://upversebible.com/verses/matthew-28-19-20/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-anxiety/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-anxiety/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-love/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-peace/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-hope/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-hope/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-strength/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://upversebible.com/verses/bible-verses-about-healing/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://upversebible.com/verses/bible-verses-about-healing/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-grief/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-forgiveness/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://upversebible.com/verses/bible-verses-about-prayer/</loc><lastmod>2026-12-18</lastmod></url>
@@ -1996,8 +1996,8 @@
   <url><loc>https://upversebible.com/de/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/bible-prophecies/birth-of-jesus/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://upversebible.com/verses/christmas-bible-verses/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://upversebible.com/verses/new-year-bible-verses/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://upversebible.com/bible-reading-plan/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://upversebible.com/verses/new-year-bible-verses/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://upversebible.com/bible-reading-plan/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://upversebible.com/new-testament-reading-plan/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://upversebible.com/how-to-catch-up-on-a-bible-reading-plan/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://upversebible.com/how-long-does-it-take-to-read-the-bible/</loc><lastmod>2026-12-27</lastmod></url>
@@ -3495,4 +3495,5 @@
   <url><loc>https://upversebible.com/jesus-in-the-temple-at-12/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://upversebible.com/new-years-resolutions-in-the-bible/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://upversebible.com/what-was-jesus-first-miracle/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://upversebible.com/five-nights-in-genesis/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

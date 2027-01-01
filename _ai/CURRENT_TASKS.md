@@ -37,6 +37,7 @@ _Claim a task before starting it (put your name in "Owner"), so no work is dupli
 ## Done
 | Date | Task | Commit |
 |---|---|---|
+| Jan 1, 2027 | ChatGPT • Five Nights in Genesis guide, New Year links, and four existing Scripture pages. | 0beab24108 |
 | Jan 1, 2027 | ChatGPT • English and Spanish Stories trailer, subscription details and campaign links on /app/ and /es/. | 0fca15cbb |
 | Dec 28, 2026 | ChatGPT • Add Psalm 46 and Luke 12 listening shortcuts, clarify David’s timeline and retain video entries during sitemap updates. | codex/reader-discovery-1228 |
 | Dec 27, 2026 | ChatGPT • Disclose optional Stories analytics for iOS 1.18. | codex/stories-118-privacy |
