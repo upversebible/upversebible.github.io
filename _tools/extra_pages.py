@@ -1856,6 +1856,120 @@ def page_firstmiracle():
           '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
     s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
 
+# ---------------- Page 17: What did God create on each day? (daily page, Jan 1 2027) ----------------
+# The live box shows when The Bible, Live next reads Genesis 1, Genesis 2 and John 1 (same shared clock and data as the player).
+CREATION_LIVE = [("Genesis", 1), ("Genesis", 2), ("John", 1)]
+CREATION_DAYS = [   # (anchor, heading, passage, one-line summary)
+ ("day-1", "Day 1: light", "Genesis 1:3-5", "God speaks light into being, separates it from the darkness and names them day and night."),
+ ("day-2", "Day 2: the sky", "Genesis 1:6-8", "God makes an expanse between the waters, with waters beneath it and above it, and calls the expanse sky."),
+ ("day-3", "Day 3: land, seas and plants", "Genesis 1:9-13", "The waters gather so that dry land appears. God names the land earth and the waters seas, and the earth brings forth seed-bearing plants and fruit trees."),
+ ("day-4", "Day 4: sun, moon and stars", "Genesis 1:14-19", "God makes lights in the sky to mark seasons, days and years: the greater light to rule the day, the lesser light to rule the night, and the stars."),
+ ("day-5", "Day 5: sea creatures and birds", "Genesis 1:20-23", "The waters teem with living creatures, birds fly across the sky, and God blesses them to be fruitful and multiply."),
+ ("day-6", "Day 6: land animals, then man and woman", "Genesis 1:24-31", "God makes livestock, crawling creatures and wild animals, then creates man in His own image, male and female, and gives them plants for food."),
+ ("day-7", "Day 7: God rests", "Genesis 2:1-3", "The heavens and the earth are completed. God rests from His work, and He blesses the seventh day and sanctifies it."),
+]
+def page_creation():
+    path = "/what-did-god-create-on-each-day/"
+    D = json.load(open(os.path.join(SITE, "the-bible-live", "bsb", "data.json")))
+    def secs(name, c):
+        b = D["n"].index(name); return D["d"][sum(D["c"][:b]) + c - 1]
+    g1 = secs("Genesis", 1) / 60
+    day1 = day_text(plan_days()[0])
+    targets = json.dumps([[D["n"].index(n), c] for n, c in CREATION_LIVE])
+    title = "What Did God Create on Each Day of Creation? | UpVerse"
+    desc = ("Genesis 1:1–2:3, day by day: light, sky, land and plants, sun and stars, sea creatures and birds, animals and people, then rest. BSB with KJV.")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "What did God create on each day of creation?", "description": desc, "inLanguage": "en", "mainEntityOfPage": BASE + path},
+        crumbs_ld([("Bible timeline", "/bible-timeline/"), ("Creation", "/bible-timeline/creation/"), ("The days of creation", path)])]},
+        ensure_ascii=False).replace("<", "\\u003c")
+    s = head(title, desc, path, extra=f'<script type="application/ld+json">{ld}</script>\n' + CATCHUP_CSS
+             + '<style>.ash-tbl td:last-child,.ash-tbl th:last-child{text-align:left;white-space:normal}</style>') + header(active="explore")
+    summary = ""
+    for a, h, r, line in CREATION_DAYS:
+        summary += f'<tr><td style="white-space:nowrap"><a href="#{a}">{html.escape(h.split(":")[0])}</a></td><td>{html.escape(h.split(": ", 1)[1][0].upper() + h.split(": ", 1)[1][1:])}</td><td style="white-space:nowrap">{r.replace("-", "–")}</td></tr>'
+    rows = ""
+    for ref, bsb, kjv in [
+        ("Genesis 1:2", "“formless and void”", "“without form and void”"),
+        ("Genesis 1:6", "“an expanse between the waters”", "“a firmament in the midst of the waters”"),
+        ("Genesis 1:8", "“God called the expanse ‘sky.’”", "“God called the firmament Heaven.”"),
+        ("Genesis 1:11", "“vegetation: seed-bearing plants”", "“grass, the herb yielding seed”"),
+        ("Genesis 1:21", "“the great sea creatures”", "“great whales”"),
+        ("Genesis 1:26", "“to rule over”", "“have dominion over”"),
+        ("Genesis 1:28", "“fill the earth and subdue it”", "“replenish the earth, and subdue it”"),
+        ("Genesis 1:29", "“They will be yours for food.”", "“To you it shall be for meat.”"),
+        ("Genesis 2:1", "“in all their vast array”", "“and all the host of them”"),
+    ]:
+        rows += f'<tr><td style="white-space:nowrap">{ref}</td><td>{bsb}</td><td>{kjv}</td></tr>'
+    s += ('<section class="sec cu" style="padding-bottom:8px"><div class="wrap" style="max-width:820px">'
+          '<p class="crumbs"><a href="/bible-timeline/">Bible timeline</a> › <a href="/bible-timeline/creation/">Creation</a> › The days of creation</p>'
+          '<span class="pill">Berean Standard Bible · KJV alongside</span>'
+          '<h1 style="font-size:clamp(34px,5vw,48px);margin:16px 0 12px">What did God create on each day of creation?</h1>'
+          '<p class="lead" style="max-width:none">Genesis 1 gives the order. On day 1 God made light; on day 2 the sky; on day 3 dry land, seas and plants. '
+          'On day 4 He made the sun, moon and stars; on day 5 sea creatures and birds; and on day 6 land animals, then man and woman in His image. '
+          'On day 7 He rested: “by the seventh day God had finished the work He had been doing; so on that day He rested from all His work” (Genesis 2:2).</p>'
+          '<p>Below: each day with its verses, what comes before and after, the BSB and KJV wordings readers ask about, and the questions people ask. '
+          f'You can also <a href="/bsb/genesis/1/">read and listen to Genesis 1</a>; the chapter takes about {g1:.0f} minutes in our BSB audio. '
+          f'Day 1 of our <a href="/bible-reading-plan/">{PLAN_YEAR} Bible reading plan</a> is {day1}, so if you start the plan today, this is your first reading.</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Day</th><th>What God made</th><th>Verses</th></tr></thead><tbody>{summary}</tbody></table></div>'
+          '<h2>In the beginning: Genesis 1:1–2</h2>'
+          '<p>Before the first day, Genesis sets the scene. God creates “the heavens and the earth,” and the earth is “formless and void,” dark, with the Spirit of God “hovering over the surface of the waters.”</p>'
+          + nquote("Genesis 1:1-2") + '</div></section>')
+    s += ('<section style="padding:0"><div class="wrap cu" style="max-width:820px"><div class="cu-live" aria-labelledby="cu-live-h">'
+          '<h2 id="cu-live-h">Hear these chapters on The Bible, Live</h2>'
+          '<p>The Bible, Live reads the whole BSB aloud around the clock on one shared schedule, so everyone listening hears the same verse. When the schedule loads, it shows what it is reading now '
+          'and when it next reaches three chapters. They are Genesis 1, the six days; Genesis 2, the seventh day and the garden; and John 1, which opens “In the beginning was the Word.”</p>'
+          '<ul id="cu-live" hidden></ul><a class="btn" href="/the-bible-live/">Open The Bible, Live</a></div></div></section>')
+    s += '<section class="sec cu" style="padding-top:8px"><div class="wrap" style="max-width:820px"><h2>The seven days, verse by verse</h2>'
+    for a, h, r, line in CREATION_DAYS:
+        s += f'<h3 id="{a}">{html.escape(h)} <span style="font-weight:400;color:var(--muted);font-size:17px">({r.replace("-", "–")})</span></h3><p>{html.escape(line)}</p>' + nquote(r)
+    s += ('<h2>Genesis 1 in context</h2>'
+          '<p><strong>Who speaks, and to whom?</strong> God is the only speaker in Genesis 1. The words “God said” come nine times (Genesis 1:3, 6, 9, 11, 14, 20, 24, 26 and 29), and twice more God blesses and speaks (1:22, 1:28). '
+          'Most of them are commands to creation, such as “Let there be light” (1:3). On day 5 He blesses the sea creatures and birds (1:22). '
+          'On day 6 He speaks to the people He has made: “God blessed them and said to them, ‘Be fruitful and multiply’” (1:28). '
+          'Three refrains repeat through the chapter. “And it was so” comes six times. God sees that what He made is good seven times, the last time “very good” (1:31). '
+          'Each of the six days closes with “And there was evening, and there was morning.”</p>'
+          '<p><strong>What comes before?</strong> Nothing in the Bible: Genesis 1:1 is its first verse, and it begins with God already there. '
+          '<strong>What comes after?</strong> Genesis 2:4 starts a new section: “This is the account of the heavens and the earth when they were created”. '
+          'From there the story narrows to one garden and one man formed “from the dust of the ground” (Genesis 2:7), and then the woman (2:22). '
+          'Read the next part in <a href="/stories/adam-and-eve/">the story of Adam and Eve</a>.</p>'
+          '<p><strong>Other passages that look back on it.</strong> Exodus 20:11 grounds the Sabbath in these days: “For in six days the LORD made the heavens and the earth and the sea and all that is in them, but on the seventh day He rested.” '
+          'Psalm 33:9 says, “For He spoke, and it came to be”; John 1:3 says of the Word, “Through Him all things were made.”</p>'
+          '<p><strong>Where it sits in the Bible’s story.</strong> On our <a href="/bible-timeline/creation/">Bible timeline, creation</a> is the first event of era 1, Creation and the Beginning, with no date given. '
+          'The next event is <a href="/bible-timeline/adam-and-eve/">Adam and Eve</a>. Our <a href="/story-of-eternity/">Story of Eternity</a> starts from the same place.</p>'
+          '<p><strong>A pattern many readers notice.</strong> Days 1 to 3 separate and shape: light from darkness, waters above from waters below, sea from land. '
+          'Days 4 to 6 fill what was shaped: lights for day and night, creatures for sea and sky, animals and people for the land. '
+          'Genesis does not name this pattern, so take it as a way of reading the chapter, not a statement of the text.</p>'
+          '<h2>BSB and KJV: wordings readers notice</h2>'
+          '<p>Each row is quoted from our own BSB and KJV text. The KJV’s “firmament” is the BSB’s “expanse,” and the KJV calls it “Heaven” where the BSB says “sky.” '
+          'In Genesis 1:28 the KJV says “replenish the earth”; the BSB says “fill the earth.” To the sea creatures in Genesis 1:22, both say “fill the waters.” '
+          'The KJV “meat” in Genesis 1:29 is the BSB “food.”</p>'
+          f'<div class="cu-wrap"><table class="cu-tbl ash-tbl"><thead><tr><th>Verse</th><th>BSB</th><th>KJV</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          '<h2>Questions people ask about the days of creation</h2>'
+          '<h3>What did God create on the first day?</h3><p>Genesis 1:3 says God created light on the first day: “And God said, ‘Let there be light,’ and there was light.” '
+          'He saw that the light was good and separated it from the darkness (1:4). Then “God called the light ‘day,’ and the darkness He called ‘night’” (1:5).</p>'
+          '<h3>How could there be light before the sun was made?</h3><p>Genesis 1:3 has light on day 1, and Genesis 1:16 has God making “two great lights” on day 4; Genesis does not say what the light of day 1 was. '
+          'The text gives day 4’s lights a job: “to preside over the day and the night, and to separate the light from the darkness” (1:18). '
+          'Some readers point to Revelation 21:23, where the city “has no need of sun or moon to shine on it, because the glory of God illuminates the city.” That is a link readers make, not something Genesis states.</p>'
+          '<h3>What did God create on the sixth day?</h3><p>Genesis 1:24–27 says that on the sixth day God made the land animals, “livestock, land crawlers, and beasts of the earth,” and then people. '
+          '“So God created man in His own image; in the image of God He created him; male and female He created them” (1:27). '
+          'He gave them “every seed-bearing plant” and fruit tree for food (1:29). At the end of that day “God looked upon all that He had made, and indeed, it was very good” (1:31).</p>'
+          '<h3>What did God do on the seventh day?</h3><p>Genesis 2:2–3 says God rested on the seventh day and “blessed the seventh day and sanctified it, because on that day He rested from all the work of creation that He had accomplished.” '
+          'He made nothing new that day. Exodus 20:11 later gives this as the reason for the Sabbath: “Therefore the LORD blessed the Sabbath day and set it apart as holy.”</p>'
+          '<h3>Did God rest because He was tired?</h3><p>No. Isaiah 40:28 says of the LORD, “He will not grow tired or weary.” '
+          'In Genesis 2:2 the rest follows finished work: “by the seventh day God had finished the work He had been doing.” Jesus later said the Sabbath was made for people: “The Sabbath was made for man, not man for the Sabbath” (Mark 2:27).</p>'
+          '<h3>Were the days of creation 24 hours long?</h3><p>Genesis 1 does not give the days a length in hours; it closes each one with “And there was evening, and there was morning” (1:5, 8, 13, 19, 23, 31). '
+          'Christians hold several views on how these days relate to the age of the earth, and this page does not take a side. What the text does say is that God made everything, in order, and called it “very good” (1:31).</p>'
+          '<h3>Where is the creation story in the Bible?</h3><p>The creation story is Genesis 1:1–2:3, the seven days. Genesis 2:4–25 tells of the garden and the making of the man and the woman in more detail. '
+          'Other passages speak of creation too: Psalm 33:6 (“By the word of the LORD the heavens were made”), John 1:1–3 and Colossians 1:16. '
+          'For more, see <a href="/verses/bible-verses-about-creation/">Bible verses about creation</a> and <a href="/verses/genesis-1-1/">Genesis 1:1</a>.</p>'
+          '<h2>Keep reading</h2><p class="links">'
+          '<a href="/bsb/genesis/1/">Read and listen to Genesis 1</a><a href="/bsb/genesis/2/">Genesis 2</a><a href="/bsb/john/1/">John 1</a>'
+          '<a href="/bible-timeline/creation/">Creation on the Bible timeline</a><a href="/stories/adam-and-eve/">The story of Adam and Eve</a>'
+          '<a href="/verses/bible-verses-about-creation/">Bible verses about creation</a><a href="/verses/genesis-1-1/">Genesis 1:1</a>'
+          f'<a href="/bible-reading-plan/">Bible reading plan for {PLAN_YEAR}</a><a href="/where-to-start-reading-the-bible/">Where to start reading the Bible</a>'
+          '<a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a></p></div></section>')
+    s += appbox() + ASH_JS.replace("%EPOCH%", "2026-12-01T05:00:00Z").replace("%TARGETS%", targets).replace("var dt=st[j]-now;", "var on=now>=st[j]&&now<st[j]+D.d[j],dt=st[j]-now;").replace("(dt<D.d[j]&&now>=st[j]?", "(on?") + footer(); write(path, s); urls.append(path)
+
 # ---------------- inbound "See also" links ----------------
 LINKS = {   # keep in the order the blocks were added, so a fresh build places them as incremental runs did
  "birth-of-jesus-prophecies": ('Prophecies about the birth of Jesus', "/bible-prophecies/birth-of-jesus/",
@@ -1897,6 +2011,8 @@ LINKS = {   # keep in the order the blocks were added, so a fresh build places t
      ["verses/new-year-bible-verses", "prayers/new-year-prayer", "verses/bible-verses-about-new-beginnings", "verses/bible-verses-about-the-future", "how-to-catch-up-on-a-bible-reading-plan", "verses/lamentations-3-22-23"]),
  "first-miracle": ('What was Jesus’ first miracle?', "/what-was-jesus-first-miracle/",
      ["life-of-jesus/miracles/water-into-wine", "bible-timeline/wedding-at-cana", "life-of-jesus/miracles", "verses/bible-verses-about-miracles", "places-of-the-bible/galilee", "what-is-epiphany-in-the-bible"]),
+ "days-of-creation": ('What did God create on each day of creation?', "/what-did-god-create-on-each-day/",
+     ["bible-timeline/creation", "verses/bible-verses-about-creation", "verses/genesis-1-1", "stories/adam-and-eve", "bible-timeline/adam-and-eve", "where-to-start-reading-the-bible"]),
 }
 def link_blocks(keys=None):
     n = 0
@@ -1922,7 +2038,7 @@ def load_ld_enrich():
     return runpy.run_path(os.path.join(T, "ld_enrich.py"), run_name="ld_enrich")["run"]
 
 def run():
-    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); page_resolutions(); page_firstmiracle(); n = link_blocks() + wise_men_qa()
+    page_birth(); page_xmas(); page_newyear(); page_plan(); page_plan_print(); page_christmas(); page_catchup(); page_start(); page_ash(); page_reflect(); page_david(); page_psalm4(); page_epiphany(); page_listen(); page_baptized(); page_tempted(); page_herod(); page_temple12(); page_resolutions(); page_firstmiracle(); page_creation(); n = link_blocks() + wise_men_qa()
     exec(open(os.path.join(T, "sitemap_dates.py")).read(), globals())
     allu = sitemap_urls(SITE, BASE)
     for u in urls:
