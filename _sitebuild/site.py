@@ -416,4 +416,6 @@ for _f in ("topic_pages.py", "topic_qc.py", "topics_data.py"):
     _sh.copy(f"{SB}/tools_src/{_f}", f"{SITE}/_tools/{_f}")
 _sp.run(["python3", "-I", f"{SITE}/_tools/topic_pages.py"], check=True)
 _sp.run(["python3", "-I", f"{SITE}/_tools/ld_enrich.py"], check=True)  # complete Article structured data
+from genesis_guide import build as build_genesis_guide
+build_genesis_guide(SITE)
 print(len(urls), "pages")
