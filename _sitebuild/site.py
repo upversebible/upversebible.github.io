@@ -247,16 +247,16 @@ HOME = {
 }
 TRX = {
  "es": dict(title="UpVerse: Biblia y Versículo del Día con Widget para iPhone",
-   desc="UpVerse es una app de la Biblia gratis y sin anuncios para iPhone: versículo del día, widgets para la pantalla de inicio y de bloqueo, devocional, oración y trivia bíblica.",
-   pill="Gratis · Sin anuncios", h1="La app de la Biblia hecha como tu feed.",
-   lead="Desliza versículos sobre fotos hermosas, pon la Escritura en tu pantalla de bloqueo y lee la Biblia completa (Reina-Valera 1909). Gratis y sin anuncios.",
-   see="Ver funciones", feat="Todo en una app gratis",
+   desc="Lee la Biblia en español con UpVerse para iPhone. Añade el versículo del día a tu pantalla y mira gratis los cinco primeros episodios animados de Génesis.",
+   pill="Gratis · Sin anuncios", h1="Biblia, audio y versículo del día para iPhone",
+   lead="Lee los 66 libros de la Biblia en español, pon el versículo del día en tu pantalla de bloqueo y acompáñalo con una breve oración. Gratis y sin anuncios.",
+   see="Ver funciones", feat="Más funciones gratuitas",
    cards=[("cal","Versículo del día","Un versículo nuevo cada día con devocional y oración."),
           ("phone","Widgets de pantalla de bloqueo","Widgets para la pantalla de inicio y de bloqueo."),
           ("chat","Palabras de Jesús en rojo","En el versículo del día y los versículos destacados."),
           ("star","Trivia y rachas","Trivia bíblica, juegos de memoria, niveles y rachas."),
           ("heart","Muro de Oración","Comparte una petición y ora por otros, apto para la familia."),
-          ("head","Audio en inglés","La Biblia King James completa leída por Michael.")],
+          ("head","Audio en inglés","Escucha la Biblia en inglés y sigue los versículos resaltados. Elige la versión BSB o KJV.")],
    shots="Mírala en acción", cta="Pon la Palabra de Dios donde ya pasas el tiempo."),
  "pt": dict(title="UpVerse: Bíblia e Versículo do Dia com Widget para iPhone",
    desc="UpVerse é um app da Bíblia grátis e sem anúncios para iPhone: versículo do dia, widgets para a tela de início e de bloqueio, devocional, oração e quiz bíblico.",
@@ -297,6 +297,45 @@ TRX = {
 }
 HOME.update(TRX)
 
+def stories_promo(lang):
+    """The public trailer only. Keep full episodes and access checks in the app."""
+    title, lead, terms, action, more, label, fallback = {
+        "en": (
+            "Watch Genesis come to life",
+            "From the first light to the Garden of Eden, watch the first five animated episodes free in UpVerse. Open the passage after each story to read it for yourself.",
+            "A monthly or yearly Stories subscription unlocks the remaining episodes while active.",
+            "Get UpVerse for iPhone", "Explore the episode trailers",
+            "UpVerse Stories trailer in English, 32 seconds", "Watch the trailer",
+        ),
+        "es": (
+            "El Génesis en historias animadas",
+            "Desde la primera luz hasta el jardín del Edén, disfruta gratis de los cinco primeros episodios en UpVerse. La narración es en inglés. Puedes leer el pasaje en español después de cada historia.",
+            "Una suscripción mensual o anual a Stories te da acceso a los demás episodios mientras esté activa.",
+            "Descargar UpVerse para iPhone", "Ver más tráileres en inglés",
+            "Tráiler de UpVerse Stories en inglés, 32 segundos", "Ver el tráiler",
+        ),
+    }[lang]
+    # The existing attribution script gives an incoming campaign precedence.
+    store_link = f"https://apps.apple.com/app/id6839408539?pt=129874174&amp;ct=web-stories-{lang}&amp;mt=8"
+    return """<style>
+#stories{scroll-margin-top:108px;padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--line)}
+#stories .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,250px);gap:clamp(30px,6vw,82px);max-width:1000px;align-items:center}
+#stories h2{margin:12px 0;font-size:clamp(30px,4vw,46px);line-height:1.13;text-wrap:balance}
+#stories p{margin:12px 0;line-height:1.55}
+#stories .terms{font-size:15px;color:var(--muted)}
+#stories .row{margin-top:22px;align-items:center;gap:16px}
+#stories .more{color:var(--accentText);font-weight:600;text-underline-offset:4px}
+#stories video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#12131a;box-shadow:var(--shadow)}
+@media(max-width:700px){#stories .wrap{grid-template-columns:100%;gap:22px}#stories video{width:min(100%,228px);justify-self:center}#stories .row{justify-content:center}#stories .btn{white-space:normal;text-align:center;padding:10px 15px}}
+</style>""" + f"""
+<section id="stories" aria-labelledby="stories-heading"><div class="wrap">
+<div><span class="pill" lang="en">UpVerse Stories</span><h2 id="stories-heading">{title}</h2>
+<p class="lead">{lead}</p><p class="terms">{terms}</p>
+<div class="row"><a class="btn" href="{store_link}">{action}</a><a class="more" href="/watch/" hreflang="en">{more}</a></div></div>
+<video controls playsinline preload="none" poster="/upverse-stories/poster.jpg" width="720" height="1280" aria-label="{label}"><source src="/upverse-stories/upverse-stories-trailer.mp4" type="video/mp4"><a href="/upverse-stories/">{fallback}</a></video>
+</div></section>"""
+
+
 PH1 = ("/img/feed_purpose2.jpg", "I can do all things through Christ which strengtheneth me.", "PHILIPPIANS 4:13", "#fff")
 PH2 = ("/img/feed_m_strength1.jpg", "Let not your heart be troubled: ye believe in God, believe also in me.", "JOHN 14:1", "#FF4D4D")
 
@@ -328,13 +367,16 @@ exec(open(f"{SB}/page404.py").read())
 for l, p, _ in LANGS:
     if l == "en": continue
     h = HOME[l]; u = UI[l]
+    if l == "es":
+        u = dict(u, free="Biblia gratis", noads="Sin anuncios")
     ld = json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"UpVerse Bible","alternateName":"UpVerse: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"ReferenceApplication",
         "inLanguage":l,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":APP,"url":BASE+p,"description":h["desc"]}, ensure_ascii=False)
     s = head(h["title"], h["desc"], p, lang=l, alternates=LANGALT, extra=f'<script type="application/ld+json">{ld}</script>\n') + header(l, p, active="home")
     s += f"""<div class="wrap"><section class="hero"><div><span class="pill">{h['pill']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p>
-<div class="row"><a class="btn" href="{APP}">{u['store']}</a><a class="btn2" href="#features">{h['see']}</a></div>
+<div class="row"><a class="btn" href="{APP}">{u['store']}</a><a class="btn2" href="#{'stories' if l == 'es' else 'features'}">{'Ver tráiler de Génesis' if l == 'es' else h['see']}</a></div>
 <div class="ticks"><span>✓ {u['free']}</span><span>✓ {u['noads']}</span><span>✓ {u['langs5']}</span></div></div>
 <div class="phones"><img class="shot" src="{SHOTS[0]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[2]}" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="{SHOT_ALT.get(l, SHOT_ALT['en'])[3]}" width="250" height="543"></div></section></div>
+{stories_promo('es') if l == 'es' else ''}
 <section class="band" id="features"><div class="wrap"><h2>{h['feat']}</h2><div class="grid">"""
     s += "".join(f'<div class="card">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i,t,d in h["cards"])
     s += f'</div></div></section><section class="sec"><div class="wrap"><h2>{h["shots"]}</h2>{shothtml(l)}</div></section>'

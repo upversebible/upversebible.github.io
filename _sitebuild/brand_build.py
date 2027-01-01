@@ -63,11 +63,12 @@ s = head("UpVerse Bible App for iPhone | Free Audio, Widgets &amp; Stories",
          "Read and listen to the BSB and KJV free on iPhone. Get daily verses, prayer and widgets with no ads. Watch five Genesis episodes free in UpVerse Stories.", path,
          extra=f'<script type="application/ld+json">{ld}</script>\n') + header()
 s += f'''<div class="wrap"><section class="hero"><div><span class="pill">Free for iPhone · No ads</span><h1>UpVerse Bible for iPhone</h1>
-<p class="lead">Read or listen to all 66 books, see a daily verse on your Home or Lock Screen and pray along with a short devotional. The Bible and audio are free and ad-free.</p>
+<p class="lead">Trade the endless scroll for God's Word. Read or listen to all 66 books for free, add a daily verse widget to your Lock Screen and start your day with a short prayer. <a href="#stories">Watch the Genesis trailer</a></p>
 <div class="row"><a class="btn" href="{APPSTORE}">{UI['en']['store']}</a><a class="btn2" href="/bible/">Read the Bible online</a></div>
 <div class="ticks"><span>✓ Free</span><span>✓ No ads</span><span>✓ BSB and KJV</span></div></div>
 <div class="phones"><img class="shot" src="{SHOTS[0]}" alt="UpVerse Bible app Home Screen widgets" width="250" height="543" style="margin-top:40px"><img class="shot" src="{SHOTS[1]}" alt="UpVerse Bible app reading the KJV Bible" width="250" height="543"></div></section></div>
-<section class="band"><div class="wrap"><h2>What's inside</h2><div class="grid"><div class="card"><h3>UpVerse Stories</h3><p>The first five Genesis episodes are free. A monthly or yearly UpVerse Stories subscription unlocks the rest while active.</p><a href="/watch/">Watch the Genesis trailers</a></div>'''
+{stories_promo("en")}
+<section class="band"><div class="wrap"><h2>What's inside</h2><div class="grid">'''
 s += "".join(f'<div class="card">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in HOME["en"]["cards"])
 s += f'</div><h2>Screenshots</h2>{SHOTHTML}</div></section>'
 s += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2><p class="links"><a href="/bible-widgets-iphone/">Set up an iPhone verse widget</a><a href="/audio-bible/">Try both voices</a><a href="/the-bible-live/">Listen live</a><a href="/bible-reading-plan/">Start a reading plan online</a></p>' + "".join(f'<details open><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq) + '</div></section>'
