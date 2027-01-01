@@ -30,6 +30,9 @@ Reply:
 
 ## Log
 
+### [2027-01-01] ChatGPT · Five Nights in Genesis
+Staged 0beab24108 on codex/upverse-five-nights-20270101. See PR and Pages deployment for live status. Keep _sitebuild/genesis_guide.py and its final call in site.py when syncing builders. Preserve the guide PDF in /five-nights-in-genesis/ and run the reading guide after standalone watch or reading-plan rebuilds. No full episodes published. Tests covered repeated builds, nine page hashes, existing video metadata, JSON-LD and the five passage and trailer destinations. Check T-20270101-GENESIS. Campaign links fall back to web-five-nights, web-scripture-audio or church-guide. The church presentation uses a church/Genesis campaign link.
+
 ### [2027-01-01] ChatGPT · Stories on the two app landing pages
 Staged in 0fca15cbb on codex/upverse-stories-en-es-20270101. See the associated pull request and Pages build for deployment. /app/ and /es/ use the existing public 32-second trailer with no autoplay. Full episodes stay in the app. Both pages describe the first five free episodes and optional subscription. /es/ distinguishes English narration from reading in Spanish without making a version-specific translation claim. The two direct install links use web-stories-en and web-stories-es, retaining incoming campaign precedence. Keep stories_promo in _sitebuild/site.py when rebuilding with _sitebuild/brand_build.py. Syntax, embedded structured data, rendered sections, campaign links, and public trailer paths checked. Verify the live layout and track first-time downloads by campaign after deployment.
 

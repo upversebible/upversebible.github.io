@@ -27,6 +27,14 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20270101-GENESIS · Guided reading and passage links · ChatGPT
+- Change 0beab24108 adds a five-evening plan, a group PDF, three entry links and distinct reflection prompts and audio links on four existing pages.
+- Hypothesis. Giving families a specific passage to read and a free episode to watch could increase visits to the reader and first-time installs. New Year seasonality and new App Store pages overlap.
+- Measure the guide, /verses/new-year-bible-verses/, /verses/psalm-91/ and the anxiety, healing and hope pages. Compare /verses/psalm-23/, /verses/bible-verses-about-peace/ and sitewide search trends. Compare impressions, clicks, CTR, store clicks and eligible campaign installs separately.
+- Baseline. Guide is new on January 1. Use December 4–31 for prior Search Console history on existing URLs. Obtain figures from private dashboards. Never publish private counts here.
+- Check January 15 and January 29, allowing for reporting delays. Compare established URLs to their own prior windows. Low volume stays inconclusive.
+- Outcome pending.
+
 ### T-20270101-CALC · Bible reading calculator: daily time and BSB audio · ChatGPT
 - Change: /bible-reading-time-calculator/ adds actual BSB audio lengths per book (all 1,189 chapter recordings), explicitly labels silent/aloud reading estimates as KJV, preserves the KJV audio option, provides a crawlable example section for 10, 15, 20 and 30 minutes a day and links existing one-year, 90-day NT and two-year schedules. Metadata description reflects the tool. Preserve title, canonical and URL; updated real sitemap lastmod, also generator.
 - Why: January 1 rank tracker shows this page near page one (267 impressions, 1 click, average position 7.8 for the 28-day snapshot); a real working calculator and transparent translation-specific estimates are stronger than generic articles.
