@@ -27,6 +27,17 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20270101-1 · Matthew 6:7: KJV-and-BSB title, "What does Matthew 6:7 mean?" in context, 4 visible questions, new description, 2 links in · SEO agent
+- Change: /devotional/matthew-6-7/ title "Matthew 6:7 KJV and BSB: Meaning and Prayer" (was "Matthew 6:7 Devotional & Prayer (BSB)" while the description quoted only the KJV, cut off); H1 "Matthew 6:7: meaning, devotional and prayer"; meta/og description quoting both wordings (152 chars); a "What does Matthew 6:7 mean?" section in context (Matthew 6:5–9, BSB quotes), the "many words don't earn a hearing" reading labelled "many readers"; 4 questions (what comes after: 6:8–9 and the Lord's Prayer; is it wrong to repeat a prayer: Matthew 26:44, labelled; KJV "vain repetitions"; Old Testament: Ecclesiastes 5:2, 1 Kings 18:26); FAQPage data for all 5. Byline, Article dateModified and sitemap lastmod Jan 1. Reflection, prayer and verse box unchanged. Links in: new "More on this chapter" block on /bsb/matthew/6/ (to this page and /prayers/the-lords-prayer/; the chapter linked to no devotional before) and a "Matthew 6:7 →" button on /devotional/matthew-6-6/. Every quote copied from /bsb/matthew/6/, /bible/matthew/6/, /bsb/matthew/26/, /bsb/ecclesiastes/5/, /bsb/1-kings/18/. HTML edit (the devotional generator in `_sitebuild/phase1_build.py` would overwrite it on a full rebuild). ld_enrich side effects on 6 guide pages, llms.txt, news-sitemap.xml and page_dates.json reverted, not shipped. Audit FAIL 0 WARN 0; checked at 375 px and 1280 px (no overflow).
+- Why: Search Console 28 days (read Jan 1; 7-day data through Dec 30): "matthew 6 7" 3 impr, 0 clicks, pos 13.0, the striking-distance query (worse than 10) with the most impressions whose page is not in an open test or a control. Higher ones skipped: "audio bible online free" 12 @ 13.8 and "free online audio bible" 11 @ 12.9 (T-20261214-1), "noah's ark found 2026" 13 @ 15.7 (T-20261210-1), the KJV devotional queries (T-20261225-1/-26-1/-27-1, controls), "apostolic letters" 7 @ 11.4 (T-20261228-1), "how long is the bible audiobook" 5 @ 10.6 (T-20261211-1), "psalm 46 audio"/"luke 12 audio"/"what year was david and goliath" (T-20261228-2/3), "bible read aloud free" 3 @ 10.3 (/the-bible-live/, T-20261211-2).
+- Should move: "matthew 6 7" and other Matthew 6:7 queries into the top 10; first clicks.
+- Pages: /devotional/matthew-6-7/. Control: /devotional/matthew-6-8/ and /devotional/matthew-6-6/ (only a link button added), plus the whole site.
+- Baseline (28 days, read Jan 1): page 14 impr, 0 clicks, pos 9.9; "matthew 6 7" 3 @ 13.0. Site: 76 clicks, 22.2K impr, pos 54.5 (post-drop level).
+- Check on: Jan 15 (early), Jan 29 2027 (verdict). Check the Status Dashboard for the January 2027 core update first.
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20261231-READER · Find a passage by book or translation · ChatGPT
 
 - Google Search Console on Dec 31 showed 563 URLs discovered but not indexed as of Dec 27. 355 were under /bible/, including 38 in Job, 20 in Genesis, 17 each in Leviticus and Ezekiel, 15 in Isaiah and 13 in Exodus. Compare this group of 120 URLs against Numbers (13), Joshua (8) and 2 Kings (8) and the whole reader. Recheck discovery, impressions and clicks on Jan 14 and Jan 28, 2027. Discovery counts can lag.
