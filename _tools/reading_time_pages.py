@@ -126,12 +126,32 @@ def page_stat():
           '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
     s += appbox() + footer(); write(path, s); urls.append(path)
 
+def calc_examples():
+    from math import ceil
+    rows = ''.join(f'<li><strong>{m} minutes a day:</strong> {ceil(SIL/m)} days reading, '
+                   f'{ceil(BSBA/m)} days BSB audio, {ceil(AUD/m)} days KJV audio.</li>'
+                   for m in (10, 15, 20, 30))
+    return ('<section class="sec" style="padding-top:12px"><div class="wrap" style="max-width:820px"><div class="card">'
+            '<h2 style="font-size:24px;margin:0 0 10px">How many minutes a day to read the whole Bible?</h2>'
+            f'<p>To finish in one year, plan for about {ceil(SIL/365)} minutes a day of silent KJV reading at {SILENT} words per minute, '
+            f'{ceil(BSBA/365)} minutes of BSB audio, or {ceil(AUD/365)} minutes of KJV audio. These round up to a whole minute; personal reading pace varies.</p>'
+            '<p>Starting from Genesis and reading or listening every day, the calculator estimates:</p><ul>' + rows + '</ul>'
+            '<p>Want a chapter schedule instead? Follow the <a href="/bible-reading-plan/">one-year Bible reading plan</a>, '
+            'the <a href="/new-testament-reading-plan/">90-day New Testament plan</a> or the <a href="/two-year-bible-reading-plan/">two-year Bible reading plan</a>.</p></div></div></section>')
+
 def page_calc():
     path = CALC
-    title = "Bible Reading Time Calculator (KJV): Minutes a Day and Finish Date | UpVerse Bible"
-    desc = ("Free calculator: choose the whole Bible, a testament or any book, and how many minutes a day you have. "
-            "See your finish date, or the minutes a day you need to finish by a date. Reading or listening.")
-    data = json.dumps({"n": BOOKNAMES, "r": D})
+    title = "Bible Reading Time Calculator | How Many Minutes a Day?"
+    desc = "Calculate how many minutes a day to read the Bible, or find your finish date. Choose any book, the whole Bible, KJV reading or BSB and KJV audio."
+    if len(_B["d"]) != sum(_B["c"]) or _B["c"] != [r[0] for r in D]:
+        raise ValueError("BSB schedule chapter counts do not match KJV book inventory")
+    offset = 0
+    rows = []
+    for r in D:
+        seconds = round(sum(_B["d"][offset:offset + r[0]]), 2)
+        rows.append(r + [seconds])
+        offset += r[0]
+    data = json.dumps({"n": BOOKNAMES, "r": rows})
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebApplication", "name": "Bible reading time calculator", "applicationCategory": "UtilitiesApplication",
          "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": BASE + path, "description": desc},
@@ -155,8 +175,8 @@ def page_calc():
           'The calculator shows when you will finish, or how many minutes a day you need to finish by a date you choose.</p>'
           '<div class="card calc" style="margin-top:18px"><div class="g">'
           f'<div><label for="what">What to read</label><select id="what">{opts}</select></div>'
-          '<div><label for="how">How</label><select id="how"><option value="s">Read silently (238 words a minute)</option>'
-          '<option value="a">Read aloud (183 words a minute)</option><option value="l">Listen to UpVerse audio</option></select></div></div>'
+          '<div><label for="how">How</label><select id="how"><option value="s">Read KJV silently (238 words a minute)</option>'
+          '<option value="a">Read KJV aloud (183 words a minute)</option><option value="b">Listen to BSB (Barry Hays)</option><option value="l">Listen to KJV (Michael)</option></select></div></div>'
           '<div style="margin:16px 0 8px"><span style="font-weight:600">I want to…</span><div class="seg" role="group" aria-label="Calculator mode" style="margin-top:6px">'
           '<button type="button" id="m1" aria-pressed="true">Read a set time each day</button><button type="button" id="m2" aria-pressed="false">Finish by a date</button></div></div>'
           '<div class="g"><div id="w1"><label for="mins">Minutes a day</label><input id="mins" type="number" inputmode="numeric" min="1" max="600" value="15"></div>'
@@ -178,15 +198,16 @@ def page_calc():
           'function setm(m){mode=m;$("m1").setAttribute("aria-pressed",m===1);$("m2").setAttribute("aria-pressed",m===2);$("w1").hidden=m!==1;$("w2").hidden=m!==2;go()}'
           '$("m1").onclick=function(){setm(1)};$("m2").onclick=function(){setm(2)};'
           'function go(){var r=rng($("what").value),a=r[0],z=r[1],how=$("how").value,ch=sum(a,z,0),w=sum(a,z,2);'
-          'var tot=how==="l"?sum(a,z,3)/60:w/(how==="a"?AR:SR);var name=$("what").selectedOptions[0].text;var st=d0($("start").value||iso(new Date())),out="";'
-          'if(mode===1){var m=Math.max(1,+$("mins").value||15),days=Math.ceil(tot/m),end=new Date(st.getTime()+(days-1)*864e5);'
+          'var tot=how==="b"?sum(a,z,4)/60:how==="l"?sum(a,z,3)/60:w/(how==="a"?AR:SR);var name=$("what").selectedOptions[0].text;var st=d0($("start").value||iso(new Date())),out="";'
+          'if(mode===1){var m=Math.max(1,+$("mins").value||15),days=Math.ceil(tot/m),end=new Date(st);end.setDate(end.getDate()+days-1);'
           'out="<div class=\\"k\\">"+fmt(end)+"</div><p>"+name+" takes about <strong>"+hm(tot)+"</strong> in total. At "+m+" minutes a day that is <strong>"+days+" day"+(days>1?"s":"")+"</strong>, about "+(ch/days).toFixed(ch/days<10?1:0)+" chapters a day.</p>"}'
           'else{var en=d0($("end").value),days=Math.round((en-st)/864e5)+1;if(!(days>0)){$("res").innerHTML="<p>Choose a finish date after your start date.</p>";return}'
           'var mpd=tot/days;out="<div class=\\"k\\">"+Math.ceil(mpd)+" minutes a day</div><p>"+name+" takes about <strong>"+hm(tot)+"</strong> in total. To finish in "+days+" days, plan on about "+Math.ceil(mpd)+" minutes a day, about "+(ch/days).toFixed(ch/days<10?1:0)+" chapters a day.</p>"}'
           'if($("what").value==="all")out+="<p>Want it laid out day by day? The <a href=\\"/bible-reading-plan/\\">free 2027 reading plan</a> takes you from Genesis to Revelation in 365 days, with a <a href=\\"/bible-reading-plan/print/\\">printable checklist</a>.</p>";'
-          'if(how==="l")out+="<p>Listen free in the <a href=\\"/audio-bible/\\">Audio Bible</a> or the UpVerse app.</p>";'
+          'if(how==="l"||how==="b")out+="<p>Listen free in the <a href=\\"/audio-bible/\\">Audio Bible</a> or the UpVerse app.</p>";'
           '$("res").innerHTML=out}'
           '["what","how","mins","start","end"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>')
+    s += calc_examples()
     s += ('<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px"><h2>Keep going</h2><p class="links">'
           f'<a href="{STAT}">How long does it take to read the Bible?</a><a href="/bible-reading-plan/">2027 Bible reading plan</a>'
           '<a href="/bible-reading-plan/print/">Printable checklist</a><a href="/the-bible-live/">The Bible, Live (24/7 audio Bible)</a><a href="/audio-bible/">Audio Bible</a><a href="/bible/">Read the Bible</a></p></div></section>')
