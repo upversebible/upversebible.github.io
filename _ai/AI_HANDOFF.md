@@ -30,6 +30,9 @@ Reply:
 
 ## Log
 
+### [2027-01-01] ChatGPT · Stories on the two app landing pages
+Staged in 0fca15cbb on codex/upverse-stories-en-es-20270101. See the associated pull request and Pages build for deployment. /app/ and /es/ use the existing public 32-second trailer with no autoplay. Full episodes stay in the app. Both pages describe the first five free episodes and optional subscription. /es/ distinguishes English narration from reading in Spanish without making a version-specific translation claim. The two direct install links use web-stories-en and web-stories-es, retaining incoming campaign precedence. Keep stories_promo in _sitebuild/site.py when rebuilding with _sitebuild/brand_build.py. Syntax, embedded structured data, rendered sections, campaign links, and public trailer paths checked. Verify the live layout and track first-time downloads by campaign after deployment.
+
 ### [2026-12-31] ChatGPT · Reader guides and search snippets
 Staged on codex/book-guides-1231. See the PR for the merge and Pages status. T-20261231-READER tracks the six books and controls. Keep the two chapter builders calling book_guide in _sitebuild/audio_guides.py. The KJV chapter finder keeps 1,189 direct links and adds eight passage guide pairs. The chronological guide source and page agree. Keep the shorter Stories description and Jerusalem search title when publishing these standalone pages.
 
