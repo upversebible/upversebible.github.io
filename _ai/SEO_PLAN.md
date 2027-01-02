@@ -44,6 +44,8 @@ Broad terms ("Bible online", "audio Bible", "verse of the day") belong to Bible 
 ## Rank tracker
 (The daily UpVerse SEO task fills this from Search Console: date, query, average position, impressions, clicks.)
 
+**Read Jan 2, 2027 (7-day data Dec 25–31; authuser=upverse.app@gmail.com opened /u/2).** Days tab: Dec 25 46 · Dec 26 53 · Dec 27 84 · Dec 28 61 · Dec 29 78 · Dec 30 66 · **Dec 31 76** (0 clicks every day since Dec 15; no day under half the one before). Still the post-drop level, steady. 7 days: 0 clicks, 464 impressions, position 67.1 ("audio bible" 18 @ 61.6, "has noah's ark been found" 6, "daily bible reading" 6, "bible verses read aloud" 4 @ 33.8, "live bible reading" 4 @ 38.5). 28 days: 75 clicks, 22.3K impressions, CTR 0.3%, position 54.6. Indexing unchanged: 2.92K indexed, 572 not (563 discovered, 2 crawled, 4 redirects, 2 noindex, 1 404 validation started). Sitemaps: sitemap.xml Success (3,496 discovered, 37 videos, read Jan 1), news-sitemap.xml Success (3 URLs, read Dec 30). Google News (28 days): the same 5 impressions, 0 clicks; no archaeology pickup. No errors. Generative AI report not read. SEO audit: the only FAIL is /shop/ (canonical to the Fourthwall store, from the Jan 1 shop commit; not an SEO agent change, left for whoever owns the shop page). Today's change: /bsb/acts/18/ and /bible/acts/18/ (T-20270102-1). Table rows below: 28-day numbers.
+
 **Read Jan 1, 2027 (7-day data through Dec 30; authuser=upverse.app@gmail.com opened /u/2; Chrome was not connected on the first try, connected on the second).** Days tab: Dec 24 47 · Dec 25 46 · Dec 26 53 · Dec 27 84 · Dec 28 61 · Dec 29 78 · **Dec 30 66** (0 clicks every day since Dec 15; no day under half the one before). Still the post-drop level. 7 days: 0 clicks, 435 impressions, position 67.3 ("audio bible" 19, Moses/Red Sea, "live bible reading" 5, "daily bible reading" 5 lead). 28 days: 76 clicks, 22.2K impressions, CTR 0.3%, position 54.5 (query and page rows unchanged from Dec 31 except where listed). Indexing unchanged: 2.92K indexed, 572 not (563 discovered, 2 crawled, 4 redirects, 2 noindex, 1 404 validation started). Sitemaps: sitemap.xml Success (3,494 discovered, 37 videos, read Dec 31), news-sitemap.xml Success (3 URLs, read Dec 30). No errors. Google News and the generative AI report not read. Today's change: /devotional/matthew-6-7/ (T-20270101-1). Table rows below: 28-day numbers.
 
 **Read Dec 31, 2026 (data through Dec 29; authuser=upverse.app@gmail.com opened /u/2).** Days tab: Dec 23 42 · Dec 24 47 · Dec 25 46 · Dec 26 53 · Dec 27 84 · Dec 28 61 · **Dec 29 78** (0 clicks every day since Dec 15; no day under half the one before). Still the post-drop level, edging up. 7 days: 0 clicks, 411 impressions, position 66.5. 28 days: 76 clicks, 22.2K impressions, CTR 0.3%, position 54.5. Indexing: 2.92K indexed, 572 not (**563 discovered – currently not indexed, up from 506**: new pages waiting for a crawl, not an error; 2 crawled, 4 redirects, 2 noindex, 1 404 validation started). Sitemaps: sitemap.xml Success (3,494 discovered, 37 videos, read Dec 31), news-sitemap.xml Success (3 URLs, read Dec 30). Google News (28 days): the same 5 impressions, 0 clicks; no archaeology pickup. No errors. Generative AI report not read. Early looks written: T-20261217-1, T-20261217-2 (flat / no effect expected). Today's change: /bible-timeline/burning-bush/ (T-20261231-1). Table rows below: 28-day numbers.
@@ -97,6 +99,37 @@ Read Dec 10, 2026 (Search Console data starts Dec 2, so 7-day and 28-day windows
 
 | Date | Query or page | Avg position | Impressions | Clicks |
 |---|---|---|---|---|
+| 2027-01-02 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
+| 2027-01-02 | page /the-bible-live/ (T-20261211-2) | 12.5 | 44 | 0 |
+| 2027-01-02 | "bible live" | 7.8 | 4 | 0 |
+| 2027-01-02 | "bible read aloud free" | 10.3 | 3 | 0 |
+| 2027-01-02 | "scriptures read aloud" | 27.0 | 7 | 0 |
+| 2027-01-02 | "bible verses read aloud" | 30.3 | 6 | 0 |
+| 2027-01-02 | "live bible reading" | 38.0 | 5 | 0 |
+| 2027-01-02 | Target 2: any "BSB"/"Berean" query | no impressions | 0 | 0 |
+| 2027-01-02 | page /bsb/acts/18/ (T-20270102-1, before change) | 10.3 | 3 | 0 |
+| 2027-01-02 | "acts 18 audio" | 10.3 | 3 | 0 |
+| 2027-01-02 | page /audio-bible/ (T-20261214-1) | 31.1 | 311 | 4 |
+| 2027-01-02 | "audio bible online free" | 13.8 | 12 | 1 |
+| 2027-01-02 | "free online audio bible" | 12.9 | 11 | 0 |
+| 2027-01-02 | "audio bible" (broad, tracked) | 57.5 | 26 | 0 |
+| 2027-01-02 | "psalm 46 audio" (T-20261228-2) | 13.0 | 5 | 0 |
+| 2027-01-02 | "luke 12 audio" (T-20261228-2) | 10.5 | 4 | 0 |
+| 2027-01-02 | page /bible-reading-time-calculator/ | 7.8 | 267 | 1 |
+| 2027-01-02 | "how long is the bible audiobook" | 10.6 | 5 | 0 |
+| 2027-01-02 | page /how-long-does-it-take-to-read-the-bible/ (T-20261211-1) | 34.1 | 70 | 0 |
+| 2027-01-02 | page /bible-reading-plan/ | 23.6 | 63 | 3 |
+| 2027-01-02 | page /verse-of-the-day/ (T-20261216-3) | 76.9 | 989 | 38 |
+| 2027-01-02 | page /biblical-archaeology/noahs-ark-discovery/ (T-20261210-1) | 10.1 | 121 | 1 |
+| 2027-01-02 | "noah's ark found 2026" | 15.7 | 13 | 0 |
+| 2027-01-02 | "did they find noah's ark 2026" | 13.9 | 7 | 0 |
+| 2027-01-02 | page /bible-timeline/apostolic-letters/ (T-20261228-1) | 14.5 | 21 | 0 |
+| 2027-01-02 | "apostolic letters in the bible" | 11.4 | 7 | 0 |
+| 2027-01-02 | page /bible-timeline/burning-bush/ (T-20261231-1) | 38.8 | 25 | 0 |
+| 2027-01-02 | page /devotional/matthew-6-7/ (T-20270101-1) | 9.9 | 14 | 0 |
+| 2027-01-02 | page /lent-reading-plan/ (T-20261216-4) | 91.8 | 11 | 0 |
+| 2027-01-02 | "mark 11:25 kjv" (control) | 10.4 | 5 | 0 |
+| 2027-01-02 | "matthew 5 45 kjv" (control) | 10.6 | 5 | 0 |
 | 2027-01-01 | Target 1: "24/7 audio Bible", "live audio Bible", "Bible livestream", "Bible read aloud 24/7" | no impressions | 0 | 0 |
 | 2027-01-01 | page /the-bible-live/ (T-20261211-2) | 12.5 | 44 | 0 |
 | 2027-01-01 | "bible live" | 7.8 | 4 | 0 |

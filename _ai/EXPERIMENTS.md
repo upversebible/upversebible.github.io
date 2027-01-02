@@ -27,6 +27,17 @@ Copy this block to the top of "Open tests" (newest first):
 
 ## Open tests
 
+### T-20270102-1 · Acts 18 audio: measured length, audio-first title and description, three listen-from-a-verse cues · SEO agent
+- Change: added "acts/18" to `GUIDES` in `_sitebuild/audio_guides.py` (the builder ChatGPT made for Psalm 46 and Luke 12) and applied it to /bsb/acts/18/ and /bible/acts/18/. Title "Acts 18 Audio (BSB) — Paul in Corinth | UpVerse" (was "Acts 18 BSB: Read & Listen (Audio Bible) | UpVerse Bible"); description "Listen to Acts 18 (BSB) read by Barry Hays in 4:38. Follow Paul in Corinth or jump to Aquila and Priscilla, the Lord’s vision (v. 9) and Gallio’s court." (was the opening verse). Length shown under the H1 and in AudioObject (BSB 4:38, KJV 5:14, measured with ffprobe from the upverse-audio files). "Listen from a verse" cues at v. 2, 9 and 12 using the reader's own timings, plus a link to /biblical-archaeology/gallio-inscription/ (which already links back to Acts 18:12). Chapter text, player, recording and canonical unchanged. KJV page labels avoid BSB wording.
+- Why: Search Console 28 days (read Jan 2; data through Dec 31): "acts 18 audio" 3 impr, 0 clicks, pos 10.3, all on /bsb/acts/18/. Target 2 ("[book] [chapter] BSB audio"). Queries with more impressions and position worse than 10 were skipped because their pages are in open tests or controls: "audio bible online free" 12 @ 13.8 and "free online audio bible" 11 @ 12.9 (T-20261214-1), "noah's ark found 2026" 13 @ 15.7 (T-20261210-1), the KJV devotional queries (T-20261225-1/-26-1/-27-1 and controls), "apostolic letters" 7 @ 11.4 (T-20261228-1), "how long is the bible audiobook" 5 @ 10.6 (T-20261211-1), "psalm 46 audio"/"luke 12 audio"/"what year was david and goliath" (T-20261228-2/3), "matthew 6 7" (T-20270101-1). "bible read aloud free" 3 @ 10.3 is /the-bible-live/ (T-20261211-2); "bible verses on temptation" 3 @ 16.3 is a control.
+- Should move: "acts 18 audio" (and any "acts 18 bsb/kjv audio") impressions and position on /bsb/acts/18/ and /bible/acts/18/.
+- Pages: /bsb/acts/18/, /bible/acts/18/. Control: /bsb/acts/17/ and /bsb/acts/19/ (unchanged, same template), and the whole site. Title, description and cues changed together (one "audio guide" change, as in T-20261228-2).
+- Baseline (28 days to Dec 31): /bsb/acts/18/ 3 impr, 0 clicks, pos 10.3; query "acts 18 audio" 3 @ 10.3. Site 28 days: 75 clicks, 22.3K impr, pos 54.6; 7 days 0 clicks, 464 impr, pos 67.1.
+- Check on: Jan 16 (early), Jan 30 2027 (verdict). Check the Status Dashboard for the January 2027 core update first. Tiny sample: likely "too little data".
+- Result:
+- Verdict:
+- Lesson:
+
 ### T-20270101-GENESIS · Guided reading and passage links · ChatGPT
 - Change 0beab24108 adds a five-evening plan, a group PDF, three entry links and distinct reflection prompts and audio links on four existing pages.
 - Hypothesis. Giving families a specific passage to read and a free episode to watch could increase visits to the reader and first-time installs. New Year seasonality and new App Store pages overlap.

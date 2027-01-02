@@ -19,6 +19,13 @@ GUIDES = {
         "verses": [(16, "The rich fool"), (22, "Do not worry"), (32, "Little flock")],
         "related": ("/devotional/luke-12-22/", "Read the devotional on Luke 12:22"),
     },
+    "acts/18": {
+        "name": "Acts 18", "seconds": {"BSB": 278, "KJV": 314},
+        "title": "Paul in Corinth",
+        "description": "Follow Paul in Corinth or jump to Aquila and Priscilla, the Lord’s vision (v. 9) and Gallio’s court.",
+        "verses": [(2, "Aquila and Priscilla"), (9, "The Lord’s vision"), (12, "Paul before Gallio")],
+        "related": ("/biblical-archaeology/gallio-inscription/", "The Gallio inscription and Acts 18"),
+    },
 }
 
 
